@@ -158,6 +158,9 @@
 
   /* contact */
   .contact{background:var(--bg-soft)}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.contact-grid{grid-template-columns:1fr}}
   .contact .card{text-align:center;display:flex;flex-direction:column;align-items:center}
   .contact .qr{width:168px;height:168px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--border);margin-bottom:16px}
   .contact .card p{font-size:14px}
@@ -398,11 +401,16 @@
         <h2>找小物学长</h2>
         <p>Wulabel 由小物学长开发和维护。用着有问题、想要新功能，或者想聊 AI 识别项目落地、模型定制，都可以找我。</p>
       </div>
-      <div class="grid grid-3">
+      <div class="grid contact-grid">
+        <div class="card">
+          <img class="qr" src="images/contact/group.png" alt="小物学长 · AI 与物联网交流群二维码" loading="lazy">
+          <h3>进交流群</h3>
+          <p>小物学长 · AI 与物联网交流群，Wulabel、巡瞳 AI 等都能聊。<br>二维码过期或群满了，加右边的微信，备注「进群」</p>
+        </div>
         <div class="card">
           <img class="qr" src="images/contact/wechat.jpg" alt="小物学长微信二维码" loading="lazy">
           <h3>加微信</h3>
-          <p>微信扫码加好友，备注「Wulabel」。<br>使用答疑、功能建议、项目合作</p>
+          <p>微信扫码加好友，备注「Wulabel」或「进群」。<br>使用答疑、功能建议、项目合作</p>
         </div>
         <div class="card">
           <img class="qr" src="images/contact/mp.jpg" alt="公众号「小物学长」二维码" loading="lazy">
