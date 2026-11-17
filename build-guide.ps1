@@ -15,7 +15,7 @@ $lines = [IO.File]::ReadAllLines($Md, $enc)
 
 # 还没进安装包的功能，标题后面加「下一版」标签；正式发布新版后清空这两个列表
 $newH2 = @()
-$newH3 = @("10.2")
+$newH3 = @()
 # 这些小节后面放示例图
 $figures = @{
     "4.1"  = '<figure class="fig"><img src="images/guide/data-examples.jpg" alt="巡检场景示例图片"><figcaption>示例：导入的巡检场景图片——消防通道违停、电动车进电梯、未戴安全帽、宠物入内、吸烟、烟雾火情等。</figcaption></figure>'
