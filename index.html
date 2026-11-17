@@ -257,7 +257,7 @@
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
           <h3>开源免费</h3>
-          <p>Apache-2.0 协议，个人和商用都免费。训练用的是 BSD 许可的 torchvision 模型，辅助标注用的 SAM、OWL 也是 Apache-2.0，用得放心。</p>
+          <p>Apache-2.0 协议，个人和商用都免费。训练用的是 Apache-2.0 的 YOLOX 和 BSD 许可的 torchvision 模型，辅助标注用的 SAM、OWL 也是 Apache-2.0，训出来的模型可以放心商用。</p>
         </div>
       </div>
     </div>
@@ -278,7 +278,7 @@
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>AI 辅助标注</h3><p>SAM 智能选取：点一下出轮廓或贴边框；文本提示：按类别名自动找目标；巡瞳 AI 按你的类别识别，只认你要的东西。还能直接和 AI 聊「戴了帽子没系带也算未戴」，它整理成识别规则、当场试给你看。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>数据体检</h3><p>规则检查极小框、重复框、近似重复图片、类别不均衡；模型检查疑似漏标、类别错、框不准、多余框。一键加为标注、忽略，或跳到标注页高亮问题。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>实时多人协作</h3><p>你的电脑当主机，成员用浏览器登录就能一起标，不用装软件；局域网或在线都行。分配任务、按张加锁实时同步、审核打回、在线状态、工作量统计（导出计件）、水印防外传。没网时也能离线分包、合并回来；数据集还能存版本快照。</p></div></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>训练</h3><p>Faster R-CNN（MobileNetV3 / ResNet50），实时 loss 和 mAP 曲线、训练日志、中途停止、历史训练记录；单阶段 RetinaNet / FCOS / SSDLite，Mask / Keypoint R-CNN，分类模型；数据增强（预设 + 预览）；接着已有模型训；导入外部 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）；训练对比。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>训练</h3><p>YOLO 系列 YOLOX（Nano / Tiny / S / M / L，官方 Mosaic、MixUp 增强和 COCO 预训练权重）<span class="new">v0.3.0</span>；Faster R-CNN（MobileNetV3 / ResNet50），实时 loss 和 mAP 曲线、训练日志、中途停止、历史训练记录；单阶段 RetinaNet / FCOS / SSDLite，Mask / Keypoint R-CNN，分类模型；数据增强（预设 + 预览）；接着已有模型训；导入外部 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）；训练对比。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>评估</h3><p>mAP50、mAP50-95、精确率、召回率、各类别指标、混淆矩阵；错例浏览，点一下直接跳回去改标注；阈值推荐；误报测试（拿没有目标的视频跑，算每小时误报，误报帧一键加为负样本）；用当前数据重新评估；导出交付报告。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>部署</h3><p>接 RTSP 摄像头 / 本地视频实时验证，截图加回数据集；导出 ONNX / OpenVINO、TensorRT / RKNN 转换包；生成推理服务包（多路拉流、告警规则、Webhook / MQTT 推送、HTTP 接口、现场回流）；一键上传到巡瞳 AI 平台，平台告警图再拉回来标注。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>隐私打码</h3><p>导出数据集或分包时，给人脸、车牌等区域打马赛克 / 模糊 / 涂黑：可以按你标的类别，也可以自动查找。只改导出的副本，原图不动。</p></div></div>
@@ -345,6 +345,11 @@
       <details>
         <summary>多人一起标怎么办？</summary>
         <p>支持实时协作：你的电脑当主机，成员用浏览器打开地址、登录就能标，不用装软件。同一个局域网直接连；外网的外包可以走你们自己的中转服务器，或巡瞳官方中转。可以分配任务、审核打回、统计每个人的工作量。没有网络时也能离线分包、标完合并回来。</p>
+      </details>
+      <details>
+        <summary>训练用的是 YOLO 吗？是 YOLO 几？</summary>
+        <p>v0.3.0 起可以训练 YOLO 系列的 YOLOX，有 Nano、Tiny、S、M、L 五种规格：Nano、Tiny 适合 CPU 和 NPU 边缘盒子，S 速度和精度最均衡，M、L 适合有显卡、要精度的场景。用 YOLOX 官方的 Mosaic、MixUp 等数据增强和 COCO 预训练权重，训好后能评估、预标注、导出 ONNX / OpenVINO / TensorRT / RKNN，也能直接上传巡瞳 AI 平台。</p>
+        <p>没有用 YOLOv5 / v8 / v11，是因为它们是 AGPL-3.0 协议，用在商业产品里有限制；YOLOX 是 Apache-2.0，训出来的模型可以放心商用。别处训好的 YOLOv5 / v8 / v11 模型导出 ONNX 后，也能导进 Wulabel 做预标注和评估。另外也可以训 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。</p>
       </details>
       <details>
         <summary>没有显卡能用吗？</summary>
