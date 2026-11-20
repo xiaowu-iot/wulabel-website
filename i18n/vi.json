@@ -161,5 +161,9 @@
   "发邮件": "Email",
   "使用问题、功能建议、项目合作都可以发邮件，一般一两天内回复。": "Câu hỏi sử dụng, đề xuất tính năng hay hợp tác dự án đều có thể gửi email. Thường chúng tôi trả lời trong một đến hai ngày.",
   "报告问题、提功能建议，也可以在 GitHub 上提 Issue，进度大家都能看到。": "Bạn cũng có thể báo lỗi và đề xuất tính năng bằng cách tạo issue trên GitHub, ai cũng theo dõi được tiến độ.",
-  "去 GitHub 提 Issue": "Tạo issue trên GitHub"
+  "去 GitHub 提 Issue": "Tạo issue trên GitHub",
+  "最新版 v0.5.0": "Bản mới nhất v0.5.0",
+  "{svg1} 下载 Windows 版 v0.5.0": "{svg1} Tải bản Windows v0.5.0",
+  "{svg1} 下载 Mac 版 v0.5.0": "{svg1} Tải bản Mac v0.5.0",
+  "{svg1} 下载 Linux 版 v0.5.0（.deb）": "{svg1} Tải bản Linux v0.5.0 (.deb)"
 }

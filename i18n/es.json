@@ -161,5 +161,9 @@
   "发邮件": "Correo",
   "使用问题、功能建议、项目合作都可以发邮件，一般一两天内回复。": "Dudas de uso, ideas de funciones o colaboraciones: escribe un correo. Normalmente respondemos en uno o dos días.",
   "报告问题、提功能建议，也可以在 GitHub 上提 Issue，进度大家都能看到。": "También puedes informar de problemas y proponer funciones abriendo un issue en GitHub, donde todos pueden ver el avance.",
-  "去 GitHub 提 Issue": "Abrir un issue en GitHub"
+  "去 GitHub 提 Issue": "Abrir un issue en GitHub",
+  "最新版 v0.5.0": "Última versión v0.5.0",
+  "{svg1} 下载 Windows 版 v0.5.0": "{svg1} Descargar para Windows v0.5.0",
+  "{svg1} 下载 Mac 版 v0.5.0": "{svg1} Descargar para Mac v0.5.0",
+  "{svg1} 下载 Linux 版 v0.5.0（.deb）": "{svg1} Descargar para Linux v0.5.0 (.deb)"
 }
