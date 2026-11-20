@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial — Wulabel</title>
+<meta name="description" content="Wulabel tutorial: from download and install, creating a project, importing data, annotation (detection, segmentation, classification, keypoints) and AI assist, to training, evaluation, model pre-labeling and export for deployment, step by step.">
+<style>
+  :root{
+    --bg:#ffffff;--bg-soft:#f5f7fa;--bg-card:#ffffff;
+    --text:#1a2230;--text-soft:#5a6678;--text-faint:#8b96a6;
+    --border:#e6eaf0;--brand:#1e8e7e;--brand-2:#2563c9;--brand-ink:#0f6b5f;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;--maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;--bg-soft:#141922;--bg-card:#161c26;
+      --text:#e7ecf3;--text-soft:#a4b0c0;--text-faint:#6f7d8f;
+      --border:#232c38;--brand:#2fb3a0;--brand-2:#4d8bf0;--brand-ink:#5ad0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--text)}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a{color:var(--text-soft)}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .page{display:grid;grid-template-columns:230px 1fr;gap:48px;padding:48px 0 80px}
+  @media(max-width:860px){.page{grid-template-columns:1fr;gap:20px}}
+  .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+  .toc .t{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  .toc li{counter-increment:s;margin:2px 0}
+  .toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft)}
+  .toc a::before{content:counter(s) ". ";color:var(--text-faint)}
+  .toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  @media(max-width:860px){.toc{display:none}}
+
+  .doc h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;margin:0 0 6px;font-weight:800}
+  .doc .lead{color:var(--text-soft);font-size:18px;margin:0 0 10px}
+  .doc h2{font-size:24px;margin:52px 0 0;padding-top:14px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:84px}
+  .doc h2 .num{color:var(--brand);font-variant-numeric:tabular-nums}
+  .doc h3{font-size:17px;margin:26px 0 0;font-weight:700}
+  .doc p{margin:12px 0 0;color:var(--text-soft)}
+  .doc ul,.doc ol{margin:12px 0 0;padding-left:22px;color:var(--text-soft)}
+  .doc li{margin:6px 0}
+  .doc strong{color:var(--text)}
+  .doc code{background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:var(--brand-ink)}
+  .kbd{display:inline-block;min-width:20px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit;color:var(--text);font-weight:600}
+  .note{margin:18px 0 0;border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;background:var(--bg-soft);padding:14px 18px}
+  .note p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .note b{color:var(--text)}
+  .fig{margin:22px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:13px;color:var(--text-faint);padding:10px 15px;border-top:1px solid var(--border)}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+  hr{border:none;border-top:1px solid var(--border);margin:8px 0 0}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a{color:var(--text-soft)}
+  .foot-links a:hover{color:var(--brand)}
+  .doc ol ol,.doc ul ul,.doc ol ul,.doc ul ol{margin-top:6px}
+  .tbl{margin:14px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  .doc table{border-collapse:collapse;width:100%;font-size:14px}
+  .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
+  .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a href="index.html#why">Why Wulabel</a>
+      <a href="index.html#features">Features</a>
+      <a class="active" href="guide.html">Tutorial</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../guide.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/guide.html">繁體中文</option><option value="en" data-href="guide.html" selected>English</option><option value="ja" data-href="../ja/guide.html">日本語</option><option value="ko" data-href="../ko/guide.html">한국어</option><option value="es" data-href="../es/guide.html">Español</option><option value="pt" data-href="../pt/guide.html">Português</option><option value="ru" data-href="../ru/guide.html">Русский</option><option value="de" data-href="../de/guide.html">Deutsch</option><option value="fr" data-href="../fr/guide.html">Français</option><option value="vi" data-href="../vi/guide.html">Tiếng Việt</option><option value="id" data-href="../id/guide.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-primary" href="index.html#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <aside class="toc">
+    <div class="t">Contents</div>
+    <ol>
+      <li><a href="#s1">Installation and first launch</a></li>
+      <li><a href="#s2">Settings: training environment, download sources, Xuntong AI</a></li>
+      <li><a href="#s3">Create and open projects</a></li>
+      <li><a href="#s4">Import data</a></li>
+      <li><a href="#s5">Annotate</a></li>
+      <li><a href="#s6">AI-assisted annotation</a></li>
+      <li><a href="#s7">Health check</a></li>
+      <li><a href="#s8">Dataset versions</a></li>
+      <li><a href="#s9">Team collaboration</a></li>
+      <li><a href="#s10">Train</a></li>
+      <li><a href="#s11">Evaluate</a></li>
+      <li><a href="#s12">Model pre-labeling and picking images</a></li>
+      <li><a href="#s13">Export datasets (with anonymization)</a></li>
+      <li><a href="#s14">Deploy</a></li>
+      <li><a href="#s15">Send feedback</a></li>
+      <li><a href="#s16">Xuntong AI guide</a></li>
+      <li><a href="#keys">Keyboard shortcuts</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+    <h1>Tutorial</h1>
+    <p class="lead">Written step by step as "which page → what to click → what to fill in → what you'll see". Follow along and you'll get from zero to deployment. The whole workflow runs offline on your computer, and your images and data never leave it (images are sent to the Xuntong AI platform only when you choose to use "Xuntong AI" assisted annotation).</p>
+
+<h2 id="s1"><span class="num">01</span> Installation and first launch</h2>
+<h3 id="s1-1">1.1 Download and install</h3>
+<ol><li>
+Open the website <a href="https://wulabel.xiaowuiot.com" target="_blank" rel="noopener">https://wulabel.xiaowuiot.com</a> and click <strong>Download</strong> in the top-right corner, or download from the GitHub Releases page.
+</li><li>
+Windows: download <code>Wulabel_&lt;version&gt;_x64-setup.exe</code>, double-click it and follow the prompts. When it's done, open <strong>Wulabel</strong> from the Start menu or the desktop.
+</li><li>
+Mac: download <code>Wulabel_&lt;version&gt;_universal.dmg</code>, double-click to open it, and drag Wulabel into the Applications folder.
+</li><li>
+Linux (from v0.4.0): download <code>Wulabel_&lt;version&gt;_amd64.deb</code> and run <code>sudo apt install ./Wulabel_&lt;version&gt;_amd64.deb</code> in a terminal, then open <strong>Wulabel</strong> from the app menu. You can also download the <code>.AppImage</code>, run <code>chmod +x Wulabel_&lt;version&gt;_amd64.AppImage</code>, and double-click it to run without installing. On ARM computers (Phytium, Kunpeng), download <code>Wulabel_&lt;version&gt;_arm64.deb</code> or <code>Wulabel_&lt;version&gt;_aarch64.AppImage</code> (from v0.4.2). Usage is the same.
+</li></ol>
+<ul><li>
+System requirements: Windows 10 / 11 (64-bit); macOS 11 or later (Apple silicon and Intel); Linux x86_64 (Ubuntu 22.04 or later, Debian 12, UOS, Kylin on x86 computers, etc.); Linux ARM64 (from v0.4.2: Kylin, UOS and others on Phytium and Kunpeng computers; download the files with <code>arm64</code> or <code>aarch64</code> in the name).
+</li><li>
+Not supported yet: Loongson, HarmonyOS. HarmonyOS devices can join team collaboration in a browser.
+</li><li>
+If Windows says WebView2 is missing the first time you open the app, install it as prompted (most Windows 10 / 11 systems already have it).
+</li><li>
+On Mac, the first launch says the developer cannot be verified (the app isn't signed with an Apple developer certificate). In Applications, <strong>right-click</strong> Wulabel → Open → click Open again. On macOS 15 and later, double-click the app once, then go to System Settings → Privacy &amp; Security and click Open Anyway at the bottom. If it says the app is damaged, run <code>xattr -cr /Applications/Wulabel.app</code> in Terminal and open it again. You only need to do this the first time.
+</li></ul>
+<h3 id="s1-2">1.2 The main window</h3>
+<p>The first page you see is <strong>Projects</strong>. Once you open a project, the navigation bar on the left shows, from top to bottom:</p>
+<div class="tbl"><table><thead><tr>
+<th>Page</th><th>What it's for</th>
+</tr></thead><tbody>
+<tr><td>Projects</td><td>Create, open and switch projects</td></tr>
+<tr><td>Data</td><td>Import images / videos / datasets, manage images, export datasets</td></tr>
+<tr><td>Annotate</td><td>Draw boxes and polygons, pick classes, place keypoints, AI assist and pre-labeling</td></tr>
+<tr><td>Health check</td><td>Find missed labels, wrong labels, duplicate images and other problems</td></tr>
+<tr><td>Train</td><td>Choose a model, set parameters, start training, view training runs</td></tr>
+<tr><td>Evaluate</td><td>Metrics, confusion matrix, errors, recommended threshold, false-positive tests, reports</td></tr>
+<tr><td>Deploy</td><td>Live test, export models, build inference service packages, import field data</td></tr>
+<tr><td>Collaborate</td><td>Live team collaboration: start sharing (LAN / online), members, task assignment, progress stats</td></tr>
+<tr><td>Settings</td><td>Install the training environment, download sources, Xuntong AI</td></tr>
+</tbody></table></div>
+<p>The <strong>Feedback</strong> button and <strong>Close project</strong> are in the top-right corner.</p>
+<h2 id="s2"><span class="num">02</span> Settings: training environment, download sources, Xuntong AI</h2>
+<p>If you only annotate and import/export without training, you can skip this chapter for now.</p>
+<h3 id="s2-1">2.1 One-click training environment install</h3>
+<ol><li>
+Click <strong>Settings</strong> on the left.
+</li><li>
+Look at the "Training environment" section:
+<ul><li>
+The <strong>GPU</strong> row shows the detected GPU, VRAM, driver and supported CUDA version. Without an NVIDIA GPU it says "No NVIDIA GPU detected; training can only use the CPU (much slower)".
+</li><li>
+The <strong>PyTorch version</strong> drop-down picks the recommended version automatically (marked "Recommended"). You usually don't need to change it:
+<ul><li>
+CUDA 12.8: newer GPUs such as the RTX 50 series;
+</li><li>
+CUDA 13.0: requires a recent driver;
+</li><li>
+CUDA 11.8: older GPUs and drivers;
+</li><li>
+CPU version: no NVIDIA GPU.
+</li></ul>
+</li></ul>
+</li><li>
+(Optional) <strong>Install location</strong>: by default it goes into the local app data folder on drive C. If drive C is low on space, click to choose a drive with more space, then click <strong>Save</strong>.
+</li><li>
+Click <strong>Install</strong>. The GPU version is about 3 GB. uv, Python 3.11 and PyTorch are downloaded automatically, and the time remaining is shown under the progress bar. You only need to install it once.
+</li><li>
+When it's done, the status changes to <strong>Ready</strong> and shows "GPU available (cuda)" below.
+</li></ol>
+<div class="note">
+<p>The training environment is self-contained and doesn't affect any other Python on your system.</p>
+</div>
+<h3 id="s2-2">2.2 Download sources</h3>
+<ol><li>
+In the "Download source" section, click <strong>Test speed and recommend</strong>. The app downloads a few MB from the official sources and the China mirrors, then selects the faster one automatically.
+</li><li>
+When "China mirrors" is selected, helper models such as SAM and text prompt are also downloaded from a China mirror (hf-mirror.com).
+</li></ol>
+<h3 id="s2-3">2.3 Xuntong AI (optional)</h3>
+<p>You only need this if you want to auto-label with models from the Xuntong AI platform, upload models, fetch alert images, or collaborate online through the "Xuntong official relay":</p>
+<ol><li>
+In the "Xuntong AI" section, click <strong>Sign in to Xuntong AI</strong>.
+</li><li>
+Your browser opens the Xuntong AI web page. Sign in first if you aren't already (the same way you normally sign in to Xuntong), check that the confirmation code on the page matches the one shown in Wulabel, and click <strong>Allow</strong>.
+</li><li>
+Back in Wulabel, after a few seconds it shows <strong>Signed in as</strong> with your account name, plan and remaining quota, plus the available recognition methods (recognize by project classes, dedicated models enabled on the platform, general LLM recognition). No need to copy and paste a key.
+</li><li>
+If the browser didn't open, click <strong>Reopen</strong>, or copy the address from the dialog and open it yourself.
+</li><li>
+<strong>Sign out</strong>: the key on this computer is deleted, and the key created automatically at sign-in is revoked on the platform.
+</li></ol>
+<p>If you already have an API key, or your Xuntong platform is self-hosted, click <strong>Advanced: enter an API key manually or a self-hosted platform address</strong>, fill it in, and click <strong>Save and test connection</strong>. The connection status stays visible in this section.</p>
+<h3 id="s2-4">2.4 Use an existing Python environment (advanced)</h3>
+<p>If you already have a Python environment with PyTorch installed, you can skip the download:</p>
+<ol><li>
+Expand "Use an existing Python environment (advanced)".
+</li><li>
+Click <strong>Choose python.exe</strong> and select the environment's <code>python.exe</code> (e.g. <code>D:\envs\torch\Scripts\python.exe</code>).
+</li><li>
+Click <strong>Save</strong>. The environment needs torch, torchvision, numpy and pillow; exporting ONNX also needs onnx.
+</li><li>
+To switch back to the app's own environment, clear the path and save.
+</li></ol>
+<h3 id="s2-5">2.5 Check for updates</h3>
+<p>The app checks once for a new version at startup and shows a notice in the bottom-right corner if there is one. Click <strong>Update now</strong>, and the app downloads the new version in the background, verifies it, installs it and reopens itself, with no buttons to click along the way (Windows only shows an install progress bar; Linux installs from .deb can also update automatically from v0.4.2, and you may be asked for your system password once during install). Your projects and data are kept (from v0.4.1). You can also click "Download" to open the download page. To stop seeing the notice for a version, click "Don't remind me about this version". You can also click <strong>Check for updates</strong> manually under "About &amp; updates" at the bottom of the Settings page.</p>
+<p>The update check only sends the app version, OS type and a random anonymous ID, used to estimate roughly how many people use the app. It contains no images, projects or personal information. If you don't want it to go online, turn off <strong>Check for updates at startup</strong> under "About &amp; updates".</p>
+<h2 id="s3"><span class="num">03</span> Create and open projects</h2>
+<p><strong>A project is just a folder</strong>: images (copied in), annotations, models and training runs are all inside it. Copy the whole folder to another computer and it opens directly.</p>
+<p>The first time you use the app, the top of the "Projects" page shows a <strong>getting started guide</strong>. It walks you through six steps: install the training environment, create a project, import images, annotate a small batch, train, then pre-label and deploy. Finished steps are checked off automatically. Click × in the top-right corner to close it; click "Show getting started guide" to bring it back later.</p>
+<p>The cards under "Recent projects" show the project cover, the number of images, how many are labeled (progress bar) and how many times it has been trained, so you can see at a glance how far each project has come.</p>
+<h3 id="s3-1">3.1 Create a project</h3>
+<ol><li>
+On the <strong>Projects</strong> page, click <strong>New project</strong>.
+</li><li>
+<strong>Project name</strong>: e.g. "Construction site helmet detection".
+</li><li>
+<strong>Location</strong>: click <strong>Browse</strong> and choose a folder. The project will be created inside it.
+</li><li>
+<strong>Task type</strong> (can't be changed after creation):
+<div class="tbl"><table><thead><tr>
+<th>Task</th><th>Annotation</th><th>Good for</th>
+</tr></thead><tbody>
+<tr><td>Object detection</td><td>Rectangle boxes</td><td>Locating hard hats, vehicles, smoke and fire</td></tr>
+<tr><td>Instance segmentation</td><td>Polygon outlines</td><td>Precise shapes: puddles, garbage piles, defect areas</td></tr>
+<tr><td>Image classification</td><td>One class per image</td><td>"Normal / abnormal" scenes, scene categories</td></tr>
+<tr><td>Keypoints</td><td>Object box + points placed by template</td><td>Human pose (falls, climbing), key parts of objects</td></tr>
+</tbody></table></div>
+</li><li>
+Click <strong>Create</strong>. You'll see "Project "…" created" and it opens automatically.
+</li></ol>
+<h3 id="s3-2">3.2 Open a project</h3>
+<ul><li>
+Click a project in the <strong>Recent projects</strong> list to open it. The list shows when each project was last opened.
+</li><li>
+If it isn't in the list, click <strong>Open project…</strong> and choose the project folder.
+</li><li>
+If a project folder has been moved or deleted, the list shows "Folder not found". You can click "Remove from list" (files are not deleted).
+</li></ul>
+<h2 id="s4"><span class="num">04</span> Import data</h2>
+<p>Click <strong>Data</strong> on the left.</p>
+<h3 id="s4-1">4.1 Import images or folders</h3>
+<ol><li>
+First choose the import mode at the top of the page:
+<ul><li>
+<strong>Copy into project</strong>: images are copied into the project folder, so the whole project can be moved (recommended);
+</li><li>
+<strong>Reference original paths</strong>: only the images' original locations are recorded. No extra space is used, but the originals must not be moved.
+</li></ul>
+</li><li>
+Import:
+<ul><li>
+Click <strong>Import folder</strong> and choose a folder (images in subfolders are found automatically);
+</li><li>
+Or click <strong>More import options → Import image files</strong> and select some images;
+</li><li>
+Or just <strong>drag</strong> images and folders <strong>into the window</strong> and let go when you see "Release to import images".
+</li></ul>
+</li><li>
+Progress is shown during import: "Processed N / M images (computing fingerprints, generating thumbnails)". When it's done, it tells you how many were added and how many duplicates were skipped.
+</li></ol>
+<p>Imports are automatically <strong>deduplicated by content</strong> (the same image is never imported twice), and photos are <strong>rotated upright</strong> based on their EXIF data.</p>
+<figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Sample inspection scene images"><figcaption>Example: imported inspection scene images, including illegal parking in fire lanes, e-bikes in elevators, no hard hat, pets indoors, smoking, and smoke and fire.</figcaption></figure>
+<h3 id="s4-2">4.2 Import videos (extract frames)</h3>
+<ol><li>
+Click <strong>More import options → Import videos (extract frames)</strong> and select one or more video files.
+</li><li>
+In the "Extract frames from video" dialog, set:
+<ul><li>
+<strong>Every N seconds, extract 1 frame</strong>: if things change slowly, use a longer interval to avoid piles of nearly identical images;
+</li><li>
+<strong>Max N frames per video</strong> (0 = unlimited).
+</li></ul>
+</li><li>
+Click <strong>Start extracting</strong>. The first time, ffmpeg (about 90 MB) is downloaded automatically. You won't need to download it again.
+</li><li>
+Extracted frames are copied into the project and deduplicated by content automatically. When it's done, you'll see "Extracted M frames from N videos: added K images".
+</li></ol>
+<h3 id="s4-3">4.3 Extract frames from a video stream (RTSP / live / playback)</h3>
+<ol><li>
+Click <strong>More import options → Extract frames from a video stream (RTSP / live / playback)</strong>.
+</li><li>
+Enter the address: an RTSP camera (<code>rtsp://…</code>), or an http(s) live, playback or on-demand address (mp4, m3u8, flv).
+<ul><li>
+Hikvision: <code>rtsp://username:password@IP:554/Streaming/Channels/101</code> (main stream) or <code>102</code> (sub stream)
+</li><li>
+Dahua: <code>rtsp://username:password@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code>
+</li></ul>
+</li><li>
+Click <strong>Test connection</strong>. It shows the resolution and whether it's a "Live stream (endless, set a limit)" or a "Playback stream · Duration …".
+</li><li>
+Settings:
+<ul><li>
+<strong>Every N seconds, extract 1 frame</strong>;
+</li><li>
+<strong>Extract up to N frames</strong>, <strong>Capture for up to N minutes</strong> (0 = unlimited, live only). <strong>A live stream never ends, so set at least one of these</strong>;
+</li><li>
+Check <strong>Skip nearly identical frames</strong> to save fewer duplicates when the scene is still.
+</li></ul>
+</li><li>
+Click <strong>Start capture</strong>. Images are added as they are captured, and you can watch them appear one by one on the Data page.
+</li><li>
+During capture, click <strong>Minimize</strong> to do other things. The bottom-right corner shows "Capturing · N frames extracted"; click <strong>Expand</strong> to come back. Click <strong>Stop capture</strong> to finish at any time. Images already captured are kept.
+</li><li>
+Captured images are saved in the project's <code>images/stream_&lt;address&gt;_&lt;time&gt;/</code> folder. When it's done, click <strong>Open folder</strong> to view them.
+</li></ol>
+<div class="note">
+<p>The account and password are only used during capture. The app never writes an address containing a password into the project's folder names.</p>
+</div>
+<h3 id="s4-4">4.4 Import an annotated dataset</h3>
+<p>If you already have data labeled elsewhere, you can import it together with its annotations:</p>
+<ol><li>
+Click <strong>More import options</strong> and choose by project type:
+<ul><li>
+Detection / segmentation projects: <strong>Import annotated dataset (YOLO / COCO / VOC)</strong>. Supports YOLO (including seg), COCO (including segmentation) and VOC;
+</li><li>
+Keypoint projects: <strong>Import annotated dataset (YOLO-pose / COCO keypoints)</strong>;
+</li><li>
+Classification projects: <strong>Import classification dataset (one folder per class)</strong>. Each subfolder of the selected folder is one class (there can also be a train / val level in between).
+</li></ul>
+</li><li>
+Select the dataset's root folder. The format is detected automatically.
+</li><li>
+When it's done, you'll see "Imported YOLO dataset" or similar, plus which classes were added.
+</li></ol>
+<h3 id="s4-5">4.5 Undo, delete, clear</h3>
+<p>These are all in the <strong>Manage</strong> menu:</p>
+<ul><li>
+<strong>Undo last import (N images)</strong>: if you just imported the wrong thing, delete the last import's images in one click (one video stream capture counts as one import).
+</li><li>
+<strong>Select images to delete</strong>: enters selection mode. Click images to select them (you can "Select all on page"), then click Delete, and finally click <strong>Done</strong> to exit.
+</li><li>
+<strong>Clear all images</strong>: deletes every image in the project.
+</li></ul>
+<p>Deleting an image also deletes its annotations, and this can't be undone. Image copies made inside the project are deleted; the original images on your computer are not affected.</p>
+<h3 id="s4-6">4.6 Image quality check</h3>
+<p>Blurry, too dark or overexposed images are hard to annotate and can mislead the model in training. You can filter them out first:</p>
+<ol><li>
+Click <strong>Manage → Image quality check (blurry, too dark, overexposed)</strong>.
+</li><li>
+<strong>Unlabeled images only</strong> is checked by default. Uncheck it to check everything.
+</li><li>
+Click <strong>Start check</strong>.
+</li><li>
+Results are grouped by problem: <strong>Blurry</strong>, <strong>Too dark</strong>, <strong>Overexposed</strong>, <strong>Low contrast</strong>. Click the tags at the top to filter. Each image shows its sharpness, brightness, overexposed ratio and contrast values.
+</li><li>
+What to do with them:
+<ul><li>
+<strong>Review one by one</strong>: go to the Annotate page and look at each image yourself;
+</li><li>
+<strong>Mark as skipped</strong>: mark them as "Skipped" so they're left out of training (the images stay and you can undo this later);
+</li><li>
+<strong>Delete</strong>: delete them outright.
+</li></ul>
+</li></ol>
+<h3 id="s4-7">4.7 Fetch alert images from Xuntong AI</h3>
+<p>Once a model is deployed on the Xuntong AI platform, the on-site alert snapshots (especially false positives and missed detections) are exactly the data most worth adding:</p>
+<ol><li>
+First set up Xuntong AI in <strong>Settings</strong> (see 2.3).
+</li><li>
+On the <strong>Data</strong> page, click <strong>More import options → Fetch alert images from Xuntong AI</strong>.
+</li><li>
+Choose the time range (last 1 / 3 / 7 days; the platform keeps alert images for 7 days, so fetch regularly), the model (all or a specific one), and <strong>Up to N images</strong>. Only Xuntong accounts with a push channel configured generate alert records.
+</li><li>
+<strong>Use the platform's detected boxes as pre-labels</strong> is checked by default: boxes are matched to project classes by class name, and missing classes are created.
+</li><li>
+Click <strong>Start fetching</strong>. Images are saved in the project's <code>images/xuntong_&lt;time&gt;/</code> folder, and the detected boxes appear as dashed lines (source "Xuntong").
+</li><li>
+Review them on the Annotate page: delete false-positive boxes (for an image with no objects, just <strong>Approve</strong> it as a negative sample), add what was missed, then retrain.
+</li></ol>
+<h2 id="s5"><span class="num">05</span> Annotate</h2>
+<p>Click <strong>Annotate</strong> on the left.</p>
+<h3 id="s5-1">5.1 The Annotate page</h3>
+<ul><li>
+<strong>Top</strong>: left/right arrows to browse images, the current image name and position (image N of M), resolution, and a status tag (Unlabeled / Labeled / Reviewed / Skipped); the filter buttons <strong>All / Unlabeled / Labeled / Reviewed</strong>; on the far right, the zoom level and save status (Saved / Unsaved / Saving… / Save failed).
+</li><li>
+<strong>Left toolbar</strong>: Select, Draw box (or Draw polygon), SAM smart select, Undo, Redo, Copy previous image, Keyframe interpolation, Track forward, Fit to window. Hover over a tool to see what it does and its shortcut.
+</li><li>
+<strong>Center</strong>: the image canvas. Scroll to zoom; hold Space or right-drag to pan.
+</li><li>
+<strong>Right</strong>: the "AI assist", "Class", "Objects in this image" ("Image class" in classification projects) and "Review" panels.
+</li><li>
+<strong>Below the canvas</strong>: hints for the shortcuts available in the current project; press <strong>?</strong> to open the panel with all shortcuts.
+</li><li>
+<strong>Very bottom</strong>: a thumbnail strip of the nearby images. Click one to jump straight to it.
+</li></ul>
+<p>Changes are <strong>saved automatically</strong>. There's no need to save manually.</p>
+<h3 id="s5-2">5.2 Add and manage classes</h3>
+<ol><li>
+In the "Class" panel on the right, type in the "New class name, press Enter to add" box, e.g. "Helmet", and press Enter.
+</li><li>
+The first 9 classes can be switched quickly with the number keys <span class="kbd">1–9</span>. The current class is highlighted.
+</li><li>
+Click the edit button next to a class to:
+<ul><li>
+Change its name and color;
+</li><li>
+Fill in an <strong>English prompt</strong> (used by "Text prompt" auto-annotation; separate multiple terms with commas, e.g. <code>helmet, hard hat</code>);
+</li><li>
+Fill in <strong>Recognition notes</strong> (used by Xuntong AI "Recognize by project classes": what exactly this class means, and what does / doesn't count, e.g. "A person without a helmet on; wearing a helmet without fastening the strap also counts");
+</li><li>
+Delete the class (its annotations are deleted too).
+</li></ul>
+</li></ol>
+<h3 id="s5-3">5.3 Object detection: draw boxes</h3>
+<ol><li>
+Press <span class="kbd">1–9</span> to pick a class.
+</li><li>
+Press <span class="kbd">R</span> (or click the Draw box tool on the left), then <strong>hold the mouse button and drag a box</strong> over the object.
+</li><li>
+Adjust: press <span class="kbd">V</span> to switch to the Select tool, click a box, then drag it to move it or drag its edges and corners to resize it.
+</li><li>
+Delete: select a box and press <span class="kbd">Del</span> or <span class="kbd">Backspace</span>; press <span class="kbd">Esc</span> to deselect.
+</li><li>
+Change the class: select a box and press a number key, or change it under "Objects in this image" on the right.
+</li><li>
+Press <span class="kbd">H</span> to hide / show the class names on boxes, which helps when boxes are crowded.
+</li></ol>
+<figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Annotation example: draw boxes and pick a class for each box"><figcaption>Annotation example: draw boxes on the image and pick a class for each box. This construction site photo is labeled with two classes, "No helmet" (red) and "Helmet" (green).</figcaption></figure>
+<h3 id="s5-4">5.4 Instance segmentation: draw polygons</h3>
+<ol><li>
+Pick a class and press <span class="kbd">R</span>.
+</li><li>
+<strong>Click point by point</strong> along the object's edge.
+</li><li>
+<strong>Double-click</strong> or press <span class="kbd">Enter</span> to close the polygon; if you click in the wrong place, press <span class="kbd">Backspace</span> to remove the last point.
+</li><li>
+Select a polygon to drag its vertices for fine-tuning.
+</li><li>
+A faster way is to press <span class="kbd">S</span> for SAM smart select: one click gives you an outline automatically (see Chapter 6).
+</li></ol>
+<h3 id="s5-5">5.5 Image classification: one key per image</h3>
+<ol><li>
+Look at the image and press a number key <span class="kbd">1–9</span> to pick its class. The current class is shown in the top-left corner of the image.
+</li><li>
+Turn on the <strong>Auto-advance</strong> switch on the right, and each number key press jumps to the next image automatically: one key per image.
+</li><li>
+Press <span class="kbd">Del</span> to clear this image's class; press <span class="kbd">Ctrl+D</span> to reuse the previous image's class.
+</li></ol>
+<h3 id="s5-6">5.6 Keypoints</h3>
+<ol><li>
+First look at the <strong>Keypoint template</strong> on the right. The default is "COCO person 17 points" (nose, left eye, right eye … left ankle, right ankle). To change it, click <strong>Edit</strong>:
+<ul><li>
+<strong>Template name</strong>;
+</li><li>
+<strong>Point names</strong> (one per line; the order of the points is the order you click them when annotating);
+</li><li>
+<strong>Connections</strong> (one pair of numbers per line, e.g. <code>1-2</code>, used to draw the skeleton);
+</li><li>
+You can also click <strong>Use COCO person 17 points</strong> to restore the default.
+</li><li>
+Once keypoint annotations exist, you can only change names and connections, not add or remove points.
+</li></ul>
+</li><li>
+Pick a class and press <span class="kbd">R</span> to draw the object box.
+</li><li>
+After drawing the box, <strong>click each keypoint in turn</strong> as prompted (the bottom of the canvas tells you which point is next, e.g. "Click Left shoulder (6/17)"):
+<ul><li>
+Normal click: a visible point;
+</li><li>
+<strong>Shift + click</strong>: an occluded point;
+</li><li>
+<span class="kbd">N</span>: skip a point you can't see;
+</li><li>
+<span class="kbd">Backspace</span>: go back to the previous point;
+</li><li>
+<span class="kbd">Esc</span>: finish this object.
+</li></ul>
+</li><li>
+Fine-tune: select an object and drag its keypoints directly. The right panel lists each point's status. Click a name to re-place that point on its own; click the status to toggle between "Visible / Occluded".
+</li><li>
+Select an object and click <strong>Re-place keypoints</strong> to redo it from the first point.
+</li></ol>
+<h3 id="s5-7">5.7 Copy previous image, undo and redo</h3>
+<ul><li>
+<span class="kbd">Ctrl+D</span> (or the copy button on the left): brings over the previous image's whole set of annotations, which saves a lot of time on similar scenes and consecutive frames. In classification projects it reuses the previous image's class.
+</li><li>
+<span class="kbd">Ctrl+Z</span> to undo, <span class="kbd">Ctrl+Y</span> to redo.
+</li></ul>
+<h3 id="s5-8">5.8 Review and skip</h3>
+<p>In the "Review" panel on the right:</p>
+<ul><li>
+<strong>Approve &amp; next</strong> (shortcut <span class="kbd">Enter</span>): marks the image as "Reviewed" and goes to the next one.
+</li><li>
+<strong>Skip</strong>: marks it as "Skipped", so this image is left out of training. Good for blurry or irrelevant images.
+</li><li>
+<strong>Undo status</strong>: changes it back to "Labeled" or "Unlabeled".
+</li></ul>
+<p>Use the filter buttons at the top to show only "Unlabeled" images, so the list shrinks as you go.</p>
+<h3 id="s5-9">5.9 Video frames: keyframe interpolation and track forward</h3>
+<p>This works in detection and keypoint projects. Frames extracted from a video (in the same folder, ordered by file name) don't have to be labeled one by one.</p>
+<p><strong>Keyframe interpolation</strong> (for segments where objects move at a steady pace):</p>
+<ol><li>
+Go to the first frame of the segment and label all the objects (this is a "keyframe").
+</li><li>
+Go to the last frame of the segment and label the same objects.
+</li><li>
+On this last frame, click the <strong>Keyframe interpolation</strong> button on the left.
+</li><li>
+The app matches the objects at both ends by class and position and fills in the frames in between automatically. It shows "Interpolated M objects across N in-between frames"; objects that don't match at both ends are reported separately.
+</li></ol>
+<p><strong>Track forward</strong> (when objects move irregularly):</p>
+<ol><li>
+Label the objects on the current frame.
+</li><li>
+Click the <strong>Track forward</strong> button on the left, enter the number of <strong>Frames</strong> in the small pop-up (default 30, max 500), and click <strong>Track</strong>.
+</li><li>
+The app follows the boxes from this frame onward, frame by frame. It stops when an object is blocked or lost, and also stops when it reaches a later frame you labeled manually, so it never overwrites manual annotations.
+</li><li>
+When it's done, it jumps to the last tracked frame. If a box has drifted, drag it back into place (a box you've dragged becomes a manual annotation, and this frame becomes a new keyframe), then click <strong>Track forward</strong> again to keep going.
+</li></ol>
+<p>Boxes created by interpolation and tracking show their source as "Interpolated" or "Track" under "Objects in this image" on the right. Interpolating or tracking again replaces them; manually drawn boxes are never changed.</p>
+<div class="note">
+<p>Time-saving tip: label a small batch by hand first (a few dozen to a couple hundred images), train a first model, then use it to pre-label the rest (Chapter 12). You only need to fix the mistakes.</p>
+</div>
+<h2 id="s6"><span class="num">06</span> AI-assisted annotation</h2>
+<p>Even before you have your own model, AI can help you annotate.</p>
+<h3 id="s6-1">6.1 SAM smart select</h3>
+<ol><li>
+Pick a class and press <span class="kbd">S</span> (or click the SAM button on the left).
+</li><li>
+The first time, it installs components and downloads the model, which may take a few minutes. The canvas shows "Preparing SAM…". With an NVIDIA GPU it uses SAM ViT-B; otherwise it uses the compact SlimSAM.
+</li><li>
+<strong>Click once</strong> on an object to select its outline automatically (preview).
+<ul><li>
+Selected too much: <strong>Shift + click</strong> the extra area to exclude it;
+</li><li>
+Selected too little: click the part that was missed;
+</li><li>
+Clicked in the wrong place: press <span class="kbd">Backspace</span> to remove the last point;
+</li><li>
+You can also <strong>drag a box</strong> around the object.
+</li></ul>
+</li><li>
+When you're happy with it, press <span class="kbd">Enter</span> to accept it as the current class; press <span class="kbd">Esc</span> to discard.
+</li><li>
+Result: segmentation projects get a polygon, detection projects get a tight box, and keypoint projects get a new object (then click "Re-place keypoints" to place its points).
+</li></ol>
+<h3 id="s6-2">6.2 Text prompt</h3>
+<p>Finds objects in the image by class name automatically:</p>
+<ol><li>
+In the "AI assist" panel on the right, choose <strong>Text prompt</strong>.
+</li><li>
+The model only understands English. Over a hundred common Chinese class names (such as 安全帽 "helmet", 人员 "person", 电动车 "e-bike", 渣土车 "dump truck", 锥桶 "traffic cone") are mapped to English automatically, and the English name is shown after the class name, e.g. "安全帽 · helmet". It also works if a Chinese class name contains one of these words, e.g. 红色安全帽 ("red helmet"). If a name isn't mapped or you want to change it, fill in the <strong>English prompt</strong> when editing the class.
+</li><li>
+Adjust <strong>Confidence</strong>: raise it if it finds too much, lower it if it finds nothing.
+</li><li>
+Click <strong>Annotate this image (P)</strong> to label the current image, or click <strong>Batch pre-label</strong> to label a batch at once.
+</li><li>
+The first time, the model has to be downloaded, which takes a few minutes. Segmentation projects also use SAM to produce outlines.
+</li></ol>
+<h3 id="s6-3">6.3 Xuntong AI</h3>
+<p>(For the full Xuntong AI guide, see Chapter 16.)</p>
+<ol><li>
+First set up Xuntong AI in <strong>Settings</strong> (see 2.3).
+</li><li>
+In "AI assist", choose <strong>Xuntong AI</strong>, then choose under "Select a recognition model":
+<ul><li>
+<strong>Recognize by project classes (recommended)</strong>: finds only the project's classes, with class names matched exactly, following each class's recognition notes and the overall rules, so it won't pick up things you don't need;
+</li><li>
+<strong>Dedicated models</strong> enabled on the platform;
+</li><li>
+<strong>General LLM recognition</strong>: finds hazards by safety hazard category (fire safety, electrical, sanitation, etc.).
+</li></ul>
+</li><li>
+Click <strong>Annotate this image (P)</strong> or <strong>Batch pre-label</strong>. Batch pre-labeling with a dedicated model (e.g. waste sorting) is fast: 8 images per batch, two batches sent at a time. The LLM and recognize-by-project-classes methods go one image at a time, so they're slower.
+</li><li>
+Xuntong AI counts 1 call per image and uses your account's plan quota. You'll be told before a batch starts.
+</li></ol>
+<h3 id="s6-4">6.4 Recognition rules: tell AI how to recognize</h3>
+<p>A class name alone doesn't always tell the AI exactly what you want. You can spell out the rules, or just chat with the AI:</p>
+<ol><li>
+Click <strong>Recognition rules</strong> next to the "AI assist" title to open the recognition rules panel on the right.
+</li><li>
+<strong>Chat with AI</strong>: describe in plain words how to recognize things, e.g. "a helmet with the strap undone still counts as no helmet", "reflective vests don't count", "only look at the walkway in the lower half of the frame". You can also ask "why wasn't the person on the left of this image recognized?"
+<ul><li>
+<strong>Attach the current image</strong> is checked by default, and the AI tries recognizing this image with the new rules.
+</li><li>
+After the AI replies, if it suggests updating the rules, you'll see "AI suggests updating rules" with the details. They're only saved when you click <strong>Apply these rules</strong>.
+</li><li>
+If the trial recognition found something, click <strong>Add the N trial boxes to this image</strong> to use them directly as pre-labels.
+</li><li>
+<code>Ctrl+Enter</code> sends. Each message uses Xuntong AI quota.
+</li></ul>
+</li><li>
+<strong>Current rules</strong>: you can edit the <strong>Overall rules</strong> (apply to all classes) and the <strong>Recognition notes per class</strong> directly, then click <strong>Save rules</strong>.
+</li><li>
+From then on, pre-labeling with Xuntong AI "Recognize by project classes" follows these rules.
+</li><li>
+(Optional) At the bottom of "Current rules", click <strong>Sync to Xuntong platform</strong> to store the classes and rules on the Xuntong platform. They're <strong>disabled</strong> by default, so the platform's current recognition is unaffected. Once bound, every time you save or apply rules the content syncs automatically (it won't change the on/off state or the scenes you set in the Xuntong console).
+</li><li>
+To make the Xuntong platform's own recognition (snapshot assistant, alert push) report only the classes you want, turn on <strong>Use these rules for platform recognition</strong>. Note: once on, recognition for your whole Xuntong account follows this project's classes; the scenes it applies to can be adjusted under "Recognition rules" in the Xuntong console. To stop syncing, click <strong>Unbind</strong> (the rules on the platform are not deleted). Each Xuntong account can have up to 20 rule sets.
+</li></ol>
+<p>Limits: recognize by project classes supports up to 30 classes, with class names of at most 30 characters; overall rules can be up to 1000 characters, and each class's recognition notes up to 500 characters.</p>
+<p>During collaboration, members can also open recognition rules and chat with the AI (using the host's quota, if the host has enabled AI assist); whether they can edit the rules follows the "Members can add and edit classes" switch.</p>
+<h3 id="s6-5">6.5 Check the AI results</h3>
+<p>Boxes and polygons added by AI are shown as <strong>dashed lines</strong>. Go through them: delete the wrong ones, drag the off ones into place, add what was missed, then press <span class="kbd">Enter</span> to approve.</p>
+<h2 id="s7"><span class="num">07</span> Health check</h2>
+<p>Click <strong>Health check</strong> on the left to find problems in your data in one go.</p>
+<ol><li>
+Choose how to check:
+<ul><li>
+If you have a trained model: choose "Check with model: &lt;model name&gt; · mAP50 …" to run the rule checks and the model checks together;
+</li><li>
+If you have no model: choose "Rule checks only (no model)".
+</li></ul>
+</li><li>
+Click <strong>Start health check</strong>.
+</li><li>
+Results are grouped by problem:
+<div class="tbl"><table><thead><tr>
+<th>Problem</th><th>Meaning</th><th>Needs a model</th>
+</tr></thead><tbody>
+<tr><td>Possibly unlabeled</td><td>The model is confident there's an object here, but it isn't annotated</td><td>Yes</td></tr>
+<tr><td>Possibly wrong class</td><td>The box position matches, but the class differs from the model's prediction</td><td>Yes</td></tr>
+<tr><td>Inaccurate box</td><td>Same class, but the box overlaps poorly with the model's prediction</td><td>Yes</td></tr>
+<tr><td>Possibly extra box</td><td>There's a box, but the model sees nothing at this location</td><td>Yes</td></tr>
+<tr><td>Tiny box</td><td>Short side under 8 pixels; the model can barely learn from it</td><td>No</td></tr>
+<tr><td>Duplicate box</td><td>Two boxes of the same class in one image almost completely overlap</td><td>No</td></tr>
+<tr><td>Duplicate images</td><td>Nearly identical images, which inflate evaluation results</td><td>No</td></tr>
+<tr><td>No class</td><td>Boxes without a class aren't used in training</td><td>No</td></tr>
+</tbody></table></div>
+</li><li>
+For each issue you can:
+<ul><li>
+<strong>Fix</strong>: jump to the Annotate page with this box highlighted;
+</li><li>
+<strong>Add as annotation</strong>: for a possibly unlabeled object, add a box based on the model's prediction directly;
+</li><li>
+<strong>Not an issue</strong>: ignore it, and future health checks won't flag it again.
+</li></ul>
+</li><li>
+Duplicate images are shown in groups. You can <strong>Keep</strong> one image per group and delete the rest.
+</li><li>
+Further down the page are the <strong>Class distribution</strong> (boxes · images) and the <strong>Box size distribution</strong>. If a class has too few annotations or boxes are too small, you'll get suggestions.
+</li></ol>
+<h2 id="s8"><span class="num">08</span> Dataset versions</h2>
+<p>Save your data at a point in time as a snapshot, so you can compare and roll back.</p>
+<ol><li>
+On the <strong>Data</strong> page, click <strong>Manage → Dataset versions (snapshot, compare, restore)</strong>.
+</li><li>
+Fill in a <strong>Version name</strong> (e.g. v1, added night images) and a <strong>Note</strong> (optional), then click <strong>Save current data as new version</strong>.
+<ul><li>
+A version stores the currently labeled and reviewed images and annotations, plus the train / val / test split.
+</li></ul>
+</li><li>
+Each row in the version list lets you:
+<ul><li>
+<strong>Compare with current data</strong>: see added images, removed images, images with changed annotations, and how the annotation count of each class has changed;
+</li><li>
+<strong>Export this version</strong>;
+</li><li>
+<strong>Restore to this version</strong>: before restoring, the current data is saved automatically as an "Auto backup before restore" version, so you can always go back;
+</li><li>
+<strong>Rename, edit note</strong>, <strong>Delete this version</strong> (only deletes the snapshot; current data and trained models are not affected).
+</li></ul>
+</li><li>
+Under "Training data" on the <strong>Train</strong> page, you can choose a version to train on (see 10.1).
+</li></ol>
+<h2 id="s9"><span class="num">09</span> Team collaboration</h2>
+<p>When there are too many images for one person, there are two ways to share the work:</p>
+<ul><li>
+<strong>Live collaboration</strong>: several people annotate the same project at the same time. Your computer is the host; members open an address in a browser, sign in and start annotating, and changes sync in real time. Works on a LAN or over the internet.
+</li><li>
+<strong>Offline packages</strong>: when there's no network, or data can't leave the company, split the images into annotation packages, copy them to other people, and merge them back when they're done (see 9.10).
+</li></ul>
+<h3 id="s9-1">9.1 Start live collaboration</h3>
+<ol><li>
+Click <strong>Collaborate</strong> on the left.
+</li><li>
+First add members under "Members": enter a <strong>Name</strong> (used to sign in) and choose a <strong>Role</strong>. A random password is generated by default (you can change it). Click <strong>Add</strong>. Copy the account and password shown and send them to the member (they're only shown this once; if forgotten, use <strong>Reset password</strong>).
+<ul><li>
+<strong>Annotator</strong>: can only see and edit images assigned to them;
+</li><li>
+<strong>Reviewer</strong>: can see all images and approves or rejects them;
+</li><li>
+You are the <strong>Admin</strong>.
+</li></ul>
+</li><li>
+Under "Sharing", choose how to share:
+<ul><li>
+<strong>LAN</strong>: members are on the same company network or the same Wi-Fi as you. Fastest, and data never leaves your company.
+</li><li>
+<strong>Online · Self-hosted relay</strong>: members are on the internet (outsourcing, working from home). Requires your own cloud server running the Wulabel relay service (see the <code>relay/</code> folder in the repository for deployment instructions). Enter the <strong>Relay URL</strong> and <strong>Secret</strong>. Data only passes through your own server.
+</li><li>
+<strong>Online · Xuntong official relay</strong>: for members on the internet when you don't have your own server. Connects to Xuntong's relay server with your Xuntong API key. Images and annotations are forwarded through Xuntong's servers (forwarded only, not stored). For sensitive data, use one of the first two options.
+</li></ul>
+</li><li>
+Enter <strong>Your name</strong> (the host name members will see). The <strong>Port</strong> usually doesn't need changing (default 8765).
+</li><li>
+Options:
+<ul><li>
+<strong>Members can use AI assistance</strong>: SAM smart select, model pre-labeling and text prompts all run on your computer; chatting with AI about recognition rules uses your Xuntong quota.
+</li><li>
+<strong>Members can add and edit classes and recognition notes</strong>: deleting a class removes all its annotations, so only you can do that.
+</li><li>
+<strong>Overlay a watermark with the member's name on their screen</strong>: deters leaked screenshots; good for outsourcing.
+</li></ul>
+</li><li>
+Click <strong>Start collaboration</strong>. The page shows the <strong>LAN address</strong> (e.g. <code>http://192.168.1.20:8765/</code>); in online mode it also shows the <strong>Internet address</strong> (e.g. <code>https://relay.example.com/s/xxxxxxxxxxxx/</code>). Send the address and each member's account and password to them.
+<ul><li>
+The first time you start, Windows may show a firewall prompt. Click <strong>Allow</strong>.
+</li><li>
+While collaboration is running, you can change the three options at any time, and they take effect immediately.
+</li><li>
+Click <strong>Stop collaboration</strong> to disconnect members immediately. Saved annotations are not affected. Switching projects or closing Wulabel also stops it.
+</li></ul>
+</li></ol>
+<h3 id="s9-2">9.2 Assign tasks</h3>
+<ol><li>
+Under "Assign tasks", select annotators (you can click <strong>Select all annotators</strong>).
+</li><li>
+Choose the scope:
+<ul><li>
+<strong>Unlabeled images not yet assigned</strong> (most common);
+</li><li>
+<strong>All unlabeled images</strong> (reassign assigned ones too);
+</li><li>
+<strong>Unreviewed images</strong> (unlabeled + labeled).
+</li></ul>
+</li><li>
+<strong>N per person</strong>: leave it empty to split all images in the scope evenly. Images are assigned in order, so consecutive video frames go to the same person.
+</li><li>
+Click <strong>Assign</strong>. Members' task lists refresh automatically with the new tasks.
+</li><li>
+The member list shows how many images each person was assigned, has submitted, and has had rejected. Click <strong>Take back tasks</strong> to take back the images they haven't submitted yet, so you can assign them to someone else.
+</li></ol>
+<h3 id="s9-3">9.3 How members annotate (in a browser)</h3>
+<ol><li>
+Open the address from the host in Chrome or Edge, and sign in with your <strong>Name</strong> and <strong>Password</strong>. On your own computer, you can check <strong>Keep me signed in</strong>. No software install needed.
+</li><li>
+You land on the Annotate page, which only shows the images assigned to you. It works the same as in Wulabel: drawing boxes, shortcuts, AI assist (if the host has enabled it). The top-right corner shows how many images you submitted today.
+</li><li>
+When you finish an image, click <strong>Submit &amp; next</strong> (<code>Enter</code>) and wait for review.
+</li><li>
+Rejected images are under the <strong>Rejected</strong> filter, with the reason shown above the image. Fix them and submit again.
+</li><li>
+If someone else is working on an image, you'll see ""&lt;name&gt;" is annotating this image". You can only view it, and their changes show up live. Once they leave, it becomes editable automatically.
+</li><li>
+If the network drops, the top-right corner shows "Live connection lost, reconnecting". It continues automatically once the connection is back, and nothing already saved is lost.
+</li></ol>
+<h3 id="s9-4">9.4 Review</h3>
+<ol><li>
+Reviewers (or you) filter by <strong>Labeled</strong> on the Annotate page and go through the images one by one.
+</li><li>
+If it's fine: click <strong>Approve &amp; next</strong> (<code>Enter</code>).
+</li><li>
+If there's a problem: click <strong>Reject</strong>, check the common reasons (Missed objects, Inaccurate box, Wrong class, Extra annotations, Wrong keypoints), or describe what needs fixing, then click <strong>Reject</strong>.
+</li><li>
+Rejected images go back to "Rejected" for the original annotator, who fixes them and submits again.
+</li></ol>
+<h3 id="s9-5">9.5 Progress, workload and activity</h3>
+<ul><li>
+<strong>Online</strong>: the member list shows who's online and which image they're viewing; click to jump there. A green dot on "Collaborate" in the left navigation means collaboration is running.
+</li><li>
+<strong>Progress and workload</strong>: for Today / Last 7 days / Last 30 days / All, it shows each person's submitted images, objects annotated, approvals and rejections, approval rate, reviews, and active time (adding up gaps of no more than 5 minutes between actions). Click <strong>Export CSV</strong> and open it in Excel, which makes per-piece billing for outsourcing easy.
+</li><li>
+<strong>Activity log</strong>: who signed in, submitted, reviewed, rejected, changed classes or assigned tasks, and when. Click an image number to jump to it. Check <strong>Include every autosave</strong> for more detail.
+</li></ul>
+<h3 id="s9-6">9.6 Choosing a sharing method</h3>
+<div class="tbl"><table><thead><tr>
+<th></th><th>LAN</th><th>Online · Self-hosted relay</th><th>Online · Xuntong official relay</th>
+</tr></thead><tbody>
+<tr><td>Good for</td><td>Same company network, same Wi-Fi</td><td>Outsourcing, working from home, with your own cloud server</td><td>Outsourcing, working from home, no server</td></tr>
+<tr><td>Address members open</td><td><code>http://&lt;your-computer-IP&gt;:8765/</code></td><td><code>https://&lt;your-relay&gt;/s/&lt;id&gt;/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/&lt;id&gt;/</code></td></tr>
+<tr><td>Speed</td><td>Fastest</td><td>Depends on server bandwidth</td><td>Depends on Xuntong server bandwidth</td></tr>
+<tr><td>Data passes through</td><td>Company intranet only</td><td>Your own server (forwarded only, not stored)</td><td>Xuntong's servers (forwarded only, not stored)</td></tr>
+<tr><td>What you need</td><td>Nothing</td><td>A cloud server with the relay service installed per <code>relay/README.md</code></td><td>A Xuntong AI account (sign in under Settings)</td></tr>
+</tbody></table></div>
+<ul><li>
+With all three methods, images and annotations are stored only on your computer; the relay server just forwards them.
+</li><li>
+The share ID for online modes stays the same: next time you start, it's the same address, so members only need to bookmark it once.
+</li><li>
+Your computer must stay on, with Wulabel collaboration running, for members to connect; if your computer goes to sleep, members will see "The host's Wulabel is offline right now". Consider turning off automatic sleep in your power settings.
+</li></ul>
+<h3 id="s9-7">9.7 Who can do what</h3>
+<div class="tbl"><table><thead><tr>
+<th>Action</th><th>Admin (you)</th><th>Reviewer</th><th>Annotator</th>
+</tr></thead><tbody>
+<tr><td>Images visible</td><td>All</td><td>All</td><td>Only those assigned to them</td></tr>
+<tr><td>Draw boxes, edit annotations</td><td>✓</td><td>✓</td><td>✓ (own images only)</td></tr>
+<tr><td>Submit</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Approve, reject</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Add and edit classes and recognition notes</td><td>✓</td><td>Depends on the "Members can add and edit classes" switch</td><td>Depends on the switch</td></tr>
+<tr><td>Delete classes</td><td>✓</td><td></td><td></td></tr>
+<tr><td>SAM, model pre-labeling, text prompt</td><td>✓</td><td>Depends on the "Members can use AI assistance" switch (runs on your computer)</td><td>Depends on the switch</td></tr>
+<tr><td>Xuntong AI pre-labeling</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Chat with AI about recognition rules</td><td>✓</td><td>Depends on the "AI assist" switch (uses your Xuntong quota)</td><td>Depends on the switch</td></tr>
+<tr><td>Assign tasks, manage members, statistics</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Import, export, train, deploy, health check</td><td>✓</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Only one person can edit an image at a time: whoever opens it first gets the "lock", and others see it read-only, with the changes shown live. The lock is released automatically when that person moves to the next image, closes the page, or has been offline for 90 seconds.</p>
+<h3 id="s9-8">9.8 A complete example</h3>
+<p>Say an outsourcing team labels 2,000 waste sorting images and your own team reviews them:</p>
+<ol><li>
+<strong>Prepare</strong>: create a detection project in Wulabel, import the 2,000 images, and add the classes on the right (Recyclables, Food waste, Hazardous waste, Other waste). You can first batch pre-label them with a Xuntong AI dedicated model (see 16.4), so annotators only need to fix mistakes, which is much faster.
+</li><li>
+<strong>Add members</strong>: on the "Collaborate" page, add 3 annotators (Alice, Bob and Carol from the outsourcing team) and 1 reviewer (Chris from your own team), and send each of them their account and password.
+</li><li>
+<strong>Start collaboration</strong>: choose "Online · Xuntong official relay" (or a self-hosted relay), check "Watermark", start it, and send the internet address to all 4 people.
+</li><li>
+<strong>Assign</strong>: select all annotators, scope "Unlabeled images not yet assigned", leave the per-person count empty, and click Assign. Each person gets about 666 images.
+</li><li>
+<strong>Annotate</strong>: annotators open the address in a browser and sign in. They only see their own images, and press <code>Enter</code> to submit each one when done.
+</li><li>
+<strong>Review</strong>: Chris filters by "Labeled" and checks each image. If it's fine, press <code>Enter</code> to approve; if not, click "Reject", check "Missed objects" and write "There's another bottle in the bottom-right corner". The rejected image goes back to "Rejected" for the original annotator, who fixes it and submits again.
+</li><li>
+<strong>Track progress</strong>: on the "Collaborate" page you can see who's online, who's fast and who gets rejected a lot. If someone falls behind, use "Take back tasks" to take back their unfinished images and assign them to someone else.
+</li><li>
+<strong>Settle up</strong>: under "Progress and workload", choose a time period, click "Export CSV", and pay the outsourcing team based on submitted images and approval rate.
+</li><li>
+<strong>Wrap up</strong>: once everything is approved, stop collaboration and go back to training, evaluating and deploying in Wulabel as usual.
+</li></ol>
+<h3 id="s9-9">9.9 FAQ</h3>
+<ul><li>
+<strong>A member can't open the LAN address</strong>:
+<ul><li>
+Make sure they're on the same network as you (the same company network or Wi-Fi; guest networks usually don't work);
+</li><li>
+The first time you start, click "Allow" on the Windows Firewall prompt. If you clicked "Cancel", go to "Windows Security → Firewall &amp; network protection → Allow an app through firewall" and check Wulabel;
+</li><li>
+If the port is in use, switch to another, e.g. 8766.
+</li></ul>
+</li><li>
+<strong>A member sees "The host's Wulabel is offline right now"</strong>: your Wulabel isn't running collaboration, your computer went to sleep, or the network is down. Start it again and ask them to refresh the page.
+</li><li>
+<strong>The internet address keeps showing "Connecting to relay server…"</strong>:
+<ul><li>
+Self-hosted relay: check that the address and secret match what you used when deploying;
+</li><li>
+Official relay: make sure you're signed in to your Xuntong AI account.
+</li></ul>
+</li><li>
+<strong>A member sees "This image isn't assigned to you"</strong>: annotators can only open images assigned to them. Have the admin assign the image to them, or let someone else annotate it.
+</li><li>
+<strong>Two people want to edit the same image at once</strong>: not possible; whoever opens it second gets read-only access. Once the first person moves to the next image, it can be edited.
+</li><li>
+<strong>If a member loses their connection, is their work lost?</strong>: nothing saved is lost (every change is saved to your computer automatically). Once the network is back, the page reconnects automatically.
+</li><li>
+<strong>Can members annotate on a phone?</strong>: they can open and view, but a computer is still recommended for drawing boxes.
+</li><li>
+<strong>How many people at most?</strong>: there's no hard limit; a dozen or so people annotating at once is fine. With many people, keep your computer on and your network stable.
+</li><li>
+<strong>What happens when I stop collaboration or close Wulabel?</strong>: members are disconnected immediately and see "The host has stopped collaboration"; all saved annotations are kept. Next time you start it, they can refresh the page and continue.
+</li><li>
+<strong>Switched projects</strong>: collaboration stops automatically. Collaboration applies to the project that's currently open.
+</li></ul>
+<h3 id="s9-10">9.10 Offline packages</h3>
+<p>Use this when there's no network or data can't leave the company. Each package is a standalone Wulabel project that you copy to someone to annotate, then merge back when they're done.</p>
+<p><strong>Split into packages:</strong></p>
+<ol><li>
+On the <strong>Data</strong> page, click <strong>Manage → Team collaboration (split into packages, merge back)</strong> and switch to <strong>Split into packages</strong>.
+</li><li>
+<strong>Save to</strong>: choose a folder where the annotation packages will be created.
+</li><li>
+Enter the <strong>Annotators</strong>, one per line (or separated by commas), e.g. "Alice", "Bob". One package is created per person.
+</li><li>
+Choose the scope: <strong>Unlabeled images only</strong> / <strong>Unreviewed</strong> (unlabeled + labeled awaiting review) / <strong>All</strong> (except skipped).
+</li><li>
+Check <strong>Include existing annotations</strong>: for images pre-labeled by a model, annotators can correct them, which is faster.
+</li><li>
+(Optional) Check <strong>Anonymize images</strong> to anonymize faces, license plates and other private areas before sending (see 13.2).
+</li><li>
+Click <strong>Split into N packages</strong>. When it's done, the destination folder opens automatically. Copy each package folder to the right person, who uses <strong>Open project</strong> in Wulabel to start annotating.
+</li></ol>
+<p><strong>Merge back:</strong></p>
+<ol><li>
+Copy the finished package folders back.
+</li><li>
+Open <strong>Team collaboration</strong> and switch to <strong>Merge back</strong> (or click <strong>Merge</strong> for that package directly in the "Packages sent out" list).
+</li><li>
+Select the package folder. Options: <strong>On conflict, overwrite with the package version</strong> (images that were also changed in the original project after splitting are not overwritten by default), <strong>Also import images the annotator added to the package</strong>.
+</li><li>
+Click <strong>Merge</strong>. The result shows how many images were merged, how many were unchanged, how many were added, and how many conflicts there were. If there are conflicts, click <strong>Review one by one</strong>.
+</li></ol>
+<h2 id="s10"><span class="num">10</span> Train</h2>
+<p>Click <strong>Train</strong> on the left. Before your first training run, install the training environment (see Chapter 2). If it isn't installed, the page shows <strong>Install</strong>.</p>
+<h3 id="s10-1">10.1 Set training parameters</h3>
+<p>The top of the page shows the number of "Trainable images". Images that haven't been split yet are split 8:2 into the training and validation sets automatically when training starts.</p>
+<div class="tbl"><table><thead><tr>
+<th>Option</th><th>Description</th>
+</tr></thead><tbody>
+<tr><td>Starting point</td><td>Default is "Start from pretrained weights (from scratch)". After adding new data, you can choose "Continue from "&lt;run&gt;"", which is faster and more stable than training from scratch. If the classes have changed, the classification part is relearned.</td></tr>
+<tr><td>Model</td><td>Listed by project task. The one marked "Recommended" is based on this computer: for detection projects, YOLOX-Tiny without a dedicated GPU, YOLOX-S with 4 GB+ VRAM, YOLOX-M with 8 GB+, and YOLOX-S on Mac. New detection projects default to YOLOX-S. When continuing training, that run's model is reused.</td></tr>
+<tr><td>Epochs</td><td>The less data you have, the more epochs you need; usually 20–50.</td></tr>
+<tr><td>Input size</td><td>Use a larger size for small objects (distant people, hard hats); it will be slower. Classification usually uses 224.</td></tr>
+<tr><td>Batch size</td><td>Lower it if you get out-of-memory errors.</td></tr>
+<tr><td>Training data</td><td>"Current data" or a dataset version.</td></tr>
+<tr><td>Device</td><td>"Auto (use GPU if available)" or "CPU only".</td></tr>
+<tr><td>Use reviewed images only</td><td>When checked, only reviewed images are used for training.</td></tr>
+</tbody></table></div>
+<p>Input size, batch size, augmentation, device and "Use reviewed images only" are under "Advanced settings", collapsed by default. Click "Advanced settings" to expand it; the app remembers whether you last left it expanded or collapsed.</p>
+<p>If GPU memory runs out during training (from v0.4.2), the app automatically halves the batch size and restarts training from the beginning, down to a minimum of 1. You'll see a one-time notice, and the training run also records "Batch size 2 (reduced from 8 automatically due to low GPU memory)". Smaller batch sizes train more slowly; if memory is really tight, you can also switch to a smaller model or reduce the input size.</p>
+<p>Available models:</p>
+<div class="tbl"><table><thead><tr>
+<th>Task</th><th>Model</th><th>Notes</th>
+</tr></thead><tbody>
+<tr><td>Detection</td><td>YOLOX-Nano</td><td>The lightest of the YOLO family, for CPUs, phones and very weak edge devices; 416 input by default</td></tr>
+<tr><td>Detection</td><td>YOLOX-Tiny</td><td>Very light, for real-time inference on CPUs and NPU edge boxes; 416 input by default</td></tr>
+<tr><td>Detection</td><td>YOLOX-S</td><td>Best balance of speed and accuracy; start with this for most projects</td></tr>
+<tr><td>Detection</td><td>YOLOX-M</td><td>Higher accuracy; 6 GB+ VRAM recommended</td></tr>
+<tr><td>Detection</td><td>YOLOX-L</td><td>Highest accuracy, slowest; 8 GB+ VRAM recommended</td></tr>
+<tr><td>Detection</td><td>Faster R-CNN MobileNetV3</td><td>Fast with low GPU memory use; good for beginners and computers without a dedicated GPU</td></tr>
+<tr><td>Detection</td><td>Faster R-CNN ResNet50</td><td>Higher accuracy, slower; 6 GB+ VRAM recommended</td></tr>
+<tr><td>Detection</td><td>RetinaNet</td><td>Single-stage, accuracy close to Faster R-CNN, converts to TensorRT more smoothly</td></tr>
+<tr><td>Detection</td><td>FCOS</td><td>Single-stage, anchor-free, simple structure; good for deployment</td></tr>
+<tr><td>Detection</td><td>SSDLite</td><td>Single-stage, very light, for CPUs and NPU edge devices; fixed 320 input, so-so on small objects</td></tr>
+<tr><td>Segmentation</td><td>Mask R-CNN</td><td>Instance segmentation; 6 GB+ VRAM recommended</td></tr>
+<tr><td>Keypoints</td><td>Keypoint R-CNN</td><td>Uses COCO pretraining for 17-point human pose</td></tr>
+<tr><td>Classification</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>From light and fast to more accurate</td></tr>
+</tbody></table></div>
+<h3 id="s10-2">10.2 YOLOX models</h3>
+<p>YOLOX is a YOLO-family detection model open-sourced by Megvii (Apache-2.0, safe for commercial use), from the same family as the dedicated models on the Xuntong AI platform.</p>
+<ul><li>
+<strong>Pretrained weights</strong>: the official COCO pretrained weights are downloaded automatically on your first training run (Nano about 8 MB, S about 70 MB, L about 430 MB), first from the official website and then from GitHub if that fails. Once downloaded, they don't need to be downloaded again.
+</li><li>
+<strong>Augmentation</strong>: uses the official YOLOX recipe. Mosaic, MixUp, random scaling and rotation, color jitter, horizontal flip and multi-scale training are all turned on automatically, and strong augmentation is turned off for roughly the last 10% of epochs to finish up. That's why the "Augmentation" settings below aren't shown when YOLOX is selected.
+</li><li>
+<strong>Epochs</strong>: YOLOX needs somewhat more epochs than Faster R-CNN; 50+ is recommended, or around 100 with little data (a few hundred images).
+</li><li>
+<strong>Learning rate</strong>: scaled automatically by batch size (the learning rate shown in the app is the value for a batch size of 64). You usually don't need to change it.
+</li><li>
+<strong>Input size</strong>: Nano and Tiny default to 416; S, M and L default to 640. You can change it; it's rounded to a multiple of 32.
+</li><li>
+<strong>Why not YOLOv5 / v8 / v11</strong>: they're licensed under AGPL-3.0, which restricts use in commercial products. YOLOX is Apache-2.0, the same as Wulabel. YOLOv5 / v8 / v11 models trained elsewhere can still be brought in via "Import external model" for pre-labeling and evaluation.
+</li></ul>
+<p>Trained YOLOX models work like any other model: evaluation, model pre-labeling, false-positive tests, live test, export for deployment, and uploading to Xuntong are all supported.</p>
+<h3 id="s10-3">10.3 Augmentation</h3>
+<p>Randomly altering images during training shows the model more variety, which helps noticeably when you have little data.</p>
+<ol><li>
+Under "Augmentation", choose a preset: <strong>Off</strong>, <strong>Default</strong>, <strong>Light</strong>, <strong>Standard</strong>, <strong>Strong (for small datasets)</strong>.
+</li><li>
+To fine-tune, expand it and change <strong>Horizontal flip</strong>, <strong>Vertical flip</strong>, <strong>Brightness</strong>, <strong>Contrast</strong>, <strong>Saturation</strong>, <strong>Hue</strong>, <strong>Blurry</strong> (simulates out-of-focus and motion blur), <strong>Noise</strong> (simulates low-light night shots), <strong>Multi-scale</strong> (helps with objects whose size varies a lot with distance), <strong>Rotation</strong>, <strong>Random crop</strong>. Once you change anything, the preset shows "Custom".
+</li><li>
+Click <strong>Preview</strong> to see a few images after random augmentation (each image is randomly altered twice, and the red boxes are the annotations following the transforms), to make sure it isn't too extreme.
+</li></ol>
+<h3 id="s10-4">10.4 Start training and watch progress</h3>
+<ol><li>
+Click <strong>Start training</strong>. The first time, pretrained weights are downloaded, and it shows "Preparing…".
+</li><li>
+During training it shows "Epoch N / M · progress in this epoch · loss · ETA", with the <strong>Loss</strong> curve, the <strong>Val set</strong> metric curves and the <strong>Log</strong> below.
+</li><li>
+To finish early, click <strong>Stop</strong> (it stops after the current batch finishes).
+</li><li>
+When training ends, a system notification pops up and the taskbar icon flashes (so you'll know even if the app is in the background). Inside the app, the bottom-right corner shows "Training finished", and you can click <strong>Evaluate</strong> or <strong>Pre-label</strong> directly.
+</li></ol>
+<h3 id="s10-5">10.5 Training runs and comparison</h3>
+<p>Each training run is saved automatically as an entry under <strong>Training runs</strong>, listing the time, model, data, epochs, metrics and status (Training / Done / Stopped / Failed). For each entry you can:</p>
+<ul><li>
+<strong>View evaluation</strong>, <strong>Export ONNX</strong>, <strong>Open training folder</strong>, or delete it.
+</li></ul>
+<p><strong>Compare training runs</strong>:</p>
+<ol><li>
+In Training runs, <strong>check two or more</strong> runs.
+</li><li>
+Click <strong>Compare selected (N)</strong>.
+</li><li>
+The comparison window shows the parameters and data side by side (differences in bold), each metric, and the loss curves overlaid, and marks the best run for each class.
+</li></ol>
+<h3 id="s10-6">10.6 Import an external model</h3>
+<p>Detection models trained elsewhere (e.g. Ultralytics YOLO) can be exported to ONNX and imported here for pre-labeling, health checks, evaluation and false-positive tests (they can't be trained further or deployed). Only detection projects are supported for now.</p>
+<ol><li>
+Click <strong>Import external model</strong> above Training runs.
+</li><li>
+Click <strong>Select .onnx file</strong>.
+</li><li>
+The app detects automatically:
+<ul><li>
+<strong>Format</strong>: YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, YOLOv10 and other end-to-end models, YOLOX, RT-DETR, DETR / RF-DETR, and models exported from Wulabel. If it's detected wrong, change it manually;
+</li><li>
+<strong>Input size</strong>;
+</li><li>
+<strong>Class names</strong> (one per line, in the model's order). Rename the model's class names to your project's class names to map them, e.g. change "person" to your project's "Person" class.
+</li></ul>
+</li><li>
+<strong>Classes to use</strong>: unchecked classes are skipped during pre-labeling; classes matching project class names are checked by default.
+</li><li>
+Click <strong>Import</strong>. A new "… (external)" entry appears in Training runs.
+</li></ol>
+<h2 id="s11"><span class="num">11</span> Evaluate</h2>
+<p>Click <strong>Evaluate</strong> on the left and choose a training run.</p>
+<h3 id="s11-1">11.1 Metrics</h3>
+<ul><li>
+The top says which epoch's best model this evaluation uses. You can switch between the <strong>Val set</strong> and the <strong>Test set</strong>.
+</li><li>
+Detection, segmentation and keypoint projects: <strong>mAP50</strong> (the most common detection metric), <strong>mAP50-95</strong> (demands more accurate boxes), <strong>Precision</strong> (the share of predicted boxes that are correct; low means many false positives), <strong>Recall</strong> (the share of real objects that are found; low means many missed detections). Segmentation and keypoints are computed on bounding boxes.
+</li><li>
+Classification projects: <strong>Accuracy</strong>, <strong>Macro F1</strong>, mean precision, mean recall.
+</li><li>
+Hover over a metric for an explanation.
+</li><li>
+<strong>Per class</strong> table: each class's image count, GT box count and metrics.
+</li></ul>
+<h3 id="s11-2">11.2 Confusion matrix</h3>
+<p>Rows are actual classes, columns are model predictions. The diagonal is correct; other cells are one class mistaken for another. The last column "Background" is missed detections, and the last row "Background" is false positives. Hover to see the exact numbers.</p>
+<h3 id="s11-3">11.3 Errors</h3>
+<ul><li>
+Lists the images with problems. You can filter by <strong>Missed</strong>, <strong>False positive</strong> and <strong>Wrong class</strong>.
+</li><li>
+<strong>Click an error</strong> to jump straight to the Annotate page to check and fix it. Fix, retrain, and the loop is closed.
+</li></ul>
+<h3 id="s11-4">11.4 Confidence threshold</h3>
+<p>Which threshold to alert at when deployed? Look here:</p>
+<ol><li>
+The app recommends the threshold with the highest F1 and shows the precision and recall at that threshold.
+</li><li>
+The curves show how precision, recall and F1 change with the threshold. <strong>Drag the slider</strong> to see results at different thresholds: how many correct, how many false positives, how many missed.
+</li><li>
+How to choose: too many false positives, raise the threshold; too many missed detections, lower it.
+</li><li>
+The table below shows the <strong>recommended threshold per class</strong>.
+</li></ol>
+<h3 id="s11-5">11.5 Evaluate with current data</h3>
+<p>After adding data or fixing annotations, you don't need to retrain. Click <strong>Evaluate with current data</strong> to recompute the metrics with the current annotated data (val set / test set). Imported external models are evaluated this way too.</p>
+<h3 id="s11-6">11.6 False-positive test</h3>
+<p>Use a video that <strong>shouldn't trigger alerts</strong> (no objects, or only things that are easy to mistake, such as an empty walkway or a factory at night) to test how many false alarms the model raises:</p>
+<ol><li>
+Under "False-positive test", click <strong>Choose video file</strong>, or enter an <code>rtsp://</code> / <code>http(s)://</code> address.
+</li><li>
+Settings: <strong>Detect N frames/s</strong>, <strong>Alert after N consecutive detections</strong>, <strong>Test for N minutes</strong> (for video streams).
+</li><li>
+Click <strong>Start test</strong>. You can click <strong>Stop early</strong> at any time.
+</li><li>
+Results: how long it ran, how many alerts, and the <strong>Per hour</strong> rate, broken down by class; below are the <strong>False-positive frames</strong> (red boxes are what the model reported).
+</li><li>
+Click <strong>Add these frames to the dataset as negative samples</strong>: they're added as "reviewed, no objects" images, so the next training run learns not to alert on scenes like these. If any of them contain real objects, annotate them on the Annotate page after adding.
+</li></ol>
+<h3 id="s11-7">11.7 Export a delivery report</h3>
+<ol><li>
+Click <strong>Export report</strong> and choose where to save it (default file name "&lt;project&gt;_&lt;run&gt;_model_report.html").
+</li><li>
+The report is a single HTML file containing the data overview, training parameters, metrics, curves, confusion matrix, errors, recommended threshold and false-positive test results. Open it directly in a browser and send it to your client for acceptance.
+</li></ol>
+<h2 id="s12"><span class="num">12</span> Model pre-labeling and picking images</h2>
+<h3 id="s12-1">12.1 Pre-label with your own model</h3>
+<ol><li>
+Go to the <strong>Annotate</strong> page. In "AI assist" on the right, choose <strong>My models</strong> and pick a trained model from the drop-down (showing its name and mAP50 / accuracy).
+</li><li>
+Adjust <strong>Confidence</strong>.
+</li><li>
+Single image: press <span class="kbd">P</span> or click <strong>Predict this image (P)</strong>.
+</li><li>
+In bulk: click <strong>Batch pre-label</strong> to label a whole batch of unlabeled images.
+</li><li>
+Pre-labeled boxes are dashed. Check and fix them, then press <span class="kbd">Enter</span> to approve. Classification projects show "Model suggestions"; click one of the top 3 classes to apply it.
+</li></ol>
+<p>The more you label → the more accurate the model → the less work pre-labeling leaves you.</p>
+<figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Model pre-labeling example"><figcaption>Pre-labeling example: the model draws boxes around the objects automatically, and you just review them and fix the few mistakes. Shown here: "Illegally parked vehicle" detection results.</figcaption></figure>
+<h3 id="s12-2">12.2 Pick the images most worth annotating</h3>
+<p>Once you have a first model, rather than labeling at random, label the images the model is least sure about first:</p>
+<ol><li>
+On the <strong>Data</strong> page, click <strong>Manage → Pick the images most worth annotating (with a model)</strong>.
+</li><li>
+Choose a model, fill in <strong>Pick N</strong>, and click <strong>Start picking</strong>.
+</li><li>
+Results are sorted from least to most certain.
+</li><li>
+Click <strong>Annotate in this order</strong>, and the Annotate page shows only this batch (a "Model picks" filter appears at the top). When you're done, click the × next to it to go back to all images.
+</li></ol>
+<h2 id="s13"><span class="num">13</span> Export datasets (with anonymization)</h2>
+<h3 id="s13-1">13.1 Export</h3>
+<ol><li>
+On the <strong>Data</strong> page, click <strong>Export dataset</strong>.
+</li><li>
+<strong>Format</strong> (depends on the project task):
+<ul><li>
+Detection: YOLO, COCO, VOC;
+</li><li>
+Segmentation: YOLO-seg, COCO, VOC (bounding boxes only);
+</li><li>
+Keypoints: YOLO-pose, COCO keypoints, VOC (object boxes only);
+</li><li>
+Classification: class folders (<code>train/&lt;class&gt;/&lt;image&gt;.jpg</code>).
+</li></ul>
+</li><li>
+<strong>Scope</strong>: unlabeled and skipped images are not exported; check <strong>Export reviewed images only</strong> to export only reviewed ones. Reviewed images with no annotations are exported as negative samples.
+</li><li>
+<strong>Train / Val / Test ratio (%)</strong>: images not yet split are assigned by these ratios. To redo the whole split, click <strong>Re-split all</strong> (previous training results won't be directly comparable with the new split).
+</li><li>
+<strong>Export to</strong>: click <strong>Browse</strong> to choose a location. The <strong>Folder name</strong> is generated automatically and can be changed.
+</li><li>
+Click <strong>Export</strong>. When it's done, it shows how many images and annotations were exported and how many went into each split.
+</li></ol>
+<p>To export a dataset version: click <strong>Export this version</strong> in the dataset version list. The split is fixed to the one stored in the version.</p>
+<h3 id="s13-2">13.2 Anonymization</h3>
+<p>When exporting a dataset, exporting a version, or splitting into packages, you can check <strong>Anonymize images</strong>:</p>
+<ol><li>
+<strong>By class</strong>: choose the classes to anonymize from the drop-down, e.g. the "Face" and "License plate" classes you labeled. Classes with "face" or "plate" in their name are selected by default.
+</li><li>
+<strong>Auto-detect</strong>: check <strong>Auto-detect faces</strong> and <strong>Auto-detect license plates</strong>, and the app finds them with an open-vocabulary detection model (the model is downloaded the first time; much faster with a GPU).
+</li><li>
+<strong>Method</strong>: <strong>Mosaic</strong>, <strong>Blurry</strong> (blur), <strong>Black out</strong>.
+</li><li>
+The export shows an extra "Anonymize" stage in its progress.
+</li></ol>
+<p>Anonymization only changes the exported copies; the original images in the project are untouched. Auto-detection may miss very small faces, side profiles and distant objects, so spot-check important data.</p>
+<h2 id="s14"><span class="num">14</span> Deploy</h2>
+<p>Click <strong>Deploy</strong> on the left and choose a trained model. The page has four tabs: <strong>Live test</strong>, <strong>Export model</strong>, <strong>Inference service package</strong>, <strong>Field data loop</strong>.</p>
+<h3 id="s14-1">14.1 Live test</h3>
+<p>Connect a camera or a video and see how the model performs in the real world:</p>
+<ol><li>
+Choose <strong>RTSP camera</strong> or <strong>Local video</strong>.
+</li><li>
+Enter the RTSP address (e.g. <code>rtsp://admin:password@192.168.1.64:554/Streaming/Channels/101</code>), or click <strong>Choose video file</strong>.
+</li><li>
+Click <strong>Start</strong>. Detection boxes are drawn on the video in real time, and the top shows the resolution and whether inference is on the GPU or the CPU.
+</li><li>
+Drag the <strong>Confidence</strong> slider to adjust the threshold.
+</li><li>
+When you see missed detections or false positives, click <strong>Add snapshot to dataset</strong>. The image is added as "Unlabeled"; annotate it and retrain.
+</li><li>
+Click <strong>Stop</strong> to finish.
+</li></ol>
+<h3 id="s14-2">14.2 Export model</h3>
+<ol><li>
+Choose formats:
+<ul><li>
+<strong>ONNX (dynamic size)</strong>: a universal format; onnxruntime runs it on Windows / Linux / ARM;
+</li><li>
+<strong>ONNX (fixed size)</strong>: input fixed at [1,3,N,N], for inference frameworks that need a fixed shape;
+</li><li>
+<strong>OpenVINO</strong>: acceleration on Intel CPUs, integrated graphics and industrial PCs, converted and verified right in the app (OpenVINO is installed automatically on first use);
+</li><li>
+<strong>TensorRT conversion package</strong>: for NVIDIA GPUs and Jetson; run the script on the target device to build the engine;
+</li><li>
+<strong>RKNN conversion package</strong>: for Rockchip RK3588 / 3568 and similar; run the script on Ubuntu to convert.
+</li></ul>
+</li><li>
+If you need a fixed size, set the size.
+</li><li>
+Choose the <strong>Export to</strong> location and the <strong>Folder name</strong>, then click <strong>Export</strong>. Each format shows whether it succeeded or failed; click <strong>Open</strong> to view it.
+</li></ol>
+<p>The built-in Faster R-CNN is a two-stage model, and NPUs (RKNN) and older versions of TensorRT have limited support for it, so conversion may fail or run slowly. For such devices, train YOLOX or another single-stage model (RetinaNet, FCOS, SSDLite). ONNX and OpenVINO are safe to use.</p>
+<p>When exporting YOLOX models: ONNX (dynamic size) and OpenVINO work the same as for other models, with resizing, decoding and duplicate box removal (NMS) built into the model, so they output results directly. ONNX (fixed size), TensorRT and RKNN conversion packages use the official YOLOX format (BGR input in 0–255, padded with 114 at the top left, output without NMS). All operators are plain convolutions, so NPUs and TensorRT can run the whole model; see the README in the conversion package for post-processing.</p>
+<p>Segmentation and keypoint models (Mask R-CNN, Keypoint R-CNN) can also be exported to ONNX, OpenVINO and other formats. Segmentation models have an extra output <code>masks</code> (mask probabilities for each object; above 0.5 is the object), and keypoint models have extra outputs <code>keypoints</code> (x, y and visibility of each point) and <code>keypoints_scores</code>. The inference service package and live test currently support detection models only.</p>
+<h3 id="s14-3">14.3 Inference service package</h3>
+<p>Builds a detection service that runs as soon as you copy it to an on-site computer (detection models only for now):</p>
+<ol><li>
+<strong>Video streams</strong>: enter a name and address (<code>rtsp://…</code> or a video file path). Click <strong>Add stream</strong> to add more streams.
+</li><li>
+<strong>Detection interval (s)</strong>: how often to run detection on one frame of each stream.
+</li><li>
+<strong>Alert rules</strong>:
+<ul><li>
+<strong>Alert classes</strong> (leave empty to alert on all classes);
+</li><li>
+<strong>Confidence threshold</strong> (you can use the recommended threshold from the Evaluate page);
+</li><li>
+<strong>Dedup interval (s)</strong>: alert at most once in this period for the same class on the same stream;
+</li><li>
+<strong>Active hours</strong>: all day, or e.g. <code>07:00-19:00</code>;
+</li><li>
+<strong>Save alert snapshots (with boxes)</strong>.
+</li></ul>
+</li><li>
+<strong>Alert delivery</strong>:
+<ul><li>
+Webhook: POST JSON to this URL on alert, optionally with <strong>Include snapshot (base64)</strong>;
+</li><li>
+MQTT: server address, topic, username, password (leave empty to disable).
+</li></ul>
+</li><li>
+<strong>Service</strong>: <strong>HTTP API port</strong>; <strong>GPU inference</strong> (the on-site computer needs onnxruntime-gpu installed, otherwise the CPU is used automatically).
+</li><li>
+<strong>Field data loop</strong>: frames the model is unsure about (confidence within the set range) are saved to the service package's <code>reflux/</code> folder.
+</li><li>
+Choose the <strong>Output to</strong> location and click <strong>Build inference service package</strong>.
+</li><li>
+Copy the whole folder to the on-site computer: on Windows, double-click <code>run.bat</code>; on Linux, run <code>sh run.sh</code>. The configuration is in <code>config.json</code>, and instructions are in <code>README.md</code>. The on-site computer doesn't need PyTorch or a GPU; it only depends on onnxruntime, OpenCV and numpy.
+</li></ol>
+<h3 id="s14-4">14.4 Field data loop</h3>
+<ol><li>
+While the service package runs on site, it saves frames the model is unsure about to the <code>reflux/</code> folder.
+</li><li>
+Regularly copy <code>reflux/</code> back, then on the <strong>Field data loop</strong> tab click <strong>Import field images</strong> and select that folder.
+</li><li>
+Click <strong>Go to annotation</strong>, filter by "Unlabeled", pre-label with the model, then correct the results.
+</li><li>
+Retrain, then build a new service package to replace <code>model.onnx</code> on site. The model keeps getting better the more it's used.
+</li></ol>
+<h3 id="s14-5">14.5 Upload to the Xuntong AI platform</h3>
+<p>If you don't want to deploy a service yourself, upload the model to the Xuntong AI platform and connect cameras and set up alerts there (object detection models only for now):</p>
+<ol><li>
+First set up Xuntong AI in <strong>Settings</strong> (see 2.3).
+</li><li>
+Under "Upload to Xuntong AI platform" at the bottom of <strong>Deploy → Export model</strong>, adjust the <strong>Model name</strong> and click <strong>Upload</strong>. If ONNX hasn't been exported yet, it's exported automatically first.
+</li><li>
+After upload, the platform takes a few seconds to a minute to validate it, showing "The platform is validating it". Once validated, it changes to "Validated" (if it fails, the reason is shown). The recommended threshold from the Evaluate page is uploaded with it and becomes the default threshold on the platform.
+</li><li>
+Click <strong>Open console</strong>, go to "Custom models", and click <strong>Enable</strong>. Then you can connect cameras and set up alerts.
+</li><li>
+"Custom models on the platform" below lists the uploaded models, their validation status and whether they're enabled. Accounts without hosting can only hold 1 model; <strong>Delete</strong> the old one before uploading a new version.
+</li><li>
+Alert images generated on the platform can be fetched back for annotation (see 4.7).
+</li></ol>
+<h2 id="s15"><span class="num">15</span> Send feedback</h2>
+<ol><li>
+Click <strong>Feedback</strong> in the top-right corner.
+</li><li>
+Describe the problem or suggestion.
+</li><li>
+(Optional) <strong>Email</strong>: once the problem is resolved, the author will email you the result. The app remembers it after the first time, so you don't have to enter it again.
+</li><li>
+<strong>Attach a screenshot of the current screen</strong> is checked by default, and you can see a preview. Uncheck it if you don't want to include it.
+</li><li>
+<strong>Attach logs</strong> is checked by default (from v0.4.2): the training environment, the logs and errors from the current project's last two training runs. Click "View contents" to see exactly what will be sent; your user name in paths is replaced with ~. Uncheck it if you don't want to include it.
+</li><li>
+Click <strong>Send</strong>. Your description, screenshot, logs, app version and OS are sent to the developer. Your project images and annotations are never uploaded.
+</li></ol>
+<p>You can also open an issue in the GitHub repository.</p>
+<h2 id="s16"><span class="num">16</span> Xuntong AI guide</h2>
+<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) is an AI recognition platform. It has ready-made dedicated recognition models (waste sorting, hard hats, smoke and fire, etc.) and LLM recognition, and it can also host your own models, connect cameras and push alerts. With Wulabel connected to it, <strong>annotation, training, going live and field data</strong> form a closed loop. The earlier chapters cover its features here and there; this chapter brings them together.</p>
+<p>Where Xuntong AI is used in Wulabel:</p>
+<div class="tbl"><table><thead><tr>
+<th>Where</th><th>What it does</th><th>See</th>
+</tr></thead><tbody>
+<tr><td>Settings → Xuntong AI</td><td>Sign in, check your quota</td><td>16.1, 16.2</td></tr>
+<tr><td>Annotate → AI assist → Xuntong AI</td><td>Auto-label with dedicated models / LLM / project classes</td><td>16.3–16.5</td></tr>
+<tr><td>Annotate → AI assist → Recognition rules</td><td>Write recognition notes, chat with AI about how to recognize, sync to the platform</td><td>16.5</td></tr>
+<tr><td>Deploy → Export model → Upload to Xuntong AI platform</td><td>Put your trained model on the platform</td><td>16.6</td></tr>
+<tr><td>Data → More import options → Fetch alert images from Xuntong AI</td><td>Bring on-site false positives and missed detections back for annotation</td><td>16.7</td></tr>
+<tr><td>Collaborate → Online · Xuntong official relay</td><td>Let members on the internet join in</td><td>16.8</td></tr>
+</tbody></table></div>
+<h3 id="s16-1">16.1 Sign in</h3>
+<ol><li>
+Open <strong>Settings</strong> and click <strong>Sign in to Xuntong AI</strong> in the "Xuntong AI" section.
+</li><li>
+Your browser opens the Xuntong AI web page:
+<ul><li>
+Sign in first if you aren't already (the same way you normally sign in to Xuntong; verification code or SMS both work);
+</li><li>
+Check that the confirmation code on the page matches the one in the Wulabel dialog, then click <strong>Allow</strong>.
+</li></ul>
+</li><li>
+Back in Wulabel, after a few seconds it shows <strong>Signed in as</strong> with your account name and plan, remaining quota, and the recognition methods you can use.
+</li></ol>
+<p>Notes:</p>
+<ul><li>
+No need to create and copy an API key in the console: at sign-in, the platform issues a dedicated key for this computer, named "Wulabel · &lt;computer name&gt;". You can see it on the "API Key" page of the Xuntong console, and disable it there too.
+</li><li>
+Signing in again on the same computer replaces the old key automatically. Personal accounts can have up to 2 keys; when that's full, you can't click "Allow" on the web page. Disable an unused key in the console and try again.
+</li><li>
+If the browser didn't open: click <strong>Reopen</strong> in the dialog, or copy the address and open it yourself. The sign-in code is valid for 10 minutes.
+</li><li>
+<strong>Sign out</strong>: the key on this computer is deleted, and the key issued at sign-in is disabled on the platform.
+</li><li>
+If you already have an API key, or your Xuntong platform is self-hosted: click <strong>Advanced: enter an API key manually or a self-hosted platform address</strong>.
+</li></ul>
+<h3 id="s16-2">16.2 Quota and cost</h3>
+<ul><li>
+The Settings page shows how much of each quota is left and when it expires: LLM recognition, dedicated model recognition, custom model recognition, add-on packs and so on, depending on your plan.
+</li><li>
+How it's counted: recognizing one image counts as 1 image. Before batch pre-labeling, you'll see the total number of images; each round of chatting with AI about recognition rules counts as 1 image of LLM quota.
+</li><li>
+Only your own account's quota is used; when collaboration members chat with AI, it uses the host's quota (the host can turn off "Members can use AI assistance" on the Collaborate page).
+</li><li>
+When the quota runs out, you'll see "quota exceeded", and batch pre-labeling stops. Images already labeled are kept.
+</li></ul>
+<h3 id="s16-3">16.3 Choosing between the four recognition methods</h3>
+<p>Choose <strong>Xuntong AI</strong> in "AI assist" on the right of the Annotate page. The "Select a recognition model" drop-down has:</p>
+<div class="tbl"><table><thead><tr>
+<th>Recognition method</th><th>Good for</th><th>Speed</th><th>Quota</th>
+</tr></thead><tbody>
+<tr><td>Dedicated models (e.g. waste sorting, hard hats)</td><td>The project's classes match a ready-made platform model</td><td><strong>Fastest</strong>: 8 images per batch, two batches sent at a time</td><td>Dedicated model recognition</td></tr>
+<tr><td>Custom models you uploaded and enabled</td><td>Models you trained yourself and uploaded to the platform</td><td>Same as above</td><td>Custom model recognition</td></tr>
+<tr><td>Recognize by project classes (recommended)</td><td>No matching model on the platform; you only want the project's few classes</td><td>One image at a time, slower</td><td>LLM recognition</td></tr>
+<tr><td>General LLM recognition</td><td>Finding hazards by broad safety category (fire safety, electrical, sanitation, etc.)</td><td>One image at a time</td><td>LLM recognition</td></tr>
+</tbody></table></div>
+<p>It's simple: <strong>if there's a matching dedicated model, use it</strong> (fast and accurate); if not, use <strong>Recognize by project classes</strong> and write clear recognition notes for each class (16.5).</p>
+<h3 id="s16-4">16.4 Batch auto-labeling with a dedicated model</h3>
+<p>Using waste sorting as an example:</p>
+<ol><li>
+Create a detection project and import images. You don't have to create the classes first: when the model recognizes a class name (e.g. "Recyclables") that the project doesn't have, it's created automatically.
+</li><li>
+Open the Annotate page, choose <strong>Xuntong AI</strong> in "AI assist" on the right, and choose <strong>Waste sorting</strong> as the model.
+</li><li>
+Adjust <strong>Confidence</strong>: start with the default; raise it if there are too many boxes, lower it if a lot is missed.
+</li><li>
+Press <code>P</code> first to label the current image and see how it does. If you're happy, click <strong>Batch pre-label</strong>. It recognizes all "Unlabeled" images that have no annotations yet, batch by batch, with a progress bar.
+</li><li>
+Recognized boxes are dashed (source "Xuntong"). Check each image: delete the wrong boxes, drag the off ones into place, add what was missed, and press <code>Enter</code> to approve.
+</li><li>
+To go even faster: after a few hundred images, train your own model with this data (Chapter 10) and pre-label locally from then on, without using quota.
+</li></ol>
+<p>If a batch hits "too many requests", it slows down and retries automatically without being charged twice; errors like quota exceeded or a model not enabled stop it and tell you how many images were labeled.</p>
+<h3 id="s16-5">16.5 Recognize by project classes and recognition rules</h3>
+<p>When there's no matching model on the platform, use "Recognize by project classes": the platform only looks for your project's classes, with class names matched exactly, and <strong>nothing outside the list is ever reported</strong>. How well it works depends on how clearly you state the rules.</p>
+<p><strong>Write recognition notes:</strong></p>
+<ol><li>
+Under the edit button next to a class, fill in the <strong>Recognition notes</strong>: what exactly this class means, and what does / doesn't count. For example:
+<ul><li>
+No helmet: a person without a helmet on; wearing a helmet without fastening the strap also counts; box only the head and upper body.
+</li><li>
+E-bike: two-wheeled electric bikes and scooters; bicycles and motorcycles don't count.
+</li></ul>
+</li><li>
+Or click <strong>Recognition rules</strong> next to the "AI assist" title, and under <strong>Current rules</strong> edit the <strong>Overall rules</strong> (apply to all classes, e.g. "Only look at the walkway in the lower half of the frame; ignore posters and anything on screens") and each class's notes in one place, then click <strong>Save rules</strong>.
+</li></ol>
+<p><strong>Chat with AI:</strong> if you're not sure how to write the rules, say it in plain words under <strong>Recognition rules → Chat with AI</strong>:</p>
+<ul><li>
+"A helmet with the strap undone still counts as no helmet"
+</li><li>
+"Reflective vests don't count as helmets"
+</li><li>
+"Why wasn't the person on the left of this image recognized?"
+</li></ul>
+<p>The current image is attached by default, and after replying, the AI tries recognizing this image with the new rules. When the AI suggests rule changes, it lists the details, and they're only saved when you click <strong>Apply these rules</strong>; if the trial recognition found something, click <strong>Add the trial boxes to this image</strong> to use them directly.</p>
+<p><strong>Sync to the Xuntong platform (optional):</strong> at the bottom of "Current rules", click <strong>Sync to Xuntong platform</strong> to store the rules on the platform. It's disabled by default, so the platform's current recognition is unaffected.</p>
+<p>To make the Xuntong platform's own recognition (snapshots, alert push) report only your project's classes, turn on <strong>Use these rules for platform recognition</strong>. Note: once on, recognition for your whole Xuntong account follows these rules; the scenes it applies to can be adjusted on the "Recognition rules" page of the Xuntong console.</p>
+<p>Once bound, every time you save or apply rules the content syncs automatically, but it won't change the on/off state or the scenes you set in the console. To stop syncing, click <strong>Unbind</strong>; the rules on the platform are not deleted.</p>
+<p><strong>Limits:</strong> up to 30 classes, with class names of at most 30 characters; overall rules up to 1000 characters, and each class's recognition notes up to 500 characters; each Xuntong account can have up to 20 rule sets.</p>
+<h3 id="s16-6">16.6 Upload your trained model to Xuntong</h3>
+<ol><li>
+Train an <strong>object detection</strong> model in Wulabel (Xuntong currently only accepts detection models).
+</li><li>
+Go to <strong>Deploy → Export model</strong>. Under "Upload to Xuntong AI platform" at the bottom, adjust the model name and click <strong>Upload</strong>. If ONNX hasn't been exported yet, it's exported automatically first; the recommended threshold from the Evaluate page is uploaded with it.
+</li><li>
+The platform takes a few seconds to a minute to validate it: it shows "Validating" → "Validated" (or "Validation failed" with the reason).
+</li><li>
+Click <strong>Open console</strong>, go to "Custom models", and click <strong>Enable</strong>. Once enabled, you can connect cameras and set up alerts on the platform, and you can also choose it from the model list on the Annotate page.
+</li><li>
+"Custom models on the platform" below lists the uploaded models, their validation status and whether they're enabled. Accounts without hosting can only hold 1 model; <strong>Delete</strong> the old one before uploading a new version. Model files can be up to 200 MB.
+</li></ol>
+<h3 id="s16-7">16.7 Fetch on-site alert images and keep improving</h3>
+<p>Once the model is live, the false positives and missed detections in on-site alert snapshots are exactly the data most worth adding:</p>
+<ol><li>
+<strong>Data → More import options → Fetch alert images from Xuntong AI</strong>.
+</li><li>
+Choose the time range (last 1 / 3 / 7 days), which model's alerts, and the maximum number of images. <strong>Use the platform's detected boxes as pre-labels</strong> is checked by default.
+</li><li>
+The fetched images are in the project's <code>images/xuntong_&lt;time&gt;/</code> folder, with dashed boxes (source "Xuntong").
+</li><li>
+Fix them one by one: delete false-positive boxes (for an image with no real objects, just <strong>Approve</strong> it as a negative sample) and add what was missed.
+</li><li>
+Retrain, evaluate, and upload a new version to replace the old model on the platform.
+</li></ol>
+<p>Note: the platform keeps alert images for 7 days, so fetch regularly; only accounts with a push channel configured generate alert records.</p>
+<p>That's the closed loop: <strong>annotate → train → upload to Xuntong → on-site alerts → fetch back and fix → retrain</strong>, and the model keeps getting better the more it's used.</p>
+<h3 id="s16-8">16.8 Xuntong AI in collaboration</h3>
+<ul><li>
+<strong>Official relay</strong>: on the Collaborate page, choose <strong>Online · Xuntong official relay</strong> as the sharing method, and members on the internet connect through Xuntong's servers, with no server of your own needed. You must sign in to your Xuntong account first. Each account can run up to 3 shares at a time; images and annotations are forwarded through Xuntong's servers, not stored. For sensitive data, use LAN or a self-hosted relay.
+</li><li>
+<strong>What members can use</strong>: members can't use Xuntong AI pre-labeling directly (it would use your quota); with "Members can use AI assistance" turned on, members can open recognition rules and chat with the AI (using your quota). Whether they can edit the rules follows the "Members can add and edit classes" switch.
+</li></ul>
+<h3 id="s16-9">16.9 FAQ</h3>
+<ul><li>
+<strong>Nothing happens in the browser after clicking sign in</strong>: click <strong>Reopen</strong> in the dialog, or copy the address into your browser. Do the same if your work computer blocks opening the browser automatically.
+</li><li>
+<strong>Can't click "Allow" on the web page</strong>: the account has reached its key limit. Disable an unused key on the "API Key" page of the Xuntong console.
+</li><li>
+<strong>It shows "Connection failed"</strong>:
+<ul><li>
+Check the reason in the message;
+</li><li>
+For a manually entered key, check that it was copied in full (starts with <code>sk-live-</code>), is enabled in the console, and has no IP allowlist set (keys issued at sign-in have no allowlist);
+</li><li>
+You can also sign out and sign in again.
+</li></ul>
+</li><li>
+<strong>It says "quota exceeded or too many requests"</strong>: check your remaining quota on the Settings page; once the quota is used up, renew on Xuntong or buy an add-on pack. Batch labeling already throttles its own speed.
+</li><li>
+<strong>A dedicated model is missing from the model list</strong>: your account hasn't enabled it. Activate the matching plan on Xuntong AI.
+</li><li>
+<strong>Recognized class names differ from the project's</strong>: dedicated models use their own class names, and names the project doesn't have are created automatically. To keep names consistent, use "Recognize by project classes", or rename the class in the class editor after recognition.
+</li><li>
+<strong>Self-hosted Xuntong</strong>: under "Advanced" in Settings, enter your own platform address and API key.
+</li></ul>
+<h2 id="keys">Keyboard shortcuts</h2>
+<p><strong>General (Annotate page)</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Key</th><th>Action</th>
+</tr></thead><tbody>
+<tr><td>1–9</td><td>Switch class (classification projects: pick the class directly)</td></tr>
+<tr><td>A / D or ← / →</td><td>Previous / next image</td></tr>
+<tr><td>Enter</td><td>Approve and go to the next image</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo</td></tr>
+<tr><td>?</td><td>Open the keyboard shortcuts panel</td></tr>
+<tr><td>Ctrl+D</td><td>Copy the previous image's annotations (classification: reuse the previous image's class)</td></tr>
+<tr><td>P</td><td>Predict / annotate this image with AI assist</td></tr>
+<tr><td>F</td><td>Fit to window</td></tr>
+<tr><td>Mouse wheel</td><td>Zoom</td></tr>
+<tr><td>Space + drag / right-drag</td><td>Pan</td></tr>
+</tbody></table></div>
+<p><strong>Detection, segmentation, keypoints</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Key</th><th>Action</th>
+</tr></thead><tbody>
+<tr><td>R</td><td>Draw box / draw polygon / draw object box</td></tr>
+<tr><td>V</td><td>Select, adjust</td></tr>
+<tr><td>S</td><td>SAM smart select</td></tr>
+<tr><td>Del / Backspace</td><td>Delete the selected object</td></tr>
+<tr><td>H</td><td>Hide / show class names</td></tr>
+<tr><td>Esc</td><td>Deselect</td></tr>
+</tbody></table></div>
+<p><strong>While drawing a polygon</strong>: click to add a point, double-click or Enter to close, Backspace to undo the last point.</p>
+<p><strong>While placing keypoints</strong>: click for visible, Shift+click for occluded, N to skip, Backspace to go back to the previous point, Esc or Enter to finish.</p>
+<p><strong>While using SAM</strong>: click to select, Shift+click to exclude, Backspace to undo the last point, Enter to accept, Esc to discard.</p>
+<p><strong>Classification projects</strong>: Del clears the class.</p>
+
+    <hr>
+    <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
+  </article>
+</div>
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="guide.html">Tutorial</a>
+      <a href="index.html#download">Download</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · By 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Open source under the Apache-2.0 license</div>
+  </div>
+</footer>
+
+</body>
+</html>

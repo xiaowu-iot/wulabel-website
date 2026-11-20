@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d'utilisation — Wulabel</title>
+<meta name="description" content="Guide d'utilisation de Wulabel : téléchargement et installation, création d'un projet, import des données, annotation (détection, segmentation, classification, points clés), assistance IA, entraînement, évaluation, jusqu'à la pré-annotation par modèle, l'export et le déploiement, pas à pas.">
+<style>
+  :root{
+    --bg:#ffffff;--bg-soft:#f5f7fa;--bg-card:#ffffff;
+    --text:#1a2230;--text-soft:#5a6678;--text-faint:#8b96a6;
+    --border:#e6eaf0;--brand:#1e8e7e;--brand-2:#2563c9;--brand-ink:#0f6b5f;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;--maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;--bg-soft:#141922;--bg-card:#161c26;
+      --text:#e7ecf3;--text-soft:#a4b0c0;--text-faint:#6f7d8f;
+      --border:#232c38;--brand:#2fb3a0;--brand-2:#4d8bf0;--brand-ink:#5ad0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--text)}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a{color:var(--text-soft)}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .page{display:grid;grid-template-columns:230px 1fr;gap:48px;padding:48px 0 80px}
+  @media(max-width:860px){.page{grid-template-columns:1fr;gap:20px}}
+  .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+  .toc .t{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  .toc li{counter-increment:s;margin:2px 0}
+  .toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft)}
+  .toc a::before{content:counter(s) ". ";color:var(--text-faint)}
+  .toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  @media(max-width:860px){.toc{display:none}}
+
+  .doc h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;margin:0 0 6px;font-weight:800}
+  .doc .lead{color:var(--text-soft);font-size:18px;margin:0 0 10px}
+  .doc h2{font-size:24px;margin:52px 0 0;padding-top:14px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:84px}
+  .doc h2 .num{color:var(--brand);font-variant-numeric:tabular-nums}
+  .doc h3{font-size:17px;margin:26px 0 0;font-weight:700}
+  .doc p{margin:12px 0 0;color:var(--text-soft)}
+  .doc ul,.doc ol{margin:12px 0 0;padding-left:22px;color:var(--text-soft)}
+  .doc li{margin:6px 0}
+  .doc strong{color:var(--text)}
+  .doc code{background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:var(--brand-ink)}
+  .kbd{display:inline-block;min-width:20px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit;color:var(--text);font-weight:600}
+  .note{margin:18px 0 0;border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;background:var(--bg-soft);padding:14px 18px}
+  .note p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .note b{color:var(--text)}
+  .fig{margin:22px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:13px;color:var(--text-faint);padding:10px 15px;border-top:1px solid var(--border)}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+  hr{border:none;border-top:1px solid var(--border);margin:8px 0 0}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a{color:var(--text-soft)}
+  .foot-links a:hover{color:var(--brand)}
+  .doc ol ol,.doc ul ul,.doc ol ul,.doc ul ol{margin-top:6px}
+  .tbl{margin:14px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  .doc table{border-collapse:collapse;width:100%;font-size:14px}
+  .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
+  .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a href="index.html#why">Pourquoi Wulabel</a>
+      <a href="index.html#features">Fonctionnalités</a>
+      <a class="active" href="guide.html">Guide d'utilisation</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../guide.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/guide.html">繁體中文</option><option value="en" data-href="../en/guide.html">English</option><option value="ja" data-href="../ja/guide.html">日本語</option><option value="ko" data-href="../ko/guide.html">한국어</option><option value="es" data-href="../es/guide.html">Español</option><option value="pt" data-href="../pt/guide.html">Português</option><option value="ru" data-href="../ru/guide.html">Русский</option><option value="de" data-href="../de/guide.html">Deutsch</option><option value="fr" data-href="guide.html" selected>Français</option><option value="vi" data-href="../vi/guide.html">Tiếng Việt</option><option value="id" data-href="../id/guide.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-primary" href="index.html#download">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <aside class="toc">
+    <div class="t">Sommaire</div>
+    <ol>
+      <li><a href="#s1">Installation et premier lancement</a></li>
+      <li><a href="#s2">Paramètres : environnement d'entraînement, source de téléchargement, Xuntong AI</a></li>
+      <li><a href="#s3">Créer et ouvrir un projet</a></li>
+      <li><a href="#s4">Importer des données</a></li>
+      <li><a href="#s5">Annotation</a></li>
+      <li><a href="#s6">Annotation assistée par IA</a></li>
+      <li><a href="#s7">Diagnostic des données</a></li>
+      <li><a href="#s8">Versions du jeu de données</a></li>
+      <li><a href="#s9">Collaboration en équipe</a></li>
+      <li><a href="#s10">Entraînement</a></li>
+      <li><a href="#s11">Évaluation</a></li>
+      <li><a href="#s12">Pré-annotation par modèle et sélection d'images</a></li>
+      <li><a href="#s13">Exporter le jeu de données (avec anonymisation)</a></li>
+      <li><a href="#s14">Déploiement</a></li>
+      <li><a href="#s15">Signaler un problème</a></li>
+      <li><a href="#s16">Guide de Xuntong AI</a></li>
+      <li><a href="#keys">Raccourcis clavier</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+    <h1>Guide d'utilisation</h1>
+    <p class="lead">Rédigé pas à pas selon le schéma « quelle page → où cliquer → quoi saisir → ce que vous voyez » : en le suivant, vous irez de zéro jusqu'au déploiement. Tout le parcours se fait hors ligne sur votre machine, et images et données ne quittent jamais votre ordinateur (sauf si vous choisissez vous-même l'annotation assistée « Xuntong AI » : les images sont alors envoyées à la plateforme Xuntong AI).</p>
+
+<h2 id="s1"><span class="num">01</span> Installation et premier lancement</h2>
+<h3 id="s1-1">1.1 Télécharger et installer</h3>
+<ol><li>
+Ouvrez le site officiel <a href="https://wulabel.xiaowuiot.com" target="_blank" rel="noopener">https://wulabel.xiaowuiot.com</a> et cliquez sur <strong>Télécharger</strong> en haut à droite, ou téléchargez depuis la page Release sur GitHub.
+</li><li>
+Windows : téléchargez <code>Wulabel_&lt;version&gt;_x64-setup.exe</code>, double-cliquez dessus et suivez les instructions. Ensuite, ouvrez <strong>Wulabel</strong> depuis le menu Démarrer ou le bureau.
+</li><li>
+Mac : téléchargez <code>Wulabel_&lt;version&gt;_universal.dmg</code>, double-cliquez pour l'ouvrir, puis glissez Wulabel dans le dossier « Applications ».
+</li><li>
+Linux (depuis la v0.4.0) : téléchargez <code>Wulabel_&lt;version&gt;_amd64.deb</code> et exécutez <code>sudo apt install ./Wulabel_&lt;version&gt;_amd64.deb</code> dans un terminal. Une fois installé, ouvrez <strong>Wulabel</strong> depuis le menu des applications. Vous pouvez aussi télécharger le <code>.AppImage</code>, exécuter <code>chmod +x Wulabel_&lt;version&gt;_amd64.AppImage</code>, puis double-cliquer dessus : aucune installation n'est nécessaire. Sur un ordinateur ARM (Phytium, Kunpeng), téléchargez <code>Wulabel_&lt;version&gt;_arm64.deb</code> ou <code>Wulabel_&lt;version&gt;_aarch64.AppImage</code> (depuis la v0.4.2) ; l'utilisation est la même.
+</li></ol>
+<ul><li>
+Configuration requise : Windows 10 / 11 (64 bits) ; macOS 11 ou ultérieur (puces Apple et Intel) ; Linux x86_64 (Ubuntu 22.04 ou ultérieur, Debian 12, UOS, Kylin sur PC x86, etc.) ; Linux ARM64 (depuis la v0.4.2 : Kylin, UOS, etc. sur ordinateurs Phytium ou Kunpeng ; prenez les fichiers dont le nom contient <code>arm64</code> ou <code>aarch64</code>).
+</li><li>
+Pas encore pris en charge : Loongson, HarmonyOS. Sur un appareil HarmonyOS, vous pouvez participer à l'annotation en équipe depuis le navigateur.
+</li><li>
+Si Windows signale l'absence de WebView2 au premier lancement, installez-le comme indiqué (la plupart des Windows 10 / 11 l'ont déjà).
+</li><li>
+Au premier lancement sur Mac, un message indique que le développeur ne peut pas être vérifié (l'application n'a pas de signature de développeur Apple) : dans « Applications », faites un <strong>clic droit</strong> sur Wulabel → Ouvrir → cliquez à nouveau sur « Ouvrir ». Depuis macOS 15, double-cliquez d'abord une fois, puis allez dans « Réglages Système → Confidentialité et sécurité » et cliquez sur « Ouvrir quand même » tout en bas. Si le message indique que l'application est endommagée, exécutez <code>xattr -cr /Applications/Wulabel.app</code> dans un terminal, puis ouvrez-la. Ce n'est nécessaire qu'une seule fois.
+</li></ul>
+<h3 id="s1-2">1.2 Découvrir l'interface principale</h3>
+<p>Au lancement, vous arrivez sur la page <strong>Projets</strong>. Une fois un projet ouvert, la barre de navigation à gauche contient, de haut en bas :</p>
+<div class="tbl"><table><thead><tr>
+<th>Page</th><th>Rôle</th>
+</tr></thead><tbody>
+<tr><td>Projets</td><td>Créer, ouvrir et changer de projet</td></tr>
+<tr><td>Données</td><td>Importer des images / vidéos / jeux de données, gérer les images, exporter le jeu de données</td></tr>
+<tr><td>Annotation</td><td>Dessiner des boîtes et des polygones, choisir les classes, placer des points clés, assistance IA et pré-annotation</td></tr>
+<tr><td>Diagnostic</td><td>Trouver les objets non annotés, les erreurs d'annotation, les images en double, etc.</td></tr>
+<tr><td>Entraînement</td><td>Choisir un modèle, régler les paramètres, lancer l'entraînement, consulter l'historique</td></tr>
+<tr><td>Évaluation</td><td>Métriques, matrice de confusion, erreurs, seuil recommandé, test de faux positifs, export du rapport</td></tr>
+<tr><td>Déploiement</td><td>Test en direct, export du modèle, package de service d'inférence, import du retour du terrain</td></tr>
+<tr><td>Collaborer</td><td>Collaboration en direct : lancer le partage (réseau local / en ligne), membres, attribution des tâches, statistiques de progression</td></tr>
+<tr><td>Paramètres</td><td>Installer l'environnement d'entraînement, source de téléchargement, Xuntong AI</td></tr>
+</tbody></table></div>
+<p>En haut à droite se trouvent les boutons <strong>Commentaires</strong> et <strong>Fermer le projet</strong>.</p>
+<h2 id="s2"><span class="num">02</span> Paramètres : environnement d'entraînement, source de téléchargement, Xuntong AI</h2>
+<p>Si vous faites seulement de l'annotation, de l'import et de l'export, sans entraînement, vous pouvez sauter ce chapitre pour l'instant.</p>
+<h3 id="s2-1">2.1 Installer l'environnement d'entraînement en un clic</h3>
+<ol><li>
+Cliquez sur <strong>Paramètres</strong> à gauche.
+</li><li>
+Regardez la section « Environnement d'entraînement » :
+<ul><li>
+La ligne <strong>GPU</strong> affiche le GPU détecté, sa mémoire, son pilote et la version de CUDA prise en charge. Sans GPU NVIDIA, un message indique que l'entraînement ne peut utiliser que le CPU (beaucoup plus lent).
+</li><li>
+La liste déroulante <strong>Version de PyTorch</strong> sélectionne automatiquement la version conseillée (marquée « Recommandé ») ; en général, inutile de la changer :
+<ul><li>
+CUDA 12.8 : GPU récents, comme la série RTX 50 ;
+</li><li>
+CUDA 13.0 : nécessite un pilote récent ;
+</li><li>
+CUDA 11.8 : GPU et pilotes plus anciens ;
+</li><li>
+Version CPU : sans GPU NVIDIA.
+</li></ul>
+</li></ul>
+</li><li>
+(Facultatif) <strong>Emplacement d'installation</strong> : par défaut, le dossier de données local sur le disque C. Si le disque C manque de place, cliquez sur Choisir, prenez un disque plus grand, puis cliquez sur <strong>Enregistrer</strong>.
+</li><li>
+Cliquez sur <strong>Installer</strong>. La version GPU fait environ 3 Go ; uv, Python 3.11 et PyTorch sont téléchargés automatiquement, et le temps restant s'affiche sous la barre de progression. Une seule installation suffit.
+</li><li>
+Une fois l'installation terminée, l'état passe à <strong>Prêt</strong> et « GPU disponible (cuda) » s'affiche en dessous.
+</li></ol>
+<div class="note">
+<p>L'environnement d'entraînement est indépendant : il n'affecte pas les autres Python de votre système.</p>
+</div>
+<h3 id="s2-2">2.2 Source de téléchargement</h3>
+<ol><li>
+Dans la section « Source de téléchargement », cliquez sur <strong>Mesurer la vitesse et recommander</strong>. Le logiciel télécharge quelques Mo depuis les sources officielles et depuis les miroirs en Chine pour mesurer la vitesse, puis sélectionne automatiquement la plus rapide.
+</li><li>
+Si vous choisissez « Miroirs en Chine », les modèles d'assistance comme SAM et l'invite textuelle sont aussi téléchargés depuis un miroir en Chine (hf-mirror.com).
+</li></ol>
+<h3 id="s2-3">2.3 Xuntong AI (facultatif)</h3>
+<p>Nécessaire uniquement si vous voulez annoter automatiquement avec les modèles de la plateforme Xuntong AI, y envoyer des modèles, récupérer des images d'alerte, ou collaborer en ligne via le « Relais officiel Xuntong » :</p>
+<ol><li>
+Dans la section « Xuntong AI », cliquez sur <strong>Se connecter au compte Xuntong AI</strong>.
+</li><li>
+Le navigateur ouvre la page web de Xuntong AI : connectez-vous si ce n'est pas déjà fait (comme d'habitude sur Xuntong), vérifiez que le code de confirmation de la page est le même que celui affiché dans Wulabel, puis cliquez sur <strong>Autoriser</strong>.
+</li><li>
+Revenez dans Wulabel : après quelques secondes, l'état <strong>Connecté en tant que</strong> s'affiche avec le nom du compte, le forfait, le quota restant et les méthodes de reconnaissance disponibles (reconnaître par classes du projet, modèles dédiés activés sur la plateforme, reconnaissance générale par grand modèle). Aucune clé à copier-coller.
+</li><li>
+Si le navigateur ne s'ouvre pas tout seul, cliquez sur <strong>Rouvrir</strong>, ou copiez l'adresse affichée dans la fenêtre et ouvrez-la vous-même.
+</li><li>
+<strong>Se déconnecter</strong> : la clé de cet ordinateur est supprimée, et la clé créée automatiquement à la connexion est révoquée sur la plateforme.
+</li></ol>
+<p>Si vous avez déjà une clé API, ou si Xuntong est auto-hébergé, cliquez sur <strong>Avancé : saisir une clé API à la main ou l'adresse d'une plateforme auto-hébergée</strong>, remplissez les champs, puis cliquez sur <strong>Enregistrer et tester la connexion</strong>. L'état de la connexion reste affiché dans cette section.</p>
+<h3 id="s2-4">2.4 Utiliser un environnement Python existant (avancé)</h3>
+<p>Si vous avez déjà un environnement Python avec PyTorch, vous pouvez éviter un nouveau téléchargement :</p>
+<ol><li>
+Dépliez « Utiliser un environnement Python existant (avancé) ».
+</li><li>
+Cliquez sur <strong>Choisir python.exe</strong> et sélectionnez le <code>python.exe</code> de cet environnement (par exemple <code>D:\envs\torch\Scripts\python.exe</code>).
+</li><li>
+Cliquez sur <strong>Enregistrer</strong>. L'environnement doit contenir torch, torchvision, numpy et pillow ; l'export ONNX nécessite aussi onnx.
+</li><li>
+Pour revenir à l'environnement du logiciel : videz le chemin, puis enregistrez.
+</li></ol>
+<h3 id="s2-5">2.5 Rechercher des mises à jour</h3>
+<p>Au démarrage, le logiciel vérifie une fois s'il existe une nouvelle version ; si c'est le cas, une notification s'affiche en bas à droite. Cliquez sur <strong>Mettre à jour</strong> : le logiciel télécharge la nouvelle version en arrière-plan, la vérifie, l'installe, puis redémarre tout seul, sans aucun clic de votre part (sous Windows, seule une barre de progression d'installation s'affiche ; sous Linux avec le .deb, la mise à jour automatique fonctionne aussi depuis la v0.4.2, mais il faudra peut-être saisir une fois le mot de passe système). Vos projets et vos données sont conservés (depuis la v0.4.1). Vous pouvez aussi cliquer sur « Télécharger » pour ouvrir la page de téléchargement. Pour ne plus voir la notification d'une version, cliquez sur « Ne plus me rappeler cette version ». Vous pouvez aussi cliquer manuellement sur <strong>Rechercher des mises à jour</strong> dans « À propos et mises à jour », tout en bas de la page Paramètres.</p>
+<p>La recherche de mises à jour envoie uniquement la version du logiciel, le type de système et un identifiant anonyme aléatoire, pour estimer à peu près le nombre d'utilisateurs. Aucune image, aucun projet ni aucune information personnelle n'est envoyé. Si vous ne voulez pas de vérification en ligne, désactivez <strong>Vérifier les mises à jour au démarrage</strong> dans « À propos et mises à jour ».</p>
+<h2 id="s3"><span class="num">03</span> Créer et ouvrir un projet</h2>
+<p><strong>Un projet n'est qu'un dossier</strong> : les images (copiées), les annotations, les modèles et l'historique d'entraînement s'y trouvent. Copiez le dossier entier sur un autre ordinateur et il s'ouvre directement.</p>
+<p>À la première utilisation, un <strong>guide de démarrage</strong> s'affiche en haut de la page « Projets ». Il vous accompagne en six étapes : installer l'environnement d'entraînement, créer un projet, importer des images, annoter un petit lot, entraîner, puis pré-annoter et déployer. Les étapes terminées sont cochées automatiquement. Cliquez sur × en haut à droite pour le fermer ; vous pourrez le rouvrir avec « Afficher le guide de démarrage ».</p>
+<p>Les cartes des « Projets récents » affichent la couverture du projet, le nombre d'images, le nombre d'images annotées (barre de progression) et le nombre d'entraînements, pour voir d'un coup d'œil où en est chaque projet.</p>
+<h3 id="s3-1">3.1 Créer un projet</h3>
+<ol><li>
+Dans la page <strong>Projets</strong>, cliquez sur <strong>Nouveau projet</strong>.
+</li><li>
+<strong>Nom du projet</strong> : par exemple « Détection de casques de chantier ».
+</li><li>
+<strong>Emplacement</strong> : cliquez sur <strong>Parcourir</strong> et choisissez un dossier ; le projet sera créé dans ce dossier.
+</li><li>
+<strong>Type de tâche</strong> (non modifiable après la création) :
+<div class="tbl"><table><thead><tr>
+<th>Tâche</th><th>Mode d'annotation</th><th>Usage</th>
+</tr></thead><tbody>
+<tr><td>Détection d'objets</td><td>Boîtes rectangulaires</td><td>Trouver la position des casques, véhicules, fumées et flammes</td></tr>
+<tr><td>Segmentation d'instances</td><td>Polygones</td><td>Formes précises nécessaires : flaques, tas de déchets, zones de défaut</td></tr>
+<tr><td>Classification d'images</td><td>Une classe par image</td><td>Image « normale / anormale », classement de scènes</td></tr>
+<tr><td>Points clés</td><td>Boîte + points placés un par un selon un modèle de points</td><td>Posture humaine (chute, escalade), points clés d'un objet</td></tr>
+</tbody></table></div>
+</li><li>
+Cliquez sur <strong>Créer</strong> : le message « Projet « … » créé » s'affiche et le projet s'ouvre automatiquement.
+</li></ol>
+<h3 id="s3-2">3.2 Ouvrir un projet</h3>
+<ul><li>
+Dans la liste <strong>Projets récents</strong>, un clic suffit pour l'ouvrir ; la liste affiche la date de dernière ouverture de chaque projet.
+</li><li>
+Pour un projet absent de la liste, cliquez sur <strong>Ouvrir un projet…</strong> et sélectionnez son dossier.
+</li><li>
+Si le dossier d'un projet a été déplacé ou supprimé, la liste affiche « Dossier introuvable » ; vous pouvez cliquer sur « Retirer de la liste » (les fichiers ne sont pas supprimés).
+</li></ul>
+<h2 id="s4"><span class="num">04</span> Importer des données</h2>
+<p>Cliquez sur <strong>Données</strong> à gauche.</p>
+<h3 id="s4-1">4.1 Importer des images ou un dossier</h3>
+<ol><li>
+Choisissez d'abord le mode d'import en haut de la page :
+<ul><li>
+<strong>Copier dans le projet</strong> : les images sont copiées dans le dossier du projet, que vous pouvez déplacer d'un bloc (recommandé) ;
+</li><li>
+<strong>Référencer les chemins d'origine</strong> : seul l'emplacement d'origine des images est enregistré, sans espace supplémentaire, mais les images d'origine ne doivent pas être déplacées.
+</li></ul>
+</li><li>
+Importez :
+<ul><li>
+cliquez sur <strong>Importer un dossier</strong> et choisissez un dossier (les images des sous-dossiers sont trouvées automatiquement) ;
+</li><li>
+ou cliquez sur <strong>Autres imports → Importer des fichiers image</strong> et choisissez quelques images ;
+</li><li>
+ou <strong>glissez des images ou des dossiers dans la fenêtre</strong>, et relâchez quand « Relâchez pour importer les images » s'affiche.
+</li></ul>
+</li><li>
+Pendant l'import, la progression s'affiche (« N / M images traitées (calcul des empreintes, création des miniatures) »). À la fin, un message indique le nombre d'images ajoutées et de doublons ignorés.
+</li></ol>
+<p>L'import <strong>supprime les doublons selon le contenu</strong> (une même image n'est jamais importée deux fois) et <strong>redresse l'orientation</strong> des photos d'après leurs données EXIF.</p>
+<figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Exemples d'images d'inspection"><figcaption>Exemple : images d'inspection importées — stationnement gênant dans une voie pompiers, vélo électrique dans un ascenseur, absence de casque, animal à l'intérieur, fumeur, fumée et incendie, etc.</figcaption></figure>
+<h3 id="s4-2">4.2 Importer des vidéos (extraction d'images)</h3>
+<ol><li>
+Cliquez sur <strong>Autres imports → Importer des vidéos (extraction d'images)</strong> et choisissez une ou plusieurs vidéos.
+</li><li>
+Dans la fenêtre « Extraire des images d'une vidéo », réglez :
+<ul><li>
+<strong>1 image toutes les N secondes</strong> : si les objets changent lentement, espacez davantage pour éviter une foule d'images presque identiques ;
+</li><li>
+<strong>N images au plus par vidéo</strong> (0 = illimité).
+</li></ul>
+</li><li>
+Cliquez sur <strong>Lancer l'extraction</strong>. À la première utilisation, ffmpeg (environ 90 Mo) est téléchargé automatiquement, une fois pour toutes.
+</li><li>
+Les images extraites sont copiées dans le projet, avec suppression automatique des doublons. À la fin, le message « M images extraites de N vidéos : K ajoutées » s'affiche.
+</li></ol>
+<h3 id="s4-3">4.3 Extraire des images d'un flux vidéo (RTSP / direct / relecture)</h3>
+<ol><li>
+Cliquez sur <strong>Autres imports → Extraire des images d'un flux vidéo (RTSP / direct / relecture)</strong>.
+</li><li>
+Saisissez l'adresse : une caméra RTSP (<code>rtsp://…</code>), ou une adresse http(s) de direct, de relecture ou de vidéo à la demande (mp4, m3u8, flv).
+<ul><li>
+Hikvision : <code>rtsp://utilisateur:motdepasse@IP:554/Streaming/Channels/101</code> (flux principal) ou <code>102</code> (flux secondaire)
+</li><li>
+Dahua : <code>rtsp://utilisateur:motdepasse@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code>
+</li></ul>
+</li><li>
+Cliquez sur <strong>Tester la connexion</strong> : la résolution s'affiche, ainsi que le type de flux, « Flux en direct (sans fin, définir une limite) » ou « Flux de relecture · Durée … ».
+</li><li>
+Réglez :
+<ul><li>
+<strong>1 image toutes les N secondes</strong> ;
+</li><li>
+<strong>N images au plus</strong>, <strong>capture de N minutes au plus</strong> (0 = illimité, direct uniquement). <strong>Un flux en direct ne se termine jamais : définissez au moins l'une de ces deux limites</strong> ;
+</li><li>
+cochez <strong>Ignorer les images quasi identiques</strong> : moins de doublons quand la scène est immobile.
+</li></ul>
+</li><li>
+Cliquez sur <strong>Lancer la capture</strong>. Les images sont enregistrées au fur et à mesure et apparaissent une à une dans la page Données.
+</li><li>
+Pendant la capture, vous pouvez cliquer sur <strong>Réduire</strong> pour faire autre chose ; « Capture en cours · N images extraites » s'affiche en bas à droite, cliquez sur <strong>Déplier</strong> pour revenir. Cliquez sur <strong>Arrêter la capture</strong> quand vous voulez : les images déjà capturées sont conservées.
+</li><li>
+Les images capturées sont stockées dans le dossier <code>images/stream_&lt;adresse&gt;_&lt;heure&gt;/</code> du projet ; à la fin, cliquez sur <strong>Ouvrir le dossier</strong> pour les voir.
+</li></ol>
+<div class="note">
+<p>L'identifiant et le mot de passe ne servent qu'à la capture : le logiciel n'écrit jamais une adresse contenant un mot de passe dans le nom d'un dossier du projet.</p>
+</div>
+<h3 id="s4-4">4.4 Importer un jeu de données annoté</h3>
+<p>Si vous avez des données déjà annotées ailleurs, vous pouvez les importer avec leurs annotations :</p>
+<ol><li>
+Cliquez sur <strong>Autres imports</strong> et choisissez selon le type de projet :
+<ul><li>
+projet de détection / segmentation : <strong>Importer un jeu de données annoté (YOLO / COCO / VOC)</strong>, qui prend en charge YOLO (y compris seg), COCO (y compris la segmentation) et VOC ;
+</li><li>
+projet de points clés : <strong>Importer un jeu de données annoté (YOLO-pose / points clés COCO)</strong> ;
+</li><li>
+projet de classification : <strong>Importer un jeu de données de classification (un dossier par classe)</strong> ; chaque sous-dossier du dossier choisi est une classe (un niveau train / val intermédiaire est aussi accepté).
+</li></ul>
+</li><li>
+Choisissez le dossier racine du jeu de données ; le format est reconnu automatiquement.
+</li><li>
+À la fin, un message comme « Jeu de données YOLO importé » s'affiche, avec les classes ajoutées.
+</li></ol>
+<h3 id="s4-5">4.5 Annuler, supprimer, vider</h3>
+<p>Tout se trouve dans le menu <strong>Gérer</strong> :</p>
+<ul><li>
+<strong>Annuler le dernier import (N images)</strong> : en cas d'erreur, supprime en un clic les images du dernier import (une capture de flux vidéo compte pour un import).
+</li><li>
+<strong>Sélectionner des images à supprimer</strong> : passe en mode sélection ; cliquez sur les images pour les cocher (vous pouvez « Tout sélectionner sur la page »), cliquez sur Supprimer, puis sur <strong>Terminé</strong> pour quitter.
+</li><li>
+<strong>Vider toutes les images</strong> : supprime toutes les images du projet.
+</li></ul>
+<p>La suppression efface aussi les annotations des images, sans retour possible. Les copies d'images dans le projet sont supprimées ; les images d'origine sur votre ordinateur ne sont pas touchées.</p>
+<h3 id="s4-6">4.6 Contrôle de qualité des images</h3>
+<p>Les images floues, trop sombres ou surexposées sont pénibles à annoter et peuvent fausser le modèle à l'entraînement. Vous pouvez les écarter d'abord :</p>
+<ol><li>
+Cliquez sur <strong>Gérer → Contrôle de qualité des images (floues, trop sombres, surexposées)</strong>.
+</li><li>
+<strong>Images non annotées uniquement</strong> est coché par défaut ; décochez-le pour tout contrôler.
+</li><li>
+Cliquez sur <strong>Lancer le contrôle</strong>.
+</li><li>
+Les résultats sont classés par problème : <strong>Floue</strong>, <strong>Trop sombre</strong>, <strong>Surexposée</strong>, <strong>Contraste faible</strong> ; cliquez sur les étiquettes en haut pour filtrer. Sous chaque image s'affichent la netteté, la luminosité, la part surexposée et le contraste.
+</li><li>
+Traitement :
+<ul><li>
+<strong>Examiner une par une</strong> : passe à la page Annotation pour les voir une à une et décider vous-même ;
+</li><li>
+<strong>Marquer comme ignorée</strong> : les marque « Ignorée », elles ne servent pas à l'entraînement (les images restent, et vous pourrez annuler plus tard) ;
+</li><li>
+<strong>Supprimer</strong> : les supprime directement.
+</li></ul>
+</li></ol>
+<h3 id="s4-7">4.7 Récupérer les images d'alerte depuis Xuntong AI</h3>
+<p>Une fois un modèle déployé sur la plateforme Xuntong AI, les captures d'alerte du terrain (surtout les faux positifs et faux négatifs) sont justement les données les plus utiles à ajouter :</p>
+<ol><li>
+Configurez d'abord Xuntong AI dans <strong>Paramètres</strong> (voir 2.3).
+</li><li>
+Dans la page <strong>Données</strong>, cliquez sur <strong>Autres imports → Récupérer les images d'alerte depuis Xuntong AI</strong>.
+</li><li>
+Choisissez la période (1 / 3 / 7 derniers jours ; la plateforme conserve les images d'alerte 7 jours, pensez à les récupérer régulièrement), le modèle (tous ou un seul) et <strong>N images au plus</strong>. Seuls les comptes Xuntong avec un canal d'envoi configuré produisent des enregistrements d'alerte.
+</li><li>
+<strong>Utiliser les boîtes détectées par la plateforme comme pré-annotations</strong> est coché par défaut : elles sont associées aux classes du projet par nom, et les classes absentes sont créées.
+</li><li>
+Cliquez sur <strong>Lancer la récupération</strong>. Les images sont stockées dans le dossier <code>images/xuntong_&lt;heure&gt;/</code> du projet, et les boîtes détectées s'affichent en pointillés (source « Xuntong »).
+</li><li>
+Vérifiez dans la page Annotation : supprimez les boîtes des faux positifs (une image sans objet peut être directement <strong>validée</strong> comme échantillon négatif), ajoutez les objets manqués, puis réentraînez.
+</li></ol>
+<h2 id="s5"><span class="num">05</span> Annotation</h2>
+<p>Cliquez sur <strong>Annotation</strong> à gauche.</p>
+<h3 id="s5-1">5.1 Découvrir la page Annotation</h3>
+<ul><li>
+<strong>En haut</strong> : flèches gauche / droite pour changer d'image, nom et numéro de l'image actuelle (n° / total), résolution, étiquette d'état (Non annotée / Annotée / Vérifiée / Ignorée) ; boutons de filtre <strong>Tout / Non annotées / Annotées / Vérifiées</strong> ; tout à droite, le niveau de zoom et l'état d'enregistrement (Enregistré / Non enregistré / Enregistrement… / Échec de l'enregistrement).
+</li><li>
+<strong>Barre d'outils à gauche</strong> : sélection, dessin de boîte (ou de polygone), sélection intelligente SAM, annuler, rétablir, copier l'image précédente, interpolation d'images clés, suivre vers l'avant, ajuster à la fenêtre. Survolez un outil pour voir sa description et son raccourci.
+</li><li>
+<strong>Au centre</strong> : le canevas de l'image. Molette pour zoomer ; maintenez Espace ou le clic droit enfoncé pour déplacer l'image.
+</li><li>
+<strong>À droite</strong> : les blocs « Assistance IA », « Classe », « Objets de l'image » (« Classe de l'image » pour un projet de classification) et « Vérification ».
+</li><li>
+<strong>Sous le canevas</strong> : les raccourcis disponibles pour ce projet ; appuyez sur <strong>?</strong> pour ouvrir le panneau de tous les raccourcis.
+</li><li>
+<strong>Tout en bas</strong> : une bande de miniatures des images voisines ; cliquez pour y aller directement.
+</li></ul>
+<p>Les modifications sont <strong>enregistrées automatiquement</strong> : inutile d'enregistrer à la main.</p>
+<h3 id="s5-2">5.2 Ajouter et gérer les classes</h3>
+<ol><li>
+Dans « Classe » à droite, saisissez un nom dans le champ « Nouveau nom de classe, Entrée pour ajouter », par exemple « casque », puis appuyez sur Entrée.
+</li><li>
+Les 9 premières classes se sélectionnent vite avec les touches <span class="kbd">1–9</span> ; la classe active est mise en surbrillance.
+</li><li>
+Le bouton Modifier à côté d'une classe permet de :
+<ul><li>
+changer son nom et sa couleur ;
+</li><li>
+saisir une <strong>invite en anglais</strong> (pour l'annotation automatique « Invite textuelle » ; plusieurs termes séparés par des virgules, par exemple <code>helmet, hard hat</code>) ;
+</li><li>
+saisir des <strong>consignes de reconnaissance</strong> (pour « Reconnaître par classes du projet » de Xuntong AI : ce que désigne précisément cette classe, ce qui compte ou non, par exemple « une personne sans casque ; un casque porté sans la jugulaire attachée compte aussi ») ;
+</li><li>
+supprimer la classe (ses annotations sont supprimées avec elle).
+</li></ul>
+</li></ol>
+<h3 id="s5-3">5.3 Détection d'objets : dessiner des boîtes</h3>
+<ol><li>
+Appuyez sur <span class="kbd">1–9</span> pour choisir la classe.
+</li><li>
+Appuyez sur <span class="kbd">R</span> (ou cliquez sur l'outil boîte à gauche), puis <strong>maintenez le bouton de la souris et faites glisser sur l'objet</strong> pour tracer une boîte.
+</li><li>
+Ajuster : appuyez sur <span class="kbd">V</span> pour passer à l'outil de sélection ; cliquez sur une boîte pour la déplacer ou tirer ses bords et ses coins pour la redimensionner.
+</li><li>
+Supprimer : sélectionnez une boîte et appuyez sur <span class="kbd">Del</span> ou <span class="kbd">Retour arrière</span> ; appuyez sur <span class="kbd">Esc</span> pour désélectionner.
+</li><li>
+Changer de classe : sélectionnez la boîte et appuyez sur une touche numérique, ou changez-la dans « Objets de l'image » à droite.
+</li><li>
+Appuyez sur <span class="kbd">H</span> pour masquer / afficher les noms de classe sur les boîtes, pratique quand elles sont très serrées.
+</li></ol>
+<figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Exemple d'annotation : dessiner des boîtes et leur attribuer une classe"><figcaption>Exemple d'annotation : dessinez des boîtes sur l'image et attribuez une classe à chacune. Sur cette photo de chantier, deux classes sont annotées en même temps : « sans casque » (rouge) et « casque » (vert).</figcaption></figure>
+<h3 id="s5-4">5.4 Segmentation d'instances : dessiner des polygones</h3>
+<ol><li>
+Choisissez la classe et appuyez sur <span class="kbd">R</span>.
+</li><li>
+<strong>Cliquez point par point</strong> le long du bord de l'objet.
+</li><li>
+<strong>Double-cliquez</strong> ou appuyez sur <span class="kbd">Enter</span> pour fermer le polygone ; en cas d'erreur, appuyez sur <span class="kbd">Retour arrière</span> pour retirer le dernier point.
+</li><li>
+Une fois le polygone sélectionné, vous pouvez faire glisser ses sommets pour l'ajuster.
+</li><li>
+Plus rapide : appuyez sur <span class="kbd">S</span> pour la sélection intelligente SAM, un clic suffit pour obtenir le contour (voir le chapitre 6).
+</li></ol>
+<h3 id="s5-5">5.5 Classification d'images : une touche par image</h3>
+<ol><li>
+Regardez l'image et appuyez sur une touche <span class="kbd">1–9</span> pour choisir la classe. La classe actuelle s'affiche en haut à gauche de l'image.
+</li><li>
+Activez <strong>Passer automatiquement à la suivante</strong> à droite : après la touche numérique, l'image suivante s'affiche automatiquement, une touche par image.
+</li><li>
+Appuyez sur <span class="kbd">Del</span> pour effacer la classe de cette image ; appuyez sur <span class="kbd">Ctrl+D</span> pour reprendre la classe de l'image précédente.
+</li></ol>
+<h3 id="s5-6">5.6 Points clés</h3>
+<ol><li>
+Regardez d'abord le <strong>Modèle de points clés</strong> à droite. Par défaut, c'est « COCO corps humain 17 points » (nez, œil gauche, œil droit… cheville gauche, cheville droite). Pour le changer, cliquez sur <strong>Modifier</strong> :
+<ul><li>
+<strong>Nom du modèle de points</strong> ;
+</li><li>
+<strong>Noms des points</strong> (un par ligne ; l'ordre des points est l'ordre de clic pendant l'annotation) ;
+</li><li>
+<strong>Liaisons</strong> (une paire de numéros par ligne, par ex. <code>1-2</code>, pour dessiner le squelette) ;
+</li><li>
+vous pouvez aussi cliquer sur <strong>Utiliser COCO corps humain 17 points</strong> pour revenir au modèle par défaut.
+</li><li>
+Une fois que des points clés sont annotés, vous ne pouvez plus changer que les noms et les liaisons, pas le nombre de points.
+</li></ul>
+</li><li>
+Choisissez la classe et appuyez sur <span class="kbd">R</span> pour dessiner la boîte de l'objet.
+</li><li>
+Après la boîte, <strong>cliquez sur chaque point clé dans l'ordre</strong> indiqué (le bas de l'image affiche le point attendu, par exemple « Cliquez sur épaule gauche (6/17) ») :
+<ul><li>
+clic simple : point visible ;
+</li><li>
+<strong>Shift + clic</strong> : point masqué ;
+</li><li>
+<span class="kbd">N</span> : ignorer un point invisible ;
+</li><li>
+<span class="kbd">Retour arrière</span> : revenir au point précédent ;
+</li><li>
+<span class="kbd">Esc</span> : terminer cet objet.
+</li></ul>
+</li><li>
+Ajuster : sélectionnez l'objet et faites glisser directement ses points clés. La liste à droite indique l'état de chaque point : cliquez sur un nom pour replacer ce point seul ; cliquez sur l'état pour basculer entre « visible / masqué ».
+</li><li>
+Sélectionnez un objet et cliquez sur <strong>Replacer les points clés</strong> pour tout reprendre à partir du premier point.
+</li></ol>
+<h3 id="s5-7">5.7 Copier l'image précédente, annuler et rétablir</h3>
+<ul><li>
+<span class="kbd">Ctrl+D</span> (ou le bouton Copier à gauche) : reprend toutes les annotations de l'image précédente, très pratique pour des scènes similaires ou des images consécutives. Dans un projet de classification, cela reprend la classe de l'image précédente.
+</li><li>
+<span class="kbd">Ctrl+Z</span> pour annuler, <span class="kbd">Ctrl+Y</span> pour rétablir.
+</li></ul>
+<h3 id="s5-8">5.8 Vérifier, ignorer</h3>
+<p>Dans le bloc « Vérification » à droite :</p>
+<ul><li>
+<strong>Valider et suivante</strong> (raccourci <span class="kbd">Enter</span>) : marque l'image « Vérifiée » et passe à la suivante.
+</li><li>
+<strong>Ignorer</strong> : marque l'image « Ignorée » ; elle ne sert pas à l'entraînement. Utile pour les images floues ou hors sujet.
+</li><li>
+<strong>Annuler le statut</strong> : remet l'image à « Annotée » ou « Non annotée ».
+</li></ul>
+<p>Les boutons de filtre en haut permettent de n'afficher que les images « Non annotées » : chaque image annotée en enlève une de la liste.</p>
+<h3 id="s5-9">5.9 Images de vidéo : interpolation d'images clés, suivi vers l'avant</h3>
+<p>Pour les projets de détection et de points clés. Les images extraites d'une vidéo (dans le même dossier, triées par nom de fichier) n'ont pas besoin d'être dessinées une à une.</p>
+<p><strong>Interpolation d'images clés</strong> (passages où l'objet se déplace à vitesse constante) :</p>
+<ol><li>
+Allez sur la première image du passage et annotez tous les objets (c'est une « image clé »).
+</li><li>
+Allez sur la dernière image du passage et annotez les mêmes objets.
+</li><li>
+Sur cette dernière image, cliquez sur le bouton <strong>Interpolation d'images clés</strong> à gauche.
+</li><li>
+Le logiciel apparie les objets des deux extrémités par classe et par position, et complète automatiquement les images intermédiaires. Le message « M objets interpolés sur N images intermédiaires » s'affiche ; les objets qui ne correspondent pas aux deux extrémités sont signalés à part.
+</li></ol>
+<p><strong>Suivre vers l'avant</strong> (quand l'objet bouge de façon irrégulière) :</p>
+<ol><li>
+Annotez les objets sur l'image actuelle.
+</li><li>
+Cliquez sur le bouton <strong>Suivre vers l'avant</strong> à gauche, indiquez le nombre d'<strong>Images</strong> dans la petite fenêtre (30 par défaut, 500 au plus), puis cliquez sur <strong>Suivre</strong>.
+</li><li>
+Le logiciel part des boîtes de cette image et les suit image par image. Il s'arrête si l'objet est masqué ou perdu, et aussi s'il rencontre une image déjà annotée à la main : il n'écrase jamais une annotation manuelle.
+</li><li>
+À la fin, l'affichage passe à la dernière image suivie. Si une boîte est décalée, redressez-la (une boîte déplacée devient une annotation manuelle et cette image devient une nouvelle image clé), puis cliquez à nouveau sur <strong>Suivre vers l'avant</strong> pour continuer.
+</li></ol>
+<p>Dans « Objets de l'image » à droite, les boîtes interpolées ou suivies ont pour source « Interpolée » ou « Suivre ». Une nouvelle interpolation ou un nouveau suivi les remplace ; les boîtes dessinées à la main ne sont jamais modifiées.</p>
+<div class="note">
+<p>Astuce pour gagner du temps : annotez d'abord à la main un petit lot (quelques dizaines à une ou deux centaines d'images), entraînez un premier modèle, puis utilisez-le pour pré-annoter le reste (chapitre 12) : il ne vous reste qu'à corriger.</p>
+</div>
+<h2 id="s6"><span class="num">06</span> Annotation assistée par IA</h2>
+<p>Même sans votre propre modèle, l'IA peut vous aider à annoter.</p>
+<h3 id="s6-1">6.1 Sélection intelligente SAM</h3>
+<ol><li>
+Choisissez la classe et appuyez sur <span class="kbd">S</span> (ou cliquez sur le bouton SAM à gauche).
+</li><li>
+La première utilisation installe des composants et télécharge le modèle, ce qui peut prendre quelques minutes ; « Préparation de SAM… » s'affiche sur l'image. Avec un GPU NVIDIA, c'est SAM ViT-B ; sinon, le petit SlimSAM.
+</li><li>
+<strong>Cliquez une fois</strong> sur l'objet : son contour est sélectionné automatiquement (aperçu).
+<ul><li>
+Trop de surface : <strong>Shift + clic</strong> sur la partie en trop pour l'exclure ;
+</li><li>
+pas assez : cliquez sur la partie manquante ;
+</li><li>
+erreur : appuyez sur <span class="kbd">Retour arrière</span> pour retirer le dernier point ;
+</li><li>
+vous pouvez aussi <strong>tracer une boîte</strong> autour de l'objet.
+</li></ul>
+</li><li>
+Si le résultat vous convient, appuyez sur <span class="kbd">Enter</span> pour l'appliquer à la classe active ; appuyez sur <span class="kbd">Esc</span> pour abandonner.
+</li><li>
+Résultat : un polygone dans un projet de segmentation, une boîte ajustée dans un projet de détection, un nouvel objet dans un projet de points clés (cliquez ensuite sur « Replacer les points clés » pour placer les points).
+</li></ol>
+<h3 id="s6-2">6.2 Invite textuelle</h3>
+<p>Trouve automatiquement les objets dans l'image d'après le nom de classe :</p>
+<ol><li>
+Dans « Assistance IA » à droite, choisissez <strong>Invite textuelle</strong>.
+</li><li>
+Le modèle ne comprend que l'anglais. Un nom de classe écrit en anglais (par ex. <code>helmet</code>) est utilisé tel quel. Plus d'une centaine de noms de classe courants en chinois (comme 安全帽 « casque », 人员 « personne », 电动车 « vélo électrique », 渣土车 « camion de chantier », 锥桶 « cône de signalisation ») sont associés automatiquement à l'anglais, affiché après le nom de classe, par exemple « 安全帽 · helmet » ; cela marche aussi quand le nom de classe chinois contient l'un de ces mots, comme « 红色安全帽 » (casque rouge). Pour un nom sans correspondance (par exemple un nom en français) ou si vous voulez changer le terme, renseignez l'<strong>invite en anglais</strong> dans la modification de la classe.
+</li><li>
+Réglez la <strong>Confiance</strong> : s'il trouve trop d'objets, augmentez-la ; s'il n'en trouve pas, baissez-la.
+</li><li>
+Cliquez sur <strong>Annoter cette image (P)</strong> pour l'image actuelle, ou sur <strong>Pré-annotation par lot</strong> pour annoter un lot d'un coup.
+</li><li>
+La première utilisation télécharge le modèle, ce qui prend quelques minutes. Dans un projet de segmentation, SAM trace ensuite les contours.
+</li></ol>
+<h3 id="s6-3">6.3 Xuntong AI</h3>
+<p>(Pour l'utilisation complète de Xuntong AI, voir le chapitre 16.)</p>
+<ol><li>
+Configurez d'abord Xuntong AI dans <strong>Paramètres</strong> (voir 2.3).
+</li><li>
+Dans « Assistance IA », choisissez <strong>Xuntong AI</strong>, puis dans « Sélectionner un modèle de reconnaissance » :
+<ul><li>
+<strong>Reconnaître par classes du projet (recommandé)</strong> : cherche uniquement les classes du projet, avec leurs noms exacts, en suivant les consignes de reconnaissance de chaque classe et les règles générales ; il ne détecte pas ce dont vous n'avez pas besoin ;
+</li><li>
+un <strong>modèle dédié</strong> activé sur la plateforme ;
+</li><li>
+<strong>Reconnaissance générale par grand modèle</strong> : cherche par catégorie de risque de sécurité (incendie, électricité, hygiène, etc.).
+</li></ul>
+</li><li>
+Cliquez sur <strong>Annoter cette image (P)</strong> ou sur <strong>Pré-annotation par lot</strong>. La pré-annotation par lot avec un modèle dédié (par exemple tri des déchets) est très rapide : lots de 8 images, deux lots envoyés en parallèle. Le grand modèle et la reconnaissance par classes du projet traitent les images une par une, plus lentement.
+</li><li>
+Xuntong AI compte 1 appel par image, décompté du forfait de votre compte ; un avertissement s'affiche avant un traitement par lot.
+</li></ol>
+<h3 id="s6-4">6.4 Règles de reconnaissance : dire à l'IA comment reconnaître</h3>
+<p>Avec un simple nom de classe, l'IA ne sait pas toujours ce que vous voulez exactement. Vous pouvez écrire des règles claires, ou en discuter directement avec l'IA :</p>
+<ol><li>
+Cliquez sur <strong>Règles de reconnaissance</strong> à côté du titre « Assistance IA » : le panneau des règles s'ouvre à droite.
+</li><li>
+<strong>Discuter avec l'IA</strong> : expliquez simplement comment reconnaître, par exemple « un casque porté sans la jugulaire attachée compte comme sans casque », « les gilets réfléchissants ne comptent pas », « ne regarder que l'allée dans la moitié basse de l'image ». Vous pouvez aussi demander « pourquoi la personne à gauche n'a-t-elle pas été reconnue ? ».
+<ul><li>
+<strong>Joindre l'image actuelle</strong> est coché par défaut : l'IA essaie la reconnaissance sur cette image avec les nouvelles règles.
+</li><li>
+Si l'IA propose de modifier les règles après sa réponse, « L'IA suggère de mettre à jour les règles » s'affiche avec le détail ; elles ne sont enregistrées que si vous cliquez sur <strong>Appliquer ces règles</strong>.
+</li><li>
+Si l'essai de reconnaissance donne des résultats, cliquez sur <strong>Ajouter les N boîtes de l'essai à cette image</strong> pour les utiliser directement comme pré-annotations.
+</li><li>
+<code>Ctrl+Enter</code> pour envoyer. Chaque échange consomme du quota Xuntong AI.
+</li></ul>
+</li><li>
+<strong>Règles actuelles</strong> : vous pouvez modifier directement les <strong>Règles générales</strong> (valables pour toutes les classes) et les <strong>Consignes de reconnaissance par classe</strong>, puis cliquer sur <strong>Enregistrer les règles</strong>.
+</li><li>
+Ensuite, la pré-annotation Xuntong AI « Reconnaître par classes du projet » suit ces règles.
+</li><li>
+(Facultatif) Tout en bas des « Règles actuelles », cliquez sur <strong>Synchroniser avec la plateforme Xuntong</strong> : les classes et les règles sont enregistrées sur la plateforme Xuntong. Elles sont <strong>désactivées</strong> par défaut et n'affectent pas la reconnaissance actuelle de la plateforme. Une fois liées, chaque enregistrement ou application des règles synchronise automatiquement le contenu (sans changer l'activation ni les scènes que vous avez réglées dans la console Xuntong).
+</li><li>
+Pour que la reconnaissance propre de la plateforme Xuntong (assistant de capture, envoi d'alertes) ne signale aussi que vos classes, activez <strong>Utiliser ces règles pour la reconnaissance de la plateforme</strong>. Attention : une fois activé, toute la reconnaissance du compte Xuntong suit les classes de ce projet ; les scènes concernées se règlent dans « Règles de reconnaissance » de la console Xuntong. Pour arrêter la synchronisation, cliquez sur <strong>Délier</strong> (les règles sur la plateforme ne sont pas supprimées). Chaque compte Xuntong peut avoir au plus 20 jeux de règles.
+</li></ol>
+<p>Limites : la reconnaissance par classes du projet accepte au plus 30 classes, avec des noms de 30 caractères au plus ; les règles générales font au plus 1 000 caractères, et les consignes de chaque classe au plus 500 caractères.</p>
+<p>En collaboration, les membres peuvent aussi ouvrir les règles de reconnaissance et discuter avec l'IA (si l'hôte a autorisé l'assistance IA, c'est le quota de l'hôte qui est utilisé) ; le droit de modifier les règles suit l'option « Les membres peuvent ajouter et modifier des classes ».</p>
+<h3 id="s6-5">6.5 Vérifier les résultats de l'assistance</h3>
+<p>Les boîtes et contours produits par l'IA s'affichent <strong>en pointillés</strong>. Vérifiez-les : supprimez les erreurs, redressez les boîtes décalées, ajoutez les objets manqués, puis appuyez sur <span class="kbd">Enter</span> pour valider.</p>
+<h2 id="s7"><span class="num">07</span> Diagnostic des données</h2>
+<p>Cliquez sur <strong>Diagnostic</strong> à gauche pour trouver en un clic les problèmes de vos données.</p>
+<ol><li>
+Choisissez le mode de vérification :
+<ul><li>
+avec un modèle entraîné : choisissez « Vérification avec le modèle : nom du modèle · mAP50 … », qui combine les règles et le modèle ;
+</li><li>
+sans modèle : choisissez « Règles uniquement (sans modèle) ».
+</li></ul>
+</li><li>
+Cliquez sur <strong>Lancer le diagnostic</strong>.
+</li><li>
+Les résultats sont classés par type de problème :
+<div class="tbl"><table><thead><tr>
+<th>Problème</th><th>Signification</th><th>Modèle requis</th>
+</tr></thead><tbody>
+<tr><td>Objet peut-être non annoté</td><td>Le modèle est sûr qu'il y a un objet ici, mais il n'est pas annoté</td><td>Oui</td></tr>
+<tr><td>Classe peut-être erronée</td><td>La position de la boîte correspond, mais la classe diffère de celle du modèle</td><td>Oui</td></tr>
+<tr><td>Boîte imprécise</td><td>Même classe, mais la boîte recouvre mal la prédiction du modèle</td><td>Oui</td></tr>
+<tr><td>Boîte peut-être en trop</td><td>Une boîte est annotée, mais le modèle ne voit rien à cet endroit</td><td>Oui</td></tr>
+<tr><td>Boîte minuscule</td><td>Côté court inférieur à 8 pixels : le modèle n'en apprend presque rien</td><td>Non</td></tr>
+<tr><td>Boîte en double</td><td>Deux boîtes de même classe presque superposées sur la même image</td><td>Non</td></tr>
+<tr><td>Images en double</td><td>Images presque identiques, qui gonflent artificiellement les résultats d'évaluation</td><td>Non</td></tr>
+<tr><td>Sans classe</td><td>La boîte n'a pas de classe et ne sert pas à l'entraînement</td><td>Non</td></tr>
+</tbody></table></div>
+</li><li>
+Pour chaque problème, vous pouvez :
+<ul><li>
+<strong>Corriger</strong> : passe à la page Annotation avec la boîte en surbrillance ;
+</li><li>
+<strong>Ajouter comme annotation</strong> : pour un objet peut-être non annoté, ajoute directement une boîte selon le modèle ;
+</li><li>
+<strong>Pas un problème</strong> : l'ignore ; il ne sera plus signalé aux prochains diagnostics.
+</li></ul>
+</li><li>
+Les images en double sont affichées par groupe : vous pouvez <strong>Conserver</strong> une image par groupe et supprimer les autres.
+</li><li>
+Le bas de la page affiche aussi la <strong>Distribution des classes</strong> (boîtes · images) et la <strong>Distribution des tailles de boîtes</strong>, avec des conseils quand une classe a trop peu d'exemples ou que les boîtes sont trop petites.
+</li></ol>
+<h2 id="s8"><span class="num">08</span> Versions du jeu de données</h2>
+<p>Enregistrez les données à un instant donné sous forme d'instantané, pour comparer ou revenir en arrière.</p>
+<ol><li>
+Dans la page <strong>Données</strong>, cliquez sur <strong>Gérer → Versions du jeu de données (instantané, comparaison, restauration)</strong>.
+</li><li>
+Saisissez un <strong>nom de version</strong> (par ex. v1, ajout d'images de nuit) et une <strong>Note</strong> (facultative), puis cliquez sur <strong>Enregistrer les données actuelles comme nouvelle version</strong>.
+<ul><li>
+Une version contient les images annotées et vérifiées, leurs annotations, ainsi que le découpage entraînement / validation / test.
+</li></ul>
+</li><li>
+Pour chaque ligne de la liste des versions, vous pouvez :
+<ul><li>
+<strong>Comparer avec les données actuelles</strong> : voir les images ajoutées, retirées et dont les annotations ont changé, ainsi que l'évolution du nombre d'annotations par classe ;
+</li><li>
+<strong>Exporter cette version</strong> ;
+</li><li>
+<strong>Restaurer cette version</strong> : avant la restauration, les données actuelles sont enregistrées automatiquement dans une version « Sauvegarde auto avant restauration », pour revenir en arrière à tout moment ;
+</li><li>
+<strong>Renommer, modifier la note</strong>, <strong>Supprimer cette version</strong> (seul l'instantané est supprimé, sans effet sur les données actuelles ni sur les modèles déjà entraînés).
+</li></ul>
+</li><li>
+Dans « Données d'entraînement » de la page <strong>Entraînement</strong>, vous pouvez choisir une version pour l'entraînement (voir 10.1).
+</li></ol>
+<h2 id="s9"><span class="num">09</span> Collaboration en équipe</h2>
+<p>Quand il y a trop d'images pour une seule personne, deux options s'offrent à vous :</p>
+<ul><li>
+<strong>Collaboration en direct</strong> : plusieurs personnes annotent le même projet en même temps. Votre ordinateur sert d'hôte ; les membres ouvrent une adresse dans leur navigateur, se connectent et annotent, avec synchronisation en direct. Fonctionne en réseau local comme sur Internet.
+</li><li>
+<strong>Packages hors ligne</strong> : sans réseau, ou si les données ne doivent pas quitter l'entreprise, découpez les images en packages d'annotation, copiez-les aux autres personnes, puis réintégrez-les une fois annotés (voir 9.10).
+</li></ul>
+<h3 id="s9-1">9.1 Lancer la collaboration en direct</h3>
+<ol><li>
+Cliquez sur <strong>Collaborer</strong> à gauche.
+</li><li>
+Ajoutez d'abord des membres dans « Membre » : saisissez un <strong>Nom</strong> (pour la connexion), choisissez un <strong>Rôle</strong> ; le mot de passe est généré aléatoirement par défaut (modifiable). Cliquez sur <strong>Ajouter</strong>. Copiez l'identifiant et le mot de passe affichés et envoyez-les au membre (ils ne s'affichent qu'une fois ; en cas d'oubli, utilisez <strong>Réinitialiser le mot de passe</strong>).
+<ul><li>
+<strong>Annotateur</strong> : ne voit et ne modifie que les images qui lui sont attribuées ;
+</li><li>
+<strong>Vérificateur</strong> : voit toutes les images, valide ou rejette ;
+</li><li>
+vous-même êtes <strong>Administrateur</strong>.
+</li></ul>
+</li><li>
+Dans « Partage », choisissez le mode de partage :
+<ul><li>
+<strong>Réseau local</strong> : les membres sont sur le même réseau d'entreprise ou le même Wi-Fi que vous. C'est le plus rapide, et les données ne quittent pas l'entreprise.
+</li><li>
+<strong>En ligne · Relais auto-hébergé</strong> : les membres sont sur Internet (sous-traitants, télétravail). Il vous faut un serveur cloud à vous avec le service relais Wulabel installé (instructions de déploiement dans le dossier <code>relay/</code> du dépôt) ; saisissez l'<strong>Adresse du relais</strong> et le <strong>Secret</strong>. Les données ne passent que par votre propre serveur.
+</li><li>
+<strong>En ligne · Relais officiel Xuntong</strong> : pour des membres sur Internet quand vous n'avez pas de serveur. Votre clé API Xuntong sert à vous connecter au serveur relais de Xuntong. Les images et annotations transitent par les serveurs de Xuntong (simple relais, sans stockage) ; pour des données sensibles, utilisez l'un des deux premiers modes.
+</li></ul>
+</li><li>
+Saisissez <strong>Votre nom</strong> (le nom de l'hôte que voient les membres). Le <strong>Port</strong> n'a généralement pas besoin d'être changé (8765 par défaut).
+</li><li>
+Options :
+<ul><li>
+<strong>Les membres peuvent utiliser l'assistance IA</strong> : sélection intelligente SAM, pré-annotation par modèle et invites textuelles tournent sur votre ordinateur ; discuter des règles de reconnaissance avec l'IA consomme votre quota Xuntong.
+</li><li>
+<strong>Les membres peuvent ajouter et modifier des classes et des consignes de reconnaissance</strong> : la suppression d'une classe efface toutes ses annotations, vous seul pouvez le faire.
+</li><li>
+<strong>Superposer un filigrane au nom du membre sur son écran</strong> : dissuade la fuite de captures d'écran ; adapté à la sous-traitance.
+</li></ul>
+</li><li>
+Cliquez sur <strong>Lancer la collaboration</strong>. La page affiche l'<strong>adresse sur le réseau local</strong> (par ex. <code>http://192.168.1.20:8765/</code>) ; en mode en ligne, elle affiche aussi l'<strong>adresse Internet</strong> (par ex. <code>https://relay.example.com/s/xxxxxxxxxxxx/</code>). Envoyez l'adresse et les identifiants de chacun aux membres.
+<ul><li>
+Au premier lancement, Windows peut afficher une alerte du pare-feu : cliquez sur <strong>Autoriser</strong>.
+</li><li>
+Pendant la collaboration, les trois options peuvent être modifiées à tout moment, avec effet immédiat.
+</li><li>
+Cliquez sur <strong>Arrêter la collaboration</strong> : les membres sont déconnectés aussitôt, les annotations déjà enregistrées ne sont pas touchées. Changer de projet ou fermer Wulabel arrête aussi la collaboration.
+</li></ul>
+</li></ol>
+<h3 id="s9-2">9.2 Attribuer des tâches</h3>
+<ol><li>
+Dans « Attribuer des tâches », choisissez les annotateurs (vous pouvez cliquer sur <strong>Sélectionner tous les annotateurs</strong>).
+</li><li>
+Choisissez la portée :
+<ul><li>
+<strong>Images non annotées pas encore attribuées</strong> (le cas le plus courant) ;
+</li><li>
+<strong>Toutes les images non annotées</strong> (en réattribuant celles déjà attribuées) ;
+</li><li>
+<strong>Images non vérifiées</strong> (non annotées + annotées).
+</li></ul>
+</li><li>
+<strong>N par personne</strong> : laissez vide pour répartir également toutes les images de la portée. Les images sont attribuées à la suite dans l'ordre : les images consécutives d'une vidéo vont à la même personne.
+</li><li>
+Cliquez sur <strong>Attribuer</strong>. Les nouvelles tâches apparaissent automatiquement chez les membres.
+</li><li>
+La liste des membres affiche, pour chacun, le nombre d'images attribuées, envoyées et rejetées. Cliquez sur <strong>Reprendre les tâches</strong> pour récupérer les images qu'un membre n'a pas encore envoyées et les attribuer à quelqu'un d'autre.
+</li></ol>
+<h3 id="s9-3">9.3 Comment les membres annotent (navigateur)</h3>
+<ol><li>
+Ouvrez l'adresse fournie par l'hôte dans Chrome ou Edge, saisissez votre <strong>Nom</strong> et votre <strong>Mot de passe</strong> pour vous connecter. Sur votre propre ordinateur, vous pouvez cocher <strong>Rester connecté</strong>. Aucun logiciel à installer.
+</li><li>
+Vous arrivez directement sur la page d'annotation, qui n'affiche que les images qui vous sont attribuées. Le fonctionnement est le même que dans Wulabel : boîtes, raccourcis, assistance IA (si l'hôte l'a autorisée). Le nombre d'images envoyées aujourd'hui s'affiche en haut à droite.
+</li><li>
+Une fois l'image annotée, cliquez sur <strong>Envoyer et suivante</strong> (<code>Enter</code>) ; elle attend alors la vérification.
+</li><li>
+Les images rejetées se trouvent dans le filtre <strong>Rejetées</strong> ; le motif du rejet s'affiche au-dessus de l'image. Corrigez, puis envoyez à nouveau.
+</li><li>
+Si quelqu'un d'autre annote une image, le message « « Nom » annote cette image » s'affiche : vous pouvez seulement la consulter, et ses modifications s'affichent en direct. Dès qu'il la quitte, elle redevient modifiable.
+</li><li>
+En cas de coupure réseau, « Connexion en direct perdue, reconnexion… » s'affiche en haut à droite. Le travail reprend automatiquement au retour du réseau, et rien de ce qui est enregistré n'est perdu.
+</li></ol>
+<h3 id="s9-4">9.4 Vérification</h3>
+<ol><li>
+Le vérificateur (ou vous-même) filtre les images <strong>Annotées</strong> dans la page Annotation et les examine une à une.
+</li><li>
+Si tout va bien : cliquez sur <strong>Valider et suivante</strong> (<code>Enter</code>).
+</li><li>
+En cas de problème : cliquez sur <strong>Rejeter</strong>, cochez les motifs courants (objets non annotés, boîte imprécise, mauvaise classe, annotation en trop, points clés incorrects) ou précisez ce qu'il faut corriger, puis cliquez sur <strong>Rejeter</strong>.
+</li><li>
+L'image rejetée retourne dans les « Rejetées » de son annotateur, qui la corrige et l'envoie à nouveau.
+</li></ol>
+<h3 id="s9-5">9.5 Progression, charge de travail et journal</h3>
+<ul><li>
+<strong>En ligne</strong> : la liste des membres indique qui est en ligne et quelle image il regarde ; cliquez pour y aller. Le point vert sur « Collaborer » dans la navigation de gauche indique que la collaboration est active.
+</li><li>
+<strong>Progression et charge de travail</strong> : sur aujourd'hui / 7 derniers jours / 30 derniers jours / toute la période, statistiques par personne du nombre d'images envoyées, du nombre d'objets annotés, des validations et rejets, du taux de validation, du nombre de vérifications et du temps actif (somme des intervalles de 5 minutes au plus entre deux actions). Cliquez sur <strong>Exporter en CSV</strong> et ouvrez le fichier dans Excel, pratique pour rémunérer des sous-traitants à la pièce.
+</li><li>
+<strong>Journal d'activité</strong> : qui s'est connecté, a envoyé, vérifié, rejeté, modifié une classe ou attribué des tâches, et quand. Cliquez sur un numéro d'image pour y aller. Cochez <strong>Inclure chaque enregistrement automatique</strong> pour plus de détails.
+</li></ul>
+<h3 id="s9-6">9.6 Quel mode de partage choisir</h3>
+<div class="tbl"><table><thead><tr>
+<th></th><th>Réseau local</th><th>En ligne · Relais auto-hébergé</th><th>En ligne · Relais officiel Xuntong</th>
+</tr></thead><tbody>
+<tr><td>Usage</td><td>Même réseau d'entreprise, même Wi-Fi</td><td>Sous-traitance, télétravail, avec votre propre serveur cloud</td><td>Sous-traitance, télétravail, sans serveur</td></tr>
+<tr><td>Adresse des membres</td><td><code>http://IP-de-votre-ordinateur:8765/</code></td><td><code>https://votre-relais/s/identifiant/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/identifiant/</code></td></tr>
+<tr><td>Vitesse</td><td>La plus rapide</td><td>Selon la bande passante du serveur</td><td>Selon la bande passante des serveurs Xuntong</td></tr>
+<tr><td>Chemin des données</td><td>Uniquement le réseau interne de l'entreprise</td><td>Votre propre serveur (simple relais, sans stockage)</td><td>Les serveurs Xuntong (simple relais, sans stockage)</td></tr>
+<tr><td>À prévoir</td><td>Rien</td><td>Un serveur cloud, avec le service relais installé selon <code>relay/README.md</code></td><td>Un compte Xuntong AI (connexion dans Paramètres)</td></tr>
+</tbody></table></div>
+<ul><li>
+Dans les trois modes, les images et annotations ne sont stockées que sur votre ordinateur ; le serveur relais se contente de les transmettre.
+</li><li>
+En mode en ligne, l'identifiant de partage ne change pas : la prochaine fois, l'adresse sera la même, les membres n'ont qu'à l'enregistrer dans leurs favoris.
+</li><li>
+Votre ordinateur doit rester allumé et Wulabel doit garder la collaboration active pour que les membres puissent se connecter ; si l'ordinateur se met en veille, les membres voient « Le Wulabel de l'hôte est actuellement hors ligne ». Désactivez la mise en veille automatique dans les options d'alimentation.
+</li></ul>
+<h3 id="s9-7">9.7 Qui peut faire quoi</h3>
+<div class="tbl"><table><thead><tr>
+<th>Action</th><th>Administrateur (vous)</th><th>Vérificateur</th><th>Annotateur</th>
+</tr></thead><tbody>
+<tr><td>Images visibles</td><td>Toutes</td><td>Toutes</td><td>Uniquement celles qui lui sont attribuées</td></tr>
+<tr><td>Dessiner des boîtes, modifier des annotations</td><td>✓</td><td>✓</td><td>✓ (uniquement ses images)</td></tr>
+<tr><td>Envoyer</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Valider, rejeter</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Ajouter et modifier des classes et des consignes de reconnaissance</td><td>✓</td><td>Selon l'option « Les membres peuvent ajouter et modifier des classes »</td><td>Selon l'option</td></tr>
+<tr><td>Supprimer des classes</td><td>✓</td><td></td><td></td></tr>
+<tr><td>SAM, pré-annotation par modèle, invite textuelle</td><td>✓</td><td>Selon l'option « Les membres peuvent utiliser l'assistance IA » (calcul sur votre ordinateur)</td><td>Selon l'option</td></tr>
+<tr><td>Pré-annotation Xuntong AI</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Discuter des règles de reconnaissance avec l'IA</td><td>✓</td><td>Selon l'option « Assistance IA » (avec votre quota Xuntong)</td><td>Selon l'option</td></tr>
+<tr><td>Attribuer des tâches, gérer les membres, statistiques</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Importer, exporter, entraîner, déployer, diagnostiquer</td><td>✓</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Une image ne peut être modifiée que par une seule personne à la fois : la première qui l'ouvre obtient le « verrou », les autres l'ouvrent en lecture seule et voient ses modifications en direct. Le verrou est libéré automatiquement quand elle passe à l'image suivante, ferme la page ou perd le réseau pendant 90 secondes.</p>
+<h3 id="s9-8">9.8 Un exemple complet</h3>
+<p>Exemple : « une équipe de sous-traitants annote 2 000 images de tri des déchets, et votre équipe les vérifie » :</p>
+<ol><li>
+<strong>Préparer</strong> : dans Wulabel, créez un projet de détection, importez les 2 000 images et ajoutez les classes à droite (Recyclables, Déchets alimentaires, Déchets dangereux, Autres déchets). Vous pouvez d'abord lancer une pré-annotation par lot avec un modèle dédié de Xuntong AI (voir 16.4) : les annotateurs n'auront plus qu'à corriger, ce qui va beaucoup plus vite.
+</li><li>
+<strong>Ajouter les membres</strong> : dans la page « Collaborer », ajoutez 3 annotateurs (les sous-traitants Marie, Pierre et Julie) et 1 vérificateur (Lucas, de votre équipe), puis envoyez à chacun ses identifiants.
+</li><li>
+<strong>Lancer la collaboration</strong> : choisissez « En ligne · Relais officiel Xuntong » (ou un relais auto-hébergé), cochez le « Filigrane », lancez, puis envoyez l'adresse Internet aux 4 personnes.
+</li><li>
+<strong>Attribuer</strong> : sélectionnez tous les annotateurs, portée « Images non annotées pas encore attribuées », sans nombre par personne, cliquez sur Attribuer : environ 666 images chacun.
+</li><li>
+<strong>Annoter</strong> : les annotateurs ouvrent l'adresse dans leur navigateur et se connectent. Ils ne voient que leurs images et appuient sur <code>Enter</code> pour envoyer chaque image terminée.
+</li><li>
+<strong>Vérifier</strong> : Lucas filtre les images « Annotées » et les vérifie une à une. Si tout va bien, <code>Enter</code> pour valider ; sinon, il clique sur « Rejeter », coche « Objets non annotés » et écrit « il reste une bouteille en bas à droite ». L'image rejetée retourne dans les « Rejetées » de son annotateur, qui la corrige et l'envoie à nouveau.
+</li><li>
+<strong>Suivre la progression</strong> : dans la page « Collaborer », vous voyez qui est en ligne, qui va vite, qui est souvent rejeté ; si quelqu'un prend du retard, utilisez « Reprendre les tâches » pour récupérer ses images non traitées et les attribuer à quelqu'un d'autre.
+</li><li>
+<strong>Rémunérer</strong> : dans « Progression et charge de travail », choisissez la période, cliquez sur « Exporter en CSV » et payez les sous-traitants selon le nombre d'images envoyées et le taux de validation.
+</li><li>
+<strong>Terminer</strong> : une fois tout validé, arrêtez la collaboration et revenez à Wulabel pour entraîner, évaluer et déployer comme d'habitude.
+</li></ol>
+<h3 id="s9-9">9.9 Questions fréquentes</h3>
+<ul><li>
+<strong>Un membre n'arrive pas à ouvrir l'adresse sur le réseau local</strong> :
+<ul><li>
+vérifiez qu'il est sur le même réseau que vous (même réseau d'entreprise ou même Wi-Fi ; un réseau invité ne fonctionne généralement pas) ;
+</li><li>
+au premier lancement, il faut cliquer sur « Autoriser » dans l'alerte du pare-feu Windows. Si vous avez cliqué sur « Annuler », allez dans « Sécurité Windows → Pare-feu et protection du réseau → Autoriser une application via le pare-feu » et cochez Wulabel ;
+</li><li>
+si le port est déjà utilisé, prenez-en un autre, par exemple 8766.
+</li></ul>
+</li><li>
+<strong>Un membre voit « Le Wulabel de l'hôte est actuellement hors ligne »</strong> : votre Wulabel n'a pas la collaboration active, votre ordinateur est en veille, ou le réseau est coupé. Relancez la collaboration, puis demandez-lui d'actualiser la page.
+</li><li>
+<strong>L'adresse Internet affiche sans fin « Connexion au serveur relais… »</strong> :
+<ul><li>
+relais auto-hébergé : vérifiez que l'adresse et le secret sont les mêmes qu'au déploiement ;
+</li><li>
+relais officiel : vérifiez que vous êtes connecté au compte Xuntong AI.
+</li></ul>
+</li><li>
+<strong>Un membre voit le message « cette image ne vous est pas attribuée »</strong> : un annotateur ne peut ouvrir que les images qui lui sont attribuées. Demandez à l'administrateur de la lui attribuer, ou confiez-la à quelqu'un d'autre.
+</li><li>
+<strong>Deux personnes veulent modifier la même image en même temps</strong> : impossible, la seconde à l'ouvrir est en lecture seule. Elle pourra la modifier dès que la première passera à l'image suivante.
+</li><li>
+<strong>Si un membre perd le réseau, son travail est-il perdu ?</strong> Ce qui est enregistré n'est pas perdu (chaque modification est enregistrée automatiquement sur votre ordinateur). Au retour du réseau, la page se reconnecte d'elle-même.
+</li><li>
+<strong>Peut-on annoter sur un téléphone ?</strong> On peut ouvrir et consulter, mais pour dessiner des boîtes, un ordinateur reste conseillé.
+</li><li>
+<strong>Combien de personnes au maximum ?</strong> Pas de limite stricte : une bonne dizaine de personnes en même temps ne pose pas de problème. Avec beaucoup de monde, votre ordinateur doit rester allumé et le réseau stable.
+</li><li>
+<strong>Que se passe-t-il si j'arrête la collaboration ou ferme Wulabel ?</strong> Les membres sont déconnectés aussitôt et voient « L'hôte a arrêté la collaboration » ; toutes les annotations enregistrées sont conservées. À la prochaine ouverture, ils actualisent la page et continuent.
+</li><li>
+<strong>Changement de projet</strong> : la collaboration s'arrête automatiquement. Elle porte sur le projet actuellement ouvert.
+</li></ul>
+<h3 id="s9-10">9.10 Packages hors ligne</h3>
+<p>À utiliser sans réseau, ou quand les données ne doivent pas quitter l'entreprise. Chaque package est un projet Wulabel indépendant : copiez-le à quelqu'un, qui l'annote, puis réintégrez-le.</p>
+<p><strong>Découper en packages :</strong></p>
+<ol><li>
+Dans la page <strong>Données</strong>, cliquez sur <strong>Gérer → Collaboration en équipe (découper en packages, réintégrer)</strong>, puis passez à <strong>Découper en packages</strong>.
+</li><li>
+<strong>Enregistrer dans</strong> : choisissez un dossier où les packages d'annotation seront créés.
+</li><li>
+Saisissez les <strong>Annotateurs</strong>, un par ligne (ou séparés par des virgules), par exemple « Marie », « Pierre ». Il y a un package par personne.
+</li><li>
+Choisissez la portée : <strong>Images non annotées uniquement</strong> / <strong>Non vérifiées</strong> (non annotées + annotées en attente de vérification) / <strong>Tout</strong> (sauf les images ignorées).
+</li><li>
+Cochez <strong>Inclure les annotations existantes</strong> : pour les images pré-annotées par un modèle, l'annotateur corrige directement, c'est plus rapide.
+</li><li>
+(Facultatif) Cochez <strong>Anonymiser les images</strong> pour flouter les visages, plaques d'immatriculation et autres zones privées avant l'envoi (voir 13.2).
+</li><li>
+Cliquez sur <strong>Découper en N packages</strong>. À la fin, le dossier de destination s'ouvre automatiquement. Copiez chaque dossier de package à la personne concernée, qui l'ouvre avec <strong>Ouvrir un projet</strong> dans Wulabel pour l'annoter.
+</li></ol>
+<p><strong>Réintégrer :</strong></p>
+<ol><li>
+Récupérez les dossiers de packages annotés.
+</li><li>
+Ouvrez <strong>Collaboration en équipe</strong> et passez à <strong>Réintégrer</strong> (ou cliquez directement sur <strong>Fusionner</strong> pour ce package dans la liste « Packages distribués »).
+</li><li>
+Choisissez le dossier du package. Options : <strong>En cas de conflit, écraser avec la version du package</strong> (pour les images aussi modifiées dans le projet d'origine après le découpage ; pas d'écrasement par défaut), <strong>Importer aussi les images ajoutées au package par l'annotateur</strong>.
+</li><li>
+Cliquez sur <strong>Fusionner</strong>. Le résultat indique le nombre d'images fusionnées, inchangées, ajoutées et en conflit. En cas de conflit, cliquez sur <strong>Examiner une par une</strong>.
+</li></ol>
+<h2 id="s10"><span class="num">10</span> Entraînement</h2>
+<p>Cliquez sur <strong>Entraînement</strong> à gauche. Avant le premier entraînement, l'environnement d'entraînement doit être installé (voir le chapitre 2) ; s'il ne l'est pas, la page propose <strong>Installer</strong>.</p>
+<h3 id="s10-1">10.1 Régler les paramètres d'entraînement</h3>
+<p>Le haut de la page affiche le nombre d'« Images utilisables pour l'entraînement ». Les images pas encore réparties le sont automatiquement au lancement, à 8:2 entre jeu d'entraînement et jeu de validation.</p>
+<div class="tbl"><table><thead><tr>
+<th>Option</th><th>Description</th>
+</tr></thead><tbody>
+<tr><td>Point de départ</td><td>Par défaut, « Partir des poids pré-entraînés (entraînement de zéro) ». Après un ajout de données, vous pouvez choisir « Poursuivre l'entraînement de … » (un entraînement précédent) : c'est plus rapide et plus stable qu'un entraînement de zéro. Si les classes ont changé, la partie classification est réapprise.</td></tr>
+<tr><td>Modèle</td><td>Liste adaptée à la tâche du projet. Le modèle marqué « Recommandé » est conseillé pour cet ordinateur : pour un projet de détection, YOLOX-Tiny sans GPU dédié, YOLOX-S à partir de 4 Go de mémoire GPU, YOLOX-M à partir de 8 Go, YOLOX-S sur Mac. Un nouveau projet de détection utilise YOLOX-S par défaut. Pour poursuivre un entraînement, le modèle de cet entraînement est réutilisé.</td></tr>
+<tr><td>Époques</td><td>Moins il y a de données, plus il faut d'époques ; en général 20 à 50.</td></tr>
+<tr><td>Taille d'entrée</td><td>Pour de petits objets (personnes au loin, casques), prenez une grande taille, au prix de la vitesse. Pour la classification, 224 en général.</td></tr>
+<tr><td>Taille de lot</td><td>Réduisez-la en cas d'erreur de mémoire insuffisante.</td></tr>
+<tr><td>Données d'entraînement</td><td>« Données actuelles » ou une version du jeu de données.</td></tr>
+<tr><td>Appareil</td><td>« Auto (GPU si disponible) » ou « CPU uniquement ».</td></tr>
+<tr><td>Utiliser uniquement les images vérifiées</td><td>Si coché, seules les images vérifiées servent à l'entraînement.</td></tr>
+</tbody></table></div>
+<p>Taille d'entrée, taille de lot, augmentation de données, appareil et « Utiliser uniquement les images vérifiées » se trouvent dans les paramètres avancés, repliés par défaut ; cliquez sur « Avancé : … » pour les déplier. Le logiciel se souvient si vous les aviez dépliés ou repliés.</p>
+<p>Mémoire GPU insuffisante pendant l'entraînement (depuis la v0.4.2) : le logiciel divise automatiquement la taille de lot par deux et relance l'entraînement depuis le début, jusqu'à une taille de 1. L'interface l'indique une fois, et l'historique d'entraînement le note aussi (par ex. « Taille de lot 2 (réduite automatiquement depuis 8 par manque de mémoire GPU) »). Plus la taille de lot est petite, plus l'entraînement est lent ; si la mémoire GPU manque vraiment, vous pouvez aussi prendre un modèle plus petit ou réduire la taille d'entrée.</p>
+<p>Modèles disponibles :</p>
+<div class="tbl"><table><thead><tr>
+<th>Tâche</th><th>Modèle</th><th>Caractéristiques</th>
+</tr></thead><tbody>
+<tr><td>Détection</td><td>YOLOX-Nano</td><td>Le plus léger de la série YOLO, pour CPU, téléphones et appareils en périphérie très modestes ; entrée 416 par défaut</td></tr>
+<tr><td>Détection</td><td>YOLOX-Tiny</td><td>Très léger, pour l'inférence en temps réel sur CPU et boîtiers NPU en périphérie ; entrée 416 par défaut</td></tr>
+<tr><td>Détection</td><td>YOLOX-S</td><td>Le meilleur équilibre vitesse / précision ; commencez par lui pour la plupart des projets</td></tr>
+<tr><td>Détection</td><td>YOLOX-M</td><td>Plus précis ; 6 Go de mémoire GPU ou plus conseillés</td></tr>
+<tr><td>Détection</td><td>YOLOX-L</td><td>Le plus précis et le plus lent ; 8 Go de mémoire GPU ou plus conseillés</td></tr>
+<tr><td>Détection</td><td>Faster R-CNN MobileNetV3</td><td>Rapide, peu gourmand en mémoire GPU ; idéal pour débuter et pour les ordinateurs sans GPU dédié</td></tr>
+<tr><td>Détection</td><td>Faster R-CNN ResNet50</td><td>Plus précis, plus lent ; 6 Go de mémoire GPU ou plus conseillés</td></tr>
+<tr><td>Détection</td><td>RetinaNet</td><td>Une seule étape, précision proche de Faster R-CNN, conversion TensorRT plus simple</td></tr>
+<tr><td>Détection</td><td>FCOS</td><td>Une seule étape, sans ancres, structure simple, adapté au déploiement</td></tr>
+<tr><td>Détection</td><td>SSDLite</td><td>Une seule étape, très léger, pour CPU et appareils NPU en périphérie ; entrée fixe 320, moyen sur les petits objets</td></tr>
+<tr><td>Segmentation</td><td>Mask R-CNN</td><td>Segmentation d'instances ; 6 Go de mémoire GPU ou plus conseillés</td></tr>
+<tr><td>Points clés</td><td>Keypoint R-CNN</td><td>Profite du pré-entraînement COCO pour le corps humain à 17 points</td></tr>
+<tr><td>Classification</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>Du plus léger et rapide au plus précis</td></tr>
+</tbody></table></div>
+<h3 id="s10-2">10.2 Modèles YOLOX</h3>
+<p>YOLOX est une série de modèles de détection YOLO publiée en open source par Megvii (Apache-2.0, utilisable sans souci dans un produit commercial). C'est la même série que les modèles dédiés de la plateforme Xuntong AI.</p>
+<ul><li>
+<strong>Poids pré-entraînés</strong> : au premier entraînement, les poids officiels pré-entraînés sur COCO sont téléchargés automatiquement (Nano environ 8 Mo, S environ 70 Mo, L environ 430 Mo), d'abord depuis le site officiel, puis depuis GitHub en cas d'échec ; ensuite, inutile de les retélécharger.
+</li><li>
+<strong>Augmentation de données</strong> : selon la méthode officielle de YOLOX, Mosaic, MixUp, mise à l'échelle et rotation aléatoires, variation de couleur, retournement horizontal et entraînement multi-échelle sont activés automatiquement, et les augmentations fortes sont désactivées pendant les 10 % d'époques finales environ. C'est pourquoi le réglage « Augmentation de données » ci-dessous ne s'affiche pas avec YOLOX.
+</li><li>
+<strong>Époques</strong> : YOLOX demande un peu plus d'époques que Faster R-CNN ; 50 ou plus sont conseillées, et environ 100 avec peu de données (quelques centaines d'images).
+</li><li>
+<strong>Taux d'apprentissage</strong> : converti automatiquement selon la taille de lot (la valeur de l'interface correspond à une taille de lot de 64) ; en général, inutile de le changer.
+</li><li>
+<strong>Taille d'entrée</strong> : 416 par défaut pour Nano et Tiny, 640 pour S, M et L ; modifiable, arrondie à un multiple de 32.
+</li><li>
+<strong>Pourquoi pas YOLOv5 / v8 / v11 ?</strong> Ils sont sous licence AGPL-3.0, ce qui limite leur usage dans un produit commercial ; YOLOX est sous Apache-2.0, comme Wulabel. Des modèles YOLOv5 / v8 / v11 entraînés ailleurs peuvent toujours être importés via « Importer un modèle externe » pour la pré-annotation et l'évaluation.
+</li></ul>
+<p>Un modèle YOLOX entraîné s'utilise comme les autres : évaluation, pré-annotation par modèle, test de faux positifs, test en direct, export pour le déploiement et envoi vers Xuntong sont tous pris en charge.</p>
+<h3 id="s10-3">10.3 Augmentation de données</h3>
+<p>Modifie aléatoirement les images pendant l'entraînement pour que le modèle voie plus de variété ; très efficace avec peu de données.</p>
+<ol><li>
+Dans « Augmentation de données », choisissez un préréglage : <strong>Fermer</strong>, <strong>Par défaut</strong>, <strong>Légère</strong>, <strong>Standard</strong>, <strong>Forte (petits jeux de données)</strong>.
+</li><li>
+Pour un réglage fin, dépliez la section et modifiez <strong>Retournement horizontal</strong>, <strong>Retournement vertical</strong>, <strong>Luminosité</strong>, <strong>Contraste</strong>, <strong>Saturation</strong>, <strong>Teinte</strong>, <strong>Floue</strong> (simule une mise au point imprécise ou un flou de mouvement), <strong>Bruit</strong> (simule la faible luminosité de nuit), <strong>Multi-échelle</strong> (utile quand la taille des objets varie beaucoup selon la distance), <strong>Rotation</strong>, <strong>Recadrage aléatoire</strong>. Après modification, le préréglage affiche « Personnalisé ».
+</li><li>
+Cliquez sur <strong>Aperçu</strong> pour voir quelques images après augmentation aléatoire (chaque image est modifiée aléatoirement deux fois ; les boîtes rouges montrent les annotations après transformation) et vérifier que ce n'est pas trop exagéré.
+</li></ol>
+<h3 id="s10-4">10.4 Lancer l'entraînement et suivre son déroulement</h3>
+<ol><li>
+Cliquez sur <strong>Lancer l'entraînement</strong>. La première fois, les poids pré-entraînés sont téléchargés et « Préparation… » s'affiche.
+</li><li>
+Pendant l'entraînement s'affichent « Époque N / M · itération · loss · temps restant estimé », et en dessous les courbes de <strong>Perte (loss)</strong>, les courbes de métriques sur le <strong>Jeu de validation</strong> et le <strong>Journal</strong>.
+</li><li>
+Pour finir plus tôt, cliquez sur <strong>Arrêter</strong> (l'arrêt a lieu après le lot en cours).
+</li><li>
+À la fin de l'entraînement, une notification système s'affiche et l'icône de la barre des tâches clignote (vous êtes prévenu même si le logiciel est en arrière-plan) ; dans le logiciel, « Entraînement terminé » s'affiche en bas à droite, avec les boutons <strong>Évaluer</strong> et <strong>Pré-annoter</strong>.
+</li></ol>
+<h3 id="s10-5">10.5 Historique et comparaison des entraînements</h3>
+<p>Chaque entraînement est enregistré automatiquement dans les <strong>Entraînements</strong>, avec la date, le modèle, les données, les époques, les métriques et l'état (en cours / terminé / arrêté / échoué). Pour chaque entrée, vous pouvez :</p>
+<ul><li>
+<strong>Voir l'évaluation</strong>, <strong>Exporter en ONNX</strong>, <strong>Ouvrir le dossier d'entraînement</strong>, supprimer.
+</li></ul>
+<p><strong>Comparer les entraînements</strong> :</p>
+<ol><li>
+Dans les entraînements, <strong>cochez-en 2 ou plus</strong>.
+</li><li>
+Cliquez sur <strong>Comparer la sélection (N)</strong>.
+</li><li>
+La fenêtre de comparaison affiche côte à côte les paramètres et les données (les différences en gras), les métriques et les courbes de perte superposées ; pour chaque classe, le meilleur entraînement est mis en évidence.
+</li></ol>
+<h3 id="s10-6">10.6 Importer un modèle externe</h3>
+<p>Un modèle de détection entraîné ailleurs (par exemple avec Ultralytics YOLO) et exporté en ONNX peut être importé pour la pré-annotation, le diagnostic, l'évaluation et le test de faux positifs (mais pas pour poursuivre l'entraînement ni pour le déploiement). Seuls les projets de détection sont pris en charge pour l'instant.</p>
+<ol><li>
+Au-dessus des entraînements, cliquez sur <strong>Importer un modèle externe</strong>.
+</li><li>
+Cliquez sur <strong>Sélectionner un fichier .onnx</strong>.
+</li><li>
+Le logiciel reconnaît automatiquement :
+<ul><li>
+le <strong>Format</strong> : YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, modèles de bout en bout comme YOLOv10, YOLOX, RT-DETR, DETR / RF-DETR, modèles exportés par Wulabel. Vous pouvez le corriger à la main s'il est mal reconnu ;
+</li><li>
+la <strong>Taille d'entrée</strong> ;
+</li><li>
+les <strong>Noms de classe</strong> (un par ligne, dans le même ordre que le modèle). Remplacez les noms anglais par les noms de classe du projet pour les associer, par exemple person par « personne ».
+</li></ul>
+</li><li>
+<strong>Classes à utiliser</strong> : les classes non cochées ne sont pas ajoutées lors de la pré-annotation ; celles qui portent le même nom qu'une classe du projet sont cochées par défaut.
+</li><li>
+Cliquez sur <strong>Importer</strong>. Une nouvelle entrée « … (externe) » apparaît dans les entraînements.
+</li></ol>
+<h2 id="s11"><span class="num">11</span> Évaluation</h2>
+<p>Cliquez sur <strong>Évaluation</strong> à gauche, puis choisissez un entraînement.</p>
+<h3 id="s11-1">11.1 Lire les métriques</h3>
+<ul><li>
+Le haut de la page indique de quelle époque provient le meilleur modèle évalué ; vous pouvez basculer entre le <strong>Jeu de validation</strong> et le <strong>Jeu de test</strong>.
+</li><li>
+Projets de détection, de segmentation et de points clés : <strong>mAP50</strong> (la métrique de détection la plus courante), <strong>mAP50-95</strong> (plus exigeante sur la précision des boîtes), <strong>Précision</strong> (part des boîtes détectées qui sont correctes ; basse = beaucoup de faux positifs), <strong>Rappel</strong> (part des objets réels trouvés ; bas = beaucoup de faux négatifs). La segmentation et les points clés sont calculés sur les boîtes englobantes.
+</li><li>
+Projets de classification : <strong>Exactitude</strong>, <strong>F1 macro</strong>, précision moyenne, rappel moyen.
+</li><li>
+Survolez une métrique pour voir son explication.
+</li><li>
+Tableau <strong>Par classe</strong> : nombre d'images, nombre de boîtes réelles et métriques pour chaque classe.
+</li></ul>
+<h3 id="s11-2">11.2 Matrice de confusion</h3>
+<p>Les lignes sont les classes réelles, les colonnes les prédictions du modèle. La diagonale correspond aux bonnes classifications ; les autres cases aux confusions d'une classe avec une autre. La dernière colonne « Fond » correspond aux faux négatifs, la dernière ligne « Fond » aux faux positifs. Survolez une case pour voir le chiffre exact.</p>
+<h3 id="s11-3">11.3 Erreurs</h3>
+<ul><li>
+Liste les images problématiques, filtrables par <strong>faux négatifs</strong>, <strong>faux positifs</strong>, <strong>mauvaise classe</strong>.
+</li><li>
+<strong>Cliquez sur une erreur</strong> pour passer directement à la page Annotation, vérifier et corriger. Corrigez, réentraînez : la boucle est bouclée.
+</li></ul>
+<h3 id="s11-4">11.4 Seuil de confiance</h3>
+<p>Quel seuil d'alerte utiliser en déploiement ? C'est ici :</p>
+<ol><li>
+Le logiciel recommande le seuil qui maximise le F1 et affiche la précision et le rappel à ce seuil.
+</li><li>
+Les courbes montrent l'évolution de la précision, du rappel et du F1 selon le seuil. <strong>Faites glisser le curseur</strong> pour voir l'effet de différents seuils : combien de détections correctes, de faux positifs et d'objets manqués.
+</li><li>
+Comment choisir : beaucoup de faux positifs, augmentez le seuil ; beaucoup de faux négatifs, baissez-le.
+</li><li>
+Le tableau en dessous donne le <strong>seuil recommandé pour chaque classe</strong>.
+</li></ol>
+<h3 id="s11-5">11.5 Évaluer avec les données actuelles</h3>
+<p>Après avoir ajouté des données ou corrigé des annotations, inutile de réentraîner : cliquez sur <strong>Évaluer avec les données actuelles</strong> pour recalculer les métriques sur les données annotées actuelles (jeu de validation / jeu de test). C'est aussi ainsi qu'on évalue un modèle externe importé.</p>
+<h3 id="s11-6">11.6 Test de faux positifs</h3>
+<p>Testez combien de fausses alertes produit le modèle sur une vidéo qui <strong>ne devrait déclencher aucune alerte</strong> (sans objet cible, ou seulement avec des choses faciles à confondre, comme une allée vide ou une usine de nuit) :</p>
+<ol><li>
+Dans « Test de faux positifs », cliquez sur <strong>Choisir un fichier vidéo</strong>, ou saisissez une adresse <code>rtsp://</code> / <code>http(s)://</code>.
+</li><li>
+Réglez : <strong>détecter N images par seconde</strong>, <strong>alerte après N détections consécutives</strong>, <strong>tester N minutes</strong> (pour les flux vidéo).
+</li><li>
+Cliquez sur <strong>Lancer le test</strong> ; vous pouvez cliquer sur <strong>Arrêter plus tôt</strong> à tout moment.
+</li><li>
+Résultats : durée du test, nombre d'alertes, nombre d'alertes <strong>par heure</strong>, statistiques par classe ; en dessous, les <strong>images de faux positifs</strong> (les boîtes rouges sont les détections du modèle).
+</li><li>
+Cliquez sur <strong>Ajouter ces images au jeu de données comme échantillons négatifs</strong> : elles sont ajoutées comme images « vérifiée, sans objet », et au prochain entraînement, le modèle apprendra à ne pas alerter sur ce genre de scène. Si certaines contiennent de vrais objets, annotez-les dans la page Annotation après l'ajout.
+</li></ol>
+<h3 id="s11-7">11.7 Exporter le rapport de livraison</h3>
+<ol><li>
+Cliquez sur <strong>Exporter le rapport</strong> et choisissez l'emplacement (nom de fichier par défaut <code>&lt;projet&gt;_&lt;entraînement&gt;_rapport_modele.html</code>).
+</li><li>
+Le rapport est un fichier HTML contenant l'état des données, les paramètres d'entraînement, les métriques, les courbes, la matrice de confusion, les erreurs, le seuil recommandé et les résultats du test de faux positifs. Il s'ouvre directement dans un navigateur et peut être envoyé à un client pour la recette.
+</li></ol>
+<h2 id="s12"><span class="num">12</span> Pré-annotation par modèle et sélection d'images</h2>
+<h3 id="s12-1">12.1 Pré-annoter avec votre propre modèle</h3>
+<ol><li>
+Dans la page <strong>Annotation</strong>, choisissez <strong>Mes modèles</strong> dans « Assistance IA » à droite, puis un modèle entraîné dans la liste déroulante (nom et mAP50 / exactitude affichés).
+</li><li>
+Réglez la <strong>Confiance</strong>.
+</li><li>
+Image par image : appuyez sur <span class="kbd">P</span> ou cliquez sur <strong>Prédire cette image (P)</strong>.
+</li><li>
+Par lot : cliquez sur <strong>Pré-annotation par lot</strong> pour annoter un lot d'images non annotées.
+</li><li>
+Les boîtes pré-annotées sont en pointillés ; vérifiez-les, corrigez-les, puis appuyez sur <span class="kbd">Enter</span> pour valider. Dans un projet de classification, les « Suggestions du modèle » s'affichent : un clic suffit pour appliquer l'une des 3 premières classes.
+</li></ol>
+<p>Plus vous annotez → plus le modèle est précis → moins la pré-annotation demande de corrections.</p>
+<figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Exemple de pré-annotation par modèle"><figcaption>Exemple de pré-annotation : le modèle encadre automatiquement les objets, il vous suffit de vérifier et de corriger les quelques erreurs. Ici, le résultat de la détection « véhicule mal garé ».</figcaption></figure>
+<h3 id="s12-2">12.2 Sélectionner les images les plus utiles à annoter</h3>
+<p>Une fois un premier modèle disponible, plutôt que d'annoter au hasard, commencez par les images sur lesquelles le modèle hésite le plus :</p>
+<ol><li>
+Dans la page <strong>Données</strong>, cliquez sur <strong>Gérer → Sélectionner les images les plus utiles à annoter (avec un modèle)</strong>.
+</li><li>
+Choisissez le modèle, indiquez <strong>N images à sélectionner</strong>, puis cliquez sur <strong>Lancer la sélection</strong>.
+</li><li>
+Les résultats sont triés de la plus incertaine à la plus sûre.
+</li><li>
+Cliquez sur <strong>Annoter dans cet ordre</strong> : la page Annotation n'affiche plus que ce lot (un filtre « Choix du modèle » apparaît en haut). Une fois terminé, cliquez sur le × à côté pour revenir à toutes les images.
+</li></ol>
+<h2 id="s13"><span class="num">13</span> Exporter le jeu de données (avec anonymisation)</h2>
+<h3 id="s13-1">13.1 Exporter</h3>
+<ol><li>
+Dans la page <strong>Données</strong>, cliquez sur <strong>Exporter le jeu de données</strong>.
+</li><li>
+<strong>Format</strong> (selon la tâche du projet) :
+<ul><li>
+détection : YOLO, COCO, VOC ;
+</li><li>
+segmentation : YOLO-seg, COCO, VOC (boîtes englobantes uniquement) ;
+</li><li>
+points clés : YOLO-pose, points clés COCO, VOC (boîtes d'objets uniquement) ;
+</li><li>
+classification : dossiers de classification (<code>train/&lt;classe&gt;/&lt;image&gt;.jpg</code>).
+</li></ul>
+</li><li>
+<strong>Portée</strong> : les images non annotées et ignorées ne sont pas exportées ; si vous cochez <strong>Exporter uniquement les images vérifiées</strong>, seules les images vérifiées le sont. Les images vérifiées sans annotation sont exportées comme échantillons négatifs.
+</li><li>
+<strong>Proportions entraînement / validation / test (%)</strong> : les images pas encore réparties le sont selon ces proportions. Pour tout répartir à nouveau, cliquez sur <strong>Tout redécouper</strong> (les résultats des entraînements précédents ne seront alors plus directement comparables avec le nouveau découpage).
+</li><li>
+<strong>Exporter vers</strong> : cliquez sur <strong>Parcourir</strong> pour choisir l'emplacement ; le <strong>Nom du dossier</strong> est généré automatiquement et modifiable.
+</li><li>
+Cliquez sur <strong>Exporter</strong>. À la fin s'affichent le nombre d'images et d'annotations exportées, et la répartition par sous-ensemble.
+</li></ol>
+<p>Exporter une version du jeu de données : dans la liste des versions, cliquez sur <strong>Exporter cette version</strong> ; le découpage est alors celui de la version.</p>
+<h3 id="s13-2">13.2 Anonymisation</h3>
+<p>À l'export d'un jeu de données ou d'une version, et lors du découpage en packages, vous pouvez cocher <strong>Anonymiser les images</strong> :</p>
+<ol><li>
+<strong>Par classe</strong> : choisissez dans la liste déroulante les classes à anonymiser, par exemple les classes « visage » ou « plaque d'immatriculation » que vous avez annotées. Les classes dont le nom contient « visage » ou « plaque » sont sélectionnées par défaut.
+</li><li>
+<strong>Détection automatique</strong> : cochez <strong>Détecter les visages automatiquement</strong> et <strong>Détecter les plaques automatiquement</strong> : le logiciel les trouve avec un modèle de détection à vocabulaire ouvert (téléchargé à la première utilisation ; beaucoup plus rapide avec un GPU).
+</li><li>
+<strong>Méthode</strong> : <strong>Mosaïque</strong>, <strong>Floue</strong>, <strong>Noircir</strong>.
+</li><li>
+L'export affiche alors une étape de progression supplémentaire, « Anonymiser ».
+</li></ol>
+<p>L'anonymisation ne modifie que les copies exportées ; les images d'origine du projet restent intactes. La détection automatique peut manquer des visages ou plaques très petits, de profil ou lointains : vérifiez un échantillon pour les données importantes.</p>
+<h2 id="s14"><span class="num">14</span> Déploiement</h2>
+<p>Cliquez sur <strong>Déploiement</strong> à gauche et choisissez un modèle entraîné. La page comporte quatre onglets : <strong>Test en direct</strong>, <strong>Exporter le modèle</strong>, <strong>Package de service d'inférence</strong>, <strong>Retour du terrain</strong>.</p>
+<h3 id="s14-1">14.1 Test en direct</h3>
+<p>Branchez une caméra ou une vidéo pour voir le modèle à l'œuvre sur le terrain :</p>
+<ol><li>
+Choisissez <strong>Caméra RTSP</strong> ou <strong>Vidéo locale</strong>.
+</li><li>
+Saisissez l'adresse RTSP (par exemple <code>rtsp://admin:motdepasse@192.168.1.64:554/Streaming/Channels/101</code>), ou cliquez sur <strong>Choisir un fichier vidéo</strong>.
+</li><li>
+Cliquez sur <strong>Démarrer</strong> : les boîtes de détection s'affichent en direct sur l'image, et le haut indique la résolution et si l'inférence se fait sur GPU ou CPU.
+</li><li>
+Faites glisser le curseur <strong>Confiance</strong> pour régler le seuil.
+</li><li>
+Quand vous voyez des faux négatifs ou des faux positifs, cliquez sur <strong>Ajouter la capture au jeu de données</strong> : l'image est ajoutée comme « Non annotée », à annoter avant de réentraîner.
+</li><li>
+Cliquez sur <strong>Arrêter</strong> pour terminer.
+</li></ol>
+<h3 id="s14-2">14.2 Exporter le modèle</h3>
+<ol><li>
+Choisissez le format :
+<ul><li>
+<strong>ONNX (taille dynamique)</strong> : format polyvalent ; fonctionne avec onnxruntime sous Windows / Linux / ARM ;
+</li><li>
+<strong>ONNX (taille fixe)</strong> : entrée fixée à [1,3,N,N], pour les moteurs d'inférence qui exigent une forme fixe ;
+</li><li>
+<strong>OpenVINO</strong> : accélération sur CPU Intel, GPU intégré et PC industriels ; conversion et vérification directement dans le logiciel (OpenVINO s'installe automatiquement à la première utilisation) ;
+</li><li>
+<strong>Package de conversion TensorRT</strong> : GPU NVIDIA, Jetson ; un script doit être exécuté sur l'appareil cible pour générer le moteur ;
+</li><li>
+<strong>Package de conversion RKNN</strong> : Rockchip RK3588 / 3568, etc. ; un script doit être exécuté sous Ubuntu pour la conversion.
+</li></ul>
+</li><li>
+Si une taille fixe est nécessaire, réglez-la.
+</li><li>
+Choisissez l'emplacement <strong>Exporter vers</strong> et le <strong>Nom du dossier</strong>, puis cliquez sur <strong>Exporter</strong>. Le succès ou l'échec s'affiche pour chaque format ; cliquez sur <strong>Ouvrir</strong> pour voir le résultat.
+</li></ol>
+<p>Le Faster R-CNN intégré est un modèle à deux étapes : les NPU (RKNN) et les anciennes versions de TensorRT le prennent mal en charge, la conversion peut échouer ou être lente. Pour ce type d'appareil, entraînez plutôt YOLOX ou un autre modèle à une étape (RetinaNet, FCOS, SSDLite). ONNX et OpenVINO s'utilisent sans souci.</p>
+<p>Export d'un modèle YOLOX : en ONNX (taille dynamique) et OpenVINO, comme pour les autres modèles, la mise à l'échelle, le décodage et la suppression des boîtes redondantes (NMS) sont intégrés au modèle, qui donne directement le résultat ; en ONNX (taille fixe) et dans les packages de conversion TensorRT et RKNN, c'est le format officiel de YOLOX (entrée BGR 0~255, remplissage à 114 en haut à gauche, sortie sans NMS). Les opérateurs sont tous des convolutions classiques, entièrement exécutables sur NPU et TensorRT ; le post-traitement est décrit dans le README du package de conversion.</p>
+<p>Les modèles de segmentation et de points clés (Mask R-CNN, Keypoint R-CNN) s'exportent aussi en ONNX, OpenVINO, etc. : le modèle de segmentation a une sortie supplémentaire <code>masks</code> (probabilité de masque de chaque objet ; au-dessus de 0,5, c'est l'objet), et le modèle de points clés a en plus <code>keypoints</code> (x, y et visibilité de chaque point) et <code>keypoints_scores</code>. Le package de service d'inférence et le test en direct ne prennent en charge que les modèles de détection pour l'instant.</p>
+<h3 id="s14-3">14.3 Package de service d'inférence</h3>
+<p>Génère un service de détection prêt à tourner sur un ordinateur de terrain (modèles de détection uniquement pour l'instant) :</p>
+<ol><li>
+<strong>Flux vidéo</strong> : saisissez un nom et une adresse (<code>rtsp://…</code> ou chemin d'un fichier vidéo) ; cliquez sur <strong>Ajouter un flux</strong> pour en ajouter plusieurs.
+</li><li>
+<strong>Intervalle de détection (s)</strong> : fréquence à laquelle une image de chaque flux est analysée.
+</li><li>
+<strong>Règles d'alerte</strong> :
+<ul><li>
+<strong>Classes d'alerte</strong> (aucune sélection = alerte pour toutes les classes) ;
+</li><li>
+<strong>Seuil de confiance</strong> (vous pouvez reprendre le seuil recommandé de la page Évaluation) ;
+</li><li>
+<strong>Intervalle de dédoublonnage (s)</strong> : pour un même flux et une même classe, une seule alerte pendant cette durée ;
+</li><li>
+<strong>Plages horaires actives</strong> : toute la journée, ou par exemple <code>07:00-19:00</code> ;
+</li><li>
+<strong>Enregistrer les captures d'alerte (avec boîtes)</strong>.
+</li></ul>
+</li><li>
+<strong>Envoi des alertes</strong> :
+<ul><li>
+Webhook : à chaque alerte, un JSON est envoyé en POST à cette adresse ; option <strong>Inclure la capture (base64)</strong> ;
+</li><li>
+MQTT : adresse du serveur, sujet, identifiant, mot de passe (laissez vide pour ne pas envoyer).
+</li></ul>
+</li><li>
+<strong>Service</strong> : <strong>Port de l'API HTTP</strong> ; <strong>Inférence GPU</strong> (onnxruntime-gpu doit être installé sur l'ordinateur de terrain, sinon le CPU est utilisé automatiquement).
+</li><li>
+<strong>Retour du terrain</strong> : les images sur lesquelles le modèle hésite (confiance dans l'intervalle défini) sont enregistrées dans le dossier <code>reflux/</code> du package.
+</li><li>
+Choisissez l'emplacement <strong>Générer dans</strong>, puis cliquez sur <strong>Générer le package de service d'inférence</strong>.
+</li><li>
+Copiez le dossier entier sur l'ordinateur de terrain : sous Windows, double-cliquez sur <code>run.bat</code> ; sous Linux, exécutez <code>sh run.sh</code>. La configuration se trouve dans <code>config.json</code> et la documentation dans <code>README.md</code>. L'ordinateur de terrain n'a besoin ni de PyTorch ni de GPU : il suffit d'onnxruntime, OpenCV et numpy.
+</li></ol>
+<h3 id="s14-4">14.4 Retour du terrain</h3>
+<ol><li>
+Pendant que le package tourne sur le terrain, il enregistre dans le dossier <code>reflux/</code> les images sur lesquelles le modèle hésite.
+</li><li>
+Récupérez régulièrement <code>reflux/</code>, puis dans l'onglet <strong>Retour du terrain</strong>, cliquez sur <strong>Importer des images remontées du terrain</strong> et choisissez ce dossier.
+</li><li>
+Cliquez sur <strong>Aller à l'annotation</strong>, filtrez les images « Non annotées », pré-annotez-les avec le modèle et corrigez.
+</li><li>
+Réentraînez, générez un nouveau package, et remplacez le <code>model.onnx</code> sur le terrain. Le modèle devient de plus en plus précis à l'usage.
+</li></ol>
+<h3 id="s14-5">14.5 Envoyer vers la plateforme Xuntong AI</h3>
+<p>Si vous ne voulez pas déployer le service vous-même, envoyez le modèle sur la plateforme Xuntong AI, où vous pourrez brancher des caméras et configurer des alertes (modèles de détection d'objets uniquement pour l'instant) :</p>
+<ol><li>
+Configurez d'abord Xuntong AI dans <strong>Paramètres</strong> (voir 2.3).
+</li><li>
+Tout en bas de <strong>Déploiement → Exporter le modèle</strong>, dans « Envoyer vers la plateforme Xuntong AI », modifiez le <strong>Nom du modèle</strong>, puis cliquez sur <strong>Envoyer</strong>. Si l'ONNX n'a pas encore été exporté, il l'est automatiquement d'abord.
+</li><li>
+Après l'envoi, la plateforme vérifie le modèle pendant quelques secondes à une minute (« La plateforme le vérifie » s'affiche) ; une fois la vérification réussie, l'état passe à « Vérifié » (en cas d'échec, la raison s'affiche). Le seuil recommandé calculé dans la page Évaluation est envoyé avec le modèle et devient le seuil par défaut sur la plateforme.
+</li><li>
+Cliquez sur <strong>Ouvrir la console</strong> et, dans « Modèles personnalisés », cliquez sur <strong>Activer</strong> : vous pouvez alors brancher des caméras et configurer des alertes.
+</li><li>
+La section « Modèles personnalisés sur la plateforme » liste les modèles envoyés, leur état de vérification et s'ils sont activés. Un compte sans hébergement ne peut contenir qu'un modèle : pour envoyer une nouvelle version, <strong>supprimez</strong> d'abord l'ancienne.
+</li><li>
+Les images d'alerte produites sur la plateforme peuvent ensuite être récupérées pour être annotées (voir 4.7).
+</li></ol>
+<h2 id="s15"><span class="num">15</span> Signaler un problème</h2>
+<ol><li>
+Cliquez sur <strong>Commentaires</strong> en haut à droite.
+</li><li>
+Décrivez le problème ou votre suggestion.
+</li><li>
+(Facultatif) <strong>E-mail</strong> : une fois le problème résolu, l'auteur vous enverra le résultat par e-mail. Le logiciel s'en souvient après la première saisie : inutile de le retaper.
+</li><li>
+<strong>Joindre une capture de l'écran actuel</strong> est coché par défaut, avec un aperçu ; décochez-le si vous ne voulez pas l'envoyer.
+</li><li>
+<strong>Joindre les journaux</strong> est coché par défaut (depuis la v0.4.2) : environnement d'entraînement, journaux et erreurs des deux derniers entraînements du projet actuel. Cliquez sur « Voir le contenu » pour voir exactement ce qui est envoyé ; le nom d'utilisateur dans les chemins est remplacé par ~. Décochez-le si vous ne voulez pas l'envoyer.
+</li><li>
+Cliquez sur <strong>Envoyer</strong>. La description, la capture, les journaux, la version du logiciel et le système d'exploitation sont envoyés au développeur ; les images et annotations de vos projets ne sont jamais envoyées.
+</li></ol>
+<p>Vous pouvez aussi ouvrir une Issue sur le dépôt open source GitHub.</p>
+<h2 id="s16"><span class="num">16</span> Guide de Xuntong AI</h2>
+<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) est une plateforme de reconnaissance par IA : elle propose des modèles dédiés prêts à l'emploi (tri des déchets, casques, fumées et flammes, etc.) et la reconnaissance par grand modèle, et peut aussi héberger vos propres modèles, se brancher sur des caméras et envoyer des alertes. Une fois Wulabel relié à elle, <strong>annotation, entraînement, mise en service et retour du terrain</strong> forment une boucle complète. Les chapitres précédents en présentent les usages un par un ; ce chapitre les rassemble.</p>
+<p>Où Xuntong AI intervient dans Wulabel :</p>
+<div class="tbl"><table><thead><tr>
+<th>Où</th><th>Quoi</th><th>Voir</th>
+</tr></thead><tbody>
+<tr><td>Paramètres → Xuntong AI</td><td>Se connecter, consulter le quota</td><td>16.1, 16.2</td></tr>
+<tr><td>Annotation → Assistance IA → Xuntong AI</td><td>Annotation automatique par modèle dédié / grand modèle / classes du projet</td><td>16.3–16.5</td></tr>
+<tr><td>Annotation → Assistance IA → Règles de reconnaissance</td><td>Rédiger les consignes, discuter avec l'IA de la reconnaissance, synchroniser avec la plateforme</td><td>16.5</td></tr>
+<tr><td>Déploiement → Exporter le modèle → Envoyer vers la plateforme Xuntong AI</td><td>Utiliser votre modèle entraîné sur la plateforme</td><td>16.6</td></tr>
+<tr><td>Données → Autres imports → Récupérer les images d'alerte depuis Xuntong AI</td><td>Récupérer les faux positifs et faux négatifs du terrain pour les réannoter</td><td>16.7</td></tr>
+<tr><td>Collaborer → En ligne · Relais officiel Xuntong</td><td>Faire participer des membres sur Internet</td><td>16.8</td></tr>
+</tbody></table></div>
+<h3 id="s16-1">16.1 Se connecter</h3>
+<ol><li>
+Ouvrez <strong>Paramètres</strong> et, dans la section « Xuntong AI », cliquez sur <strong>Se connecter au compte Xuntong AI</strong>.
+</li><li>
+Le navigateur ouvre la page web de Xuntong AI :
+<ul><li>
+connectez-vous si ce n'est pas déjà fait (comme d'habitude sur Xuntong, par code de vérification ou SMS) ;
+</li><li>
+vérifiez que le code de confirmation de la page est le même que dans la fenêtre de Wulabel, puis cliquez sur <strong>Autoriser</strong>.
+</li></ul>
+</li><li>
+Revenez dans Wulabel : après quelques secondes, l'état <strong>Connecté en tant que</strong> s'affiche, avec le nom du compte, le forfait, le quota restant et les méthodes de reconnaissance disponibles.
+</li></ol>
+<p>À savoir :</p>
+<ul><li>
+Inutile de créer ou copier une clé API dans la console : à la connexion, la plateforme attribue une clé propre à cet ordinateur, nommée « Wulabel · nom de l'ordinateur ». Elle est visible dans la page « API Key » de la console Xuntong, où vous pouvez aussi la désactiver.
+</li><li>
+Une nouvelle connexion depuis le même ordinateur remplace automatiquement l'ancienne clé. Un compte personnel a au plus 2 clés ; quand la limite est atteinte, impossible de cliquer sur « Autoriser » dans la page web : désactivez une clé inutilisée dans la console, puis réessayez.
+</li><li>
+Si le navigateur ne s'ouvre pas tout seul : cliquez sur <strong>Rouvrir</strong> dans la fenêtre, ou copiez l'adresse et ouvrez-la vous-même. Le code de connexion est valable 10 minutes.
+</li><li>
+<strong>Se déconnecter</strong> : la clé de cet ordinateur est supprimée, et la clé attribuée à la connexion est désactivée sur la plateforme.
+</li><li>
+Si vous avez déjà une clé API, ou si Xuntong est auto-hébergé : cliquez sur <strong>Avancé : saisir une clé API à la main ou l'adresse d'une plateforme auto-hébergée</strong>.
+</li></ul>
+<h3 id="s16-2">16.2 Quota et coûts</h3>
+<ul><li>
+La page Paramètres affiche le reste et la date d'expiration de chaque quota : reconnaissance par grand modèle, reconnaissance par modèle dédié, reconnaissance par modèle personnel, recharges, etc., selon votre forfait.
+</li><li>
+Décompte : chaque image reconnue compte pour 1. Le nombre total d'images est indiqué avant une pré-annotation par lot ; chaque échange avec l'IA sur les règles de reconnaissance compte pour 1 image de quota grand modèle.
+</li><li>
+Seul le quota de votre propre compte est utilisé ; quand des membres de la collaboration discutent avec l'IA, c'est le quota de l'hôte qui est consommé (l'hôte peut désactiver « Les membres peuvent utiliser l'assistance IA » dans la page Collaborer).
+</li><li>
+Quand le quota est épuisé, un message « quota insuffisant » s'affiche et la pré-annotation par lot s'arrête ; ce qui est déjà annoté est conservé.
+</li></ul>
+<h3 id="s16-3">16.3 Choisir parmi les quatre méthodes de reconnaissance</h3>
+<p>Dans la page Annotation, choisissez <strong>Xuntong AI</strong> dans « Assistance IA » à droite ; la liste « Sélectionner un modèle de reconnaissance » propose :</p>
+<div class="tbl"><table><thead><tr>
+<th>Méthode</th><th>Usage</th><th>Vitesse</th><th>Quota</th>
+</tr></thead><tbody>
+<tr><td>Modèle dédié (par ex. tri des déchets, casques)</td><td>Les classes du projet correspondent à un modèle existant de la plateforme</td><td><strong>La plus rapide</strong> : par lots de 8 images, deux lots en parallèle</td><td>Reconnaissance par modèle dédié</td></tr>
+<tr><td>Votre modèle envoyé et activé</td><td>Un modèle que vous avez entraîné et envoyé sur la plateforme</td><td>Idem</td><td>Reconnaissance par modèle personnel</td></tr>
+<tr><td>Reconnaître par classes du projet (recommandé)</td><td>La plateforme n'a pas de modèle adapté ; vous ne cherchez que les classes du projet</td><td>Image par image, plus lent</td><td>Reconnaissance par grand modèle</td></tr>
+<tr><td>Reconnaissance générale par grand modèle</td><td>Recherche par grande catégorie de risque de sécurité (incendie, électricité, hygiène, etc.)</td><td>Image par image</td><td>Reconnaissance par grand modèle</td></tr>
+</tbody></table></div>
+<p>Le choix est simple : <strong>s'il existe un modèle dédié adapté, utilisez-le</strong> (rapide et précis) ; sinon, utilisez <strong>Reconnaître par classes du projet</strong> et rédigez clairement les consignes de reconnaissance de chaque classe (16.5).</p>
+<h3 id="s16-4">16.4 Annotation automatique par lot avec un modèle dédié</h3>
+<p>Exemple avec le tri des déchets :</p>
+<ol><li>
+Créez un projet de détection et importez les images. Inutile de créer les classes d'abord : les noms de classe détectés par le modèle (par ex. « Recyclables ») sont créés automatiquement s'ils n'existent pas dans le projet.
+</li><li>
+Ouvrez la page Annotation, choisissez <strong>Xuntong AI</strong> dans « Assistance IA » à droite, puis le modèle de <strong>tri des déchets</strong>.
+</li><li>
+Réglez la <strong>Confiance</strong> : gardez d'abord la valeur par défaut ; s'il y a trop de boîtes, augmentez-la ; s'il en manque beaucoup, baissez-la.
+</li><li>
+Appuyez d'abord sur <code>P</code> pour tester sur l'image actuelle ; si le résultat vous convient, cliquez sur <strong>Pré-annotation par lot</strong>. Toutes les images « Non annotées » et sans annotation sont reconnues lot par lot, avec une barre de progression.
+</li><li>
+Les boîtes détectées sont en pointillés (source « Xuntong »). Vérifiez-les une à une : supprimez les erreurs, redressez les boîtes décalées, ajoutez les objets manqués, puis appuyez sur <code>Enter</code> pour valider.
+</li><li>
+Pour aller encore plus vite : après quelques centaines d'images, entraînez votre propre modèle avec ces données (chapitre 10) ; vous pourrez ensuite pré-annoter en local, sans consommer de quota.
+</li></ol>
+<p>Pendant un traitement par lot, en cas de « requêtes trop fréquentes », le logiciel ralentit et réessaie automatiquement, sans décompter deux fois le quota ; les erreurs comme un quota insuffisant ou un modèle non activé arrêtent le traitement et indiquent le nombre d'images déjà annotées.</p>
+<h3 id="s16-5">16.5 Reconnaissance par classes du projet et règles de reconnaissance</h3>
+<p>Quand la plateforme n'a pas de modèle adapté, utilisez « Reconnaître par classes du projet » : la plateforme ne cherche que les classes de votre projet, avec leurs noms exacts, et <strong>ne signale rien en dehors de cette liste</strong>. La qualité du résultat dépend surtout de la clarté de vos règles.</p>
+<p><strong>Rédiger les consignes de reconnaissance :</strong></p>
+<ol><li>
+Avec le bouton Modifier à côté d'une classe, saisissez les <strong>consignes de reconnaissance</strong> : ce que désigne précisément cette classe, ce qui compte ou non. Par exemple :
+<ul><li>
+Sans casque : une personne sans casque sur la tête ; un casque porté sans la jugulaire attachée compte aussi ; encadrer seulement la tête et le haut du corps.
+</li><li>
+Vélo électrique : vélos et scooters électriques à deux roues ; les vélos et les motos ne comptent pas.
+</li></ul>
+</li><li>
+Ou cliquez sur <strong>Règles de reconnaissance</strong> à côté du titre « Assistance IA » et modifiez ensemble, dans les <strong>Règles actuelles</strong>, les <strong>Règles générales</strong> (valables pour toutes les classes, par ex. « ne regarder que l'allée dans la moitié basse de l'image, ignorer les affiches et le contenu des écrans ») et les consignes de chaque classe, puis cliquez sur <strong>Enregistrer les règles</strong>.
+</li></ol>
+<p><strong>Discuter avec l'IA :</strong> si vous ne savez pas comment rédiger les règles, expliquez simplement ce que vous voulez dans <strong>Règles de reconnaissance → Discuter avec l'IA</strong> :</p>
+<ul><li>
+« Un casque porté sans la jugulaire attachée compte aussi comme sans casque »
+</li><li>
+« Un gilet réfléchissant n'est pas un casque »
+</li><li>
+« Pourquoi la personne à gauche n'a-t-elle pas été reconnue ? »
+</li></ul>
+<p>L'image actuelle est jointe par défaut ; après sa réponse, l'IA essaie la reconnaissance sur cette image avec les nouvelles règles. Quand l'IA propose de modifier les règles, elle en donne le détail ; elles ne sont enregistrées que si vous cliquez sur <strong>Appliquer ces règles</strong>. Si l'essai de reconnaissance donne des résultats, cliquez sur <strong>Ajouter les boîtes de l'essai à cette image</strong> pour les utiliser directement.</p>
+<p><strong>Synchroniser avec la plateforme Xuntong (facultatif) :</strong> tout en bas des « Règles actuelles », cliquez sur <strong>Synchroniser avec la plateforme Xuntong</strong> : les règles sont enregistrées sur la plateforme. Elles sont désactivées par défaut et n'affectent pas la reconnaissance actuelle de la plateforme.</p>
+<p>Pour que la reconnaissance propre de la plateforme Xuntong (captures, envoi d'alertes) ne signale aussi que les classes de votre projet, activez <strong>Utiliser ces règles pour la reconnaissance de la plateforme</strong>. Attention : une fois activé, toute la reconnaissance du compte Xuntong suit ces règles ; les scènes concernées se règlent dans la page « Règles de reconnaissance » de la console Xuntong.</p>
+<p>Une fois liées, chaque enregistrement ou application des règles synchronise automatiquement le contenu, sans changer l'activation ni les scènes réglées dans la console. Pour arrêter la synchronisation, cliquez sur <strong>Délier</strong> ; les règles sur la plateforme ne sont pas supprimées.</p>
+<p><strong>Limites :</strong> 30 classes au plus, noms de classe de 30 caractères au plus ; règles générales de 1 000 caractères au plus, consignes de 500 caractères au plus par classe ; 20 jeux de règles au plus par compte Xuntong.</p>
+<h3 id="s16-6">16.6 Envoyer votre modèle entraîné sur Xuntong</h3>
+<ol><li>
+Entraînez un modèle de <strong>Détection d'objets</strong> dans Wulabel (Xuntong n'accepte pour l'instant que les modèles de détection).
+</li><li>
+Allez dans <strong>Déploiement → Exporter le modèle</strong> ; tout en bas, dans « Envoyer vers la plateforme Xuntong AI », modifiez le nom du modèle, puis cliquez sur <strong>Envoyer</strong>. Si l'ONNX n'a pas encore été exporté, il l'est automatiquement d'abord ; le seuil recommandé de la page Évaluation est envoyé avec le modèle.
+</li><li>
+La plateforme vérifie le modèle pendant quelques secondes à une minute : l'état passe de « Vérification… » à « Vérifié » (ou « Échec de la vérification », avec la raison).
+</li><li>
+Cliquez sur <strong>Ouvrir la console</strong> et, dans « Modèles personnalisés », cliquez sur <strong>Activer</strong>. Une fois activé, vous pouvez brancher des caméras et configurer des alertes sur la plateforme, et le modèle apparaît aussi dans la liste des modèles de la page Annotation.
+</li><li>
+La section « Modèles personnalisés sur la plateforme » liste les modèles envoyés, leur état de vérification et s'ils sont activés. Un compte sans hébergement ne peut contenir qu'un modèle : avant d'envoyer une nouvelle version, <strong>supprimez</strong> l'ancienne. Taille maximale d'un fichier de modèle : 200 Mo.
+</li></ol>
+<h3 id="s16-7">16.7 Récupérer les images d'alerte du terrain pour progresser</h3>
+<p>Une fois le modèle en service, les captures d'alerte du terrain contiennent des faux positifs et des faux négatifs : ce sont justement les données les plus utiles à ajouter.</p>
+<ol><li>
+<strong>Données → Autres imports → Récupérer les images d'alerte depuis Xuntong AI</strong>.
+</li><li>
+Choisissez la période (1 / 3 / 7 derniers jours), le modèle dont vous voulez les alertes et le nombre maximal d'images. <strong>Utiliser les boîtes détectées par la plateforme comme pré-annotations</strong> est coché par défaut.
+</li><li>
+Les images récupérées sont dans le dossier <code>images/xuntong_&lt;heure&gt;/</code> du projet, avec des boîtes en pointillés (source « Xuntong »).
+</li><li>
+Corrigez-les une à une : supprimez les boîtes des faux positifs (une image sans aucun objet peut être directement <strong>validée</strong> comme échantillon négatif), ajoutez les objets manqués.
+</li><li>
+Réentraînez, évaluez, puis envoyez la nouvelle version pour remplacer l'ancien modèle sur la plateforme.
+</li></ol>
+<p>Attention : la plateforme conserve les images d'alerte 7 jours, pensez à les récupérer régulièrement ; seuls les comptes avec un canal d'envoi configuré produisent des enregistrements d'alerte.</p>
+<p>Voici la boucle complète : <strong>annotation → entraînement → envoi sur Xuntong → alertes sur le terrain → récupération et correction → nouvel entraînement</strong>. Le modèle devient de plus en plus précis à l'usage.</p>
+<h3 id="s16-8">16.8 Xuntong AI en collaboration</h3>
+<ul><li>
+<strong>Relais officiel</strong> : dans la page Collaborer, choisissez le mode de partage <strong>En ligne · Relais officiel Xuntong</strong> ; les membres sur Internet se connectent via les serveurs de Xuntong, sans serveur à vous. Il faut d'abord être connecté au compte Xuntong. Chaque compte peut avoir au plus 3 partages ouverts en même temps ; les images et annotations transitent par les serveurs de Xuntong sans y être stockées. Pour des données sensibles, utilisez le réseau local ou un relais auto-hébergé.
+</li><li>
+<strong>Ce que les membres peuvent utiliser</strong> : les membres ne peuvent pas pré-annoter directement avec Xuntong AI (cela consommerait votre quota) ; si « Les membres peuvent utiliser l'assistance IA » est activé, ils peuvent ouvrir les règles de reconnaissance et discuter avec l'IA (avec votre quota). Le droit de modifier les règles suit l'option « Les membres peuvent ajouter et modifier des classes ».
+</li></ul>
+<h3 id="s16-9">16.9 Questions fréquentes</h3>
+<ul><li>
+<strong>Le navigateur ne réagit pas après avoir cliqué sur Se connecter</strong> : cliquez sur <strong>Rouvrir</strong> dans la fenêtre, ou copiez l'adresse dans le navigateur. Faites de même si l'ordinateur de l'entreprise bloque l'ouverture automatique du navigateur.
+</li><li>
+<strong>Impossible de cliquer sur « Autoriser » dans la page web</strong> : le compte a atteint sa limite de clés ; désactivez une clé inutilisée dans la page « API Key » de la console Xuntong.
+</li><li>
+<strong>« Échec de la connexion » s'affiche</strong> :
+<ul><li>
+lisez la raison indiquée dans le message ;
+</li><li>
+pour une clé saisie à la main, vérifiez qu'elle est copiée en entier (elle commence par <code>sk-live-</code>), qu'elle est activée dans la console et qu'aucune liste blanche d'IP ne bloque (les clés attribuées à la connexion n'ont pas de liste blanche) ;
+</li><li>
+vous pouvez aussi vous déconnecter, puis vous reconnecter.
+</li></ul>
+</li><li>
+<strong>Message « quota insuffisant ou requêtes trop fréquentes »</strong> : consultez le quota restant dans la page Paramètres ; quand il est épuisé, renouvelez le forfait ou achetez une recharge sur Xuntong. La pré-annotation par lot régule déjà elle-même son rythme.
+</li><li>
+<strong>Un modèle dédié n'apparaît pas dans la liste des modèles</strong> : le compte n'y a pas accès ; souscrivez le forfait correspondant sur Xuntong AI.
+</li><li>
+<strong>Les noms de classe détectés ne sont pas ceux du projet</strong> : un modèle dédié utilise ses propres noms de classe, et ceux qui n'existent pas dans le projet sont créés automatiquement. Pour harmoniser les noms, utilisez « Reconnaître par classes du projet », ou renommez les classes après la reconnaissance.
+</li><li>
+<strong>Xuntong auto-hébergé</strong> : dans la partie « Avancé » des paramètres, saisissez l'adresse de votre propre plateforme et votre clé API.
+</li></ul>
+<h2 id="keys">Raccourcis clavier</h2>
+<p><strong>Généraux (page Annotation)</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Touche</th><th>Action</th>
+</tr></thead><tbody>
+<tr><td>1–9</td><td>Changer de classe (projet de classification : choisir directement la classe)</td></tr>
+<tr><td>A / D ou ← / →</td><td>Image précédente / suivante</td></tr>
+<tr><td>Enter</td><td>Valider et passer à la suivante</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>Annuler / rétablir</td></tr>
+<tr><td>?</td><td>Ouvrir le panneau des raccourcis</td></tr>
+<tr><td>Ctrl+D</td><td>Copier les annotations de l'image précédente (classification : reprendre la classe de l'image précédente)</td></tr>
+<tr><td>P</td><td>Prédire / annoter cette image avec l'assistance IA</td></tr>
+<tr><td>F</td><td>Ajuster à la fenêtre</td></tr>
+<tr><td>Molette</td><td>Zoomer</td></tr>
+<tr><td>Espace + glisser / clic droit glissé</td><td>Déplacer l'image</td></tr>
+</tbody></table></div>
+<p><strong>Détection, segmentation, points clés</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Touche</th><th>Action</th>
+</tr></thead><tbody>
+<tr><td>R</td><td>Dessiner une boîte / un polygone / la boîte de l'objet</td></tr>
+<tr><td>V</td><td>Sélectionner, ajuster</td></tr>
+<tr><td>S</td><td>Sélection intelligente SAM</td></tr>
+<tr><td>Del / Retour arrière</td><td>Supprimer l'objet sélectionné</td></tr>
+<tr><td>H</td><td>Masquer / afficher les noms de classe</td></tr>
+<tr><td>Esc</td><td>Désélectionner</td></tr>
+</tbody></table></div>
+<p><strong>Pendant le dessin d'un polygone</strong> : clic pour ajouter un point, double-clic ou Enter pour fermer, Retour arrière pour retirer le dernier point.</p>
+<p><strong>Pendant le placement des points clés</strong> : clic pour un point visible, Shift+clic pour un point masqué, N pour ignorer, Retour arrière pour revenir au point précédent, Esc ou Enter pour terminer.</p>
+<p><strong>Pendant la sélection SAM</strong> : clic pour sélectionner, Shift+clic pour exclure, Retour arrière pour retirer le dernier point, Enter pour appliquer, Esc pour abandonner.</p>
+<p><strong>Projet de classification</strong> : Del pour effacer la classe.</p>
+
+    <hr>
+    <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
+  </article>
+</div>
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+    <div class="foot-links">
+      <a href="index.html">Accueil</a>
+      <a href="guide.html">Guide d'utilisation</a>
+      <a href="index.html#download">Télécharger</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · Auteur : 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Open source sous licence Apache-2.0</div>
+  </div>
+</footer>
+
+</body>
+</html>

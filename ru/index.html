@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wulabel — офлайн-программа для ИИ-разметки и обучения</title>
+<meta name="description" content="Одна программа для всего: импорт, разметка, обучение, оценка, предразметка, экспорт и развёртывание. Полностью офлайн, данные не покидают компьютер, открытый код и бесплатно. В первую очередь для Windows.">
+<!--
+  开源仓库：GitHub github.com/xiaowu-iot/wulabel（主）、Gitee gitee.com/xiaowu-iot/wulabel（镜像，自动同步）。
+  下载按钮指向各自仓库的 Release 页；安装包发布在 Release，不经自己服务器。
+  软件内反馈服务见 server/feedback/。
+-->
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f5f7fa;
+    --bg-card:#ffffff;
+    --text:#1a2230;
+    --text-soft:#5a6678;
+    --text-faint:#8b96a6;
+    --border:#e6eaf0;
+    --brand:#1e8e7e;
+    --brand-2:#2563c9;
+    --brand-ink:#0f6b5f;
+    --accent:#0ea5a0;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;
+      --bg-soft:#141922;
+      --bg-card:#161c26;
+      --text:#e7ecf3;
+      --text-soft:#a4b0c0;
+      --text-faint:#6f7d8f;
+      --border:#232c38;
+      --brand:#2fb3a0;
+      --brand-2:#4d8bf0;
+      --brand-ink:#5ad0bd;
+      --accent:#2fb3a0;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(30,142,126,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,142,126,.36)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{background:var(--bg-soft)}
+  .muted{color:var(--text-soft)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a.muted:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:84px 0 72px;background:
+    radial-gradient(900px 420px at 80% -10%,rgba(37,99,201,.12),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(30,142,126,.14),transparent 55%)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:5px 12px;border-radius:999px;font-weight:600}
+  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-1px;margin:22px 0 0;font-weight:800;max-width:14ch}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--text-soft);margin:20px 0 0;max-width:52ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-sub{margin-top:18px;font-size:14px;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:16px}
+  .hero-sub span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+  /* flow strip */
+  .flow{margin-top:56px}
+  .flow-track{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .flow-step{flex:1;min-width:150px;padding:18px 16px;position:relative;border-right:1px solid var(--border)}
+  .flow-step:last-child{border-right:none}
+  .flow-step .n{font-size:12px;color:var(--text-faint);font-weight:700}
+  .flow-step .t{font-weight:700;margin-top:4px}
+  .flow-step .d{font-size:13px;color:var(--text-soft);margin-top:3px}
+  @media(max-width:720px){.flow-step{flex-basis:50%;border-bottom:1px solid var(--border)}}
+
+  section{padding:76px 0}
+  .sec-head{max-width:640px}
+  .sec-head .kicker{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.3px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 0;letter-spacing:-.5px;font-weight:800}
+  .sec-head p{color:var(--text-soft);margin:14px 0 0;font-size:17px}
+
+  .grid{display:grid;gap:18px;margin-top:40px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);margin-bottom:16px}
+  .card h3{margin:0;font-size:19px;font-weight:700}
+  .card p{margin:9px 0 0;color:var(--text-soft);font-size:15px}
+  .card svg{width:22px;height:22px}
+
+  .feat{background:var(--bg-soft)}
+  .feat .grid-2 .card{display:flex;gap:16px;align-items:flex-start}
+  .feat .card .ic{flex:0 0 auto;margin:0}
+  .feat .card .bd h3{font-size:17px}
+  .feat .card .bd p{font-size:14px}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+
+  /* download */
+  .dl{background:
+    radial-gradient(700px 300px at 50% 0%,rgba(30,142,126,.14),transparent 60%)}
+  .dl-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:42px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .dl-box .left{flex:1;min-width:260px}
+  .dl-box h2{font-size:30px;margin:0;letter-spacing:-.5px}
+  .dl-box p{color:var(--text-soft);margin:12px 0 0}
+  .dl-cta{display:flex;flex-direction:column;gap:12px;min-width:240px}
+  .dl-cta .btn{justify-content:center;font-size:16px;padding:15px 24px}
+  .req{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:13px;color:var(--text-faint)}
+  .req b{color:var(--text-soft);font-weight:600}
+  @media(max-width:520px){
+    .dl-box{padding:24px;gap:24px}
+    .dl-box .left,.dl-cta{min-width:0;width:100%}
+    .dl-cta .btn{white-space:normal}
+    .nav-cta .btn-ghost{display:none}
+  }
+  .pill{font-size:12px;font-weight:700;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 10px;border-radius:999px}
+  .sys{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  .sys th{text-align:left;font-weight:600;color:var(--text-faint);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .sys td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-soft)}
+  .sys td b{color:var(--text)}
+  .sys tr.no td{color:var(--text-faint)}
+  .dl-alt{text-align:center;font-size:13px;color:var(--brand);margin-top:-4px}
+  .history{margin-top:14px;font-size:14px;color:var(--text-soft)}
+  .history summary{cursor:pointer;color:var(--text-soft);font-weight:600}
+  .history ul{margin:8px 0 6px;padding-left:20px}
+  .history li{margin:4px 0}
+  .history a{color:var(--brand)}
+  .history p{margin:6px 0 0;font-size:13px}
+
+  /* faq */
+  .faq details{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);padding:4px 20px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--text-faint);font-size:22px;font-weight:400}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:0 0 18px;color:var(--text-soft);font-size:15px}
+
+  /* contact */
+  .contact{background:var(--bg-soft)}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.contact-grid{grid-template-columns:1fr}}
+  .contact .card{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .contact .qr{width:168px;height:168px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--border);margin-bottom:16px}
+  .contact .card p{font-size:14px}
+  .contact .card .btn{margin-top:16px}
+  .contact .star{width:168px;height:168px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:15px;font-weight:700}
+  .contact .star svg{width:54px;height:54px;display:block;margin:0 auto 8px}
+
+  footer{border-top:1px solid var(--border);padding:44px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot .muted{font-size:14px}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a:hover{color:var(--brand)}
+/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a class="muted" href="#why">Почему Wulabel</a>
+      <a class="muted" href="#features">Возможности</a>
+      <a class="muted" href="guide.html">Руководство</a>
+      <a class="muted" href="#faq">Вопросы и ответы</a>
+      <a class="muted" href="#contact">Связаться с автором</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../index.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/index.html">繁體中文</option><option value="en" data-href="../en/index.html">English</option><option value="ja" data-href="../ja/index.html">日本語</option><option value="ko" data-href="../ko/index.html">한국어</option><option value="es" data-href="../es/index.html">Español</option><option value="pt" data-href="../pt/index.html">Português</option><option value="ru" data-href="index.html" selected>Русский</option><option value="de" data-href="../de/index.html">Deutsch</option><option value="fr" data-href="../fr/index.html">Français</option><option value="vi" data-href="../vi/index.html">Tiếng Việt</option><option value="id" data-href="../id/index.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Исходный код</a>
+      <a class="btn btn-primary" href="#download">Скачать</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="dot"></span>Полностью офлайн · открытый код и бесплатно · данные не покидают компьютер</span>
+      <h1>Разметка, обучение, развёртывание —<br><span class="grad">всё в одной программе.</span></h1>
+      <p class="lead">Импортируйте изображения и сразу размечайте, разметьте небольшую партию — и уже можно обучать, а затем предразметьте остальное своей моделью. Оценка, экспорт и проверка на объекте в реальном времени — всё в одной офлайн-программе.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Скачать для Windows</a>
+        <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Исходный код на GitHub</a>
+      </div>
+      <div class="hero-sub">
+        <span><span class="dot"></span>Интернет не нужен, данные всё время остаются у вас</span>
+        <span><span class="dot"></span>Среда обучения в один клик, видеокарта определяется автоматически</span>
+        <span><span class="dot"></span>Лицензия Apache-2.0</span>
+      </div>
+
+      <!-- flow strip -->
+      <div class="flow">
+        <div class="flow-track">
+          <div class="flow-step"><div class="n">01</div><div class="t">Импорт</div><div class="d">Изображения / папки / готовые датасеты</div></div>
+          <div class="flow-step"><div class="n">02</div><div class="t">Разметка</div><div class="d">Рамки, контуры, классы, ключевые точки</div></div>
+          <div class="flow-step"><div class="n">03</div><div class="t">Обучение</div><div class="d">Графики loss / mAP в реальном времени</div></div>
+          <div class="flow-step"><div class="n">04</div><div class="t">Оценка</div><div class="d">Метрики, матрица ошибок, ошибочные примеры</div></div>
+          <div class="flow-step"><div class="n">05</div><div class="t">Предразметка</div><div class="d">Модель размечает остальные изображения</div></div>
+          <div class="flow-step"><div class="n">06</div><div class="t">Развёртывание</div><div class="d">Экспорт модели / проверка в реальном времени</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Почему Wulabel</div>
+        <h2>Целый набор инструментов в одном окне</h2>
+        <p>Не нужно перекладывать данные между инструментом разметки, скриптами обучения, кодом оценки и конвертерами. Установили — и работаете, и чем больше размечаете, тем проще дальше.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Полностью офлайн, данные не покидают компьютер</h3>
+          <p>Изображения, разметка и модели всё время хранятся в ваших собственных папках: ничего не загружается, порты не открываются, облачные сервисы не нужны. Подходит и для закрытых данных, и для внутренних сетей. Вспомогательные функции, которым нужен интернет (например, Xuntong AI), необязательны: не включаете — не используются.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div>
+          <h3>Чем дальше, тем быстрее</h3>
+          <p>Разметьте небольшую партию — и уже можно обучать, а обученная модель поможет предразметить остальные изображения, вам останется только исправлять ошибки. Чем больше данных, тем больше ручной работы экономится.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Среда без настройки</h3>
+          <p>Среда обучения ставится в один клик: видеокарта определяется автоматически, подбирается нужная версия PyTorch, есть ускорение через китайские зеркала. Возиться с CUDA и зависимостями не придётся.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/><path d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.5-6.5-2 2m-7 7-2 2m0-11 2 2m7 7 2 2"/></svg></div>
+          <h3>До развёртывания на объекте</h3>
+          <p>Экспорт в ONNX / OpenVINO, проверка в реальном времени с камерой RTSP, сборка пакета сервиса инференса, который сразу принимает видеопоток и отправляет оповещения. Не только разметка — вплоть до внедрения.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/><path d="m16 17 2 2 4-4"/></svg></div>
+          <h3>Диагностика данных</h3>
+          <p>Автоматически находит очень маленькие и дублирующие рамки, почти одинаковые изображения, дисбаланс классов, а с помощью модели — возможные пропуски и ошибки разметки. Исправьте одним нажатием и обучайте снова.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+          <h3>Открытый код и бесплатно</h3>
+          <p>Лицензия Apache-2.0, бесплатно и для личного, и для коммерческого использования. Для обучения используются YOLOX (Apache-2.0) и модели torchvision (лицензия BSD), вспомогательные SAM и OWL тоже под Apache-2.0 — обученные модели можно смело использовать в коммерческих целях.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="feat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Возможности</div>
+        <h2>От одного изображения до работающей модели</h2>
+        <p>С v0.2.0 в установочный пакет входят все четыре типа задач — обнаружение, сегментация, классификация и ключевые точки, — а также ИИ-помощь при разметке, командная работа и интеграция с Xuntong AI. Работает на Windows, macOS и Linux.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><path d="M14 4h7l-2 6h-5z"/><circle cx="6.5" cy="17.5" r="3.5"/><path d="m15 15 2 2 4-4"/></svg></div><div class="bd"><h3>Четыре типа задач</h3><p>Помимо обнаружения объектов: сегментация экземпляров (многоугольные контуры), классификация изображений (одно нажатие — одно изображение) и ключевые точки (редактируемый шаблон, поза человека и т. п.). Для каждого типа доступны разметка, обучение, оценка и предразметка.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/></svg></div><div class="bd"><h3>Управление данными</h3><p>Импорт изображений / папок / перетаскиванием, дедупликация по содержимому, автоматическое выправление ориентации; импорт размеченных YOLO / COCO / VOC с автоопределением формата; разбиение на обучение / валидацию / тест и экспорт в один клик; извлечение кадров из видео, из видеопотоков RTSP / трансляций / записей (с сохранением по ходу захвата); проверка качества изображений; отбор моделью изображений, которые полезнее всего разметить первыми.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="7" height="6" rx="1"/></svg></div><div class="bd"><h3>Рабочее место разметки</h3><p>Рисование, выбор, перемещение и изменение размера рамок; смена класса клавишами 1–9, отмена и повтор, копирование с предыдущего изображения, автосохранение; проверка / пропуск, предразметка моделью (одного изображения или партии); разметка многоугольниками, классами, ключевыми точками; интерполяция по ключевым кадрам видео и автоматический трекинг вперёд.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>Разметка с ИИ-помощью</h3><p>Умное выделение SAM: один щелчок — и готов контур или плотная рамка; текстовая подсказка: автоматический поиск объектов по имени класса; Xuntong AI распознаёт по вашим классам и находит только то, что нужно. Можно прямо в чате сказать ИИ: «каска с незастёгнутым ремешком считается как без каски» — он превратит это в правила распознавания и тут же покажет результат.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>Диагностика данных</h3><p>Проверка правилами: очень маленькие и дублирующие рамки, почти одинаковые изображения, дисбаланс классов; проверка моделью: возможные пропуски, неверные классы, неточные и лишние рамки. Одним нажатием добавьте в разметку, игнорируйте или перейдите на страницу разметки с подсвеченной проблемой.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>Совместная работа в реальном времени</h3><p>Ваш компьютер — сервер, участники входят через браузер и размечают вместе, без установки программы; в локальной сети или через интернет. Распределение задач, блокировка по изображениям с синхронизацией в реальном времени, проверка и возврат, статус в сети, статистика нагрузки (экспорт для сдельной оплаты), водяные знаки против утечек. Без сети — офлайн-пакеты с последующим объединением; для датасета можно сохранять снимки версий.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>Обучение</h3><p>YOLOX из серии YOLO (Nano / Tiny / S / M / L, официальная аугментация Mosaic и MixUp, веса, предобученные на COCO) <span class="new">v0.3.0</span>; Faster R-CNN (MobileNetV3 / ResNet50), графики loss и mAP в реальном времени, журнал обучения, остановка в процессе, история запусков; одноэтапные RetinaNet / FCOS / SSDLite, Mask / Keypoint R-CNN, модели классификации; аугментация (пресеты + предпросмотр); дообучение существующей модели; импорт внешних моделей ONNX (YOLOv5/v8/v11, YOLOX, RT-DETR и др.); сравнение запусков обучения.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>Оценка</h3><p>mAP50, mAP50-95, точность, полнота, метрики по классам, матрица ошибок; просмотр ошибочных примеров — один щелчок, и вы на странице разметки; рекомендация порога; тест ложных срабатываний (прогон видео без объектов, расчёт ложных срабатываний в час, кадры с ними добавляются как негативные примеры одним нажатием); повторная оценка на текущих данных; экспорт отчёта для сдачи.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>Развёртывание</h3><p>Проверка в реальном времени с камерой RTSP / локальным видео, снимки добавляются обратно в датасет; экспорт в ONNX / OpenVINO, пакеты конвертации TensorRT / RKNN; сборка пакета сервиса инференса (несколько видеопотоков, правила оповещений, отправка через Webhook / MQTT, HTTP API, данные с объекта); загрузка на платформу Xuntong AI в один клик и получение изображений оповещений с платформы для разметки.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>Анонимизация</h3><p>При экспорте датасета или разбиении на пакеты лица, номерные знаки и другие области можно закрыть мозаикой, размыть или закрасить чёрным — по размеченным вами классам или с автопоиском. Меняются только экспортируемые копии, исходные изображения не затрагиваются.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="dl">
+    <div class="wrap">
+      <div class="dl-box">
+        <div class="left">
+          <span class="pill">Последняя версия v0.5.0</span>
+          <h2 style="margin-top:14px">Скачайте и начните</h2>
+          <p>Скачайте, установите и работайте — при первом запуске программа поможет установить среду обучения в один клик. Если у вас уже стоит v0.2.1 или новее, программа сама предложит обновиться; с v0.4.1 после нажатия «Обновить сейчас» скачивание, установка и перезапуск проходят автоматически, без ручных действий.</p>
+          <table class="sys">
+            <thead><tr><th>Система</th><th>Поддерживаемые версии</th><th>Установочный пакет</th></tr></thead>
+            <tbody>
+              <tr><td><b>Windows</b></td><td>Windows 10 / 11 (64-бит)</td><td>Установщик .exe</td></tr>
+              <tr><td><b>macOS</b></td><td>macOS 11 и новее, для Apple Silicon и Intel</td><td>.dmg</td></tr>
+              <tr><td><b>Linux</b></td><td>x86_64: Ubuntu 22.04 и новее, Debian 12, UOS, Kylin / NeoKylin (компьютеры x86) и др.</td><td>.deb, .AppImage</td></tr>
+              <tr><td><b>Linux ARM64</b></td><td>Kylin, UOS и др. на ARM-компьютерах Phytium, Kunpeng и т. п. (с v0.4.2)</td><td>.deb, .AppImage</td></tr>
+              <tr class="no"><td><b>Пока не поддерживаются</b></td><td>Loongson, HarmonyOS. С устройств на HarmonyOS можно участвовать в совместной разметке через браузер</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="req">
+            <span><b>Обучение</b>: рекомендуется видеокарта NVIDIA или Apple Silicon, но работает и на CPU</span>
+            <span><b>Лицензия</b>　Apache-2.0</span>
+          </div>
+          <p style="font-size:13px;margin-top:12px;color:var(--text-faint)">Первый запуск: если Windows показывает «Система Windows защитила ваш компьютер», нажмите «Подробнее → Выполнить в любом случае»; на Mac в папке «Программы» щёлкните Wulabel правой кнопкой → Открыть; в Linux установите .deb командой <code>sudo apt install ./имя_файла.deb</code>, а .AppImage сделайте исполняемым (<code>chmod +x</code>) и запустите.</p>
+          <p style="font-size:14px;margin-top:16px">Есть вопросы или идеи новых функций? <a href="#contact" style="color:var(--brand);font-weight:600">Напишите автору</a>.</p>
+          <details class="history">
+            <summary>Предыдущие версии</summary>
+            <ul>
+              <li><b>v0.4.2</b>　<a href="/download/Wulabel_0.4.2_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.2_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.2_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.2_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.4.2_arm64.deb">ARM64 .deb</a></li>
+              <li><b>v0.4.1</b>　<a href="/download/Wulabel_0.4.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.1_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.1_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.1_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.4.0</b>　<a href="/download/Wulabel_0.4.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.0_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.0_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.0_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.3.0</b>　<a href="/download/Wulabel_0.3.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.3.0_universal.dmg">Mac</a></li>
+              <li><b>v0.2.1</b>　<a href="/download/Wulabel_0.2.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.1_universal.dmg">Mac</a></li>
+              <li><b>v0.2.0</b>　<a href="/download/Wulabel_0.2.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.0_universal.dmg">Mac</a></li>
+              <li><b>v0.1.0</b>　<a href="/download/Wulabel_0.1.0_x64-setup.exe">Windows</a></li>
+            </ul>
+            <p>Что нового в каждой версии — на странице <a href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener">релизов на GitHub</a>.</p>
+          </details>
+        </div>
+        <div class="dl-cta">
+          <a class="btn btn-primary" href="/download/Wulabel_0.5.0_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Скачать для Windows v0.5.0</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.5.0_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Скачать для Mac v0.5.0</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.5.0_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Скачать для Linux v0.5.0 (.deb)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.5.0_amd64.AppImage">Linux без установки (.AppImage)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.5.0_arm64.deb">Linux для ARM64 (Phytium, Kunpeng, .deb)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.5.0_aarch64.AppImage">ARM64 без установки (.AppImage)</a>
+          <a class="btn btn-ghost" href="https://gitee.com/xiaowu-iot/wulabel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg> Зеркало исходного кода на Gitee</a>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Скачать с GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head" style="margin-bottom:34px">
+        <div class="kicker">Вопросы и ответы</div>
+        <h2>Возможно, вы хотите спросить</h2>
+      </div>
+      <details open>
+        <summary>Это правда полностью бесплатно?</summary>
+        <p>Да. Программа распространяется по открытой лицензии Apache-2.0 и бесплатна как для личного, так и для коммерческого использования: никаких платных функций, аккаунтов и онлайн-проверок.</p>
+      </details>
+      <details>
+        <summary>Мои изображения и данные куда-то загружаются?</summary>
+        <p>Нет. Все изображения, разметка и обученные модели хранятся в папке проекта на вашем компьютере; для работы программе не нужен интернет, и она не открывает сетевые порты. В сеть она выходит только тогда, когда вы сами устанавливаете среду обучения и скачиваете предобученные веса и модели для ИИ-помощи; изображения отправляются на платформу Xuntong AI, только если вы сами выбрали ИИ-помощь «Xuntong AI». Кроме того, при запуске программа один раз проверяет обновления и отправляет только номер версии, тип системы и случайный анонимный идентификатор (чтобы примерно понимать, сколько людей пользуются программой) — без изображений и личных данных. Проверку можно отключить в настройках.</p>
+      </details>
+      <details>
+        <summary>Можно ли размечать видео?</summary>
+        <p>Да. Импортируйте локальное видео с извлечением кадров через заданный интервал или подключите камеру RTSP либо адрес трансляции / записи — кадры сохраняются по ходу захвата. При разметке можно автоматически интерполировать рамки между двумя ключевыми кадрами или вести трекинг вперёд от одного кадра — не нужно рисовать каждый кадр.</p>
+      </details>
+      <details>
+        <summary>Как размечать вместе с другими?</summary>
+        <p>Есть совместная работа в реальном времени: ваш компьютер — сервер, участники открывают адрес в браузере, входят и размечают, без установки программы. В одной локальной сети подключение прямое; внешние подрядчики могут подключаться через ваш собственный сервер-ретранслятор или через официальный ретранслятор Xuntong. Можно распределять задачи, проверять и возвращать работу, считать нагрузку каждого. Без сети можно разбить данные на офлайн-пакеты и объединить их после разметки.</p>
+      </details>
+      <details>
+        <summary>Для обучения используется YOLO? Какая версия?</summary>
+        <p>С v0.3.0 можно обучать YOLOX из серии YOLO в пяти размерах: Nano, Tiny, S, M, L. Nano и Tiny подходят для CPU и периферийных NPU-устройств, S — лучший баланс скорости и точности, M и L — для задач с видеокартой, где важна точность. Используются официальная аугментация YOLOX (Mosaic, MixUp и др.) и веса, предобученные на COCO. Обученную модель можно оценить, использовать для предразметки, экспортировать в ONNX / OpenVINO / TensorRT / RKNN или сразу загрузить на платформу Xuntong AI.</p>
+        <p>YOLOv5 / v8 / v11 не используются, потому что они распространяются по лицензии AGPL-3.0, что ограничивает их применение в коммерческих продуктах; YOLOX — Apache-2.0, обученные модели можно смело использовать в коммерческих целях. Модели YOLOv5 / v8 / v11, обученные в другом месте, после экспорта в ONNX тоже можно импортировать в Wulabel для предразметки и оценки. Кроме того, можно обучать Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN и другие модели.</p>
+      </details>
+      <details>
+        <summary>Можно ли работать без видеокарты?</summary>
+        <p>Да. Разметке, диагностике и экспорту видеокарта не нужна. Обучение работает и на CPU, просто медленнее; если есть видеокарта NVIDIA, она используется автоматически.</p>
+      </details>
+      <details>
+        <summary>Какие форматы датасетов поддерживаются?</summary>
+        <p>Импорт и экспорт поддерживают три основных формата — YOLO, COCO и VOC; при импорте формат определяется автоматически. Поддерживаются также YOLO-seg / pose, сегментация / ключевые точки COCO и папки классов. Модели экспортируются в ONNX, есть конвертация для OpenVINO, TensorRT и RKNN; можно также импортировать модели обнаружения ONNX, обученные в другом месте (YOLOv5/v8/v11, YOLOX, RT-DETR и др.), для предразметки и оценки.</p>
+      </details>
+      <details>
+        <summary>Чем это отличается от онлайн-платформ разметки?</summary>
+        <p>Разметка, обучение, оценка, предразметка и развёртывание собраны в одной офлайн-программе: не нужно загружать данные в облако и самостоятельно настраивать среду обучения. Модель, обученная на ваших данных, сразу помогает с предразметкой — и работа идёт всё быстрее.</p>
+      </details>
+      <details>
+        <summary>Windows показывает «Система Windows защитила ваш компьютер» или браузер предупреждает о небезопасном файле. Что делать?</summary>
+        <p>Это потому, что у установочного пакета пока нет цифровой подписи кода, а скачивают его ещё не так много людей, поэтому Windows и браузер не узнают издателя. Так бывает со всеми новыми небольшими программами — это не вирус. Установочный пакет можно скачать на этом сайте и на GitHub, весь исходный код открыт для проверки.</p>
+        <p>Если при установке появилось синее окно «Система Windows защитила ваш компьютер»: нажмите <b>Подробнее</b>, затем <b>Выполнить в любом случае</b>. Если браузер при скачивании пишет, что файл «скачивают нечасто» или он «может быть опасен»: в списке загрузок нажмите <b>⋯ → Сохранить</b> (в Edge затем ещё «Всё равно сохранить»). Если программу блокирует антивирус, выберите <b>Разрешить запуск</b> или добавьте её в доверенные.</p>
+      </details>
+      <details>
+        <summary>Какие системы поддерживаются? Работает ли на Linux, Kylin, UOS, HarmonyOS?</summary>
+        <p>Windows 10 / 11 (64-бит), macOS 11 и новее (Apple Silicon и Intel), а с v0.4.0 есть и версия для Linux (x86_64, .deb и .AppImage): её можно установить на Ubuntu 22.04 и новее, Debian 12, UOS, Kylin / NeoKylin на компьютерах x86. С v0.4.2 есть также версия для ARM64 — она работает на Kylin и UOS на компьютерах Phytium и Kunpeng. Loongson и HarmonyOS пока не поддерживаются, с устройств на HarmonyOS можно участвовать в совместной разметке через браузер.</p>
+      </details>
+      <details>
+        <summary>Поддерживается ли macOS?</summary>
+        <p>Да. С v0.2.0 есть версия для Mac (macOS 11 и новее, Apple Silicon и Intel), на Apple Silicon обучение автоматически ускоряется через MPS. Если при первом запуске появится «Не удаётся проверить разработчика», в папке «Программы» щёлкните Wulabel правой кнопкой → Открыть; если появится «Программа повреждена», выполните в терминале <code>xattr -cr /Applications/Wulabel.app</code> и откройте снова.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Связаться с автором</div>
+        <h2>Связаться с 小物学长</h2>
+        <p>Wulabel разрабатывает и поддерживает 小物学长. Если что-то не работает, нужна новая функция или хотите обсудить внедрение ИИ-распознавания и доработку моделей под ваш проект — пишите.</p>
+        <p>Email: <a href="mailto:177183719@qq.com" style="color:var(--brand);font-weight:600">177183719@qq.com</a> (вопросы по работе, предложения по функциям, сотрудничество)</p>
+      </div>
+      <div class="grid contact-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px">
+        <div class="card">
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</div></div>
+          <h3>Почта</h3>
+          <p>Вопросы по работе, предложения и сотрудничество — пишите на почту. Обычно отвечаем в течение одного-двух дней.</p>
+          <a class="btn btn-ghost" href="mailto:177183719@qq.com">177183719@qq.com</a>
+        </div>
+        <div class="card">
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</div></div>
+          <h3>GitHub Issues</h3>
+          <p>Сообщить о проблеме или предложить функцию можно и через issue на GitHub — там ход работы видят все.</p>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/issues" target="_blank" rel="noopener">Создать issue на GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+      <div class="muted" style="margin-top:8px">Офлайн-программа для ИИ-разметки и обучения · открытый код и бесплатно</div>
+    </div>
+    <div class="foot-links">
+      <a href="guide.html">Руководство</a>
+      <a href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Исходный код</a>
+      <a href="#download">Скачать</a>
+      <a href="#faq">Вопросы и ответы</a>
+      <a href="#contact">Связаться с автором</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · автор 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · открытый код по лицензии Apache-2.0</div>
+  </div>
+</footer>
+
+</body>
+</html>

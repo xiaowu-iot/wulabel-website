@@ -82,8 +82,8 @@
   .doc table{border-collapse:collapse;width:100%;font-size:14px}
   .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
   .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
-  .doc tr:last-child td{border-bottom:none}</style>
-</head>
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--><!--lang-auto--><script>(function(){try{var a=["zh-TW", "en", "ja", "ko", "es", "pt", "ru", "de", "fr", "vi", "id"],s=localStorage.getItem('wulabel-lang'),l=s;if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0];if(l!=='zh'&&a.indexOf(l)<0)l='en'}if(l!=='zh'&&a.indexOf(l)>=0){var p=location.pathname.split('/').pop()||'index.html';location.replace(l+'/'+p+location.hash)}}catch(e){}})();</script><!--/lang-auto--></head>
 <body>
 
 <header class="nav">
@@ -95,7 +95,7 @@
       <a class="active" href="guide.html">使用教程</a>
       <a href="index.html#faq">常见问题</a>
     </nav>
-    <div class="nav-cta">
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="guide.html" selected>简体中文</option><option value="zh-TW" data-href="zh-TW/guide.html">繁體中文</option><option value="en" data-href="en/guide.html">English</option><option value="ja" data-href="ja/guide.html">日本語</option><option value="ko" data-href="ko/guide.html">한국어</option><option value="es" data-href="es/guide.html">Español</option><option value="pt" data-href="pt/guide.html">Português</option><option value="ru" data-href="ru/guide.html">Русский</option><option value="de" data-href="de/guide.html">Deutsch</option><option value="fr" data-href="fr/guide.html">Français</option><option value="vi" data-href="vi/guide.html">Tiếng Việt</option><option value="id" data-href="id/guide.html">Bahasa Indonesia</option></select><!--/lang-switch-->
       <a class="btn btn-primary" href="index.html#download">下载</a>
     </div>
   </div>

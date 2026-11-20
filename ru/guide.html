@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство — Wulabel</title>
+<meta name="description" content="Руководство Wulabel: шаг за шагом от скачивания и установки, создания проекта, импорта данных, разметки (обнаружение, сегментация, классификация, ключевые точки), ИИ-помощи, обучения и оценки до предразметки моделью, экспорта и развёртывания.">
+<style>
+  :root{
+    --bg:#ffffff;--bg-soft:#f5f7fa;--bg-card:#ffffff;
+    --text:#1a2230;--text-soft:#5a6678;--text-faint:#8b96a6;
+    --border:#e6eaf0;--brand:#1e8e7e;--brand-2:#2563c9;--brand-ink:#0f6b5f;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;--maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;--bg-soft:#141922;--bg-card:#161c26;
+      --text:#e7ecf3;--text-soft:#a4b0c0;--text-faint:#6f7d8f;
+      --border:#232c38;--brand:#2fb3a0;--brand-2:#4d8bf0;--brand-ink:#5ad0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--text)}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a{color:var(--text-soft)}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .page{display:grid;grid-template-columns:230px 1fr;gap:48px;padding:48px 0 80px}
+  @media(max-width:860px){.page{grid-template-columns:1fr;gap:20px}}
+  .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+  .toc .t{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  .toc li{counter-increment:s;margin:2px 0}
+  .toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft)}
+  .toc a::before{content:counter(s) ". ";color:var(--text-faint)}
+  .toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  @media(max-width:860px){.toc{display:none}}
+
+  .doc h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;margin:0 0 6px;font-weight:800}
+  .doc .lead{color:var(--text-soft);font-size:18px;margin:0 0 10px}
+  .doc h2{font-size:24px;margin:52px 0 0;padding-top:14px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:84px}
+  .doc h2 .num{color:var(--brand);font-variant-numeric:tabular-nums}
+  .doc h3{font-size:17px;margin:26px 0 0;font-weight:700}
+  .doc p{margin:12px 0 0;color:var(--text-soft)}
+  .doc ul,.doc ol{margin:12px 0 0;padding-left:22px;color:var(--text-soft)}
+  .doc li{margin:6px 0}
+  .doc strong{color:var(--text)}
+  .doc code{background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:var(--brand-ink)}
+  .kbd{display:inline-block;min-width:20px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit;color:var(--text);font-weight:600}
+  .note{margin:18px 0 0;border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;background:var(--bg-soft);padding:14px 18px}
+  .note p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .note b{color:var(--text)}
+  .fig{margin:22px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:13px;color:var(--text-faint);padding:10px 15px;border-top:1px solid var(--border)}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+  hr{border:none;border-top:1px solid var(--border);margin:8px 0 0}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a{color:var(--text-soft)}
+  .foot-links a:hover{color:var(--brand)}
+  .doc ol ol,.doc ul ul,.doc ol ul,.doc ul ol{margin-top:6px}
+  .tbl{margin:14px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  .doc table{border-collapse:collapse;width:100%;font-size:14px}
+  .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
+  .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a href="index.html#why">Почему Wulabel</a>
+      <a href="index.html#features">Возможности</a>
+      <a class="active" href="guide.html">Руководство</a>
+      <a href="index.html#faq">Вопросы и ответы</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../guide.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/guide.html">繁體中文</option><option value="en" data-href="../en/guide.html">English</option><option value="ja" data-href="../ja/guide.html">日本語</option><option value="ko" data-href="../ko/guide.html">한국어</option><option value="es" data-href="../es/guide.html">Español</option><option value="pt" data-href="../pt/guide.html">Português</option><option value="ru" data-href="guide.html" selected>Русский</option><option value="de" data-href="../de/guide.html">Deutsch</option><option value="fr" data-href="../fr/guide.html">Français</option><option value="vi" data-href="../vi/guide.html">Tiếng Việt</option><option value="id" data-href="../id/guide.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-primary" href="index.html#download">Скачать</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <aside class="toc">
+    <div class="t">Содержание</div>
+    <ol>
+      <li><a href="#s1">Установка и первый запуск</a></li>
+      <li><a href="#s2">Настройки: среда обучения, источник загрузки, Xuntong AI</a></li>
+      <li><a href="#s3">Создание и открытие проекта</a></li>
+      <li><a href="#s4">Импорт данных</a></li>
+      <li><a href="#s5">Разметка</a></li>
+      <li><a href="#s6">Разметка с ИИ-помощью</a></li>
+      <li><a href="#s7">Диагностика данных</a></li>
+      <li><a href="#s8">Версии датасета</a></li>
+      <li><a href="#s9">Совместная работа</a></li>
+      <li><a href="#s10">Обучение</a></li>
+      <li><a href="#s11">Оценка</a></li>
+      <li><a href="#s12">Предразметка моделью и отбор изображений</a></li>
+      <li><a href="#s13">Экспорт датасета (с анонимизацией)</a></li>
+      <li><a href="#s14">Развёртывание</a></li>
+      <li><a href="#s15">Обратная связь</a></li>
+      <li><a href="#s16">Руководство по Xuntong AI</a></li>
+      <li><a href="#keys">Горячие клавиши</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+    <h1>Руководство</h1>
+    <p class="lead">Руководство построено по схеме «какая страница → куда нажать → что заполнить → что вы увидите». Следуйте ему шаг за шагом — и пройдёте путь от нуля до развёртывания. Весь процесс идёт офлайн на вашем компьютере, изображения и данные его не покидают (изображения отправляются на платформу Xuntong AI, только если вы сами используете ИИ-помощь «Xuntong AI»).</p>
+
+<h2 id="s1"><span class="num">01</span> Установка и первый запуск</h2>
+<h3 id="s1-1">1.1 Скачивание и установка</h3>
+<ol><li>
+Откройте сайт <a href="https://wulabel.xiaowuiot.com" target="_blank" rel="noopener">https://wulabel.xiaowuiot.com</a> и нажмите <strong>Скачать</strong> в правом верхнем углу или скачайте программу со страницы Release на GitHub.
+</li><li>
+Windows: скачайте <code>Wulabel_&lt;версия&gt;_x64-setup.exe</code>, дважды щёлкните его и следуйте подсказкам. После установки откройте <strong>Wulabel</strong> из меню «Пуск» или с рабочего стола.
+</li><li>
+Mac: скачайте <code>Wulabel_&lt;версия&gt;_universal.dmg</code>, откройте его двойным щелчком и перетащите Wulabel в папку «Программы».
+</li><li>
+Linux (с v0.4.0): скачайте <code>Wulabel_&lt;версия&gt;_amd64.deb</code> и выполните в терминале <code>sudo apt install ./Wulabel_&lt;версия&gt;_amd64.deb</code>. После установки откройте <strong>Wulabel</strong> из меню приложений. Можно также скачать <code>.AppImage</code>: выполните <code>chmod +x Wulabel_&lt;версия&gt;_amd64.AppImage</code> и запустите файл двойным щелчком, без установки. Для компьютеров на ARM (Phytium, Kunpeng) скачайте <code>Wulabel_&lt;версия&gt;_arm64.deb</code> или <code>Wulabel_&lt;версия&gt;_aarch64.AppImage</code> (с v0.4.2), порядок тот же.
+</li></ol>
+<ul><li>
+Системные требования: Windows 10 / 11 (64-бит); macOS 11 и новее (Apple Silicon и Intel); Linux x86_64 (Ubuntu 22.04 и новее, Debian 12, UOS, Kylin на компьютерах x86 и др.); Linux ARM64 (с v0.4.2: Kylin, UOS и др. на компьютерах Phytium и Kunpeng; скачивайте файлы с <code>arm64</code> или <code>aarch64</code> в имени).
+</li><li>
+Пока не поддерживаются: Loongson и HarmonyOS. С устройств на HarmonyOS можно участвовать в совместной разметке через браузер.
+</li><li>
+Если при первом запуске в Windows появится сообщение об отсутствии WebView2, установите его по подсказке (в большинстве систем Win10 / 11 он уже есть).
+</li><li>
+При первом запуске на Mac появится сообщение «Не удаётся проверить разработчика» (у программы нет подписи разработчика Apple): в папке «Программы» щёлкните Wulabel <strong>правой кнопкой</strong> → Открыть → ещё раз «Открыть». В macOS 15 и новее сначала один раз дважды щёлкните программу, затем в «Системные настройки → Конфиденциальность и безопасность» внизу нажмите «Всё равно открыть». Если появится сообщение «Программа повреждена», выполните в терминале <code>xattr -cr /Applications/Wulabel.app</code> и откройте её снова. Это нужно сделать только при первом запуске.
+</li></ul>
+<h3 id="s1-2">1.2 Главное окно</h3>
+<p>После запуска вы увидите страницу <strong>Проекты</strong>. Когда проект открыт, слева находится панель навигации. Сверху вниз:</p>
+<div class="tbl"><table><thead><tr>
+<th>Страница</th><th>Для чего</th>
+</tr></thead><tbody>
+<tr><td>Проекты</td><td>Создание, открытие и переключение проектов</td></tr>
+<tr><td>Данные</td><td>Импорт изображений / видео / датасетов, управление изображениями, экспорт датасета</td></tr>
+<tr><td>Разметка</td><td>Рамки, контуры, выбор класса, ключевые точки, ИИ-помощь и предразметка</td></tr>
+<tr><td>Диагностика</td><td>Поиск пропущенной и ошибочной разметки, дубликатов изображений и других проблем</td></tr>
+<tr><td>Обучение</td><td>Выбор модели, настройка параметров, запуск обучения, история запусков</td></tr>
+<tr><td>Оценка</td><td>Метрики, матрица ошибок, ошибочные примеры, рекомендуемый порог, тест ложных срабатываний, экспорт отчёта</td></tr>
+<tr><td>Развёртывание</td><td>Проверка в реальном времени, экспорт модели, пакет сервиса инференса, импорт данных с объекта</td></tr>
+<tr><td>Совместная работа</td><td>Совместная работа в реальном времени: общий доступ (локальная сеть / в сети), участники, распределение задач, статистика прогресса</td></tr>
+<tr><td>Настройки</td><td>Установка среды обучения, источник загрузки, Xuntong AI</td></tr>
+</tbody></table></div>
+<p>В правом верхнем углу есть кнопки <strong>Обратная связь</strong> и <strong>Закрыть проект</strong>.</p>
+<h2 id="s2"><span class="num">02</span> Настройки: среда обучения, источник загрузки, Xuntong AI</h2>
+<p>Если вы только размечаете, импортируете и экспортируете данные и не обучаете модели, эту главу можно пока пропустить.</p>
+<h3 id="s2-1">2.1 Установка среды обучения в один клик</h3>
+<ol><li>
+Нажмите <strong>Настройки</strong> слева.
+</li><li>
+Посмотрите на раздел «Среда обучения»:
+<ul><li>
+В строке <strong>Видеокарта</strong> показаны найденная видеокарта, видеопамять, драйвер и поддерживаемая версия CUDA. Если видеокарты NVIDIA нет, появится сообщение «обучение возможно только на CPU (намного медленнее)».
+</li><li>
+В списке <strong>Версия PyTorch</strong> автоматически выбрана рекомендуемая версия (с пометкой «Рекомендуется»). Обычно менять её не нужно:
+<ul><li>
+CUDA 12.8: новые видеокарты, например серии RTX 50;
+</li><li>
+CUDA 13.0: нужен свежий драйвер;
+</li><li>
+CUDA 11.8: старые видеокарты и драйверы;
+</li><li>
+Версия для CPU: нет видеокарты NVIDIA.
+</li></ul>
+</li></ul>
+</li><li>
+(Необязательно) <strong>Папка установки</strong>: по умолчанию среда ставится в папку данных программы на диске C. Если на диске C мало места, нажмите «Выбрать», укажите диск побольше и нажмите <strong>Сохранить</strong>.
+</li><li>
+Нажмите <strong>Установить</strong>. Версия для GPU занимает около 3 GB: автоматически скачиваются uv, Python 3.11 и PyTorch, под индикатором прогресса показано оставшееся время. Установить нужно только один раз.
+</li><li>
+После установки статус сменится на <strong>Готово</strong>, а ниже появится «Видеокарта доступна (cuda)».
+</li></ol>
+<div class="note">
+<p>Среда обучения независима и не влияет на другие установки Python в системе.</p>
+</div>
+<h3 id="s2-2">2.2 Источник загрузки</h3>
+<ol><li>
+В разделе «Источник загрузки» нажмите <strong>Проверить скорость и рекомендовать</strong>. Программа скачает по несколько MB из официальных источников и из китайских зеркал и автоматически выберет более быстрый вариант.
+</li><li>
+Если выбраны «Китайские зеркала», вспомогательные модели (SAM, текстовые подсказки) тоже будут скачиваться с китайского зеркала (hf-mirror.com).
+</li></ol>
+<h3 id="s2-3">2.3 Xuntong AI (необязательно)</h3>
+<p>Это нужно, только если вы хотите автоматически размечать моделями платформы Xuntong AI, загружать туда модели, получать изображения оповещений или работать совместно через «официальный ретранслятор Xuntong»:</p>
+<ol><li>
+В разделе «Xuntong AI» нажмите <strong>Войти в аккаунт Xuntong AI</strong>.
+</li><li>
+В браузере откроется страница Xuntong AI. Если вы не вошли, войдите (как обычно входите в Xuntong). Затем убедитесь, что код подтверждения на странице совпадает с кодом в Wulabel, и нажмите <strong>Разрешить</strong>.
+</li><li>
+Вернитесь в Wulabel. Через несколько секунд появятся <strong>Вход выполнен</strong>, имя аккаунта, тариф и остаток квоты, а также доступные способы распознавания (по классам проекта, специализированные модели, подключённые на платформе, универсальное распознавание LLM). Копировать ключ не нужно.
+</li><li>
+Если браузер не открылся сам, нажмите <strong>Открыть снова</strong> или скопируйте адрес из окна и откройте его вручную.
+</li><li>
+<strong>Выйти</strong>: ключ на этом компьютере удаляется, а ключ, созданный при входе, отзывается на платформе.
+</li></ol>
+<p>Если у вас уже есть API-ключ или Xuntong развёрнут на вашем собственном сервере, нажмите <strong>Дополнительно: ввод API-ключа вручную, адрес собственной платформы</strong>, заполните поля и нажмите <strong>Сохранить и проверить подключение</strong>. Состояние подключения всегда показано в этом разделе.</p>
+<h3 id="s2-4">2.4 Использование существующего окружения Python (для опытных)</h3>
+<p>Если у вас уже есть окружение Python с установленным PyTorch, скачивать ничего не нужно:</p>
+<ol><li>
+Разверните «Использовать существующее окружение Python (для опытных)».
+</li><li>
+Нажмите <strong>Выбрать python.exe</strong> и выберите <code>python.exe</code> из окружения (например, <code>D:\envs\torch\Scripts\python.exe</code>).
+</li><li>
+Нажмите <strong>Сохранить</strong>. В окружении должны быть torch, torchvision, numpy и pillow; для экспорта в ONNX нужен ещё onnx.
+</li><li>
+Чтобы вернуться к среде программы, очистите путь и сохраните.
+</li></ol>
+<h3 id="s2-5">2.5 Проверка обновлений</h3>
+<p>При запуске программа один раз проверяет, нет ли новой версии. Если есть, в правом нижнем углу появится уведомление. Нажмите <strong>Обновить сейчас</strong> — программа скачает новую версию в фоне, проверит её, установит и сама перезапустится. Нажимать ничего не нужно (в Windows виден только индикатор установки; в Linux при установке из .deb автообновление работает с v0.4.2, возможно, один раз потребуется ввести системный пароль). Проекты и данные сохраняются (с v0.4.1). Можно также нажать «Скачать», чтобы открыть страницу загрузки. Если не хотите больше видеть уведомление о какой-то версии, нажмите «Не напоминать об этой версии». Внизу страницы настроек, в разделе «О программе и обновления», можно вручную нажать <strong>Проверить обновления</strong>.</p>
+<p>При проверке обновлений отправляются только версия программы, тип системы и случайный анонимный идентификатор — чтобы примерно понимать, сколько людей пользуются программой. Изображения, проекты и личные данные не отправляются. Если не хотите, чтобы программа выходила в сеть для проверки, отключите <strong>Проверять обновления при запуске</strong> в разделе «О программе и обновления».</p>
+<h2 id="s3"><span class="num">03</span> Создание и открытие проекта</h2>
+<p><strong>Проект — это просто папка</strong>: изображения (скопированные в проект), разметка, модели и история обучения хранятся в ней. Скопируйте папку целиком на другой компьютер — и проект сразу откроется.</p>
+<p>При первом запуске вверху страницы «Проекты» есть <strong>руководство для начинающих</strong>. Оно проведёт вас через шесть шагов: установка среды обучения, создание проекта, импорт изображений, разметка небольшой партии, обучение, предразметка и развёртывание. Выполненные шаги отмечаются автоматически. Нажмите × в правом верхнем углу, чтобы закрыть руководство; вернуть его можно кнопкой «Показать руководство для начинающих».</p>
+<p>На карточках «Недавние проекты» показаны обложка проекта, число изображений, сколько из них размечено (индикатор прогресса) и сколько раз запускалось обучение — так сразу видно, на каком этапе каждый проект.</p>
+<h3 id="s3-1">3.1 Создание проекта</h3>
+<ol><li>
+На странице <strong>Проекты</strong> нажмите <strong>Новый проект</strong>.
+</li><li>
+<strong>Имя проекта</strong>: например, «Обнаружение касок на стройке».
+</li><li>
+<strong>Расположение</strong>: нажмите <strong>Обзор</strong> и выберите папку — проект будет создан внутри неё.
+</li><li>
+<strong>Тип задачи</strong> (после создания изменить нельзя):
+<div class="tbl"><table><thead><tr>
+<th>Задача</th><th>Способ разметки</th><th>Подходит для</th>
+</tr></thead><tbody>
+<tr><td>Обнаружение объектов</td><td>Прямоугольные рамки</td><td>Найти положение касок, автомобилей, дыма и огня</td></tr>
+<tr><td>Сегментация экземпляров</td><td>Многоугольные контуры</td><td>Нужна точная форма: лужи, кучи мусора, области дефектов</td></tr>
+<tr><td>Классификация изображений</td><td>Один класс на всё изображение</td><td>Кадр «норма / отклонение», классификация сцен</td></tr>
+<tr><td>Ключевые точки</td><td>Рамка объекта + точки по шаблону</td><td>Поза человека (падение, лазание), ключевые части объектов</td></tr>
+</tbody></table></div>
+</li><li>
+Нажмите <strong>Создать</strong>. Появится сообщение «Проект «…» создан», и проект откроется автоматически.
+</li></ol>
+<h3 id="s3-2">3.2 Открытие проекта</h3>
+<ul><li>
+В списке <strong>Недавние проекты</strong> щёлкните проект, чтобы открыть его; в списке показано, когда каждый проект открывался последний раз.
+</li><li>
+Если проекта нет в списке, нажмите <strong>Открыть проект…</strong> и выберите папку проекта.
+</li><li>
+Если папку проекта переместили или удалили, в списке появится «Папка не найдена». Можно нажать «Убрать из списка» (файлы не удаляются).
+</li></ul>
+<h2 id="s4"><span class="num">04</span> Импорт данных</h2>
+<p>Нажмите <strong>Данные</strong> слева.</p>
+<h3 id="s4-1">4.1 Импорт изображений или папки</h3>
+<ol><li>
+Сначала выберите способ импорта вверху страницы:
+<ul><li>
+<strong>Копировать в проект</strong>: изображения копируются в папку проекта, и проект можно переносить целиком (рекомендуется);
+</li><li>
+<strong>Только ссылки на исходные пути</strong>: запоминается только исходное расположение изображений, лишнее место не занимается, но исходные файлы нельзя перемещать.
+</li></ul>
+</li><li>
+Импорт:
+<ul><li>
+нажмите <strong>Импорт папки</strong> и выберите папку (изображения во вложенных папках найдутся автоматически);
+</li><li>
+или нажмите <strong>Другие способы импорта → Импорт файлов изображений</strong> и выберите несколько изображений;
+</li><li>
+или просто <strong>перетащите в окно</strong> изображения и папки и отпустите, когда появится «Отпустите, чтобы импортировать изображения».
+</li></ul>
+</li><li>
+Во время импорта показывается прогресс «Обработано N / M изобр. (вычисление отпечатков, создание миниатюр)». В конце появится сообщение, сколько изображений добавлено и сколько дубликатов пропущено.
+</li></ol>
+<p>При импорте автоматически выполняется <strong>дедупликация по содержимому</strong> (одно и то же изображение не импортируется дважды), а ориентация <strong>выправляется</strong> по данным EXIF.</p>
+<figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Пример изображений для сценариев обхода"><figcaption>Пример: импортированные изображения сценариев обхода — парковка на пожарном проезде, электровелосипед в лифте, человек без каски, животные в помещении, курение, дым и огонь и т. п.</figcaption></figure>
+<h3 id="s4-2">4.2 Импорт видео (извлечение кадров)</h3>
+<ol><li>
+Нажмите <strong>Другие способы импорта → Импорт видео (извлечение кадров)</strong> и выберите один или несколько видеофайлов.
+</li><li>
+В окне «Извлечение кадров из видео» задайте:
+<ul><li>
+<strong>Каждые N с — извлекать 1 кадр</strong>: если объекты меняются медленно, берите интервал больше, чтобы не получить кучу почти одинаковых изображений;
+</li><li>
+<strong>Не более N кадров на видео</strong> (0 = без ограничений).
+</li></ul>
+</li><li>
+Нажмите <strong>Начать извлечение</strong>. При первом использовании автоматически скачивается ffmpeg (около 90 MB), потом это не нужно.
+</li><li>
+Извлечённые кадры копируются в проект, дубликаты по содержимому отсеиваются автоматически. В конце появится сообщение «Из N видео извлечено M кадров: добавлено K».
+</li></ol>
+<h3 id="s4-3">4.3 Извлечение кадров из видеопотока (RTSP / трансляция / запись)</h3>
+<ol><li>
+Нажмите <strong>Другие способы импорта → Извлечь кадры из видеопотока (RTSP / трансляция / запись)</strong>.
+</li><li>
+Введите адрес: камера RTSP (<code>rtsp://…</code>) или адрес http(s) трансляции, записи или видео по запросу (mp4, m3u8, flv).
+<ul><li>
+Hikvision: <code>rtsp://user:password@IP:554/Streaming/Channels/101</code> (основной поток) или <code>102</code> (дополнительный поток)
+</li><li>
+Dahua: <code>rtsp://user:password@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code>
+</li></ul>
+</li><li>
+Нажмите <strong>Проверить подключение</strong>. Будет показано разрешение и тип потока: «Трансляция (бесконечная, нужен лимит)» или «Поток записи · Длительность …».
+</li><li>
+Настройки:
+<ul><li>
+<strong>Каждые N с — извлекать 1 кадр</strong>;
+</li><li>
+<strong>Извлечь не более N кадров</strong>, <strong>Захватывать не дольше N мин</strong> (0 = без ограничений, только для трансляций). <strong>Трансляция бесконечна, поэтому задайте хотя бы одно из этих ограничений</strong>;
+</li><li>
+отметьте <strong>Пропускать почти одинаковые кадры</strong>: когда сцена неподвижна, дубликатов сохраняется меньше.
+</li></ul>
+</li><li>
+Нажмите <strong>Начать захват</strong>. Изображения сохраняются по ходу захвата, и на странице «Данные» они появляются одно за другим.
+</li><li>
+Во время захвата можно нажать <strong>Свернуть</strong> и заняться другим — в правом нижнем углу будет «Захват · извлечено кадров: N». Нажмите <strong>Развернуть</strong>, чтобы вернуться. <strong>Остановить захват</strong> можно в любой момент, уже захваченные изображения сохранятся.
+</li><li>
+Захваченные изображения хранятся в папке проекта <code>images/stream_&lt;адрес&gt;_&lt;время&gt;/</code>. По окончании можно нажать <strong>Открыть папку</strong>.
+</li></ol>
+<div class="note">
+<p>Логин и пароль используются только во время захвата. Программа не записывает адрес с паролем в имя папки проекта.</p>
+</div>
+<h3 id="s4-4">4.4 Импорт размеченного датасета</h3>
+<p>Если у вас уже есть данные, размеченные в другом месте, их можно импортировать вместе с разметкой:</p>
+<ol><li>
+Нажмите <strong>Другие способы импорта</strong> и выберите вариант по типу проекта:
+<ul><li>
+проекты обнаружения / сегментации: <strong>Импорт размеченного датасета (YOLO / COCO / VOC)</strong> — поддерживаются YOLO (включая seg), COCO (включая сегментацию) и VOC;
+</li><li>
+проекты ключевых точек: <strong>Импорт размеченного датасета (YOLO-pose / ключевые точки COCO)</strong>;
+</li><li>
+проекты классификации: <strong>Импорт датасета классификации (по папке на класс)</strong> — каждая вложенная папка выбранной папки считается классом (можно добавить ещё уровень train / val).
+</li></ul>
+</li><li>
+Выберите корневую папку датасета — программа сама определит формат.
+</li><li>
+В конце появится сообщение вроде «Импортирован датасет YOLO» и список добавленных классов.
+</li></ol>
+<h3 id="s4-5">4.5 Отмена, удаление, очистка</h3>
+<p>Всё это находится в меню <strong>Управление</strong>:</p>
+<ul><li>
+<strong>Отменить последний импорт (N изобр.)</strong>: если только что импортировали не то, одним нажатием удалите изображения последнего импорта (один захват из видеопотока считается одним импортом).
+</li><li>
+<strong>Выбрать изображения для удаления</strong>: включается режим выбора. Отметьте изображения щелчком (можно «Выбрать всё на странице»), нажмите «Удалить», затем <strong>Готово</strong>, чтобы выйти из режима.
+</li><li>
+<strong>Удалить все изображения</strong>: удаляются все изображения проекта.
+</li></ul>
+<p>Разметка удаляется вместе с изображениями, восстановить её нельзя. Копии изображений внутри проекта удаляются, исходные файлы на вашем компьютере не затрагиваются.</p>
+<h3 id="s4-6">4.6 Проверка качества изображений</h3>
+<p>Размытые, слишком тёмные и пересвеченные изображения трудно размечать, и при обучении они могут сбить модель. Их можно отсеять заранее:</p>
+<ol><li>
+Нажмите <strong>Управление → Проверка качества изображений (размытые, слишком тёмные, пересвеченные)</strong>.
+</li><li>
+По умолчанию отмечено <strong>Только неразмеченные изображения</strong>; чтобы проверить все, снимите отметку.
+</li><li>
+Нажмите <strong>Начать проверку</strong>.
+</li><li>
+Результаты сгруппированы по проблемам: <strong>Размытие</strong>, <strong>Слишком тёмное</strong>, <strong>Пересвечено</strong>, <strong>Низкий контраст</strong> — фильтруйте по ярлыкам вверху. Под каждым изображением указаны резкость, яркость, доля пересвета и контраст.
+</li><li>
+Что сделать:
+<ul><li>
+<strong>Просмотреть по одному</strong>: перейти на страницу разметки и решить для каждого изображения самостоятельно;
+</li><li>
+<strong>Пометить как пропущенное</strong>: изображение получает статус «Пропущено» и не участвует в обучении (оно остаётся в проекте, статус можно отменить);
+</li><li>
+<strong>Удалить</strong>: сразу удалить.
+</li></ul>
+</li></ol>
+<h3 id="s4-7">4.7 Получение изображений оповещений из Xuntong AI</h3>
+<p>После развёртывания модели на платформе Xuntong AI снимки оповещений с объекта (особенно ложные срабатывания и пропуски) — самые ценные данные для дообучения:</p>
+<ol><li>
+Сначала настройте Xuntong AI в <strong>Настройках</strong> (см. 2.3).
+</li><li>
+На странице <strong>Данные</strong> нажмите <strong>Другие способы импорта → Получить изображения оповещений из Xuntong AI</strong>.
+</li><li>
+Выберите период (последние 1 / 3 / 7 дней; платформа хранит изображения оповещений 7 дней, поэтому забирайте их регулярно), модель (все или одну) и <strong>Не более N изображений</strong>. Записи оповещений появляются только у аккаунтов Xuntong с настроенным каналом отправки.
+</li><li>
+По умолчанию отмечено <strong>Использовать рамки, найденные платформой, как предразметку</strong>: классы сопоставляются с классами проекта по имени, отсутствующие создаются.
+</li><li>
+Нажмите <strong>Начать получение</strong>. Изображения сохраняются в папку проекта <code>images/xuntong_&lt;время&gt;/</code>, найденные рамки показываются пунктиром (источник — «Xuntong»).
+</li><li>
+Проверьте их на странице разметки: удалите ложные рамки (изображения без объектов просто <strong>примите</strong> — они станут негативными примерами), добавьте пропущенные и обучите модель заново.
+</li></ol>
+<h2 id="s5"><span class="num">05</span> Разметка</h2>
+<p>Нажмите <strong>Разметка</strong> слева.</p>
+<h3 id="s5-1">5.1 Страница разметки</h3>
+<ul><li>
+<strong>Вверху</strong>: стрелки влево/вправо для перехода между изображениями, имя и номер текущего изображения (какое по счёту / сколько всего), разрешение, ярлык статуса (Не размечено / Размечено / Проверено / Пропущено); кнопки фильтра <strong>Все / Не размечено / Размечено / Проверено</strong>; справа — масштаб и состояние сохранения (сохранено / не сохранено / сохранение… / ошибка сохранения).
+</li><li>
+<strong>Панель инструментов слева</strong>: выбор, рамка (или контур), умное выделение SAM, отменить, повторить, копировать разметку с предыдущего изображения, интерполяция по ключевым кадрам, трекинг вперёд, по размеру окна. При наведении мыши показываются описание и горячая клавиша.
+</li><li>
+<strong>В центре</strong>: холст с изображением. Колесо мыши — масштаб, перетаскивание с зажатым пробелом или правой кнопкой — перемещение.
+</li><li>
+<strong>Справа</strong>: блоки «ИИ-помощь», «Класс», «Объекты на изображении» (в проектах классификации — «Класс изображения») и «Проверка».
+</li><li>
+<strong>Под холстом</strong>: подсказка с горячими клавишами для текущего проекта; нажмите <strong>?</strong>, чтобы открыть панель со всеми горячими клавишами.
+</li><li>
+<strong>В самом низу</strong>: лента миниатюр соседних изображений, щёлкните, чтобы перейти.
+</li></ul>
+<p>Изменения <strong>сохраняются автоматически</strong>, сохранять вручную не нужно.</p>
+<h3 id="s5-2">5.2 Добавление и управление классами</h3>
+<ol><li>
+В блоке «Класс» справа введите в поле «Имя нового класса, Enter — добавить», например «каска», и нажмите Enter.
+</li><li>
+Между первыми 9 классами можно быстро переключаться цифровыми клавишами <span class="kbd">1–9</span>; текущий класс подсвечен.
+</li><li>
+Кнопкой редактирования рядом с классом можно:
+<ul><li>
+изменить имя и цвет;
+</li><li>
+указать <strong>английскую подсказку</strong> (для авторазметки «Текстовая подсказка»; можно несколько через запятую, например <code>helmet, hard hat</code>);
+</li><li>
+указать <strong>описание для распознавания</strong> (для Xuntong AI «По классам проекта»: что именно означает класс, что считается / не считается, например «человек без каски; каска надета, но ремешок не застёгнут — тоже считается»);
+</li><li>
+удалить класс (вся разметка этого класса тоже удалится).
+</li></ul>
+</li></ol>
+<h3 id="s5-3">5.3 Обнаружение объектов: рамки</h3>
+<ol><li>
+Выберите класс клавишами <span class="kbd">1–9</span>.
+</li><li>
+Нажмите <span class="kbd">R</span> (или выберите инструмент «рамка» слева) и <strong>протяните рамку мышью</strong> по объекту.
+</li><li>
+Правка: нажмите <span class="kbd">V</span>, чтобы перейти к инструменту выбора. Щёлкните рамку — её можно перемещать и менять размер за углы и края.
+</li><li>
+Удаление: выделите рамку и нажмите <span class="kbd">Del</span> или <span class="kbd">Backspace</span>; <span class="kbd">Esc</span> снимает выделение.
+</li><li>
+Смена класса: выделите рамку и нажмите цифровую клавишу или измените класс в блоке «Объекты на изображении» справа.
+</li><li>
+<span class="kbd">H</span> скрывает / показывает имена классов на рамках — удобно, когда рамок много.
+</li></ol>
+<figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Пример разметки: рамки с выбором класса"><figcaption>Пример разметки: нарисуйте рамки на изображении и выберите класс для каждой. На этом фото со стройки размечены сразу два класса: «без каски» (красный) и «каска» (зелёный).</figcaption></figure>
+<h3 id="s5-4">5.4 Сегментация экземпляров: контуры</h3>
+<ol><li>
+Выберите класс и нажмите <span class="kbd">R</span>.
+</li><li>
+<strong>Щёлкайте по точкам</strong> вдоль края объекта.
+</li><li>
+<strong>Двойной щелчок</strong> или <span class="kbd">Enter</span> замыкает контур; если ошиблись, <span class="kbd">Backspace</span> убирает последнюю точку.
+</li><li>
+У выделенного контура можно перетаскивать вершины для точной подгонки.
+</li><li>
+Быстрее — нажать <span class="kbd">S</span> для умного выделения SAM: один щелчок, и контур готов (см. главу 6).
+</li></ol>
+<h3 id="s5-5">5.5 Классификация изображений: одно нажатие — одно изображение</h3>
+<ol><li>
+Посмотрите на изображение и выберите класс цифровой клавишей <span class="kbd">1–9</span>. Текущий класс показан в левом верхнем углу кадра.
+</li><li>
+Если включить переключатель <strong>Автопереход</strong> справа, после нажатия цифры программа сама переходит к следующему изображению — одно нажатие на изображение.
+</li><li>
+<span class="kbd">Del</span> очищает класс этого изображения; <span class="kbd">Ctrl+D</span> берёт класс с предыдущего изображения.
+</li></ol>
+<h3 id="s5-6">5.6 Ключевые точки</h3>
+<ol><li>
+Сначала посмотрите на <strong>Шаблон ключевых точек</strong> справа. По умолчанию это «COCO, тело человека, 17 точек» (нос, левый глаз, правый глаз … левая лодыжка, правая лодыжка). Чтобы изменить шаблон, нажмите <strong>Изменить</strong>:
+<ul><li>
+<strong>Название шаблона</strong>;
+</li><li>
+<strong>Названия точек</strong> (по одному в строке; порядок точек — это порядок щелчков при разметке);
+</li><li>
+<strong>Соединения</strong> (по паре номеров в строке, например <code>1-2</code>, — для рисования скелета);
+</li><li>
+можно нажать <strong>Использовать COCO, тело человека, 17 точек</strong>, чтобы вернуть шаблон по умолчанию.
+</li><li>
+Когда разметка ключевых точек уже есть, можно менять только названия и соединения, но не число точек.
+</li></ul>
+</li><li>
+Выберите класс и нажмите <span class="kbd">R</span>, чтобы нарисовать рамку объекта.
+</li><li>
+После рамки <strong>щёлкайте ключевые точки по очереди</strong> по подсказке (внизу кадра указано, какую точку ставить, например «Щёлкните левое плечо (6/17)»):
+<ul><li>
+обычный щелчок: видимая точка;
+</li><li>
+<strong>Shift + щелчок</strong>: перекрытая точка;
+</li><li>
+<span class="kbd">N</span>: пропустить невидимую точку;
+</li><li>
+<span class="kbd">Backspace</span>: вернуться к предыдущей точке;
+</li><li>
+<span class="kbd">Esc</span>: завершить этот объект.
+</li></ul>
+</li><li>
+Подгонка: выделите объект и перетаскивайте ключевые точки. Справа показан статус каждой точки: щёлкните имя, чтобы заново поставить эту точку; щёлкните статус, чтобы переключить «видна / перекрыта».
+</li><li>
+Выделите объект и нажмите <strong>Расставить точки заново</strong>, чтобы начать разметку с первой точки.
+</li></ol>
+<h3 id="s5-7">5.7 Копирование с предыдущего изображения, отмена и повтор</h3>
+<ul><li>
+<span class="kbd">Ctrl+D</span> (или кнопка копирования слева): перенести всю разметку с предыдущего изображения — очень удобно для похожих сцен и последовательных кадров. В проектах классификации берётся класс предыдущего изображения.
+</li><li>
+<span class="kbd">Ctrl+Z</span> — отменить, <span class="kbd">Ctrl+Y</span> — повторить.
+</li></ul>
+<h3 id="s5-8">5.8 Проверка и пропуск</h3>
+<p>Блок «Проверка» справа:</p>
+<ul><li>
+<strong>Принять и далее</strong> (клавиша <span class="kbd">Enter</span>): статус «Проверено» и переход к следующему изображению.
+</li><li>
+<strong>Пропустить</strong>: статус «Пропущено», изображение не участвует в обучении. Подходит для размытых и нерелевантных изображений.
+</li><li>
+<strong>Отменить статус</strong>: вернуть «Размечено» или «Не размечено».
+</li></ul>
+<p>Кнопками фильтра вверху можно показывать только «Не размечено» — каждое размеченное изображение уходит из списка.</p>
+<h3 id="s5-9">5.9 Кадры видео: интерполяция по ключевым кадрам, трекинг вперёд</h3>
+<p>Работает в проектах обнаружения и ключевых точек. Кадры, извлечённые из видео (в одной папке, по порядку имён файлов), не обязательно размечать по одному.</p>
+<p><strong>Интерполяция по ключевым кадрам</strong> (для отрезков, где объект движется равномерно):</p>
+<ol><li>
+Перейдите к первому кадру отрезка и разметьте все объекты (это «ключевой кадр»).
+</li><li>
+Перейдите к последнему кадру отрезка и разметьте те же объекты.
+</li><li>
+На последнем кадре нажмите кнопку <strong>Интерполяция по ключевым кадрам</strong> слева.
+</li><li>
+Программа сопоставит объекты на концах по классу и положению и автоматически заполнит промежуточные кадры. Появится сообщение «Интерполировано объектов: M на N промежуточных кадрах»; объекты, которые не совпали на концах, будут указаны отдельно.
+</li></ol>
+<p><strong>Трекинг вперёд</strong> (когда объект движется неравномерно):</p>
+<ol><li>
+Разметьте объекты на текущем кадре.
+</li><li>
+Нажмите кнопку <strong>Трекинг вперёд</strong> слева, во всплывающем окне укажите <strong>Кадров</strong> (по умолчанию 30, максимум 500) и нажмите <strong>Трекинг</strong>.
+</li><li>
+Программа ведёт рамки этого кадра по следующим кадрам. Если объект перекрыт или потерян, трекинг останавливается; он также останавливается на кадре, размеченном вручную, и не перезаписывает ручную разметку.
+</li><li>
+После трекинга программа переходит к последнему отслеженному кадру. Если рамка сместилась, поправьте её (перетащенная рамка становится ручной разметкой, а кадр — новым ключевым кадром) и снова нажмите <strong>Трекинг вперёд</strong>.
+</li></ol>
+<p>У интерполированных и отслеженных рамок в блоке «Объекты на изображении» справа источник показан как «Интерполяция» или «Трекинг». Повторная интерполяция или трекинг заменяют их, рамки, размеченные вручную, не меняются.</p>
+<div class="note">
+<p>Как сэкономить силы: сначала разметьте вручную небольшую партию (от нескольких десятков до одной-двух сотен изображений), обучите первую модель и предразметьте ею остальные изображения (глава 12) — останется только исправлять ошибки.</p>
+</div>
+<h2 id="s6"><span class="num">06</span> Разметка с ИИ-помощью</h2>
+<p>Даже если своей модели ещё нет, ИИ может размечать за вас.</p>
+<h3 id="s6-1">6.1 Умное выделение SAM</h3>
+<ol><li>
+Выберите класс и нажмите <span class="kbd">S</span> (или кнопку SAM слева).
+</li><li>
+При первом использовании устанавливаются компоненты и скачивается модель — это может занять несколько минут, на холсте показано «Подготовка SAM…». При наличии видеокарты NVIDIA используется SAM ViT-B, иначе — компактная SlimSAM.
+</li><li>
+<strong>Щёлкните</strong> объект — его контур выделится автоматически (предпросмотр).
+<ul><li>
+Выделилось лишнее: <strong>Shift + щелчок</strong> по лишней области исключает её;
+</li><li>
+выделилось мало: щёлкните по невыделенной части;
+</li><li>
+щёлкнули не туда: <span class="kbd">Backspace</span> убирает последнюю точку;
+</li><li>
+можно также <strong>обвести объект рамкой</strong> перетаскиванием.
+</li></ul>
+</li><li>
+Если результат устраивает, нажмите <span class="kbd">Enter</span>, чтобы принять его как текущий класс; <span class="kbd">Esc</span> — отменить.
+</li><li>
+Результат: в проектах сегментации — многоугольник, в проектах обнаружения — плотно прилегающая рамка, в проектах ключевых точек — новый объект (затем нажмите «Расставить точки заново», чтобы поставить точки).
+</li></ol>
+<h3 id="s6-2">6.2 Текстовая подсказка</h3>
+<p>Автоматический поиск объектов на изображении по имени класса:</p>
+<ol><li>
+В блоке «ИИ-помощь» справа выберите <strong>Текстовая подсказка</strong>.
+</li><li>
+Модель понимает только английский. Более сотни распространённых китайских имён классов (например, 安全帽 «каска», 人员 «человек», 电动车 «электровелосипед», 渣土车 «самосвал», 锥桶 «дорожный конус») автоматически сопоставляются с английскими словами, и перевод показывается после имени класса, например «安全帽 · helmet». Работает и тогда, когда имя класса содержит такое слово, например 红色安全帽 («красная каска»). Если имя на другом языке, сопоставления нет или его нужно изменить, укажите <strong>английскую подсказку</strong> при редактировании класса.
+</li><li>
+Настройте <strong>Уверенность</strong>: если находится слишком много — повысьте, если ничего не находится — понизьте.
+</li><li>
+Нажмите <strong>Разметить это изображение (P)</strong> для текущего изображения или <strong>Пакетная предразметка</strong>, чтобы разметить сразу партию.
+</li><li>
+При первом использовании модель скачивается, это займёт несколько минут. В проектах сегментации контуры дополнительно строит SAM.
+</li></ol>
+<h3 id="s6-3">6.3 Xuntong AI</h3>
+<p>(Полное описание Xuntong AI — в главе 16.)</p>
+<ol><li>
+Сначала настройте Xuntong AI в <strong>Настройках</strong> (см. 2.3).
+</li><li>
+В блоке «ИИ-помощь» выберите <strong>Xuntong AI</strong>, затем в списке «Выберите модель распознавания» выберите:
+<ul><li>
+<strong>Распознавание по классам проекта (рекомендуется)</strong>: ищутся только классы проекта, имена классов сохраняются как есть, учитываются описание для распознавания каждого класса и общие правила — лишнее, что вам не нужно, не распознаётся;
+</li><li>
+<strong>специализированные модели</strong>, подключённые на платформе;
+</li><li>
+<strong>Универсальное распознавание LLM</strong>: поиск по категориям угроз безопасности (пожарная безопасность, электробезопасность, санитария и т. п.).
+</li></ul>
+</li><li>
+Нажмите <strong>Разметить это изображение (P)</strong> или <strong>Пакетная предразметка</strong>. Пакетная предразметка специализированной моделью (например, сортировки мусора) работает быстро: по 8 изображений в партии, две партии одновременно. Большая модель и распознавание по классам проекта обрабатывают изображения по одному, медленнее.
+</li><li>
+Xuntong AI учитывает 1 вызов на изображение и расходует квоту тарифа вашего аккаунта; перед пакетной обработкой появится предупреждение.
+</li></ol>
+<h3 id="s6-4">6.4 Правила распознавания: объясните ИИ, что распознавать</h3>
+<p>Одного имени класса ИИ может не хватить, чтобы понять, что именно вам нужно. Пропишите правила или просто поговорите с ИИ:</p>
+<ol><li>
+Рядом с заголовком «ИИ-помощь» нажмите <strong>Правила распознавания</strong> — справа откроется панель правил.
+</li><li>
+<strong>Чат с ИИ</strong>: объясните простыми словами, как распознавать, например «каска надета, но ремешок не застёгнут — тоже считается как без каски», «светоотражающий жилет не считается», «смотреть только на проход в нижней половине кадра». Можно и спросить: «почему не распознан человек слева на этом изображении?»
+<ul><li>
+По умолчанию отмечено <strong>Приложить текущее изображение</strong> — ИИ попробует распознать его по новым правилам.
+</li><li>
+Если в ответе ИИ предложит обновить правила, появится «ИИ предлагает обновить правила» с конкретным текстом. Правила сохранятся, только если нажать <strong>Применить эти правила</strong>.
+</li><li>
+Если пробное распознавание что-то нашло, нажмите <strong>Добавить N рамок пробного распознавания на это изображение</strong> — они сразу станут предразметкой.
+</li><li>
+<code>Ctrl+Enter</code> — отправить. Каждое сообщение расходует квоту Xuntong AI.
+</li></ul>
+</li><li>
+<strong>Текущие правила</strong>: здесь можно напрямую изменить <strong>Общие правила</strong> (действуют для всех классов) и <strong>описание для распознавания по каждому классу</strong>, затем нажать <strong>Сохранить правила</strong>.
+</li><li>
+После этого предразметка Xuntong AI «По классам проекта» будет следовать этим правилам.
+</li><li>
+(Необязательно) Внизу «Текущих правил» нажмите <strong>Синхронизировать с платформой Xuntong</strong>: классы и правила сохранятся на платформе Xuntong. По умолчанию они <strong>не включены</strong> и не влияют на текущее распознавание на платформе. После привязки при каждом сохранении или применении правил содержимое синхронизируется автоматически (включение/выключение и сценарии, заданные вами в консоли Xuntong, не меняются).
+</li><li>
+Если вы хотите, чтобы собственное распознавание платформы Xuntong (помощник съёмки, отправка оповещений) тоже сообщало только о нужных вам классах, включите <strong>Использовать эти правила и для распознавания на платформе</strong>. Внимание: после включения всё распознавание в аккаунте Xuntong будет идти по классам этого проекта; сценарии применения можно настроить в консоли Xuntong в разделе «Правила распознавания». Чтобы прекратить синхронизацию, нажмите <strong>Отвязать</strong> (правила на платформе не удаляются). На один аккаунт Xuntong — не более 20 наборов правил распознавания.
+</li></ol>
+<p>Ограничения: распознавание по классам проекта — не более 30 классов, имя класса — не длиннее 30 символов; общие правила — не более 1000 символов, описание для распознавания каждого класса — не более 500 символов.</p>
+<p>В совместной работе участники тоже могут открыть правила распознавания и общаться с ИИ (если организатор открыл ИИ-помощь; при этом расходуется квота организатора). Могут ли они менять правила, зависит от переключателя «Участники могут добавлять и изменять классы».</p>
+<h3 id="s6-5">6.5 Проверка результатов ИИ-помощи</h3>
+<p>Рамки и контуры, размеченные ИИ, показаны <strong>пунктиром</strong>. Проверьте их: удалите ошибочные, поправьте смещённые, добавьте пропущенные и нажмите <span class="kbd">Enter</span>, чтобы принять.</p>
+<h2 id="s7"><span class="num">07</span> Диагностика данных</h2>
+<p>Нажмите <strong>Диагностика</strong> слева, чтобы одним нажатием найти проблемы в данных.</p>
+<ol><li>
+Выберите способ проверки:
+<ul><li>
+если есть обученная модель: выберите «Проверка моделью: имя модели · mAP50 …» — правила и модель проверяются вместе;
+</li><li>
+если модели нет: выберите «Только проверка правил (без модели)».
+</li></ul>
+</li><li>
+Нажмите <strong>Начать диагностику</strong>.
+</li><li>
+Результаты сгруппированы по типам проблем:
+<div class="tbl"><table><thead><tr>
+<th>Проблема</th><th>Что означает</th><th>Нужна модель</th>
+</tr></thead><tbody>
+<tr><td>Возможно, пропущена разметка</td><td>Модель уверена, что здесь есть объект, но разметки нет</td><td>Да</td></tr>
+<tr><td>Возможно, неверный класс</td><td>Положение рамки совпадает, но класс отличается от решения модели</td><td>Да</td></tr>
+<tr><td>Неточная рамка</td><td>Класс совпадает, но рамка плохо перекрывается с предсказанием модели</td><td>Да</td></tr>
+<tr><td>Возможно, лишняя рамка</td><td>Рамка есть, но модель в этом месте ничего не видит</td><td>Да</td></tr>
+<tr><td>Очень маленькая рамка</td><td>Короткая сторона меньше 8 пикселей — модель почти ничему не научится</td><td>Нет</td></tr>
+<tr><td>Дублирующая рамка</td><td>Две рамки одного класса на одном изображении почти полностью совпадают</td><td>Нет</td></tr>
+<tr><td>Дубликаты изображений</td><td>Почти одинаковые изображения завышают результаты оценки</td><td>Нет</td></tr>
+<tr><td>Без класса</td><td>У рамки нет класса, она не участвует в обучении</td><td>Нет</td></tr>
+</tbody></table></div>
+</li><li>
+Для каждой проблемы можно:
+<ul><li>
+<strong>Исправить</strong>: перейти на страницу разметки, рамка будет подсвечена;
+</li><li>
+<strong>Добавить в разметку</strong>: при возможном пропуске сразу добавить рамку по решению модели;
+</li><li>
+<strong>Не проблема</strong>: игнорировать, при следующей диагностике проблема не отмечается.
+</li></ul>
+</li><li>
+Дубликаты изображений показываются группами: в каждой группе можно <strong>Оставить</strong> одно изображение и удалить остальные.
+</li><li>
+Ниже на странице есть <strong>Распределение по классам</strong> (рамки · изображения) и <strong>Распределение размеров рамок</strong>. Если какого-то класса слишком мало или рамки слишком маленькие, программа даст рекомендации.
+</li></ol>
+<h2 id="s8"><span class="num">08</span> Версии датасета</h2>
+<p>Сохраните данные на определённый момент как снимок — так их удобно сравнивать и откатывать.</p>
+<ol><li>
+На странице <strong>Данные</strong> нажмите <strong>Управление → Версии датасета (снимки, сравнение, восстановление)</strong>.
+</li><li>
+Введите <strong>имя версии</strong> (например, v1 или «добавлены ночные снимки») и <strong>примечание</strong> (необязательно), затем нажмите <strong>Сохранить текущие данные как новую версию</strong>.
+<ul><li>
+В версии сохраняются текущие размеченные и проверенные изображения с разметкой, а также разбиение на обучение / валидацию / тест.
+</li></ul>
+</li><li>
+Для каждой строки в списке версий можно:
+<ul><li>
+<strong>Сравнить с текущими данными</strong>: добавленные и удалённые изображения, изображения с изменённой разметкой, а также изменение числа меток по классам;
+</li><li>
+<strong>Экспортировать эту версию</strong>;
+</li><li>
+<strong>Восстановить эту версию</strong>: перед восстановлением текущие данные автоматически сохраняются как версия «Автокопия перед восстановлением», так что вернуться можно в любой момент;
+</li><li>
+<strong>Переименовать, примечание</strong>, <strong>Удалить эту версию</strong> (удаляется только снимок, текущие данные и обученные модели не затрагиваются).
+</li></ul>
+</li><li>
+На странице <strong>Обучение</strong> в поле «Данные для обучения» можно выбрать версию для обучения (см. 10.1).
+</li></ol>
+<h2 id="s9"><span class="num">09</span> Совместная работа</h2>
+<p>Если изображений много и одному не справиться, есть два способа:</p>
+<ul><li>
+<strong>Совместная работа в реальном времени</strong>: несколько человек одновременно размечают один проект. Ваш компьютер — сервер, участники открывают адрес в браузере, входят и размечают; изменения синхронизируются в реальном времени. Работает и в локальной сети, и через интернет.
+</li><li>
+<strong>Офлайн-пакеты</strong>: если сети нет или данные нельзя выносить из компании, разбейте изображения на пакеты разметки, передайте их людям, а готовые объедините обратно (см. 9.10).
+</li></ul>
+<h3 id="s9-1">9.1 Включение совместной работы в реальном времени</h3>
+<ol><li>
+Нажмите <strong>Совместная работа</strong> слева.
+</li><li>
+Сначала добавьте участников в разделе «Участник»: укажите <strong>Имя</strong> (для входа), выберите <strong>Роль</strong>; пароль по умолчанию генерируется случайно (его можно изменить). Нажмите <strong>Добавить</strong>. Скопируйте показанные логин и пароль и отправьте участнику (они показываются только один раз; если участник забыл пароль, нажмите <strong>Сбросить пароль</strong>).
+<ul><li>
+<strong>Разметчик</strong>: видит и меняет только назначенные ему изображения;
+</li><li>
+<strong>Проверяющий</strong>: видит все изображения, принимает или возвращает их;
+</li><li>
+вы сами — <strong>Администратор</strong>.
+</li></ul>
+</li><li>
+В разделе «Общий доступ» выберите способ:
+<ul><li>
+<strong>Локальная сеть</strong>: участники в той же сети компании или той же Wi-Fi, что и вы. Самый быстрый вариант, данные не покидают компанию.
+</li><li>
+<strong>В сети · собственный ретранслятор</strong>: участники за пределами вашей сети (подрядчики, удалённая работа). Нужен ваш собственный облачный сервер с сервисом-ретранслятором Wulabel (инструкция по развёртыванию — в папке <code>relay/</code> репозитория). Укажите <strong>Адрес ретранслятора</strong> и <strong>Ключ</strong>. Данные проходят только через ваш сервер.
+</li><li>
+<strong>В сети · официальный ретранслятор Xuntong</strong>: для участников за пределами вашей сети, если своего сервера нет. Подключение к серверу-ретранслятору Xuntong идёт по вашему API-ключу Xuntong. Изображения и разметка пересылаются через серверы Xuntong (только пересылка, без хранения). Для проектов с конфиденциальными данными используйте первые два способа.
+</li></ul>
+</li><li>
+Укажите <strong>Ваше имя</strong> (участники увидят его как имя организатора). <strong>Порт</strong> обычно менять не нужно (по умолчанию 8765).
+</li><li>
+Параметры:
+<ul><li>
+<strong>Участники могут пользоваться ИИ-помощью</strong>: умное выделение SAM, предразметка моделью и текстовые подсказки вычисляются на вашем компьютере; чат с ИИ о правилах распознавания расходует вашу квоту Xuntong.
+</li><li>
+<strong>Участники могут добавлять и изменять классы и описания для распознавания</strong>: удалять классы (вместе со всей их разметкой) можете только вы.
+</li><li>
+<strong>Накладывать на экран участника водяной знак с его именем</strong>: защита от утечки скриншотов, подходит для подрядчиков.
+</li></ul>
+</li><li>
+Нажмите <strong>Включить совместную работу</strong>. На странице появится <strong>адрес в локальной сети</strong> (например, <code>http://192.168.1.20:8765/</code>); в режиме «В сети» ещё и <strong>внешний адрес</strong> (например, <code>https://relay.example.com/s/xxxxxxxxxxxx/</code>). Отправьте участникам адрес и их логины и пароли.
+<ul><li>
+При первом включении Windows может показать запрос брандмауэра — нажмите <strong>Разрешить</strong>.
+</li><li>
+Пока совместная работа включена, три параметра выше можно менять в любой момент, изменения действуют сразу.
+</li><li>
+Нажмите <strong>Остановить совместную работу</strong> — участники сразу отключатся, сохранённая разметка не пострадает. Смена проекта или закрытие Wulabel тоже останавливает совместную работу.
+</li></ul>
+</li></ol>
+<h3 id="s9-2">9.2 Распределение задач</h3>
+<ol><li>
+В разделе «Распределить задачи» выберите разметчиков (можно нажать <strong>Выбрать всех разметчиков</strong>).
+</li><li>
+Выберите область:
+<ul><li>
+<strong>Неразмеченные изображения, ещё не назначенные никому</strong> (используется чаще всего);
+</li><li>
+<strong>Все неразмеченные изображения</strong> (назначенные тоже переназначаются);
+</li><li>
+<strong>Непроверенные изображения</strong> (неразмеченные + размеченные).
+</li></ul>
+</li><li>
+<strong>На человека N изобр.</strong>: если не указать, все изображения в области делятся поровну. Изображения назначаются подряд по порядку, последовательные кадры видео достаются одному человеку.
+</li><li>
+Нажмите <strong>Распределить</strong>. У участников новые задачи появятся автоматически.
+</li><li>
+В списке участников видно, сколько изображений назначено каждому, сколько сдано и сколько возвращено. Нажмите <strong>Забрать задачи</strong>, чтобы забрать ещё не сданные изображения и назначить их другому.
+</li></ol>
+<h3 id="s9-3">9.3 Как размечают участники (в браузере)</h3>
+<ol><li>
+Откройте адрес от организатора в Chrome или Edge, введите <strong>Имя</strong> и <strong>Пароль</strong> и войдите. На своём компьютере можно отметить <strong>Запомнить вход</strong>. Устанавливать программу не нужно.
+</li><li>
+Сразу откроется страница разметки, на ней только назначенные вам изображения. Работа такая же, как в Wulabel: рамки, горячие клавиши, ИИ-помощь (если организатор её открыл). В правом верхнем углу показано, сколько изображений вы отправили сегодня.
+</li><li>
+Закончив изображение, нажмите <strong>Отправить и далее</strong> (<code>Enter</code>) и ждите проверки.
+</li><li>
+Возвращённые изображения находятся в фильтре <strong>Возвращено</strong>; над изображением указана причина возврата. Исправьте и отправьте снова.
+</li><li>
+Если изображение сейчас размечает другой человек, появится «Пётр сейчас размечает это изображение» — пока доступен только просмотр, его изменения отображаются в реальном времени. Когда он уйдёт, изображение станет доступно для правки.
+</li><li>
+Если сеть пропала, в правом верхнем углу появится «Соединение потеряно, переподключение…». После восстановления работа продолжится автоматически, сохранённое не потеряется.
+</li></ol>
+<h3 id="s9-4">9.4 Проверка</h3>
+<ol><li>
+Проверяющий (или вы сами) выбирает на странице разметки фильтр <strong>Размечено</strong> и просматривает изображения по одному.
+</li><li>
+Всё в порядке: нажмите <strong>Принять и далее</strong> (<code>Enter</code>).
+</li><li>
+Есть проблема: нажмите <strong>Вернуть</strong>, отметьте типичные причины (пропущенные объекты, неточная рамка, неверный класс, лишняя разметка, неверные ключевые точки) или напишите, что нужно исправить, и нажмите <strong>Вернуть</strong>.
+</li><li>
+Возвращённое изображение попадает к исходному разметчику в «Возвращено», он исправляет его и отправляет снова.
+</li></ol>
+<h3 id="s9-5">9.5 Прогресс, нагрузка и журнал</h3>
+<ul><li>
+<strong>В сети</strong>: в списке участников видно, кто сейчас в сети и какое изображение смотрит; щёлкните, чтобы перейти к нему. Зелёная точка на пункте «Совместная работа» в навигации слева означает, что совместная работа включена.
+</li><li>
+<strong>Прогресс и нагрузка</strong>: за сегодня / 7 дней / 30 дней / всё время для каждого человека считаются отправленные изображения, число размеченных объектов, сколько раз приняли и вернули, доля принятых, число проверок и рабочее время (суммируются интервалы между действиями не длиннее 5 минут). Нажмите <strong>Экспорт CSV</strong> и откройте файл в Excel — удобно для сдельной оплаты подрядчиков.
+</li><li>
+<strong>Журнал действий</strong>: кто и когда входил, отправлял, проверял, возвращал, менял классы и распределял задачи. Щёлкните номер изображения, чтобы перейти к нему. Отметьте <strong>Включая все автосохранения</strong> для более подробного журнала.
+</li></ul>
+<h3 id="s9-6">9.6 Какой способ общего доступа выбрать</h3>
+<div class="tbl"><table><thead><tr>
+<th></th><th>Локальная сеть</th><th>В сети · собственный ретранслятор</th><th>В сети · официальный ретранслятор Xuntong</th>
+</tr></thead><tbody>
+<tr><td>Подходит для</td><td>Одна сеть компании, одна Wi-Fi</td><td>Подрядчики, удалённая работа, есть свой облачный сервер</td><td>Подрядчики, удалённая работа, сервера нет</td></tr>
+<tr><td>Адрес для участников</td><td><code>http://&lt;IP вашего компьютера&gt;:8765/</code></td><td><code>https://&lt;ваш ретранслятор&gt;/s/&lt;номер&gt;/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/&lt;номер&gt;/</code></td></tr>
+<tr><td>Скорость</td><td>Самая высокая</td><td>Зависит от канала сервера</td><td>Зависит от канала серверов Xuntong</td></tr>
+<tr><td>Через что идут данные</td><td>Только внутренняя сеть компании</td><td>Ваш собственный сервер (только пересылка, без хранения)</td><td>Серверы Xuntong (только пересылка, без хранения)</td></tr>
+<tr><td>Что подготовить</td><td>Ничего</td><td>Облачный сервер с сервисом-ретранслятором по <code>relay/README.md</code></td><td>Аккаунт Xuntong AI (вход в настройках)</td></tr>
+</tbody></table></div>
+<ul><li>
+При всех трёх способах изображения и разметка хранятся только на вашем компьютере, ретранслятор лишь пересылает данные.
+</li><li>
+Номер общего доступа в режиме «В сети» не меняется: при следующем включении адрес будет тем же, участникам достаточно один раз добавить его в закладки.
+</li><li>
+Чтобы участники могли подключиться, ваш компьютер должен быть включён, а в Wulabel должна быть включена совместная работа. Если компьютер уснул, участники увидят «Wulabel организатора сейчас не в сети». Рекомендуем отключить автоматический переход в спящий режим в настройках электропитания.
+</li></ul>
+<h3 id="s9-7">9.7 Кто что может</h3>
+<div class="tbl"><table><thead><tr>
+<th>Действие</th><th>Администратор (вы)</th><th>Проверяющий</th><th>Разметчик</th>
+</tr></thead><tbody>
+<tr><td>Какие изображения видны</td><td>Все</td><td>Все</td><td>Только назначенные ему</td></tr>
+<tr><td>Рамки, правка разметки</td><td>✓</td><td>✓</td><td>✓ (только свои изображения)</td></tr>
+<tr><td>Отправка</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Принять, вернуть</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Добавлять и изменять классы и описания для распознавания</td><td>✓</td><td>Зависит от переключателя «Участники могут добавлять и изменять классы»</td><td>Зависит от переключателя</td></tr>
+<tr><td>Удалять классы</td><td>✓</td><td></td><td></td></tr>
+<tr><td>SAM, предразметка моделью, текстовая подсказка</td><td>✓</td><td>Зависит от переключателя «Участники могут пользоваться ИИ-помощью» (вычисляется на вашем компьютере)</td><td>Зависит от переключателя</td></tr>
+<tr><td>Предразметка Xuntong AI</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Чат с ИИ о правилах распознавания</td><td>✓</td><td>Зависит от переключателя «ИИ-помощь» (расходуется ваша квота Xuntong)</td><td>Зависит от переключателя</td></tr>
+<tr><td>Распределение задач, управление участниками, статистика</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Импорт, экспорт, обучение, развёртывание, диагностика</td><td>✓</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Одно изображение одновременно может редактировать только один человек: кто открыл первым, тот получает «блокировку», у остальных изображение открыто только для чтения, и они видят его изменения в реальном времени. Когда он переходит к следующему изображению, закрывает страницу или теряет сеть на 90 секунд, блокировка снимается автоматически.</p>
+<h3 id="s9-8">9.8 Полный пример</h3>
+<p>Пример: «подрядчики размечают 2000 изображений для сортировки мусора, а проверяет своя команда»:</p>
+<ol><li>
+<strong>Подготовка</strong>: создайте в Wulabel проект обнаружения, импортируйте 2000 изображений и добавьте справа классы («перерабатываемые», «пищевые отходы», «опасные отходы», «прочие отходы»). Можно сначала сделать пакетную предразметку специализированной моделью Xuntong AI (см. 16.4) — разметчикам останется только исправлять ошибки, это намного быстрее.
+</li><li>
+<strong>Добавление участников</strong>: на странице «Совместная работа» добавьте 3 разметчиков (подрядчики Иван, Пётр и Анна) и 1 проверяющего (Сергей из вашей команды) и отправьте каждому логин и пароль.
+</li><li>
+<strong>Включение совместной работы</strong>: выберите «В сети · официальный ретранслятор Xuntong» (или собственный ретранслятор), отметьте «водяной знак», включите и отправьте внешний адрес всем четверым.
+</li><li>
+<strong>Распределение</strong>: выберите всех разметчиков, область «Неразмеченные изображения, ещё не назначенные никому», число на человека не указывайте и нажмите «Распределить» — каждому достанется около 666 изображений.
+</li><li>
+<strong>Разметка</strong>: разметчики открывают адрес в браузере и входят, видят только свои изображения и отправляют каждое готовое изображение клавишей <code>Enter</code>.
+</li><li>
+<strong>Проверка</strong>: Сергей выбирает фильтр «Размечено» и проверяет изображения по одному. Всё в порядке — <code>Enter</code>, принято; есть проблема — «Вернуть», отметить «Пропущенные объекты» и написать «в правом нижнем углу есть ещё одна бутылка». Возвращённое изображение попадает к разметчику в «Возвращено», он исправляет и отправляет снова.
+</li><li>
+<strong>Контроль прогресса</strong>: на странице «Совместная работа» видно, кто в сети, кто размечает быстро, кому чаще возвращают. Если кто-то отстаёт, через «Забрать задачи» заберите его невыполненные изображения и назначьте другому.
+</li><li>
+<strong>Расчёт</strong>: в «Прогресс и нагрузка» выберите период, нажмите «Экспорт CSV» и рассчитайтесь с подрядчиками по числу отправленных изображений и доле принятых.
+</li><li>
+<strong>Завершение</strong>: когда все изображения приняты, остановите совместную работу и продолжайте в Wulabel как обычно: обучение, оценка, развёртывание.
+</li></ol>
+<h3 id="s9-9">9.9 Частые вопросы</h3>
+<ul><li>
+<strong>Участник не может открыть адрес в локальной сети</strong>:
+<ul><li>
+убедитесь, что он в той же сети, что и вы (подключён к той же сети компании или Wi-Fi; гостевая сеть обычно не подходит);
+</li><li>
+при первом включении в запросе брандмауэра Windows нужно нажать «Разрешить». Если нажали «Отмена», откройте «Безопасность Windows → Брандмауэр и защита сети → Разрешить работу с приложением через брандмауэр» и отметьте Wulabel;
+</li><li>
+если порт занят, выберите другой, например 8766.
+</li></ul>
+</li><li>
+<strong>Участник видит «Wulabel организатора сейчас не в сети»</strong>: в вашем Wulabel не включена совместная работа, компьютер уснул или пропала сеть. Включите снова и попросите участника обновить страницу.
+</li><li>
+<strong>Внешний адрес всё время показывает «Подключение к серверу-ретранслятору…»</strong>:
+<ul><li>
+собственный ретранслятор: проверьте, что адрес и ключ совпадают с указанными при развёртывании;
+</li><li>
+официальный ретранслятор: убедитесь, что вы вошли в аккаунт Xuntong AI.
+</li></ul>
+</li><li>
+<strong>Участник видит «это изображение вам не назначено»</strong>: разметчик может открывать только назначенные ему изображения. Попросите администратора назначить ему изображение или поручите его другому.
+</li><li>
+<strong>Два человека хотят одновременно править одно изображение</strong>: так нельзя — у того, кто открыл позже, режим только для чтения. Когда первый перейдёт к следующему изображению, второй сможет править.
+</li><li>
+<strong>Пропадёт ли разметка, если у участника отключилась сеть</strong>: сохранённое не пропадёт (каждое изменение автоматически сохраняется на вашем компьютере). Когда сеть восстановится, страница переподключится сама.
+</li><li>
+<strong>Можно ли размечать с телефона</strong>: открыть и посмотреть можно, но рамки лучше рисовать на компьютере.
+</li><li>
+<strong>Сколько участников максимум</strong>: жёсткого ограничения нет, десяток с лишним человек одновременно — без проблем. При большом числе участников ваш компьютер должен быть всё время включён, а сеть — стабильной.
+</li><li>
+<strong>Что будет, если остановить совместную работу или закрыть Wulabel</strong>: участники сразу отключатся и увидят «Организатор остановил совместную работу»; вся сохранённая разметка останется. После следующего включения им достаточно обновить страницу, чтобы продолжить.
+</li><li>
+<strong>Вы сменили проект</strong>: совместная работа остановится автоматически. Она действует для текущего открытого проекта.
+</li></ul>
+<h3 id="s9-10">9.10 Офлайн-пакеты</h3>
+<p>Используйте, когда сети нет или данные нельзя выносить из компании. Каждый пакет — отдельный проект Wulabel: передайте его человеку, а размеченный объедините обратно.</p>
+<p><strong>Разбиение на пакеты:</strong></p>
+<ol><li>
+На странице <strong>Данные</strong> нажмите <strong>Управление → Командная работа (разбиение на пакеты, объединение обратно)</strong> и перейдите на вкладку <strong>Разбить на пакеты</strong>.
+</li><li>
+<strong>Сохранить в</strong>: выберите папку, в ней будут созданы пакеты разметки.
+</li><li>
+Укажите <strong>Разметчик</strong> — по одному в строке (или через запятую), например «Иван», «Пётр». Сколько людей, столько и пакетов.
+</li><li>
+Выберите область: <strong>Только неразмеченные изображения</strong> / <strong>Непроверенные</strong> (неразмеченные + размеченные, ожидающие проверки) / <strong>Все</strong> (кроме пропущенных).
+</li><li>
+Отметьте <strong>Включить существующую разметку</strong>: изображения с предразметкой моделью разметчикам будет быстрее исправить.
+</li><li>
+(Необязательно) Отметьте <strong>Анонимизация изображений</strong>, чтобы перед отправкой размыть лица, номерные знаки и другие личные данные (см. 13.2).
+</li><li>
+Нажмите <strong>Разбить на N пакетов</strong>. По окончании папка с пакетами откроется автоматически. Скопируйте папки пакетов нужным людям — они смогут <strong>открыть проект</strong> в Wulabel и размечать.
+</li></ol>
+<p><strong>Объединение обратно:</strong></p>
+<ol><li>
+Скопируйте папки готовых пакетов обратно.
+</li><li>
+Откройте <strong>Командная работа</strong> и перейдите на вкладку <strong>Объединить обратно</strong> (или в списке «Отправленные пакеты» сразу нажмите <strong>Объединить</strong> у нужного пакета).
+</li><li>
+Выберите папку пакета. Параметры: <strong>При конфликте перезаписывать версией из пакета</strong> (изображения, которые после разбиения менялись и в исходном проекте; по умолчанию не перезаписываются), <strong>Импортировать также изображения, добавленные разметчиком в пакет</strong>.
+</li><li>
+Нажмите <strong>Объединить</strong>. В результате показано, сколько изображений объединено, сколько без изменений, сколько добавлено и сколько конфликтов. При конфликтах нажмите <strong>Просмотреть по одному</strong>.
+</li></ol>
+<h2 id="s10"><span class="num">10</span> Обучение</h2>
+<p>Нажмите <strong>Обучение</strong> слева. Перед первым обучением нужно установить среду обучения (см. главу 2); если она не установлена, на странице появится кнопка <strong>Установить</strong>.</p>
+<h3 id="s10-1">10.1 Параметры обучения</h3>
+<p>Вверху страницы показано число «Изображений для обучения». Изображения, которые ещё не распределены по выборкам, при запуске обучения автоматически делятся на обучающую и валидационную выборки в пропорции 8:2.</p>
+<div class="tbl"><table><thead><tr>
+<th>Параметр</th><th>Описание</th>
+</tr></thead><tbody>
+<tr><td>Отправная точка</td><td>По умолчанию «Начать с предобученных весов (с нуля)». После добавления новых данных можно выбрать «Продолжить обучение «название запуска»» — это быстрее и стабильнее, чем с нуля; если классы изменились, часть классификации обучится заново.</td></tr>
+<tr><td>Модель</td><td>Список зависит от задачи проекта; пометка «Рекомендуется» — рекомендация для этого компьютера: для проектов обнаружения без дискретной видеокарты рекомендуется YOLOX-Tiny, при видеопамяти от 4 GB — YOLOX-S, от 8 GB — YOLOX-M, на Mac — YOLOX-S. В новых проектах обнаружения по умолчанию выбрана YOLOX-S. При продолжении обучения используется модель того запуска.</td></tr>
+<tr><td>Эпох</td><td>Чем меньше данных, тем больше эпох нужно; обычно 20~50.</td></tr>
+<tr><td>Входной размер</td><td>Для мелких объектов (люди вдалеке, каски) берите больший размер, но скорость снизится. Для классификации обычно 224.</td></tr>
+<tr><td>Размер батча</td><td>Уменьшите, если появляется ошибка нехватки видеопамяти.</td></tr>
+<tr><td>Данные для обучения</td><td>«Текущие данные» или одна из версий датасета.</td></tr>
+<tr><td>Устройство</td><td>«Авто (видеокарта, если есть)» или «Только CPU».</td></tr>
+<tr><td>Только проверенные изображения</td><td>Если отмечено, обучение идёт только на проверенных изображениях.</td></tr>
+</tbody></table></div>
+<p>Входной размер, размер батча, аугментация, устройство и «Только проверенные изображения» находятся в «Дополнительных настройках». По умолчанию они свёрнуты — нажмите «Дополнительно», чтобы развернуть; программа запоминает, были ли они развёрнуты в прошлый раз.</p>
+<p>Нехватка видеопамяти при обучении (с v0.4.2): программа автоматически уменьшает размер батча вдвое и начинает обучение заново, вплоть до 1. В интерфейсе один раз появится уведомление, а в записи обучения будет указано «Размер батча 2 (автоматически уменьшен с 8 из-за нехватки видеопамяти)». Чем меньше батч, тем медленнее обучение; если видеопамяти совсем мало, можно также взять модель на ступень меньше или уменьшить входной размер.</p>
+<p>Доступные модели:</p>
+<div class="tbl"><table><thead><tr>
+<th>Задача</th><th>Модель</th><th>Особенности</th>
+</tr></thead><tbody>
+<tr><td>Обнаружение</td><td>YOLOX-Nano</td><td>Самая лёгкая в серии YOLO, для CPU, телефонов и очень слабых периферийных устройств; по умолчанию вход 416</td></tr>
+<tr><td>Обнаружение</td><td>YOLOX-Tiny</td><td>Очень лёгкая, для инференса в реальном времени на CPU и периферийных NPU-устройствах; по умолчанию вход 416</td></tr>
+<tr><td>Обнаружение</td><td>YOLOX-S</td><td>Лучший баланс скорости и точности, большинству проектов стоит начать с неё</td></tr>
+<tr><td>Обнаружение</td><td>YOLOX-M</td><td>Точнее, рекомендуется видеопамять от 6 GB</td></tr>
+<tr><td>Обнаружение</td><td>YOLOX-L</td><td>Самая точная и самая медленная, рекомендуется видеопамять от 8 GB</td></tr>
+<tr><td>Обнаружение</td><td>Faster R-CNN MobileNetV3</td><td>Быстрая, расходует мало видеопамяти, подходит для начала и для компьютеров без дискретной видеокарты</td></tr>
+<tr><td>Обнаружение</td><td>Faster R-CNN ResNet50</td><td>Точнее, но медленнее, рекомендуется видеопамять от 6 GB</td></tr>
+<tr><td>Обнаружение</td><td>RetinaNet</td><td>Одноэтапная, по точности близка к Faster R-CNN, легче конвертируется в TensorRT</td></tr>
+<tr><td>Обнаружение</td><td>FCOS</td><td>Одноэтапная, без якорей, простая структура, удобна для развёртывания</td></tr>
+<tr><td>Обнаружение</td><td>SSDLite</td><td>Одноэтапная, очень лёгкая, для CPU и периферийных NPU-устройств; фиксированный вход 320, с мелкими объектами справляется посредственно</td></tr>
+<tr><td>Сегментация</td><td>Mask R-CNN</td><td>Сегментация экземпляров, рекомендуется видеопамять от 6 GB</td></tr>
+<tr><td>Ключевые точки</td><td>Keypoint R-CNN</td><td>Для 17 точек тела человека можно использовать предобучение на COCO</td></tr>
+<tr><td>Классификация</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>От лёгкой и быстрой к более точной</td></tr>
+</tbody></table></div>
+<h3 id="s10-2">10.2 Модели YOLOX</h3>
+<p>YOLOX — модели обнаружения серии YOLO с открытым кодом от Megvii (Apache-2.0, можно смело использовать в коммерческих продуктах). К этой же серии относятся специализированные модели платформы Xuntong AI.</p>
+<ul><li>
+<strong>Предобученные веса</strong>: при первом обучении автоматически скачиваются официальные веса, предобученные на COCO (Nano около 8 MB, S около 70 MB, L около 430 MB) — сначала с официального сайта, при неудаче с GitHub. Скачать нужно только один раз.
+</li><li>
+<strong>Аугментация</strong>: используется официальный подход YOLOX — Mosaic, MixUp, случайное масштабирование и поворот, цветовые искажения, горизонтальное отражение и многомасштабное обучение включаются автоматически, а последние примерно 10% эпох проходят без сильной аугментации. Поэтому при выборе YOLOX настройка «Аугментация» ниже не показывается.
+</li><li>
+<strong>Эпох</strong>: YOLOX нужно немного больше эпох, чем Faster R-CNN, рекомендуется от 50; при малом объёме данных (несколько сотен изображений) — около 100.
+</li><li>
+<strong>Скорость обучения</strong>: пересчитывается автоматически по размеру батча (значение в интерфейсе соответствует батчу 64), обычно менять не нужно.
+</li><li>
+<strong>Входной размер</strong>: у Nano и Tiny по умолчанию 416, у S, M, L — 640. Его можно изменить, он округляется до кратного 32.
+</li><li>
+<strong>Почему не YOLOv5 / v8 / v11</strong>: они распространяются по лицензии AGPL-3.0, что ограничивает их использование в коммерческих продуктах; YOLOX — Apache-2.0, как и Wulabel. Модели YOLOv5 / v8 / v11, обученные в другом месте, всё равно можно загрузить через «Импорт внешней модели» для предразметки и оценки.
+</li></ul>
+<p>Обученные модели YOLOX используются так же, как остальные: поддерживаются оценка, предразметка моделью, тест ложных срабатываний, проверка в реальном времени, экспорт для развёртывания и загрузка в Xuntong.</p>
+<h3 id="s10-3">10.3 Аугментация</h3>
+<p>Во время обучения изображения случайно изменяются, чтобы модель увидела больше вариантов. При малом объёме данных эффект особенно заметен.</p>
+<ol><li>
+В блоке «Аугментация» выберите пресет: <strong>Выкл.</strong>, <strong>По умолчанию</strong>, <strong>Слабая</strong>, <strong>Стандартная</strong>, <strong>Сильная (для малых датасетов)</strong>.
+</li><li>
+Для тонкой настройки разверните блок и измените <strong>Отражение по горизонтали</strong>, <strong>Отражение по вертикали</strong>, <strong>Яркость</strong>, <strong>Контраст</strong>, <strong>Насыщенность</strong>, <strong>Оттенок</strong>, <strong>Размытие</strong> (имитирует плохую фокусировку и смаз при движении), <strong>Шум</strong> (имитирует ночную съёмку при слабом освещении), <strong>Многомасштабное</strong> (помогает, когда размер объектов сильно меняется в зависимости от расстояния), <strong>Поворот</strong>, <strong>Случайная обрезка</strong>. После изменений пресет отображается как «Пользовательский».
+</li><li>
+Нажмите <strong>Предпросмотр</strong>, чтобы увидеть несколько изображений после случайной аугментации (каждое изображение случайно изменено дважды, красные рамки — разметка после преобразования) и убедиться, что изменения не слишком сильные.
+</li></ol>
+<h3 id="s10-4">10.4 Запуск обучения и ход процесса</h3>
+<ol><li>
+Нажмите <strong>Начать обучение</strong>. В первый раз скачиваются предобученные веса, показывается «Подготовка…».
+</li><li>
+Во время обучения показывается «Эпоха N / M · ход текущей эпохи · loss · осталось ~», ниже — график <strong>Функция потерь (loss)</strong>, график метрик на <strong>валидационной выборке</strong> и <strong>Журнал</strong>.
+</li><li>
+Чтобы закончить досрочно, нажмите <strong>Остановить</strong> (обучение остановится после текущего батча).
+</li><li>
+По окончании обучения появится системное уведомление, а значок на панели задач мигнёт (вы узнаете об этом, даже если программа в фоне). В правом нижнем углу программы появится «Обучение завершено» — можно сразу нажать <strong>Оценить</strong> или <strong>Предразметить</strong>.
+</li></ol>
+<h3 id="s10-5">10.5 Запуски обучения и их сравнение</h3>
+<p>Каждое обучение автоматически сохраняется как <strong>запуск обучения</strong> с указанием времени, модели, данных, числа эпох, метрик и статуса (Обучение / Готово / Остановлено / Ошибка). Для каждого запуска можно:</p>
+<ul><li>
+<strong>Посмотреть оценку</strong>, <strong>Экспорт ONNX</strong>, <strong>Открыть папку обучения</strong>, удалить.
+</li></ul>
+<p><strong>Сравнение запусков обучения</strong>:</p>
+<ol><li>
+В списке запусков <strong>отметьте два или более</strong> запусков.
+</li><li>
+Нажмите <strong>Сравнить выбранные (N)</strong>.
+</li><li>
+В окне сравнения: параметры и данные рядом (различия выделены жирным), все метрики, наложенные графики функции потерь, а в результатах по классам отмечен лучший запуск.
+</li></ol>
+<h3 id="s10-6">10.6 Импорт внешней модели</h3>
+<p>Модели обнаружения, обученные в другом месте (например, Ultralytics YOLO), можно экспортировать в ONNX и импортировать для предразметки, диагностики, оценки и теста ложных срабатываний (продолжать обучение или развёртывать их нельзя). Пока поддерживаются только проекты обнаружения.</p>
+<ol><li>
+Над списком запусков обучения нажмите <strong>Импорт внешней модели</strong>.
+</li><li>
+Нажмите <strong>Выбрать файл .onnx</strong>.
+</li><li>
+Программа автоматически определит:
+<ul><li>
+<strong>Формат</strong>: YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, сквозные модели вроде YOLOv10, YOLOX, RT-DETR, DETR / RF-DETR, модели, экспортированные из Wulabel. Если формат определён неверно, его можно изменить вручную;
+</li><li>
+<strong>Входной размер</strong>;
+</li><li>
+<strong>Имена классов</strong> (по одному в строке, порядок должен совпадать с моделью). Замените английские имена классов на имена классов проекта, чтобы они сопоставились, например person → «человек».
+</li></ul>
+</li><li>
+<strong>Используемые классы</strong>: неотмеченные классы не добавляются при предразметке; классы с теми же именами, что в проекте, отмечены по умолчанию.
+</li><li>
+Нажмите <strong>Импорт</strong>. В списке запусков обучения появится запись «… (внешняя)».
+</li></ol>
+<h2 id="s11"><span class="num">11</span> Оценка</h2>
+<p>Нажмите <strong>Оценка</strong> слева и выберите запуск обучения.</p>
+<h3 id="s11-1">11.1 Метрики</h3>
+<ul><li>
+Вверху указано, лучшая модель какой эпохи используется для оценки; можно переключаться между <strong>Валидационной выборкой</strong> и <strong>Тестовой выборкой</strong>.
+</li><li>
+Проекты обнаружения, сегментации и ключевых точек: <strong>mAP50</strong> (самая распространённая метрика обнаружения), <strong>mAP50-95</strong> (строже к точности рамок), <strong>Точность</strong> (доля правильных среди выданных рамок; низкая — много ложных срабатываний), <strong>Полнота</strong> (доля найденных реальных объектов; низкая — много пропусков). Для сегментации и ключевых точек считается по рамкам объектов.
+</li><li>
+Проекты классификации: <strong>Доля верных</strong>, <strong>Macro F1</strong>, средняя точность, средняя полнота.
+</li><li>
+При наведении мыши на метрику показывается пояснение.
+</li><li>
+Таблица <strong>По классам</strong>: число изображений, реальных рамок и все метрики для каждого класса.
+</li></ul>
+<h3 id="s11-2">11.2 Матрица ошибок</h3>
+<p>Строки — реальные классы, столбцы — предсказания модели. Диагональ — верные ответы, остальные ячейки — случаи, когда один класс принят за другой. Последний столбец «Фон» — пропуски, последняя строка «Фон» — ложные срабатывания. При наведении мыши показываются точные числа.</p>
+<h3 id="s11-3">11.3 Ошибочные примеры</h3>
+<ul><li>
+Показаны проблемные изображения; их можно фильтровать: <strong>Пропуски</strong>, <strong>Ложные срабатывания</strong>, <strong>Неверный класс</strong>.
+</li><li>
+<strong>Щёлкните ошибочный пример</strong>, чтобы сразу перейти на страницу разметки, проверить и исправить. После исправления обучите модель снова — цикл замкнётся.
+</li></ul>
+<h3 id="s11-4">11.4 Порог уверенности</h3>
+<p>Какой порог использовать для оповещений после развёртывания — смотрите здесь:</p>
+<ol><li>
+Программа рекомендует порог с максимальным F1 и показывает точность и полноту при этом пороге.
+</li><li>
+На графике видно, как точность, полнота и F1 меняются с порогом. <strong>Перетаскивайте ползунок</strong>, чтобы увидеть результат при разных порогах: сколько верно, сколько ложных срабатываний, сколько пропущено.
+</li><li>
+Как выбирать: много ложных срабатываний — повышайте порог; много пропусков — понижайте.
+</li><li>
+В таблице ниже — <strong>рекомендуемые пороги по классам</strong>.
+</li></ol>
+<h3 id="s11-5">11.5 Оценка на текущих данных</h3>
+<p>После добавления данных или исправления разметки не обязательно обучать заново: нажмите <strong>Оценить на текущих данных</strong>, чтобы пересчитать метрики на текущих размеченных данных (валидационная / тестовая выборка). Импортированные внешние модели оцениваются так же.</p>
+<h3 id="s11-6">11.6 Тест ложных срабатываний</h3>
+<p>Возьмите видео, на котором <strong>не должно быть тревог</strong> (нет объектов или только легко путаемые предметы, например пустой проход или территория завода ночью), и проверьте, сколько раз модель сработает ложно:</p>
+<ol><li>
+В блоке «Тест ложных срабатываний» нажмите <strong>Выбрать видеофайл</strong> или введите адрес <code>rtsp://</code> / <code>http(s)://</code>.
+</li><li>
+Задайте: <strong>Обрабатывать в секунду N кадров</strong>, <strong>Срабатывание после N обнаружений подряд</strong>, <strong>Тестировать N мин</strong> (для видеопотоков).
+</li><li>
+Нажмите <strong>Начать тест</strong>; в любой момент можно нажать <strong>Завершить досрочно</strong>.
+</li><li>
+Результат: длительность теста, число срабатываний, <strong>в пересчёте на час</strong>, статистика по классам; ниже — <strong>кадры с ложными срабатываниями</strong> (красные рамки — то, что выдала модель).
+</li><li>
+Нажмите <strong>Добавить эти кадры в датасет как негативные примеры</strong>: они будут добавлены как изображения «проверено, объектов нет», и при следующем обучении модель научится не выдавать оповещения на таких сценах. Если на каких-то из них есть настоящие объекты, после добавления разметьте их на странице разметки.
+</li></ol>
+<h3 id="s11-7">11.7 Экспорт отчёта для сдачи</h3>
+<ol><li>
+Нажмите <strong>Экспорт отчёта</strong> и выберите, куда сохранить (имя файла по умолчанию — «&lt;проект&gt;_&lt;обучение&gt;_отчёт_о_модели.html»).
+</li><li>
+Отчёт — это HTML-файл с описанием данных, параметрами обучения, метриками, графиками, матрицей ошибок, ошибочными примерами, рекомендуемыми порогами и результатами теста ложных срабатываний. Он открывается прямо в браузере, его можно отправить заказчику на приёмку.
+</li></ol>
+<h2 id="s12"><span class="num">12</span> Предразметка моделью и отбор изображений</h2>
+<h3 id="s12-1">12.1 Предразметка своей моделью</h3>
+<ol><li>
+На странице <strong>Разметка</strong> в блоке «ИИ-помощь» справа выберите <strong>Мои модели</strong> и в списке выберите обученную модель (показаны имя и mAP50 / доля верных).
+</li><li>
+Настройте <strong>Уверенность</strong>.
+</li><li>
+Одно изображение: нажмите <span class="kbd">P</span> или <strong>Предсказать для этого изображения (P)</strong>.
+</li><li>
+Партия: нажмите <strong>Пакетная предразметка</strong>, чтобы разметить партию неразмеченных изображений.
+</li><li>
+Рамки предразметки показаны пунктиром. Проверьте и исправьте их, затем нажмите <span class="kbd">Enter</span>, чтобы принять. В проектах классификации показываются «Варианты модели» — первые 3 класса можно применить одним щелчком.
+</li></ol>
+<p>Чем больше размечено → тем точнее модель → тем меньше работы с предразметкой.</p>
+<figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Пример предразметки моделью"><figcaption>Пример предразметки: модель автоматически обводит объекты рамками, вам остаётся только проверить и исправить немногие ошибки. На изображении — результат обнаружения «неправильно припаркованных автомобилей».</figcaption></figure>
+<h3 id="s12-2">12.2 Отбор самых полезных для разметки изображений</h3>
+<p>Когда есть первая модель, лучше не размечать что попало, а начать с изображений, в которых модель меньше всего уверена:</p>
+<ol><li>
+На странице <strong>Данные</strong> нажмите <strong>Управление → Отобрать самые полезные для разметки изображения (с помощью модели)</strong>.
+</li><li>
+Выберите модель, укажите <strong>Отобрать N изображений</strong> и нажмите <strong>Начать отбор</strong>.
+</li><li>
+Результаты упорядочены от наименее уверенных к наиболее уверенным.
+</li><li>
+Нажмите <strong>Размечайте в этом порядке</strong> — на странице разметки будут показаны только эти изображения (вверху появится дополнительный фильтр «Отбор моделью»). Закончив, нажмите × рядом с ним, чтобы вернуться ко всем изображениям.
+</li></ol>
+<h2 id="s13"><span class="num">13</span> Экспорт датасета (с анонимизацией)</h2>
+<h3 id="s13-1">13.1 Экспорт</h3>
+<ol><li>
+На странице <strong>Данные</strong> нажмите <strong>Экспорт датасета</strong>.
+</li><li>
+<strong>Формат</strong> (зависит от задачи проекта):
+<ul><li>
+обнаружение: YOLO, COCO, VOC;
+</li><li>
+сегментация: YOLO-seg, COCO, VOC (только ограничивающие рамки);
+</li><li>
+ключевые точки: YOLO-pose, ключевые точки COCO, VOC (только рамки объектов);
+</li><li>
+классификация: папки классов (train/&lt;класс&gt;/&lt;изображение&gt;.jpg).
+</li></ul>
+</li><li>
+<strong>Область</strong>: неразмеченные и пропущенные изображения не экспортируются; если отметить <strong>Экспортировать только проверенные изображения</strong>, экспортируются только проверенные. Проверенные изображения без разметки экспортируются как негативные примеры.
+</li><li>
+<strong>Пропорции обучение / валидация / тест (%)</strong>: изображения, которые ещё не распределены, делятся в этой пропорции. Чтобы распределить все заново, нажмите <strong>Разбить всё заново</strong> (прежние результаты обучения нельзя будет напрямую сравнить с новым разбиением).
+</li><li>
+<strong>Экспортировать в</strong>: нажмите <strong>Обзор</strong> и выберите место; <strong>Имя папки</strong> создаётся автоматически, его можно изменить.
+</li><li>
+Нажмите <strong>Экспорт</strong>. По окончании показано, сколько экспортировано изображений и меток и сколько изображений в каждой выборке.
+</li></ol>
+<p>Экспорт версии датасета: в списке версий нажмите <strong>Экспортировать эту версию</strong> — разбиение будет взято из версии.</p>
+<h3 id="s13-2">13.2 Анонимизация</h3>
+<p>При экспорте датасета, экспорте версии и разбиении на пакеты можно отметить <strong>Анонимизация изображений</strong>:</p>
+<ol><li>
+<strong>По классам</strong>: выберите в списке классы для анонимизации, например размеченные вами «лицо» и «номерной знак». Классы, в имени которых есть английские слова face или plate (или китайские 脸 «лицо», 车牌 «номерной знак»), выбираются по умолчанию.
+</li><li>
+<strong>Автопоиск</strong>: отметьте <strong>Автопоиск лиц</strong> и <strong>Автопоиск номерных знаков</strong> — программа найдёт их с помощью модели детекции с открытым словарём (в первый раз модель скачивается; с GPU намного быстрее).
+</li><li>
+<strong>Способ</strong>: <strong>Мозаика</strong>, <strong>Размытие</strong>, <strong>Закрасить чёрным</strong>.
+</li><li>
+При экспорте появится дополнительный этап «Анонимизация» со своим прогрессом.
+</li></ol>
+<p>Анонимизация меняет только экспортируемые копии, исходные изображения в проекте не затрагиваются. Автопоиск может пропустить очень мелкие, повёрнутые в профиль и далёкие объекты — важные данные проверяйте выборочно.</p>
+<h2 id="s14"><span class="num">14</span> Развёртывание</h2>
+<p>Нажмите <strong>Развёртывание</strong> слева и выберите обученную модель. На странице четыре вкладки: <strong>Проверка в реальном времени</strong>, <strong>Экспорт модели</strong>, <strong>Пакет сервиса инференса</strong>, <strong>Данные с объекта</strong>.</p>
+<h3 id="s14-1">14.1 Проверка в реальном времени</h3>
+<p>Подключите камеру или видео и посмотрите, как модель работает на месте:</p>
+<ol><li>
+Выберите <strong>Камера RTSP</strong> или <strong>Локальное видео</strong>.
+</li><li>
+Введите адрес RTSP (например, <code>rtsp://admin:password@192.168.1.64:554/Streaming/Channels/101</code>) или нажмите <strong>Выбрать видеофайл</strong>.
+</li><li>
+Нажмите <strong>Старт</strong> — рамки обнаружения рисуются на кадре в реальном времени, вверху показано разрешение и чем выполняется инференс: видеокартой или CPU.
+</li><li>
+Перетаскивайте ползунок <strong>Уверенность</strong>, чтобы настроить порог.
+</li><li>
+Увидели пропуск или ложное срабатывание — нажмите <strong>Добавить снимок в датасет</strong>: изображение будет добавлено как «Не размечено», разметьте его и обучите модель снова.
+</li><li>
+Нажмите <strong>Остановить</strong>, чтобы закончить.
+</li></ol>
+<h3 id="s14-2">14.2 Экспорт модели</h3>
+<ol><li>
+Выберите формат:
+<ul><li>
+<strong>ONNX (динамический размер)</strong>: универсальный формат, onnxruntime работает на Windows / Linux / ARM;
+</li><li>
+<strong>ONNX (фиксированный размер)</strong>: вход фиксирован как [1,3,N,N], для фреймворков инференса, которым нужна фиксированная форма;
+</li><li>
+<strong>OpenVINO</strong>: ускорение на CPU Intel, встроенной графике и промышленных компьютерах; конвертация и проверка выполняются прямо в программе (при первом использовании OpenVINO устанавливается автоматически);
+</li><li>
+<strong>Пакет конвертации TensorRT</strong>: видеокарты NVIDIA, Jetson; движок создаётся запуском скрипта на целевом устройстве;
+</li><li>
+<strong>Пакет конвертации RKNN</strong>: Rockchip RK3588 / 3568 и др.; конвертация выполняется скриптом на Ubuntu.
+</li></ul>
+</li><li>
+Если нужен фиксированный размер, задайте его.
+</li><li>
+Выберите место в <strong>Экспортировать в</strong> и <strong>Имя папки</strong>, затем нажмите <strong>Экспорт</strong>. Для каждого формата показан успех или ошибка; нажмите <strong>Открыть</strong>, чтобы посмотреть.
+</li></ol>
+<p>Встроенная Faster R-CNN — двухэтапная модель, NPU (RKNN) и старые версии TensorRT поддерживают её ограниченно: конвертация может не получиться или скорость будет неудовлетворительной. Для таких устройств рекомендуем обучать YOLOX или другие одноэтапные модели (RetinaNet, FCOS, SSDLite). ONNX и OpenVINO можно использовать без опасений.</p>
+<p>Экспорт моделей YOLOX: в ONNX (динамический размер) и OpenVINO — так же, как у остальных моделей: масштабирование, декодирование и удаление дублирующих рамок (NMS) уже встроены в модель, результат выдаётся сразу. Для ONNX (фиксированный размер) и пакетов конвертации TensorRT и RKNN используется официальный формат YOLOX (вход BGR 0~255, дополнение значением 114 справа и снизу, на выходе NMS не выполнен). Все операторы — обычные свёртки, поэтому модель полностью работает на NPU и в TensorRT. Постобработка описана в README пакета конвертации.</p>
+<p>Модели сегментации и ключевых точек (Mask R-CNN, Keypoint R-CNN) тоже экспортируются в ONNX, OpenVINO и другие форматы: у модели сегментации есть дополнительный выход <code>masks</code> (вероятность маски для каждого объекта, значения больше 0.5 — объект), у модели ключевых точек — <code>keypoints</code> (x, y и видимость каждой точки) и <code>keypoints_scores</code>. Пакет сервиса инференса и проверка в реальном времени пока поддерживают только модели обнаружения.</p>
+<h3 id="s14-3">14.3 Пакет сервиса инференса</h3>
+<p>Создаёт сервис обнаружения, который запускается на компьютере на объекте сразу после копирования (пока поддерживаются модели обнаружения):</p>
+<ol><li>
+<strong>Видеопотоки</strong>: укажите название и адрес (<code>rtsp://…</code> или путь к видеофайлу); кнопкой <strong>Добавить поток</strong> можно добавить несколько потоков.
+</li><li>
+<strong>Интервал обнаружения (с)</strong>: как часто обрабатывать один кадр каждого видеопотока.
+</li><li>
+<strong>Правила оповещений</strong>:
+<ul><li>
+<strong>Классы для оповещений</strong> (если ничего не выбрано, оповещения идут по всем классам);
+</li><li>
+<strong>Порог уверенности</strong> (можно взять рекомендуемый порог со страницы оценки);
+</li><li>
+<strong>Интервал дедупликации (с)</strong>: для одного видеопотока и одного класса в течение этого времени отправляется только одно оповещение;
+</li><li>
+<strong>Время работы</strong>: весь день или, например, <code>07:00-19:00</code>;
+</li><li>
+<strong>Сохранять снимки оповещений (с рамками)</strong>.
+</li></ul>
+</li><li>
+<strong>Отправка оповещений</strong>:
+<ul><li>
+Webhook: при оповещении на этот адрес отправляется POST с JSON; можно включить <strong>Прикладывать снимок (base64)</strong>;
+</li><li>
+MQTT: адрес сервера, топик, имя пользователя, пароль (если не заполнено, отправки нет).
+</li></ul>
+</li><li>
+<strong>Сервис</strong>: <strong>Порт HTTP API</strong>; <strong>Инференс на видеокарте</strong> (на компьютере на объекте нужен onnxruntime-gpu, иначе автоматически используется CPU).
+</li><li>
+<strong>Данные с объекта</strong>: кадры, в которых модель не уверена (уверенность в заданном диапазоне), сохраняются в папку <code>reflux/</code> пакета сервиса.
+</li><li>
+Выберите место в <strong>Создать в</strong> и нажмите <strong>Собрать пакет сервиса инференса</strong>.
+</li><li>
+Скопируйте всю папку на компьютер на объекте: в Windows дважды щёлкните <code>run.bat</code>, в Linux выполните <code>sh run.sh</code>. Настройки — в <code>config.json</code>, описание — в <code>README.md</code>. Компьютеру на объекте не нужны PyTorch и видеокарта, нужны только onnxruntime, OpenCV и numpy.
+</li></ol>
+<h3 id="s14-4">14.4 Данные с объекта</h3>
+<ol><li>
+Пока пакет сервиса работает на объекте, он сохраняет кадры, в которых модель не уверена, в папку <code>reflux/</code>.
+</li><li>
+Регулярно копируйте <code>reflux/</code> к себе. На вкладке <strong>Данные с объекта</strong> нажмите <strong>Импорт изображений с объекта</strong> и выберите эту папку.
+</li><li>
+Нажмите <strong>К разметке</strong>, выберите фильтр «Не размечено», сделайте предразметку моделью и исправьте её.
+</li><li>
+Обучите модель заново, соберите новый пакет сервиса и замените <code>model.onnx</code> на объекте. Чем дольше работает модель, тем она точнее.
+</li></ol>
+<h3 id="s14-5">14.5 Загрузка на платформу Xuntong AI</h3>
+<p>Если не хотите разворачивать сервис самостоятельно, загрузите модель на платформу Xuntong AI и подключайте камеры и настраивайте оповещения там (пока поддерживаются модели обнаружения объектов):</p>
+<ol><li>
+Сначала настройте Xuntong AI в <strong>Настройках</strong> (см. 2.3).
+</li><li>
+В самом низу <strong>Развёртывание → Экспорт модели</strong>, в блоке «Загрузить на платформу Xuntong AI», при необходимости измените <strong>Имя модели</strong> и нажмите <strong>Загрузить</strong>. Если ONNX ещё не экспортирован, он будет экспортирован автоматически.
+</li><li>
+После загрузки платформа проверяет модель от нескольких секунд до минуты — показывается «платформа проверяет модель», затем «Проверка пройдена» (при ошибке будет указана причина). Рекомендуемый порог со страницы оценки загружается вместе с моделью и становится порогом по умолчанию на платформе.
+</li><li>
+Нажмите <strong>Открыть консоль</strong>, в разделе «Пользовательские модели» нажмите <strong>Включить</strong> — после этого можно подключать камеры и настраивать оповещения.
+</li><li>
+Ниже, в «Пользовательские модели на платформе», показаны загруженные модели, статус проверки и включены ли они. В аккаунте без подключённого хостинга можно держать только 1 модель — перед загрузкой новой версии <strong>удалите</strong> старую.
+</li><li>
+Изображения оповещений с платформы можно забрать обратно для разметки (см. 4.7).
+</li></ol>
+<h2 id="s15"><span class="num">15</span> Обратная связь</h2>
+<ol><li>
+Нажмите <strong>Обратная связь</strong> в правом верхнем углу.
+</li><li>
+Опишите проблему или предложение.
+</li><li>
+(Необязательно) <strong>Email</strong>: когда проблема будет решена, автор сообщит вам о результате по почте. Программа запомнит адрес, вводить его снова не нужно.
+</li><li>
+По умолчанию отмечено <strong>Приложить скриншот текущего экрана</strong>, можно посмотреть превью; если не хотите прикладывать, снимите отметку.
+</li><li>
+По умолчанию отмечено <strong>Приложить журналы</strong> (с v0.4.2): среда обучения, журналы и сообщения об ошибках двух последних обучений текущего проекта. Нажмите «Посмотреть содержимое», чтобы увидеть, что именно отправляется; имя пользователя в путях заменяется на ~. Если не хотите прикладывать, снимите отметку.
+</li><li>
+Нажмите <strong>Отправить</strong>. Разработчику отправляются описание, скриншот, журналы, версия программы и операционная система; изображения и разметка вашего проекта не загружаются.
+</li></ol>
+<p>Можно также создать Issue в открытом репозитории на GitHub.</p>
+<h2 id="s16"><span class="num">16</span> Руководство по Xuntong AI</h2>
+<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) — платформа ИИ-распознавания: готовые специализированные модели (сортировка мусора, каски, дым и огонь и др.) и распознавание большой моделью, а также хостинг ваших собственных моделей, подключение камер и отправка оповещений. В связке с Wulabel <strong>разметка, обучение, запуск в работу и данные с объекта</strong> образуют замкнутый цикл. В предыдущих главах это описано по частям, а здесь — всё вместе.</p>
+<p>Где в Wulabel используется Xuntong AI:</p>
+<div class="tbl"><table><thead><tr>
+<th>Где</th><th>Для чего</th><th>См.</th>
+</tr></thead><tbody>
+<tr><td>Настройки → Xuntong AI</td><td>Вход в аккаунт, просмотр квоты</td><td>16.1, 16.2</td></tr>
+<tr><td>Разметка → ИИ-помощь → Xuntong AI</td><td>Авторазметка специализированной моделью / большой моделью / по классам проекта</td><td>16.3–16.5</td></tr>
+<tr><td>Разметка → ИИ-помощь → Правила распознавания</td><td>Описания для распознавания, чат с ИИ о том, как распознавать, синхронизация с платформой</td><td>16.5</td></tr>
+<tr><td>Развёртывание → Экспорт модели → Загрузить на платформу Xuntong AI</td><td>Использовать обученную модель на платформе</td><td>16.6</td></tr>
+<tr><td>Данные → Другие способы импорта → Получить изображения оповещений из Xuntong AI</td><td>Забрать ложные срабатывания и пропуски с объекта для разметки</td><td>16.7</td></tr>
+<tr><td>Совместная работа → В сети · официальный ретранслятор Xuntong</td><td>Подключить внешних участников к совместной разметке</td><td>16.8</td></tr>
+</tbody></table></div>
+<h3 id="s16-1">16.1 Вход в аккаунт</h3>
+<ol><li>
+Откройте <strong>Настройки</strong> и в разделе «Xuntong AI» нажмите <strong>Войти в аккаунт Xuntong AI</strong>.
+</li><li>
+В браузере откроется страница Xuntong AI:
+<ul><li>
+если вы не вошли, войдите (как обычно входите в Xuntong — по коду или SMS);
+</li><li>
+убедитесь, что код подтверждения на странице совпадает с кодом в окне Wulabel, и нажмите <strong>Разрешить</strong>.
+</li></ul>
+</li><li>
+Вернитесь в Wulabel. Через несколько секунд появятся <strong>Вход выполнен</strong>, имя аккаунта, тариф, остаток квоты и доступные способы распознавания.
+</li></ol>
+<p>Пояснения:</p>
+<ul><li>
+Создавать и копировать API-ключ в консоли не нужно: при входе платформа выдаёт этому компьютеру отдельный ключ с именем «Wulabel · &lt;имя компьютера&gt;». Его можно увидеть и отключить на странице «API Key» консоли Xuntong.
+</li><li>
+При повторном входе с того же компьютера старый ключ автоматически заменяется. У личного аккаунта может быть не более 2 ключей; если лимит исчерпан, кнопка «Разрешить» на странице не нажимается — отключите неиспользуемый ключ в консоли и попробуйте снова.
+</li><li>
+Браузер не открылся сам: нажмите в окне <strong>Открыть снова</strong> или скопируйте адрес и откройте его вручную. Код входа действует 10 минут.
+</li><li>
+<strong>Выйти</strong>: ключ на этом компьютере удаляется, ключ, выданный при входе, отключается на платформе.
+</li><li>
+Если у вас уже есть API-ключ или Xuntong развёрнут на вашем собственном сервере: нажмите <strong>Дополнительно: ввод API-ключа вручную, адрес собственной платформы</strong>.
+</li></ul>
+<h3 id="s16-2">16.2 Квота и оплата</h3>
+<ul><li>
+На странице настроек показано, сколько осталось каждой квоты и когда она истекает: распознавание большой моделью, распознавание специализированными моделями, распознавание собственными моделями, пакеты пополнения и т. д. — в зависимости от вашего тарифа.
+</li><li>
+Как считается: распознавание одного изображения — 1 изображение. Перед пакетной предразметкой показывается общее число изображений; каждый раунд чата с ИИ о правилах распознавания стоит 1 изображение из квоты большой модели.
+</li><li>
+Расходуется только квота вашего аккаунта; когда участники совместной работы пользуются чатом с ИИ, расходуется квота организатора (организатор может отключить «Участники могут пользоваться ИИ-помощью» на странице совместной работы).
+</li><li>
+Когда квота закончится, появится сообщение о нехватке квоты, пакетная предразметка остановится, уже размеченное сохранится.
+</li></ul>
+<h3 id="s16-3">16.3 Какой из четырёх способов распознавания выбрать</h3>
+<p>На странице разметки в блоке «ИИ-помощь» справа выберите <strong>Xuntong AI</strong>; в списке «Выберите модель распознавания» есть:</p>
+<div class="tbl"><table><thead><tr>
+<th>Способ распознавания</th><th>Подходит для</th><th>Скорость</th><th>Квота</th>
+</tr></thead><tbody>
+<tr><td>Специализированная модель (например, сортировка мусора, каски)</td><td>Классы проекта совпадают с готовой моделью платформы</td><td><strong>Самый быстрый</strong>: в пакетном режиме по 8 изображений в партии, две партии одновременно</td><td>Распознавание специализированными моделями</td></tr>
+<tr><td>Ваша загруженная и включённая собственная модель</td><td>Модель, которую вы обучили и загрузили на платформу</td><td>Так же</td><td>Распознавание собственными моделями</td></tr>
+<tr><td>Распознавание по классам проекта (рекомендуется)</td><td>На платформе нет подходящей модели; нужно найти только эти классы проекта</td><td>По одному изображению, медленнее</td><td>Распознавание большой моделью</td></tr>
+<tr><td>Универсальное распознавание LLM</td><td>Поиск по крупным категориям угроз безопасности (пожарная безопасность, электробезопасность, санитария и т. п.)</td><td>По одному изображению</td><td>Распознавание большой моделью</td></tr>
+</tbody></table></div>
+<p>Выбрать просто: <strong>если есть подходящая специализированная модель — используйте её</strong> (быстро и точно); если нет — используйте <strong>распознавание по классам проекта</strong> и чётко пропишите описание для распознавания каждого класса (16.5).</p>
+<h3 id="s16-4">16.4 Пакетная авторазметка специализированной моделью</h3>
+<p>На примере сортировки мусора:</p>
+<ol><li>
+Создайте проект обнаружения и импортируйте изображения. Классы можно не создавать заранее: если имени класса, распознанного моделью (например, «перерабатываемые»), нет в проекте, класс будет создан автоматически.
+</li><li>
+Откройте страницу разметки, в блоке «ИИ-помощь» справа выберите <strong>Xuntong AI</strong>, модель — <strong>сортировка мусора</strong>.
+</li><li>
+Настройте <strong>Уверенность</strong>: начните со значения по умолчанию; если рамок слишком много — повысьте, если много пропусков — понизьте.
+</li><li>
+Сначала нажмите <code>P</code>, чтобы разметить текущее изображение и оценить результат. Если всё устраивает, нажмите <strong>Пакетная предразметка</strong>. Все изображения «Не размечено» без разметки будут распознаны партиями, прогресс показывает индикатор.
+</li><li>
+Найденные рамки показаны пунктиром (источник — «Xuntong»). Проверьте изображения по одному: удалите ошибочные рамки, поправьте смещённые, добавьте пропущенные и нажмите <code>Enter</code>, чтобы принять.
+</li><li>
+Ещё быстрее: разметив несколько сотен изображений, обучите на них свою модель (глава 10) и дальше делайте предразметку на своём компьютере, не расходуя квоту.
+</li></ol>
+<p>Если при пакетной обработке платформа сообщит о слишком частых запросах, программа автоматически замедлится и повторит попытку, квота дважды не списывается. При ошибках вроде нехватки квоты или неподключённой модели обработка остановится, и программа сообщит, сколько изображений уже размечено.</p>
+<h3 id="s16-5">16.5 Распознавание по классам проекта и правила распознавания</h3>
+<p>Если на платформе нет подходящей модели, используйте «распознавание по классам проекта»: платформа ищет только классы вашего проекта, имена классов сохраняются как есть, а <strong>всё, чего нет в списке, не сообщается</strong>. Качество зависит от того, насколько чётко вы описали правила.</p>
+<p><strong>Описание для распознавания:</strong></p>
+<ol><li>
+Нажмите кнопку редактирования рядом с классом и заполните <strong>описание для распознавания</strong>: что именно означает этот класс, что считается / не считается. Например:
+<ul><li>
+Без каски: человек без каски на голове; каска надета, но ремешок не застёгнут — тоже считается; выделять только голову и верхнюю часть тела.
+</li><li>
+Электровелосипед: двухколёсные электровелосипеды и электроскутеры; велосипеды и мотоциклы не считаются.
+</li></ul>
+</li><li>
+Или рядом с заголовком «ИИ-помощь» нажмите <strong>Правила распознавания</strong> и в <strong>Текущих правилах</strong> измените всё сразу: <strong>Общие правила</strong> (действуют для всех классов, например «смотреть только на проход в нижней половине кадра, не учитывать плакаты и содержимое экранов») и описания каждого класса. Затем нажмите <strong>Сохранить правила</strong>.
+</li></ol>
+<p><strong>Чат с ИИ:</strong> если не знаете, как сформулировать правила, объясните простыми словами в <strong>Правила распознавания → Чат с ИИ</strong>:</p>
+<ul><li>
+«Каска надета, но ремешок не застёгнут — тоже считается как без каски»
+</li><li>
+«Светоотражающий жилет — это не каска»
+</li><li>
+«Почему не распознан человек слева на этом изображении?»
+</li></ul>
+<p>По умолчанию прикладывается текущее изображение, и после ответа ИИ пробует распознать его по новым правилам. Если ИИ предлагает изменить правила, он покажет конкретный текст; правила сохранятся, только если нажать <strong>Применить эти правила</strong>. Если пробное распознавание что-то нашло, нажмите <strong>Добавить рамки пробного распознавания на это изображение</strong>, чтобы сразу их использовать.</p>
+<p><strong>Синхронизация с платформой Xuntong (необязательно):</strong> внизу «Текущих правил» нажмите <strong>Синхронизировать с платформой Xuntong</strong> — правила сохранятся на платформе. По умолчанию они не включены и не влияют на текущее распознавание на платформе.</p>
+<p>Если вы хотите, чтобы собственное распознавание платформы Xuntong (съёмка, отправка оповещений) тоже сообщало только о классах вашего проекта, включите <strong>Использовать эти правила и для распознавания на платформе</strong>. Внимание: после включения всё распознавание в аккаунте Xuntong будет идти по этим правилам; сценарии применения можно настроить на странице «Правила распознавания» в консоли Xuntong.</p>
+<p>После привязки при каждом сохранении или применении правил содержимое синхронизируется автоматически, но включение/выключение и сценарии, заданные в консоли, не меняются. Чтобы прекратить синхронизацию, нажмите <strong>Отвязать</strong> — правила на платформе не удаляются.</p>
+<p><strong>Ограничения:</strong> не более 30 классов, имя класса — не длиннее 30 символов; общие правила — не более 1000 символов, описание для распознавания каждого класса — не более 500 символов; на один аккаунт Xuntong — не более 20 наборов правил.</p>
+<h3 id="s16-6">16.6 Загрузка обученной модели в Xuntong</h3>
+<ol><li>
+Обучите в Wulabel модель <strong>обнаружения объектов</strong> (Xuntong пока принимает только модели обнаружения).
+</li><li>
+Перейдите в <strong>Развёртывание → Экспорт модели</strong>, в самом низу, в блоке «Загрузить на платформу Xuntong AI», задайте имя модели и нажмите <strong>Загрузить</strong>. Если ONNX ещё не экспортирован, он будет экспортирован автоматически; рекомендуемый порог со страницы оценки загружается вместе с моделью.
+</li><li>
+Платформа проверяет модель от нескольких секунд до минуты: «Проверка» → «Проверка пройдена» (или «Проверка не пройдена» с указанием причины).
+</li><li>
+Нажмите <strong>Открыть консоль</strong> и в разделе «Пользовательские модели» нажмите <strong>Включить</strong>. После включения на платформе можно подключать камеры и настраивать оповещения, а модель появится в списке моделей на странице разметки.
+</li><li>
+Ниже, в «Пользовательские модели на платформе», показаны загруженные модели, статус проверки и включены ли они. В аккаунте без подключённого хостинга можно держать только 1 модель — перед загрузкой новой версии <strong>удалите</strong> старую. Максимальный размер файла модели — 200 MB.
+</li></ol>
+<h3 id="s16-7">16.7 Получение изображений оповещений с объекта и постоянное улучшение</h3>
+<p>Когда модель запущена в работу, снимки оповещений с объекта содержат ложные срабатывания и пропуски — это самые ценные данные для дообучения:</p>
+<ol><li>
+<strong>Данные → Другие способы импорта → Получить изображения оповещений из Xuntong AI</strong>.
+</li><li>
+Выберите период (последние 1 / 3 / 7 дней), оповещения какой модели и сколько изображений максимум. По умолчанию отмечено <strong>Использовать рамки, найденные платформой, как предразметку</strong>.
+</li><li>
+Полученные изображения находятся в папке проекта <code>images/xuntong_&lt;время&gt;/</code>, рамки показаны пунктиром (источник — «Xuntong»).
+</li><li>
+Исправьте изображения по одному: удалите ложные рамки (изображения, на которых объектов на самом деле нет, просто <strong>примите</strong> — они станут негативными примерами), добавьте пропущенные.
+</li><li>
+Обучите и оцените модель заново, загрузите новую версию и замените ею старую модель на платформе.
+</li></ol>
+<p>Внимание: платформа хранит изображения оповещений 7 дней, поэтому забирайте их регулярно; записи оповещений появляются только у аккаунтов с настроенным каналом отправки.</p>
+<p>Вот и замкнутый цикл: <strong>разметка → обучение → загрузка в Xuntong → оповещения на объекте → получение и исправление ошибок → повторное обучение</strong>. Чем дольше работает модель, тем она точнее.</p>
+<h3 id="s16-8">16.8 Xuntong AI в совместной работе</h3>
+<ul><li>
+<strong>Официальный ретранслятор</strong>: на странице совместной работы выберите способ общего доступа <strong>В сети · официальный ретранслятор Xuntong</strong> — внешние участники подключаются через серверы Xuntong, свой сервер не нужен. Сначала нужно войти в аккаунт Xuntong. На один аккаунт — не более 3 одновременно открытых общих доступов; изображения и разметка пересылаются через серверы Xuntong без хранения. Для проектов с конфиденциальными данными используйте локальную сеть или собственный ретранслятор.
+</li><li>
+<strong>Что доступно участникам</strong>: участники не могут напрямую делать предразметку через Xuntong AI (это расходовало бы вашу квоту). Если включено «Участники могут пользоваться ИИ-помощью», участники могут открыть правила распознавания и общаться с ИИ (за счёт вашей квоты). Могут ли они менять правила, зависит от переключателя «Участники могут добавлять и изменять классы».
+</li></ul>
+<h3 id="s16-9">16.9 Частые вопросы</h3>
+<ul><li>
+<strong>После нажатия «Войти» браузер не реагирует</strong>: нажмите в окне <strong>Открыть снова</strong> или скопируйте адрес и откройте его в браузере. Так же поступайте, если на рабочем компьютере запрещено автоматически открывать браузер.
+</li><li>
+<strong>На странице не нажимается «Разрешить»</strong>: у аккаунта исчерпан лимит ключей. Отключите неиспользуемый ключ на странице «API Key» консоли Xuntong.
+</li><li>
+<strong>Показано «Ошибка подключения»</strong>:
+<ul><li>
+посмотрите причину в сообщении;
+</li><li>
+для ключа, введённого вручную, проверьте, что он скопирован полностью (начинается с <code>sk-live-</code>), включён в консоли и не ограничен белым списком IP (у ключа, выданного при входе, белого списка нет);
+</li><li>
+можно также выйти и войти снова.
+</li></ul>
+</li><li>
+<strong>Сообщение «Квота Xuntong AI исчерпана или слишком много запросов»</strong>: проверьте остаток квоты на странице настроек; если квота закончилась, продлите тариф или купите пакет пополнения в Xuntong. Скорость пакетной разметки программа уже ограничивает сама.
+</li><li>
+<strong>В списке моделей нет нужной специализированной модели</strong>: значит, она не подключена в аккаунте. Подключите соответствующий тариф в Xuntong AI.
+</li><li>
+<strong>Имена распознанных классов отличаются от имён в проекте</strong>: специализированная модель использует собственные имена классов, отсутствующие в проекте создаются автоматически. Чтобы имена совпадали, используйте «распознавание по классам проекта» или после распознавания переименуйте класс при его редактировании.
+</li><li>
+<strong>Xuntong на собственном сервере</strong>: в настройках, в разделе «Дополнительно», укажите адрес своей платформы и API-ключ.
+</li></ul>
+<h2 id="keys">Горячие клавиши</h2>
+<p><strong>Общие (страница разметки)</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Клавиша</th><th>Действие</th>
+</tr></thead><tbody>
+<tr><td>1–9</td><td>Смена класса (в проектах классификации — сразу выбор класса)</td></tr>
+<tr><td>A / D или ← / →</td><td>Предыдущее / следующее изображение</td></tr>
+<tr><td>Enter</td><td>Принять и перейти к следующему</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>Отменить / повторить</td></tr>
+<tr><td>?</td><td>Открыть панель горячих клавиш</td></tr>
+<tr><td>Ctrl+D</td><td>Копировать разметку с предыдущего изображения (классификация: взять класс предыдущего)</td></tr>
+<tr><td>P</td><td>Предсказать / разметить это изображение с ИИ-помощью</td></tr>
+<tr><td>F</td><td>По размеру окна</td></tr>
+<tr><td>Колесо мыши</td><td>Масштаб</td></tr>
+<tr><td>Пробел + перетаскивание / перетаскивание правой кнопкой</td><td>Перемещение изображения</td></tr>
+</tbody></table></div>
+<p><strong>Обнаружение, сегментация, ключевые точки</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Клавиша</th><th>Действие</th>
+</tr></thead><tbody>
+<tr><td>R</td><td>Рамка / контур / рамка объекта</td></tr>
+<tr><td>V</td><td>Выбор и правка</td></tr>
+<tr><td>S</td><td>Умное выделение SAM</td></tr>
+<tr><td>Del / Backspace</td><td>Удалить выбранный объект</td></tr>
+<tr><td>H</td><td>Скрыть / показать имена классов</td></tr>
+<tr><td>Esc</td><td>Снять выделение</td></tr>
+</tbody></table></div>
+<p><strong>При рисовании многоугольника</strong>: щелчок — добавить точку, двойной щелчок или Enter — замкнуть, Backspace — убрать последнюю точку.</p>
+<p><strong>При расстановке ключевых точек</strong>: щелчок — видимая точка, Shift+щелчок — перекрытая, N — пропустить, Backspace — вернуться к предыдущей точке, Esc или Enter — завершить.</p>
+<p><strong>При выделении SAM</strong>: щелчок — выделить, Shift+щелчок — исключить, Backspace — убрать последнюю точку, Enter — принять, Esc — отменить.</p>
+<p><strong>Проекты классификации</strong>: Del — очистить класс.</p>
+
+    <hr>
+    <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
+  </article>
+</div>
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+    <div class="foot-links">
+      <a href="index.html">Главная</a>
+      <a href="guide.html">Руководство</a>
+      <a href="index.html#download">Скачать</a>
+      <a href="index.html#faq">Вопросы и ответы</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · автор 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · открытый код по лицензии Apache-2.0</div>
+  </div>
+</footer>
+
+</body>
+</html>

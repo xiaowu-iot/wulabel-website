@@ -4,7 +4,8 @@
     python build-i18n.py --missing en    把 en 缺的词条写成 {中文: ""}，输出到 i18n-missing/en.json
     python build-i18n.py --check         检查各语言缺多少、译文里的标签和原文对不对得上
 
-中文页面（根目录 index.html、guide.html）是原稿。按段落（p、li、h1… 里面可以带链接、粗体）切成词条，
+中文页面（根目录 index.html、guide.html）是原稿。<!--zh-only-->…<!--/zh-only--> 包住的内容只在简体中文页面显示，
+<!--intl … intl--> 注释里的内容只在其他语言页面显示（比如联系方式：国外用不了微信，换成邮箱和 GitHub）。按段落（p、li、h1… 里面可以带链接、粗体）切成词条，
 键是这段的中文 HTML，译文在 i18n/<语言>.json；没翻译的先用英文，英文也没有就保留中文。
 
 教程正文不走词条：Wulabel 仓库里 docs/i18n/<语言>/使用教程-详细版.md 是整篇翻译好的教程，
@@ -219,10 +220,13 @@ def page_href(from_lang: str, to_lang: str, page: str) -> str:
     return f"../{page}" if to_lang == "zh" else (page if to_lang == from_lang else f"../{to_lang}/{page}")
 
 
-def put(html: str, name: str, block: str, anchor: str, before: bool = True) -> str:
-    """把 block 放在 anchor 前（或后），用注释标记，重复运行会替换旧的"""
+def put(html: str, name: str, block: str, anchor: str, before: bool = True, css: bool = False) -> str:
+    """把 block 放在 anchor 前（或后），用注释标记，重复运行会替换旧的（样式表里用 CSS 注释）"""
+    a, b = ("/*%s*/", "/*/%s*/") if css else ("<!--%s-->", "<!--/%s-->")
+    html = re.sub(re.escape(a % name) + ".*?" + re.escape(b % name), "", html, flags=re.S)
+    # 以前用 HTML 注释包过样式，一起清掉
     html = re.sub(r"<!--%s-->.*?<!--/%s-->" % (name, name), "", html, flags=re.S)
-    piece = f"<!--{name}-->{block}<!--/{name}-->"
+    piece = (a % name) + block + (b % name)
     i = html.find(anchor)
     if i < 0:
         return html
@@ -249,7 +253,7 @@ def decorate(html: str, lang: str, page: str) -> str:
         'location.href=this.options[this.selectedIndex].dataset.href">' + opts + "</select>"
     )
     html = put(html, "lang-switch", select, '<div class="nav-cta">', before=False)
-    html = put(html, "lang-css", SWITCH_CSS, "</style>")
+    html = put(html, "lang-css", SWITCH_CSS, "</style>", css=True)
     alts = "".join(
         f'<link rel="alternate" hreflang="{h}" href="{SITE}/{"" if c == "zh" else c + "/"}{page}">'
         for c, h, _ in LANGS
@@ -271,6 +275,19 @@ def decorate(html: str, lang: str, page: str) -> str:
     return html
 
 
+def undecorate(html: str) -> str:
+    """去掉上次生成时加的语言切换、hreflang、自动跳转和样式，原稿按没加过处理"""
+    for name in ("lang-switch", "hreflang", "lang-auto"):
+        html = re.sub(r"<!--%s-->.*?<!--/%s-->" % (name, name), "", html, flags=re.S)
+    return re.sub(r"/\*lang-css\*/.*?/\*/lang-css\*/", "", html, flags=re.S)
+
+
+def intl(html: str) -> str:
+    """其他语言版本：去掉只给中文用户的内容（微信、公众号、知识星球），换成注释里的国际版内容"""
+    html = re.sub(r"<!--zh-only-->.*?<!--/zh-only-->\n?", "", html, flags=re.S)
+    return re.sub(r"<!--intl\n(.*?)intl-->\n?", r"\1", html, flags=re.S)
+
+
 def build_guide(lang: str) -> bool:
     md = TOOL_REPO / "docs" / "i18n" / lang / "使用教程-详细版.md"
     if not md.exists():
@@ -288,7 +305,7 @@ def build_guide(lang: str) -> bool:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
-    zh_texts = {p: (ROOT / p).read_text(encoding="utf-8") for p in PAGES}
+    zh_texts = {p: intl(undecorate((ROOT / p).read_text(encoding="utf-8"))) for p in PAGES}
     keys: dict[str, str] = {}
     for p, t in zh_texts.items():
         if p == "guide.html":
@@ -329,7 +346,11 @@ def main() -> int:
         if not load(lang) and lang != "en":
             continue
         (ROOT / lang).mkdir(exist_ok=True)
-        (ROOT / lang / "index.html").write_text(fix_urls(translate(zh_texts["index.html"], lang)), encoding="utf-8")
+        page = fix_urls(translate(zh_texts["index.html"], lang))
+        if lang not in ("zh-TW", "ja"):
+            # 没翻译的地方夹在英文之间的中文顿号（如 .deb、.AppImage）换成逗号
+            page = re.sub(r"(?<=[!-~])、(?=[!-~])", ", ", page)
+        (ROOT / lang / "index.html").write_text(page, encoding="utf-8")
         if build_guide(lang):
             g = (ROOT / lang / "guide.html").read_text(encoding="utf-8")
             (ROOT / lang / "guide.html").write_text(fix_urls(translate(g, lang)), encoding="utf-8")

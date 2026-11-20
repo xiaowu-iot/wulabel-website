@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wulabel — オフライン AI アノテーション・学習ソフト</title>
+<meta name="description" content="インポート、アノテーション、学習、評価、事前アノテーション、エクスポートとデプロイまでを 1 つのソフトで。完全オフラインで、データはパソコンの外に出ません。オープンソースで無料。Windows を優先サポート。">
+<!--
+  开源仓库：GitHub github.com/xiaowu-iot/wulabel（主）、Gitee gitee.com/xiaowu-iot/wulabel（镜像，自动同步）。
+  下载按钮指向各自仓库的 Release 页；安装包发布在 Release，不经自己服务器。
+  软件内反馈服务见 server/feedback/。
+-->
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f5f7fa;
+    --bg-card:#ffffff;
+    --text:#1a2230;
+    --text-soft:#5a6678;
+    --text-faint:#8b96a6;
+    --border:#e6eaf0;
+    --brand:#1e8e7e;
+    --brand-2:#2563c9;
+    --brand-ink:#0f6b5f;
+    --accent:#0ea5a0;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;
+      --bg-soft:#141922;
+      --bg-card:#161c26;
+      --text:#e7ecf3;
+      --text-soft:#a4b0c0;
+      --text-faint:#6f7d8f;
+      --border:#232c38;
+      --brand:#2fb3a0;
+      --brand-2:#4d8bf0;
+      --brand-ink:#5ad0bd;
+      --accent:#2fb3a0;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(30,142,126,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,142,126,.36)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{background:var(--bg-soft)}
+  .muted{color:var(--text-soft)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a.muted:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:84px 0 72px;background:
+    radial-gradient(900px 420px at 80% -10%,rgba(37,99,201,.12),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(30,142,126,.14),transparent 55%)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:5px 12px;border-radius:999px;font-weight:600}
+  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-1px;margin:22px 0 0;font-weight:800;max-width:14ch}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--text-soft);margin:20px 0 0;max-width:52ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-sub{margin-top:18px;font-size:14px;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:16px}
+  .hero-sub span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+  /* flow strip */
+  .flow{margin-top:56px}
+  .flow-track{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .flow-step{flex:1;min-width:150px;padding:18px 16px;position:relative;border-right:1px solid var(--border)}
+  .flow-step:last-child{border-right:none}
+  .flow-step .n{font-size:12px;color:var(--text-faint);font-weight:700}
+  .flow-step .t{font-weight:700;margin-top:4px}
+  .flow-step .d{font-size:13px;color:var(--text-soft);margin-top:3px}
+  @media(max-width:720px){.flow-step{flex-basis:50%;border-bottom:1px solid var(--border)}}
+
+  section{padding:76px 0}
+  .sec-head{max-width:640px}
+  .sec-head .kicker{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.3px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 0;letter-spacing:-.5px;font-weight:800}
+  .sec-head p{color:var(--text-soft);margin:14px 0 0;font-size:17px}
+
+  .grid{display:grid;gap:18px;margin-top:40px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);margin-bottom:16px}
+  .card h3{margin:0;font-size:19px;font-weight:700}
+  .card p{margin:9px 0 0;color:var(--text-soft);font-size:15px}
+  .card svg{width:22px;height:22px}
+
+  .feat{background:var(--bg-soft)}
+  .feat .grid-2 .card{display:flex;gap:16px;align-items:flex-start}
+  .feat .card .ic{flex:0 0 auto;margin:0}
+  .feat .card .bd h3{font-size:17px}
+  .feat .card .bd p{font-size:14px}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+
+  /* download */
+  .dl{background:
+    radial-gradient(700px 300px at 50% 0%,rgba(30,142,126,.14),transparent 60%)}
+  .dl-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:42px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .dl-box .left{flex:1;min-width:260px}
+  .dl-box h2{font-size:30px;margin:0;letter-spacing:-.5px}
+  .dl-box p{color:var(--text-soft);margin:12px 0 0}
+  .dl-cta{display:flex;flex-direction:column;gap:12px;min-width:240px}
+  .dl-cta .btn{justify-content:center;font-size:16px;padding:15px 24px}
+  .req{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:13px;color:var(--text-faint)}
+  .req b{color:var(--text-soft);font-weight:600}
+  @media(max-width:520px){
+    .dl-box{padding:24px;gap:24px}
+    .dl-box .left,.dl-cta{min-width:0;width:100%}
+    .dl-cta .btn{white-space:normal}
+    .nav-cta .btn-ghost{display:none}
+  }
+  .pill{font-size:12px;font-weight:700;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 10px;border-radius:999px}
+  .sys{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  .sys th{text-align:left;font-weight:600;color:var(--text-faint);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .sys td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-soft)}
+  .sys td b{color:var(--text)}
+  .sys tr.no td{color:var(--text-faint)}
+  .dl-alt{text-align:center;font-size:13px;color:var(--brand);margin-top:-4px}
+  .history{margin-top:14px;font-size:14px;color:var(--text-soft)}
+  .history summary{cursor:pointer;color:var(--text-soft);font-weight:600}
+  .history ul{margin:8px 0 6px;padding-left:20px}
+  .history li{margin:4px 0}
+  .history a{color:var(--brand)}
+  .history p{margin:6px 0 0;font-size:13px}
+
+  /* faq */
+  .faq details{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);padding:4px 20px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--text-faint);font-size:22px;font-weight:400}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:0 0 18px;color:var(--text-soft);font-size:15px}
+
+  /* contact */
+  .contact{background:var(--bg-soft)}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.contact-grid{grid-template-columns:1fr}}
+  .contact .card{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .contact .qr{width:168px;height:168px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--border);margin-bottom:16px}
+  .contact .card p{font-size:14px}
+  .contact .card .btn{margin-top:16px}
+  .contact .star{width:168px;height:168px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:15px;font-weight:700}
+  .contact .star svg{width:54px;height:54px;display:block;margin:0 auto 8px}
+
+  footer{border-top:1px solid var(--border);padding:44px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot .muted{font-size:14px}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a:hover{color:var(--brand)}
+/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a class="muted" href="#why">選ばれる理由</a>
+      <a class="muted" href="#features">機能</a>
+      <a class="muted" href="guide.html">使い方ガイド</a>
+      <a class="muted" href="#faq">よくある質問</a>
+      <a class="muted" href="#contact">作者に連絡</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../index.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/index.html">繁體中文</option><option value="en" data-href="../en/index.html">English</option><option value="ja" data-href="index.html" selected>日本語</option><option value="ko" data-href="../ko/index.html">한국어</option><option value="es" data-href="../es/index.html">Español</option><option value="pt" data-href="../pt/index.html">Português</option><option value="ru" data-href="../ru/index.html">Русский</option><option value="de" data-href="../de/index.html">Deutsch</option><option value="fr" data-href="../fr/index.html">Français</option><option value="vi" data-href="../vi/index.html">Tiếng Việt</option><option value="id" data-href="../id/index.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">ソースコード</a>
+      <a class="btn btn-primary" href="#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="dot"></span>完全オフライン · オープンソースで無料 · データはパソコンの外に出ません</span>
+      <h1>アノテーション、学習、デプロイを<br><span class="grad">1 つのソフトで。</span></h1>
+      <p class="lead">画像をインポートすればすぐにアノテーション。少しアノテーションしたら学習し、できたモデルで残りを事前アノテーション。評価、エクスポート、現場でのリアルタイム検証まで、すべて 1 つのオフラインソフトで完結します。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Windows 版をダウンロード</a>
+        <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">GitHub でソースコードを見る</a>
+      </div>
+      <div class="hero-sub">
+        <span><span class="dot"></span>ネット接続不要、データはずっとローカルに</span>
+        <span><span class="dot"></span>学習環境をワンクリックでインストール、GPU を自動検出</span>
+        <span><span class="dot"></span>Apache-2.0 ライセンス</span>
+      </div>
+
+      <!-- flow strip -->
+      <div class="flow">
+        <div class="flow-track">
+          <div class="flow-step"><div class="n">01</div><div class="t">インポート</div><div class="d">画像 / フォルダー / 既存のデータセット</div></div>
+          <div class="flow-step"><div class="n">02</div><div class="t">アノテーション</div><div class="d">ボックス、ポリゴン、分類、キーポイント</div></div>
+          <div class="flow-step"><div class="n">03</div><div class="t">学習</div><div class="d">リアルタイムの loss / mAP 曲線</div></div>
+          <div class="flow-step"><div class="n">04</div><div class="t">評価</div><div class="d">指標、混同行列、誤り例</div></div>
+          <div class="flow-step"><div class="n">05</div><div class="t">事前アノテーション</div><div class="d">残りの画像をモデルでアノテーション</div></div>
+          <div class="flow-step"><div class="n">06</div><div class="t">デプロイ</div><div class="d">モデルをエクスポート / リアルタイム検証</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">選ばれる理由</div>
+        <h2>ばらばらのツールを 1 つのウィンドウに</h2>
+        <p>アノテーションツール、学習スクリプト、評価コード、エクスポート・変換の間でデータを行き来させる必要はありません。インストールすればすぐ使え、アノテーションするほど楽になります。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>完全オフライン、データはパソコンの外に出ません</h3>
+          <p>画像、アノテーション、モデルはすべて自分のフォルダーに保存されます。アップロードせず、ポートも開かず、クラウドサービスにも一切依存しません。機密データや社内ネットワークでも安心して使えます。ネット接続が必要な補助機能（Xuntong AI など）はすべて任意で、オンにしなければ使われません。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div>
+          <h3>アノテーションするほど速くなる</h3>
+          <p>少しアノテーションすれば学習を始められます。できたモデルが残りの画像を事前アノテーションするので、あなたは間違いを直すだけ。データが増えるほど、手作業が減ります。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>環境設定いらず</h3>
+          <p>学習環境をワンクリックでインストール。GPU を自動検出して合う PyTorch バージョンを選び、中国国内ミラーでの高速化も内蔵。CUDA や依存関係に悩む必要はありません。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/><path d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.5-6.5-2 2m-7 7-2 2m0-11 2 2m7 7 2 2"/></svg></div>
+          <h3>現場へのデプロイまで</h3>
+          <p>ONNX / OpenVINO でエクスポートし、RTSP カメラにつないでリアルタイム検証。ストリームを取り込んでそのままアラートを出せる推論サービスパッケージも作成できます。アノテーションだけでなく、実運用まで面倒を見ます。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/><path d="m16 17 2 2 4-4"/></svg></div>
+          <h3>データのヘルスチェック</h3>
+          <p>極小ボックス、重複ボックス、ほぼ重複した画像、クラスの偏りを自動で見つけます。モデルでアノテーション漏れやアノテーション誤りの疑いも洗い出し、ワンクリックで直して再学習できます。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+          <h3>オープンソースで無料</h3>
+          <p>Apache-2.0 ライセンスで、個人利用も商用も無料。学習には Apache-2.0 の YOLOX と BSD ライセンスの torchvision モデルを使い、アノテーション補助の SAM、OWL も Apache-2.0。学習したモデルは安心して商用利用できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="feat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">機能</div>
+        <h2>1 枚の画像から動くモデルまで</h2>
+        <p>v0.2.0 から、検出、セグメンテーション、分類、キーポイントの 4 種類のタスク、AI アシストによるアノテーション、チームでの共同作業、Xuntong AI 連携がすべてインストーラーに含まれています。Windows、macOS、Linux で使えます。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><path d="M14 4h7l-2 6h-5z"/><circle cx="6.5" cy="17.5" r="3.5"/><path d="m15 15 2 2 4-4"/></svg></div><div class="bd"><h3>4 種類のタスク</h3><p>物体検出に加えて、インスタンスセグメンテーション（ポリゴン）、画像分類（1 キーで 1 枚）、キーポイント（テンプレート編集可。人体の姿勢など）に対応。どのタスクもアノテーション、学習、評価、事前アノテーションができます。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/></svg></div><div class="bd"><h3>データ管理</h3><p>画像 / フォルダー / ドラッグ＆ドロップでインポートし、内容で重複を除外して向きを自動補正。アノテーション付きの YOLO / COCO / VOC をインポートして形式を自動判別。学習 / 検証 / テストに分割し、ワンクリックでエクスポート。動画からのフレーム抽出、RTSP / ライブ / 録画再生の動画ストリームからのフレーム抽出（取得しながら取り込み）。画像品質チェック。モデルで先にアノテーションすべき画像を選別。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="7" height="6" rx="1"/></svg></div><div class="bd"><h3>アノテーション作業台</h3><p>ボックスの描画、選択、ドラッグ、サイズ調整。1–9 キーでクラス切り替え、元に戻す / やり直す、前の画像をコピー、自動保存。レビュー / スキップ、モデルによる事前アノテーション（1 枚または一括）。ポリゴン、分類、キーポイントのアノテーション。動画フレームのキーフレーム補間、後方への自動追跡。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>AI アシストによるアノテーション</h3><p>SAM スマート選択：クリックするだけでポリゴンやぴったりのボックスを作成。テキストプロンプト：クラス名で対象を自動検出。Xuntong AI はあなたのクラスで認識し、必要なものだけを見つけます。「ヘルメットをかぶっていてもあご紐を締めていなければ未着用」と AI に直接話しかければ、認識ルールにまとめてその場で試してくれます。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>データのヘルスチェック</h3><p>ルールチェックで極小ボックス、重複ボックス、ほぼ重複した画像、クラスの偏りを、モデルチェックでアノテーション漏れ、クラス誤り、不正確なボックス、余分なボックスの疑いを検出。ワンクリックでアノテーションとして追加、無視、またはアノテーション画面に移動して問題箇所をハイライト。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>リアルタイムの複数人共同作業</h3><p>あなたのパソコンがホストになり、メンバーはブラウザーでログインするだけで一緒にアノテーションできます。ソフトのインストールは不要で、LAN でもオンラインでも使えます。タスクの割り当て、画像単位のロックとリアルタイム同期、レビューと差し戻し、オンライン状態、作業量の集計（出来高計算用にエクスポート）、流出防止の透かし。ネットがなくても、オフラインでパッケージに分割してマージして戻せます。データセットはバージョンのスナップショットも保存できます。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>学習</h3><p>YOLO 系列の YOLOX（Nano / Tiny / S / M / L、公式の Mosaic・MixUp 拡張と COCO 事前学習済み重み）<span class="new">v0.3.0</span>。Faster R-CNN（MobileNetV3 / ResNet50）、リアルタイムの loss と mAP 曲線、学習ログ、途中停止、過去の学習記録。1 段階の RetinaNet / FCOS / SSDLite、Mask / Keypoint R-CNN、分類モデル。データ拡張（プリセット + プレビュー）。既存モデルの続きから学習。外部 ONNX モデルのインポート（YOLOv5/v8/v11、YOLOX、RT-DETR など）。学習の比較。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>評価</h3><p>mAP50、mAP50-95、適合率、再現率、クラス別の指標、混同行列。誤り例を閲覧し、クリックでそのままアノテーションの修正へ。しきい値の推奨。誤検出テスト（対象のない動画で実行して 1 時間あたりの誤検出を算出、誤検出フレームはワンクリックでネガティブサンプルに）。現在のデータで再評価。納品レポートをエクスポート。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>デプロイ</h3><p>RTSP カメラ / ローカル動画につないでリアルタイム検証し、スクリーンショットをデータセットに追加。ONNX / OpenVINO、TensorRT / RKNN 変換パッケージをエクスポート。推論サービスパッケージを作成（複数ストリームの取り込み、アラートルール、Webhook / MQTT 送信、HTTP API、現場データの還流）。Xuntong AI プラットフォームへワンクリックでアップロードし、プラットフォームのアラート画像を取り込んで再アノテーション。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>プライバシー保護のモザイク</h3><p>データセットのエクスポートやパッケージ分割のときに、顔やナンバープレートなどの領域にモザイク / ぼかし / 黒塗りをかけられます。アノテーションしたクラスで指定することも、自動検出することもできます。変更するのはエクスポートしたコピーだけで、元画像はそのままです。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="dl">
+    <div class="wrap">
+      <div class="dl-box">
+        <div class="left">
+          <span class="pill">最新版 v0.5.0</span>
+          <h2 style="margin-top:14px">ダウンロードして使い始める</h2>
+          <p>ダウンロードしてインストールすればすぐに使えます。初回は学習環境のワンクリックインストールを案内します。v0.2.1 以降をインストール済みなら、ソフト内で更新が通知されます。v0.4.1 からは「今すぐ更新」をクリックすると、ダウンロード、インストール、再起動まで自動で行われ、手動の操作は一切不要です。</p>
+          <table class="sys">
+            <thead><tr><th>OS</th><th>対応バージョン</th><th>インストーラー</th></tr></thead>
+            <tbody>
+              <tr><td><b>Windows</b></td><td>Windows 10 / 11（64 ビット）</td><td>.exe インストーラー</td></tr>
+              <tr><td><b>macOS</b></td><td>macOS 11 以降、Apple シリコンと Intel の両方に対応</td><td>.dmg</td></tr>
+              <tr><td><b>Linux</b></td><td>x86_64：Ubuntu 22.04 以降、Debian 12、UnionTech UOS、Kylin OS / NeoKylin（x86 パソコン）など</td><td>.deb、.AppImage</td></tr>
+              <tr><td><b>Linux ARM64</b></td><td>Phytium、Kunpeng などの ARM パソコン上の Kylin OS、UnionTech UOS など（v0.4.2 から）</td><td>.deb、.AppImage</td></tr>
+              <tr class="no"><td><b>現在未対応</b></td><td>Loongson、HarmonyOS。HarmonyOS 端末ではブラウザーからチームの共同アノテーションに参加できます</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="req">
+            <span><b>学習</b>には NVIDIA GPU か Apple シリコンを推奨。CPU だけでも動きます</span>
+            <span><b>ライセンス</b>　Apache-2.0</span>
+          </div>
+          <p style="font-size:13px;margin-top:12px;color:var(--text-faint)">初回起動時：Windows で「PC が保護されました」と表示されたら「詳細情報 → 実行」をクリック。Mac は「アプリケーション」で Wulabel を右クリック → 開く。Linux の .deb は <code>sudo apt install ./ファイル名.deb</code> でインストールし、.AppImage は実行権限を付けて（<code>chmod +x</code>）そのまま実行します。</p>
+          <p style="font-size:14px;margin-top:16px">使い方の質問や機能の要望は<a href="#contact" style="color:var(--brand);font-weight:600">作者にメール</a>でどうぞ。</p>
+          <details class="history">
+            <summary>過去のバージョン</summary>
+            <ul>
+              <li><b>v0.4.2</b>　<a href="/download/Wulabel_0.4.2_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.2_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.2_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.2_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.4.2_arm64.deb">ARM64 .deb</a></li>
+              <li><b>v0.4.1</b>　<a href="/download/Wulabel_0.4.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.1_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.1_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.1_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.4.0</b>　<a href="/download/Wulabel_0.4.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.0_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.0_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.0_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.3.0</b>　<a href="/download/Wulabel_0.3.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.3.0_universal.dmg">Mac</a></li>
+              <li><b>v0.2.1</b>　<a href="/download/Wulabel_0.2.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.1_universal.dmg">Mac</a></li>
+              <li><b>v0.2.0</b>　<a href="/download/Wulabel_0.2.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.0_universal.dmg">Mac</a></li>
+              <li><b>v0.1.0</b>　<a href="/download/Wulabel_0.1.0_x64-setup.exe">Windows</a></li>
+            </ul>
+            <p>各バージョンの更新内容は <a href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener">GitHub のリリース</a>をご覧ください。</p>
+          </details>
+        </div>
+        <div class="dl-cta">
+          <a class="btn btn-primary" href="/download/Wulabel_0.5.0_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Windows 版 v0.5.0 をダウンロード</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.5.0_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Mac 版 v0.5.0 をダウンロード</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.5.0_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Linux 版 v0.5.0（.deb）をダウンロード</a>
+          <a class="dl-alt" href="/download/Wulabel_0.5.0_amd64.AppImage">Linux インストール不要版（.AppImage）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.5.0_arm64.deb">ARM64 Linux 版（Phytium、Kunpeng 向け .deb）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.5.0_aarch64.AppImage">ARM64 インストール不要版（.AppImage）</a>
+          <a class="btn btn-ghost" href="https://gitee.com/xiaowu-iot/wulabel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg> Gitee ソースコードミラー</a>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> GitHub からダウンロード</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head" style="margin-bottom:34px">
+        <div class="kicker">よくある質問</div>
+        <h2>こんな疑問はありませんか</h2>
+      </div>
+      <details open>
+        <summary>本当に完全無料ですか？</summary>
+        <p>はい。Apache-2.0 のオープンソースライセンスを採用しており、個人利用も商用利用も無料です。機能制限も、アカウントも、オンライン認証もありません。</p>
+      </details>
+      <details>
+        <summary>画像やデータはアップロードされますか？</summary>
+        <p>いいえ。画像、アノテーション、学習したモデルはすべてパソコン内のプロジェクトフォルダーに保存されます。ソフトの動作にネット接続は不要で、ネットワークポートも開きません。ネットに接続するのは、あなたが学習環境をインストールするときや、事前学習済み重みとアノテーション補助モデルをダウンロードするときだけです。また、あなたが「Xuntong AI」によるアノテーション補助を選んだときだけ、認識する画像を Xuntong AI プラットフォームに送信します。なお、起動時に一度だけ更新を確認しますが、送信するのはバージョン番号、OS の種類、ランダムな匿名 ID（おおよその利用者数を数えるため）だけで、画像や個人情報は含まれません。設定でオフにできます。</p>
+      </details>
+      <details>
+        <summary>動画をアノテーションできますか？</summary>
+        <p>できます。ローカルの動画をインポートして一定間隔でフレームを抽出するか、RTSP カメラやライブ / 録画再生の URL に直接つないで取得しながら取り込めます。アノテーションでは 2 つのキーフレームの間を自動補間したり、あるフレームから後方へ自動追跡したりできるので、1 フレームずつ描く必要はありません。</p>
+      </details>
+      <details>
+        <summary>複数人でアノテーションするには？</summary>
+        <p>リアルタイムの共同作業に対応しています。あなたのパソコンがホストになり、メンバーはブラウザーで URL を開いてログインするだけでアノテーションでき、ソフトのインストールは不要です。同じ LAN なら直接接続できます。社外の外注先は、自前の中継サーバーか Xuntong 公式中継を経由できます。タスクの割り当て、レビューと差し戻し、メンバーごとの作業量の集計ができます。ネットがなくても、オフラインでパッケージに分割し、アノテーション後にマージして戻せます。</p>
+      </details>
+      <details>
+        <summary>学習には YOLO を使いますか？どのバージョンですか？</summary>
+        <p>v0.3.0 から YOLO 系列の YOLOX を学習できます。Nano、Tiny、S、M、L の 5 サイズがあり、Nano と Tiny は CPU や NPU エッジボックス向け、S は速度と精度のバランスが最も良く、M と L は GPU があり精度を重視する場合に向いています。YOLOX 公式の Mosaic、MixUp などのデータ拡張と COCO 事前学習済み重みを使い、学習後は評価、事前アノテーション、ONNX / OpenVINO / TensorRT / RKNN へのエクスポートができ、Xuntong AI プラットフォームへ直接アップロードすることもできます。</p>
+        <p>YOLOv5 / v8 / v11 を使わないのは、AGPL-3.0 ライセンスで商用製品での利用に制限があるためです。YOLOX は Apache-2.0 なので、学習したモデルを安心して商用利用できます。ほかで学習した YOLOv5 / v8 / v11 モデルも、ONNX にエクスポートすれば Wulabel にインポートして事前アノテーションや評価に使えます。ほかに Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN なども学習できます。</p>
+      </details>
+      <details>
+        <summary>GPU がなくても使えますか？</summary>
+        <p>使えます。アノテーション、ヘルスチェック、エクスポートなどに GPU は不要です。学習も CPU だけで動きますが、少し遅くなります。NVIDIA GPU があれば自動で使います。</p>
+      </details>
+      <details>
+        <summary>対応しているデータセット形式は？</summary>
+        <p>インポートもエクスポートも YOLO、COCO、VOC の 3 つの主要形式に対応し、インポート時にはどの形式かを自動判別します。YOLO-seg / pose、COCO のセグメンテーション / キーポイント、分類フォルダーにも対応しています。モデルは ONNX でエクスポートでき、OpenVINO、TensorRT、RKNN への変換も用意しています。ほかで学習した ONNX 検出モデル（YOLOv5/v8/v11、YOLOX、RT-DETR など）をインポートして、事前アノテーションや評価に使うこともできます。</p>
+      </details>
+      <details>
+        <summary>オンラインのアノテーションサービスとの違いは？</summary>
+        <p>アノテーション、学習、評価、事前アノテーション、デプロイを 1 つのオフラインソフトにまとめているので、データをクラウドに上げる必要も、学習環境を自分で構築する必要もありません。自分のデータで学習したモデルがそのまま事前アノテーションを手伝ってくれるので、使うほど速くなります。</p>
+      </details>
+      <details>
+        <summary>Windows で「PC が保護されました」と表示される、またはブラウザーで安全でないと警告されるときは？</summary>
+        <p>インストーラーにまだコード署名がなく、ダウンロード数も多くないため、Windows やブラウザーが発行元を確認できないからです。新しく公開された小さなソフトはどれもこうなり、ウイルスではありません。インストーラーは本サイトと GitHub からダウンロードでき、ソースコードはすべて公開されています。</p>
+        <p>インストール時に青い「Windows によって PC が保護されました」が表示されたら、<b>詳細情報</b>をクリックしてから<b>実行</b>をクリックします。ブラウザーでのダウンロード時に「一般的にダウンロードされていません」や「有害な可能性があります」と表示されたら、ダウンロード一覧で <b>⋯ → 保存</b> をクリックします（Edge ではさらに「保持する」をクリック）。360 や Tencent PC Manager などのセキュリティソフトにブロックされた場合は、<b>実行を許可</b>するか信頼済みに追加してください。</p>
+      </details>
+      <details>
+        <summary>対応 OS は？Linux、Kylin、UOS、HarmonyOS で使えますか？</summary>
+        <p>Windows 10 / 11（64 ビット）、macOS 11 以降（Apple シリコンと Intel の両方に対応）に対応しています。v0.4.0 からは Linux 版（x86_64、.deb と .AppImage）もあり、Ubuntu 22.04 以降、Debian 12、UnionTech UOS、x86 パソコンの Kylin OS / NeoKylin にインストールできます。v0.4.2 からは ARM64 版もあり、Phytium や Kunpeng のパソコン上の Kylin OS、UnionTech UOS でも使えます。Loongson と HarmonyOS は現在未対応ですが、HarmonyOS 端末ではブラウザーからチームの共同アノテーションに参加できます。</p>
+      </details>
+      <details>
+        <summary>macOS に対応していますか？</summary>
+        <p>対応しています。v0.2.0 から Mac 版があり（macOS 11 以降、Apple シリコンと Intel の両方に対応）、Apple シリコンでは学習時に MPS で自動的に高速化します。初回起動時に「開発元を検証できません」と表示されたら、「アプリケーション」で Wulabel を右クリック → 開く。「壊れている」と表示された場合は、ターミナルで <code>xattr -cr /Applications/Wulabel.app</code> を実行してから開いてください。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">作者に連絡</div>
+        <h2>小物学长に連絡</h2>
+        <p>Wulabel は小物学长が開発・保守しています。使っていて問題があるとき、新しい機能がほしいとき、AI 認識プロジェクトの導入やモデルのカスタマイズについて相談したいときは、お気軽にご連絡ください。</p>
+        <p>メール：<a href="mailto:177183719@qq.com" style="color:var(--brand);font-weight:600">177183719@qq.com</a>（使い方の質問、機能の提案、プロジェクトの協業など、何でもどうぞ）</p>
+      </div>
+      <div class="grid contact-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px">
+        <div class="card">
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</div></div>
+          <h3>メール</h3>
+          <p>使い方の質問、機能の提案、協業のご相談はメールでどうぞ。通常 1〜2 日以内に返信します。</p>
+          <a class="btn btn-ghost" href="mailto:177183719@qq.com">177183719@qq.com</a>
+        </div>
+        <div class="card">
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</div></div>
+          <h3>GitHub Issues</h3>
+          <p>不具合の報告や機能の提案は GitHub の Issue でも受け付けています。進捗は誰でも確認できます。</p>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/issues" target="_blank" rel="noopener">GitHub で Issue を作成</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+      <div class="muted" style="margin-top:8px">オフライン AI アノテーション・学習ソフト · オープンソースで無料</div>
+    </div>
+    <div class="foot-links">
+      <a href="guide.html">使い方ガイド</a>
+      <a href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">ソースコード</a>
+      <a href="#download">ダウンロード</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#contact">作者に連絡</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · 作者 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Apache-2.0 ライセンスでオープンソース公開</div>
+  </div>
+</footer>
+
+</body>
+</html>

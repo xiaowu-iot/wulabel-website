@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用教學 — Wulabel</title>
+<meta name="description" content="Wulabel 使用教學：從下載安裝、建立專案、匯入資料、標註（偵測、分割、分類、關鍵點）、AI 輔助、訓練、評估，到用模型預標註和匯出部署，一步步走完。">
+<style>
+  :root{
+    --bg:#ffffff;--bg-soft:#f5f7fa;--bg-card:#ffffff;
+    --text:#1a2230;--text-soft:#5a6678;--text-faint:#8b96a6;
+    --border:#e6eaf0;--brand:#1e8e7e;--brand-2:#2563c9;--brand-ink:#0f6b5f;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;--maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;--bg-soft:#141922;--bg-card:#161c26;
+      --text:#e7ecf3;--text-soft:#a4b0c0;--text-faint:#6f7d8f;
+      --border:#232c38;--brand:#2fb3a0;--brand-2:#4d8bf0;--brand-ink:#5ad0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--text)}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a{color:var(--text-soft)}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .page{display:grid;grid-template-columns:230px 1fr;gap:48px;padding:48px 0 80px}
+  @media(max-width:860px){.page{grid-template-columns:1fr;gap:20px}}
+  .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+  .toc .t{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  .toc li{counter-increment:s;margin:2px 0}
+  .toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft)}
+  .toc a::before{content:counter(s) ". ";color:var(--text-faint)}
+  .toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  @media(max-width:860px){.toc{display:none}}
+
+  .doc h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;margin:0 0 6px;font-weight:800}
+  .doc .lead{color:var(--text-soft);font-size:18px;margin:0 0 10px}
+  .doc h2{font-size:24px;margin:52px 0 0;padding-top:14px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:84px}
+  .doc h2 .num{color:var(--brand);font-variant-numeric:tabular-nums}
+  .doc h3{font-size:17px;margin:26px 0 0;font-weight:700}
+  .doc p{margin:12px 0 0;color:var(--text-soft)}
+  .doc ul,.doc ol{margin:12px 0 0;padding-left:22px;color:var(--text-soft)}
+  .doc li{margin:6px 0}
+  .doc strong{color:var(--text)}
+  .doc code{background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:var(--brand-ink)}
+  .kbd{display:inline-block;min-width:20px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit;color:var(--text);font-weight:600}
+  .note{margin:18px 0 0;border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;background:var(--bg-soft);padding:14px 18px}
+  .note p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .note b{color:var(--text)}
+  .fig{margin:22px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:13px;color:var(--text-faint);padding:10px 15px;border-top:1px solid var(--border)}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+  hr{border:none;border-top:1px solid var(--border);margin:8px 0 0}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a{color:var(--text-soft)}
+  .foot-links a:hover{color:var(--brand)}
+  .doc ol ol,.doc ul ul,.doc ol ul,.doc ul ol{margin-top:6px}
+  .tbl{margin:14px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  .doc table{border-collapse:collapse;width:100%;font-size:14px}
+  .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
+  .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a href="index.html#why">為什麼用它</a>
+      <a href="index.html#features">功能</a>
+      <a class="active" href="guide.html">使用教學</a>
+      <a href="index.html#faq">常見問題</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../guide.html">简体中文</option><option value="zh-TW" data-href="guide.html" selected>繁體中文</option><option value="en" data-href="../en/guide.html">English</option><option value="ja" data-href="../ja/guide.html">日本語</option><option value="ko" data-href="../ko/guide.html">한국어</option><option value="es" data-href="../es/guide.html">Español</option><option value="pt" data-href="../pt/guide.html">Português</option><option value="ru" data-href="../ru/guide.html">Русский</option><option value="de" data-href="../de/guide.html">Deutsch</option><option value="fr" data-href="../fr/guide.html">Français</option><option value="vi" data-href="../vi/guide.html">Tiếng Việt</option><option value="id" data-href="../id/guide.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-primary" href="index.html#download">下載</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <aside class="toc">
+    <div class="t">目錄</div>
+    <ol>
+      <li><a href="#s1">安裝與第一次啟動</a></li>
+      <li><a href="#s2">設定：訓練環境、下載來源、巡瞳 AI</a></li>
+      <li><a href="#s3">建立和開啟專案</a></li>
+      <li><a href="#s4">匯入資料</a></li>
+      <li><a href="#s5">標註</a></li>
+      <li><a href="#s6">AI 輔助標註</a></li>
+      <li><a href="#s7">資料健檢</a></li>
+      <li><a href="#s8">資料集版本</a></li>
+      <li><a href="#s9">多人協作</a></li>
+      <li><a href="#s10">訓練</a></li>
+      <li><a href="#s11">評估</a></li>
+      <li><a href="#s12">模型預標註和挑圖</a></li>
+      <li><a href="#s13">匯出資料集（含去識別化）</a></li>
+      <li><a href="#s14">部署</a></li>
+      <li><a href="#s15">回報問題</a></li>
+      <li><a href="#s16">巡瞳 AI 使用指南</a></li>
+      <li><a href="#keys">快速鍵</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+    <h1>使用教學</h1>
+    <p class="lead">依照「在哪個頁面 → 點哪裡 → 填什麼 → 看到什麼」一步步寫，照著做就能從零走到部署。整個流程在本機離線完成，圖片和資料不會離開你的電腦（只有你主動用「巡瞳 AI」輔助標註時，才會把圖片傳給巡瞳 AI 平台）。</p>
+
+<h2 id="s1"><span class="num">01</span> 安裝與第一次啟動</h2>
+<h3 id="s1-1">1.1 下載安裝</h3>
+<ol><li>
+開啟官網 <a href="https://wulabel.xiaowuiot.com" target="_blank" rel="noopener">https://wulabel.xiaowuiot.com</a>，點右上角的<strong>下載</strong>，或到 GitHub 的 Release 頁面下載。
+</li><li>
+Windows：下載 <code>Wulabel_版本號_x64-setup.exe</code>，按兩下後依提示安裝，裝好後從開始功能表或桌面開啟 <strong>Wulabel</strong>。
+</li><li>
+Mac：下載 <code>Wulabel_版本號_universal.dmg</code>，按兩下開啟，把 Wulabel 拖進「應用程式」資料夾。
+</li><li>
+Linux（v0.4.0 起）：下載 <code>Wulabel_版本號_amd64.deb</code>，在終端機執行 <code>sudo apt install ./Wulabel_版本號_amd64.deb</code>，裝好後在應用程式選單中開啟 <strong>Wulabel</strong>；也可以下載 <code>.AppImage</code>，執行 <code>chmod +x Wulabel_版本號_amd64.AppImage</code> 後按兩下執行，不用安裝。 ARM 電腦（飛騰、鯤鵬）請下載 <code>Wulabel_版本號_arm64.deb</code> 或 <code>Wulabel_版本號_aarch64.AppImage</code>（v0.4.2 起），用法相同。
+</li></ol>
+<ul><li>
+系統需求：Windows 10 / 11（64 位元）；macOS 11 以上（Apple 晶片和 Intel 都能用）；Linux x86_64（Ubuntu 22.04 以上、Debian 12、統信 UOS、x86 電腦上的銀河麒麟等）；Linux ARM64（v0.4.2 起，飛騰、鯤鵬電腦上的銀河麒麟、統信 UOS 等，請下載檔名含 <code>arm64</code> 或 <code>aarch64</code> 的版本）。
+</li><li>
+暫不支援：龍芯、鴻蒙。鴻蒙裝置可以用瀏覽器參與團隊協作標註。
+</li><li>
+Windows 第一次開啟時如果提示缺少 WebView2，依提示安裝即可（大多數 Win10 / 11 已經內建）。
+</li><li>
+Mac 第一次開啟會提示「無法驗證開發者」（軟體沒有 Apple 開發者簽章）：在「應用程式」中<strong>按右鍵</strong> Wulabel → 打開 → 再點「打開」；macOS 15 以後請先按兩下一次，再到「系統設定 → 隱私權與安全性」最下方點「強制打開」。如果提示「已損毀」，在終端機執行 <code>xattr -cr /Applications/Wulabel.app</code> 再開啟。只有第一次需要這樣做。
+</li></ul>
+<h3 id="s1-2">1.2 認識主畫面</h3>
+<p>開啟後會先看到<strong>專案</strong>頁。開啟一個專案後，左側是導覽列，由上到下是：</p>
+<div class="tbl"><table><thead><tr>
+<th>頁面</th><th>做什麼</th>
+</tr></thead><tbody>
+<tr><td>專案</td><td>建立、開啟、切換專案</td></tr>
+<tr><td>資料</td><td>匯入圖片 / 影片 / 資料集，管理圖片，匯出資料集</td></tr>
+<tr><td>標註</td><td>畫框、畫輪廓、選類別、點關鍵點，AI 輔助和預標註</td></tr>
+<tr><td>健檢</td><td>找出漏標、標錯、重複圖片等問題</td></tr>
+<tr><td>訓練</td><td>選模型、調參數、開始訓練，查看訓練紀錄</td></tr>
+<tr><td>評估</td><td>查看指標、混淆矩陣、錯誤案例，建議閾值，誤報測試，匯出報告</td></tr>
+<tr><td>部署</td><td>即時驗證、匯出模型、產生推論服務包、匯入現場回流</td></tr>
+<tr><td>協作</td><td>即時多人協作：開啟共用（區域網路 / 線上）、成員、分配任務、進度統計</td></tr>
+<tr><td>設定</td><td>安裝訓練環境、下載來源、巡瞳 AI</td></tr>
+</tbody></table></div>
+<p>右上角有<strong>意見回饋</strong>按鈕和<strong>關閉專案</strong>。</p>
+<h2 id="s2"><span class="num">02</span> 設定：訓練環境、下載來源、巡瞳 AI</h2>
+<p>如果只做標註、匯入匯出，不訓練，這一章可以先略過。</p>
+<h3 id="s2-1">2.1 一鍵安裝訓練環境</h3>
+<ol><li>
+點左側的<strong>設定</strong>。
+</li><li>
+看「訓練環境」這一欄：
+<ul><li>
+<strong>顯示卡</strong>這一行顯示偵測到的顯示卡、顯示記憶體、驅動程式和支援的 CUDA 版本。沒有 NVIDIA 顯示卡會提示「只能用 CPU 訓練（會慢很多）」。
+</li><li>
+<strong>PyTorch 版本</strong>下拉選單會自動選好推薦的版本（標有「推薦」字樣），一般不用改：
+<ul><li>
+CUDA 12.8：RTX 50 系列等新顯示卡；
+</li><li>
+CUDA 13.0：需要較新的驅動程式；
+</li><li>
+CUDA 11.8：較舊的顯示卡和驅動程式；
+</li><li>
+CPU 版：沒有 NVIDIA 顯示卡。
+</li></ul>
+</li></ul>
+</li><li>
+（選用）<strong>安裝位置</strong>：預設裝在 C 槽的本機資料目錄。C 槽空間不夠時，點選擇換到空間大的磁碟，再點<strong>儲存</strong>。
+</li><li>
+點<strong>一鍵安裝</strong>。GPU 版約 3GB，會自動下載 uv、Python 3.11、PyTorch，進度列下方會顯示剩餘時間。只需要安裝一次。
+</li><li>
+裝好後狀態會變成<strong>就緒</strong>，下方顯示「顯示卡可用（cuda）」。
+</li></ol>
+<div class="note">
+<p>訓練環境是獨立的，不會影響系統中其他的 Python。</p>
+</div>
+<h3 id="s2-2">2.2 下載來源</h3>
+<ol><li>
+在「下載來源」這一欄點<strong>測速並推薦</strong>。軟體會從官方來源和中國大陸鏡像各下載幾 MB 測速，自動選擇較快的那一個。
+</li><li>
+選擇「中國大陸鏡像」時，SAM、文字提示這些輔助模型也會從中國大陸鏡像（hf-mirror.com）下載。
+</li></ol>
+<h3 id="s2-3">2.3 巡瞳 AI（選用）</h3>
+<p>想用巡瞳 AI 平台的模型自動標註、上傳模型、拉取警報圖片，或用「巡瞳官方中繼」線上協作時才需要：</p>
+<ol><li>
+在「巡瞳 AI」這一欄點<strong>登入巡瞳 AI 帳號</strong>。
+</li><li>
+瀏覽器會開啟巡瞳 AI 的網頁：還沒登入就先登入（和平常登入巡瞳一樣），然後核對網頁上的確認碼和 Wulabel 中顯示的是否相同，點<strong>允許</strong>。
+</li><li>
+回到 Wulabel，幾秒後會自動顯示<strong>已登入</strong>、帳號名稱、方案和剩餘額度，以及可用的辨識方式（依專案類別辨識、平台上開通的專用模型、大模型通用辨識）。不用複製貼上 Key。
+</li><li>
+瀏覽器沒有自動開啟時，點<strong>重新開啟</strong>，或複製視窗中的位址自己開啟。
+</li><li>
+<strong>登出</strong>：這台電腦上的 Key 會被刪除，登入時自動建立的 Key 也會在平台上撤銷。
+</li></ol>
+<p>如果已經有 API Key，或巡瞳是私有化部署的，點<strong>進階：手動填寫 API Key、私有化部署的平台位址</strong>，填好後點<strong>儲存並測試連線</strong>。連線狀態會一直顯示在這一欄。</p>
+<h3 id="s2-4">2.4 使用現有的 Python 環境（進階）</h3>
+<p>如果已經有裝好 PyTorch 的 Python 環境，可以不用再下載：</p>
+<ol><li>
+展開「使用現有的 Python 環境（進階）」。
+</li><li>
+點<strong>選擇 python.exe</strong>，選擇環境中的 <code>python.exe</code>（例如 <code>D:\envs\torch\Scripts\python.exe</code>）。
+</li><li>
+點<strong>儲存</strong>。這個環境需要有 torch、torchvision、numpy、pillow；匯出 ONNX 還需要 onnx。
+</li><li>
+想改回軟體自己的環境：清空路徑再儲存。
+</li></ol>
+<h3 id="s2-5">2.5 檢查更新</h3>
+<p>軟體啟動時會自動檢查一次有沒有新版本，有的話右下角會跳出提示。點<strong>立即更新</strong>，軟體會在背景下載新版本、驗證無誤後自動安裝，裝好後自行重新開啟，中間不用點任何按鈕（Windows 只會顯示一個安裝進度列；Linux 用 .deb 安裝的，v0.4.2 起也能自動更新，安裝時可能要輸入一次系統密碼），專案和資料都會保留（v0.4.1 起）。也可以點「前往下載」開啟下載頁。不想再看到某個版本的提示，點「這個版本不再提醒」。在設定頁最下方的「關於與更新」中也可以手動點<strong>檢查更新</strong>。</p>
+<p>檢查更新時只會傳送軟體版本、系統類型和一個隨機的匿名編號，用來統計大概有多少人在使用，不含圖片、專案和任何個人資訊。不想連網檢查，在「關於與更新」中關閉<strong>啟動時自動檢查更新</strong>即可。</p>
+<h2 id="s3"><span class="num">03</span> 建立和開啟專案</h2>
+<p><strong>一個專案就是一個資料夾</strong>：圖片（複製進來的）、標註、模型、訓練紀錄都在裡面，整個資料夾複製到另一台電腦也能直接開啟。</p>
+<p>第一次使用時，「專案」頁上方有<strong>新手導覽</strong>，依照安裝訓練環境、建立專案、匯入圖片、標註一小批、訓練、預標註和部署六個步驟帶你走一遍，完成的步驟會自動打勾；點右上角的 × 可以關閉，之後點「顯示新手導覽」還能再開啟。</p>
+<p>「最近的專案」卡片上會顯示專案封面、圖片數、已標註多少張（進度列）和訓練過幾次，一眼就能看出每個專案做到哪裡。</p>
+<h3 id="s3-1">3.1 建立專案</h3>
+<ol><li>
+在<strong>專案</strong>頁點<strong>建立專案</strong>。
+</li><li>
+<strong>專案名稱</strong>：例如「工地安全帽偵測」。
+</li><li>
+<strong>存放位置</strong>：點<strong>瀏覽</strong>選一個資料夾，專案會建立在這個資料夾下。
+</li><li>
+<strong>任務類型</strong>（建立後無法修改）：
+<div class="tbl"><table><thead><tr>
+<th>任務</th><th>標註方式</th><th>適合</th>
+</tr></thead><tbody>
+<tr><td>物件偵測</td><td>矩形框</td><td>找出安全帽、車輛、煙火的位置</td></tr>
+<tr><td>實例分割</td><td>多邊形輪廓</td><td>需要精確形狀：積水範圍、垃圾堆、瑕疵區域</td></tr>
+<tr><td>影像分類</td><td>整張圖一個類別</td><td>畫面「正常 / 異常」、場景分類</td></tr>
+<tr><td>關鍵點</td><td>目標框 + 依範本逐一點選</td><td>人體姿態（跌倒、攀爬）、物體關鍵部位</td></tr>
+</tbody></table></div>
+</li><li>
+點<strong>建立</strong>，會提示「專案『…』已建立」並自動開啟。
+</li></ol>
+<h3 id="s3-2">3.2 開啟專案</h3>
+<ul><li>
+在<strong>最近的專案</strong>清單中點一下就能開啟；清單會顯示每個專案上次開啟的時間。
+</li><li>
+不在清單中的，點<strong>開啟專案…</strong>，選擇專案資料夾。
+</li><li>
+專案資料夾被移走或刪除後，清單中會提示「找不到資料夾」，可以點「從清單移除」（不會刪除檔案）。
+</li></ul>
+<h2 id="s4"><span class="num">04</span> 匯入資料</h2>
+<p>點左側的<strong>資料</strong>。</p>
+<h3 id="s4-1">4.1 匯入圖片或資料夾</h3>
+<ol><li>
+先在頁面頂端選擇匯入方式：
+<ul><li>
+<strong>複製到專案</strong>：圖片會複製進專案資料夾，專案可以整個帶走（推薦）；
+</li><li>
+<strong>只參照原路徑</strong>：只記錄圖片原本的位置，不占額外空間，但原圖不能移動。
+</li></ul>
+</li><li>
+匯入：
+<ul><li>
+點<strong>匯入資料夾</strong>，選一個資料夾（會自動尋找子資料夾中的圖片）；
+</li><li>
+或點<strong>更多匯入方式 → 匯入圖片檔案</strong>，選幾張圖片；
+</li><li>
+或直接把圖片、資料夾<strong>拖進視窗</strong>，看到「放開滑鼠匯入圖片」時放開。
+</li></ul>
+</li><li>
+匯入時會顯示進度「已處理 N / M 張（計算指紋、產生縮圖）」。完成後會提示新增幾張、略過幾張重複的。
+</li></ol>
+<p>匯入時會自動<strong>依內容去除重複</strong>（同一張圖不會匯入兩次），並依照片的 EXIF 資訊<strong>轉正方向</strong>。</p>
+<figure class="fig"><img src="../images/guide/data-examples.jpg" alt="巡檢場景範例圖片"><figcaption>範例：匯入的巡檢場景圖片——消防通道違規停車、電動車進電梯、未戴安全帽、寵物進入、吸菸、煙霧火災等。</figcaption></figure>
+<h3 id="s4-2">4.2 匯入影片（擷取影格）</h3>
+<ol><li>
+點<strong>更多匯入方式 → 匯入影片（擷取影格）</strong>，選擇一部或多部影片檔案。
+</li><li>
+在「影片擷取影格」對話框中設定：
+<ul><li>
+<strong>每隔 N 秒擷取 1 個影格</strong>：目標變化慢就隔久一點，避免一堆幾乎一樣的圖；
+</li><li>
+<strong>每部影片最多 N 個影格</strong>（0 = 不限）。
+</li></ul>
+</li><li>
+點<strong>開始擷取影格</strong>。第一次使用會自動下載 ffmpeg（約 90MB），之後不用再下載。
+</li><li>
+擷取出的影格會複製進專案，並依內容自動去除重複。完成後會提示「從 N 部影片擷取 M 個影格：新增 K 張」。
+</li></ol>
+<h3 id="s4-3">4.3 從影像串流擷取影格（RTSP / 直播 / 回放）</h3>
+<ol><li>
+點<strong>更多匯入方式 → 從影像串流擷取影格（RTSP / 直播 / 回放）</strong>。
+</li><li>
+填寫位址：RTSP 攝影機（<code>rtsp://…</code>），或 http(s) 的直播、回放、隨選播放位址（mp4、m3u8、flv）。
+<ul><li>
+海康：<code>rtsp://使用者名稱:密碼@IP:554/Streaming/Channels/101</code>（主碼流）或 <code>102</code>（子碼流）
+</li><li>
+大華：<code>rtsp://使用者名稱:密碼@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code>
+</li></ul>
+</li><li>
+點<strong>測試連線</strong>，會顯示解析度，以及是「直播串流（無限，需設定上限）」還是「回放串流 · 時長 …」。
+</li><li>
+設定：
+<ul><li>
+<strong>每隔 N 秒擷取 1 個影格</strong>；
+</li><li>
+<strong>最多擷取 N 個影格</strong>、<strong>最長採集 N 分鐘</strong>（0 = 不限，僅直播）。<strong>直播是無限串流，至少要設定其中一個</strong>；
+</li><li>
+勾選<strong>略過幾乎相同的影格</strong>：畫面靜止時少存重複的圖。
+</li></ul>
+</li><li>
+點<strong>開始採集</strong>。圖片會邊採集邊存入，在資料頁就能看到一張張出現。
+</li><li>
+採集中可以點<strong>最小化</strong>繼續做別的事，右下角會顯示「採集中 · 已擷取 N 個影格」，點<strong>展開</strong>回來；點<strong>停止採集</strong>可以隨時結束，已採集的圖會保留。
+</li><li>
+採集的圖存在專案的 <code>images/stream_位址_時間/</code> 資料夾中，完成後可以點<strong>開啟資料夾</strong>查看。
+</li></ol>
+<div class="note">
+<p>帳號密碼只在採集時使用，軟體不會把含密碼的位址寫進專案資料夾的名稱。</p>
+</div>
+<h3 id="s4-4">4.4 匯入含標註的資料集</h3>
+<p>已經有在其他地方標好的資料，可以連同標註一起匯入：</p>
+<ol><li>
+點<strong>更多匯入方式</strong>，依專案類型選擇：
+<ul><li>
+偵測 / 分割專案：<strong>匯入含標註的資料集（YOLO / COCO / VOC）</strong>，支援 YOLO（含 seg）、COCO（含分割）、VOC；
+</li><li>
+關鍵點專案：<strong>匯入含標註的資料集（YOLO-pose / COCO 關鍵點）</strong>；
+</li><li>
+分類專案：<strong>匯入分類資料集（每個類別一個資料夾）</strong>，所選資料夾下的每個子資料夾就是一個類別（也可以再多分一層 train / val）。
+</li></ul>
+</li><li>
+選擇資料集的根資料夾，軟體會自動辨識格式。
+</li><li>
+完成後會提示「已匯入 YOLO 資料集」等，以及新增了哪些類別。
+</li></ol>
+<h3 id="s4-5">4.5 撤銷、刪除、清空</h3>
+<p>都在<strong>管理</strong>選單中：</p>
+<ul><li>
+<strong>撤銷上次匯入（N 張）</strong>：剛剛匯入錯了，一鍵刪除上次匯入的圖（影像串流的一次採集算一次匯入）。
+</li><li>
+<strong>選擇要刪除的圖片</strong>：進入選取模式，點圖片勾選（可以「全選本頁」），再點刪除，最後點<strong>完成</strong>離開。
+</li><li>
+<strong>清空全部圖片</strong>：刪除專案中所有圖片。
+</li></ul>
+<p>刪除時圖片的標註會一併刪除，無法還原；複製進專案的圖片副本會被刪除，你電腦上的原圖不受影響。</p>
+<h3 id="s4-6">4.6 圖片品質篩查</h3>
+<p>模糊、太暗、過曝的圖標註起來費力，訓練時也容易把模型帶偏，可以先篩掉：</p>
+<ol><li>
+點<strong>管理 → 圖片品質篩查（模糊、過暗、過曝）</strong>。
+</li><li>
+預設勾選<strong>只看未標註的圖</strong>；想檢查全部就取消勾選。
+</li><li>
+點<strong>開始篩查</strong>。
+</li><li>
+結果依問題分類：<strong>模糊</strong>、<strong>過暗</strong>、<strong>過曝</strong>、<strong>對比度低</strong>，點上方的標籤篩選。每張圖下方有清晰度、亮度、過曝比例、對比度的數值。
+</li><li>
+處理：
+<ul><li>
+<strong>逐張檢視</strong>：跳到標註頁一張張看，自己決定；
+</li><li>
+<strong>設為略過</strong>：標成「略過」，不參與訓練（圖還在，之後可以撤回）；
+</li><li>
+<strong>刪除</strong>：直接刪除。
+</li></ul>
+</li></ol>
+<h3 id="s4-7">4.7 從巡瞳 AI 拉取警報圖片</h3>
+<p>模型部署到巡瞳 AI 平台後，現場的警報截圖（尤其是誤報、漏報）正是最值得補充的資料：</p>
+<ol><li>
+先在<strong>設定</strong>中設定好巡瞳 AI（見 2.3）。
+</li><li>
+在<strong>資料</strong>頁點<strong>更多匯入方式 → 從巡瞳 AI 拉取警報圖片</strong>。
+</li><li>
+選擇時間範圍（最近 1 / 3 / 7 天；平台的警報圖片保留 7 天，記得定期拉取）、模型（全部或某一個）、<strong>最多 N 張</strong>。只有設定了推播管道的巡瞳帳號才會產生警報紀錄。
+</li><li>
+預設勾選<strong>將平台辨識出的框作為預標註</strong>：依類別名稱對應專案中的類別，沒有的會新建。
+</li><li>
+點<strong>開始拉取</strong>。圖片存在專案的 <code>images/xuntong_時間/</code> 資料夾，辨識框會以虛線顯示（來源「巡瞳」）。
+</li><li>
+到標註頁檢查：誤報的框刪掉（沒有目標的圖直接<strong>通過</strong>，作為負樣本），漏掉的補上，然後重新訓練。
+</li></ol>
+<h2 id="s5"><span class="num">05</span> 標註</h2>
+<p>點左側的<strong>標註</strong>。</p>
+<h3 id="s5-1">5.1 認識標註頁</h3>
+<ul><li>
+<strong>頂端</strong>：左右箭頭換圖、目前的圖名和序號（第幾張 / 共幾張）、解析度、狀態標籤（未標註 / 已標註 / 已審核 / 已略過）；篩選按鈕<strong>全部 / 未標註 / 已標註 / 已審核</strong>；最右邊是縮放比例和儲存狀態（已儲存 / 未儲存 / 儲存中… / 儲存失敗）。
+</li><li>
+<strong>左側工具列</strong>：選取、畫框（或畫輪廓）、SAM 智慧選取、復原、取消復原、複製上一張、關鍵影格插值、向後追蹤、符合視窗大小。滑鼠停在上面會顯示說明和快速鍵。
+</li><li>
+<strong>中間</strong>：圖片畫布。用滾輪縮放，按住空白鍵或右鍵拖曳畫面。
+</li><li>
+<strong>右側</strong>：「AI 輔助」、「類別」、「本圖物件」（分類專案是「本圖類別」）、「審核」幾個區塊。
+</li><li>
+<strong>畫布下方</strong>：目前專案可用的快速鍵提示；按 <strong>?</strong> 開啟所有快速鍵的說明面板。
+</li><li>
+<strong>最下方</strong>：前後幾張圖的縮圖列，點一下直接跳過去。
+</li></ul>
+<p>修改會<strong>自動儲存</strong>，不用手動儲存。</p>
+<h3 id="s5-2">5.2 新增和管理類別</h3>
+<ol><li>
+在右側「類別」中的輸入框輸入「新類別名稱，按 Enter 新增」，例如「安全帽」，按 Enter。
+</li><li>
+前 9 個類別可以用數字鍵 <span class="kbd">1–9</span> 快速切換，目前類別會反白顯示。
+</li><li>
+點類別旁邊的編輯按鈕可以：
+<ul><li>
+改名稱、改顏色；
+</li><li>
+填寫<strong>英文提示詞</strong>（給「文字提示」自動標註用，可以寫多個，用逗號隔開，例如 <code>helmet, hard hat</code>）；
+</li><li>
+填寫<strong>辨識說明</strong>（給巡瞳 AI「依專案類別辨識」用：這個類別具體指什麼、什麼情況算 / 不算，例如「頭上沒有安全帽的人；戴了帽子但沒繫帶也算」）；
+</li><li>
+刪除類別（這個類別的標註會一併刪除）。
+</li></ul>
+</li></ol>
+<h3 id="s5-3">5.3 物件偵測：畫框</h3>
+<ol><li>
+按 <span class="kbd">1–9</span> 選類別。
+</li><li>
+按 <span class="kbd">R</span>（或點左側的畫框工具），在目標上<strong>按住滑鼠拖曳出一個框</strong>。
+</li><li>
+調整：按 <span class="kbd">V</span> 切換到選取工具，點選框後可以拖曳位置、拉邊角調整大小。
+</li><li>
+刪除：選取框後按 <span class="kbd">Del</span> 或 <span class="kbd">退格鍵</span>；按 <span class="kbd">Esc</span> 取消選取。
+</li><li>
+改類別：選取框後按數字鍵，或在右側「本圖物件」中修改。
+</li><li>
+按 <span class="kbd">H</span> 隱藏 / 顯示框上的類別名稱，框很密集時比較好看。
+</li></ol>
+<figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="標註示意：畫框並替框選擇類別"><figcaption>標註示意：在圖上畫框、替每個框選擇類別。圖中一張工地照片同時標了「未戴安全帽」（紅）和「安全帽」（綠）兩個類別。</figcaption></figure>
+<h3 id="s5-4">5.4 實例分割：畫輪廓</h3>
+<ol><li>
+選類別，按 <span class="kbd">R</span>。
+</li><li>
+沿著目標邊緣<strong>一個點一個點地點擊</strong>。
+</li><li>
+<strong>按兩下</strong>或按 <span class="kbd">Enter</span> 閉合輪廓；點錯了按 <span class="kbd">退格鍵</span> 刪除上一個點。
+</li><li>
+選取輪廓後可以拖曳頂點微調。
+</li><li>
+更快的方法是按 <span class="kbd">S</span> 用 SAM 智慧選取，點一下自動產生輪廓（見第 6 章）。
+</li></ol>
+<h3 id="s5-5">5.5 影像分類：一鍵一張</h3>
+<ol><li>
+看圖，按數字鍵 <span class="kbd">1–9</span> 選類別。畫面左上角會顯示目前的類別。
+</li><li>
+開啟右側的<strong>選完跳下一張</strong>開關後，按完數字鍵會自動跳到下一張，一鍵一張。
+</li><li>
+按 <span class="kbd">Del</span> 清除這張圖的類別；按 <span class="kbd">Ctrl+D</span> 沿用上一張的類別。
+</li></ol>
+<h3 id="s5-6">5.6 關鍵點</h3>
+<ol><li>
+先看右側的<strong>關鍵點範本</strong>。預設是「COCO 人體 17 點」（鼻子、左眼、右眼……左踝、右踝）。要修改就點<strong>編輯</strong>：
+<ul><li>
+<strong>範本名稱</strong>；
+</li><li>
+<strong>點名稱</strong>（每行一個，點的順序就是標註時點擊的順序）；
+</li><li>
+<strong>連線</strong>（每行一對序號，如 <code>1-2</code>，用來畫骨架）；
+</li><li>
+也可以點<strong>使用 COCO 人體 17 點</strong>恢復預設。
+</li><li>
+已經有關鍵點標註後，只能修改名稱和連線，不能增減點數。
+</li></ul>
+</li><li>
+選類別，按 <span class="kbd">R</span> 畫出目標框。
+</li><li>
+畫完框後依提示<strong>依序點選每個關鍵點</strong>（畫面下方會提示目前要點的是哪一個點，例如「點擊 左肩（6/17）」）：
+<ul><li>
+一般點擊：可見的點；
+</li><li>
+<strong>Shift + 點擊</strong>：被遮擋的點；
+</li><li>
+<span class="kbd">N</span>：略過看不到的點；
+</li><li>
+<span class="kbd">退格鍵</span>：回到上一個點；
+</li><li>
+<span class="kbd">Esc</span>：結束這個目標。
+</li></ul>
+</li><li>
+微調：選取目標後可以直接拖曳關鍵點。右側會列出每個點的狀態，點名稱可以單獨重新放置這個點；點狀態可以在「可見 / 被遮擋」之間切換。
+</li><li>
+選取目標後點<strong>重放關鍵點</strong>，可以從第一個點開始重新標。
+</li></ol>
+<h3 id="s5-7">5.7 複製上一張、復原與取消復原</h3>
+<ul><li>
+<span class="kbd">Ctrl+D</span>（或左側的複製按鈕）：把上一張的標註整組搬過來，場景相似或連續影格時很省事。分類專案則是沿用上一張的類別。
+</li><li>
+<span class="kbd">Ctrl+Z</span> 復原、<span class="kbd">Ctrl+Y</span> 取消復原。
+</li></ul>
+<h3 id="s5-8">5.8 審核、略過</h3>
+<p>右側「審核」區塊：</p>
+<ul><li>
+<strong>通過並下一張</strong>（快速鍵 <span class="kbd">Enter</span>）：標成「已審核」，跳到下一張。
+</li><li>
+<strong>略過</strong>：標成「已略過」，這張不參與訓練。適合模糊、無關的圖。
+</li><li>
+<strong>撤回</strong>：改回「已標註」或「未標註」。
+</li></ul>
+<p>頂端的篩選按鈕可以只看「未標註」的圖，標完一張少一張。</p>
+<h3 id="s5-9">5.9 影片影格：關鍵影格插值、向後追蹤</h3>
+<p>適用於偵測和關鍵點專案。從影片擷取出的影格（在同一個資料夾中，依檔名排好順序）可以不用一個影格一個影格地畫。</p>
+<p><strong>關鍵影格插值</strong>（目標等速移動的片段）：</p>
+<ol><li>
+翻到片段開頭的影格，把目標都標好（這就是一個「關鍵影格」）。
+</li><li>
+翻到片段結尾的影格，也把同樣的目標標好。
+</li><li>
+在結尾這個影格點左側的<strong>關鍵影格插值</strong>按鈕。
+</li><li>
+軟體會依類別和位置把兩端的目標一一對應，自動補上中間的影格。會提示「已在中間 N 個影格上插值 M 個目標」；兩端對不上的目標會另外說明。
+</li></ol>
+<p><strong>向後追蹤</strong>（目標移動不規則時）：</p>
+<ol><li>
+在目前影格把目標標好。
+</li><li>
+點左側的<strong>向後追蹤</strong>按鈕，在跳出的小視窗中填寫<strong>影格數</strong>（預設 30，最多 500），點<strong>追蹤</strong>。
+</li><li>
+軟體會從這個影格的框出發逐格追蹤下去。目標被遮住或跟丟了就停止；遇到後面手動標過的影格也會停止，不會覆蓋人工標註。
+</li><li>
+追蹤完會自動跳到最後追蹤到的影格。框偏了就拖正（拖過的框會變成手動標註，這個影格就成為新的關鍵影格），再點<strong>向後追蹤</strong>繼續追蹤。
+</li></ol>
+<p>插值和追蹤產生的框，在右側「本圖物件」中來源會顯示為「插值」「追蹤」。重新插值或追蹤會取代它們，手動標的框不會被改動。</p>
+<div class="note">
+<p>省力的做法：先手動標一小批（幾十到一兩百張），訓練一個初版模型，再用它預標註剩下的圖（第 12 章），你只要修正錯誤。</p>
+</div>
+<h2 id="s6"><span class="num">06</span> AI 輔助標註</h2>
+<p>還沒有自己的模型時，也可以讓 AI 幫你標。</p>
+<h3 id="s6-1">6.1 SAM 智慧選取</h3>
+<ol><li>
+選類別，按 <span class="kbd">S</span>（或點左側的 SAM 按鈕）。
+</li><li>
+第一次使用需要安裝元件、下載模型，可能要幾分鐘，畫面上會顯示「SAM 準備中…」。有 NVIDIA 顯示卡時使用 SAM ViT-B，否則使用輕巧的 SlimSAM。
+</li><li>
+在目標上<strong>點一下</strong>，會自動選出目標的輪廓（預覽）。
+<ul><li>
+選太多：<strong>Shift + 點擊</strong>多出來的地方來排除；
+</li><li>
+選太少：再點沒選到的部分；
+</li><li>
+點錯了按 <span class="kbd">退格鍵</span> 刪除最後一個點；
+</li><li>
+也可以<strong>拖曳一個框</strong>把目標框住。
+</li></ul>
+</li><li>
+滿意後按 <span class="kbd">Enter</span> 採用為目前類別；按 <span class="kbd">Esc</span> 放棄。
+</li><li>
+結果：分割專案會得到多邊形，偵測專案會得到貼齊邊緣的框，關鍵點專案會得到一個新目標（再點「重放關鍵點」標點）。
+</li></ol>
+<h3 id="s6-2">6.2 文字提示</h3>
+<p>依類別名稱自動在圖中尋找目標：</p>
+<ol><li>
+在右側「AI 輔助」中選擇<strong>文字提示</strong>。
+</li><li>
+模型只懂英文。常見的中文類別名稱（以簡體中文為準，如 安全帽、人员、电动车、渣土车、锥桶等一百多個）會自動對應英文，並顯示在類別名稱後面，例如「安全帽 · helmet」；類別名稱中包含這些詞也可以，例如「紅色安全帽」。繁體寫法和簡體不同的名稱（例如「人員」「電動車」）可能對不上；對不上或想修改的，請在類別的編輯中填寫<strong>英文提示詞</strong>。
+</li><li>
+調整<strong>信心值</strong>：找到太多就調高，找不到就調低。
+</li><li>
+點<strong>標註本圖 (P)</strong> 標註目前這張，或點<strong>批次預標註</strong>一次標一批。
+</li><li>
+第一次使用需要下載模型，要幾分鐘。分割專案會再用 SAM 產生輪廓。
+</li></ol>
+<h3 id="s6-3">6.3 巡瞳 AI</h3>
+<p>（巡瞳 AI 的完整用法見第 16 章。）</p>
+<ol><li>
+先在<strong>設定</strong>中設定好巡瞳 AI（見 2.3）。
+</li><li>
+在「AI 輔助」中選擇<strong>巡瞳 AI</strong>，在「選擇辨識模型」中選擇：
+<ul><li>
+<strong>依專案類別辨識（推薦）</strong>：只找專案中的類別，類別名稱原樣對應，依照每個類別的辨識說明和整體規則辨識，不會多認出你不需要的東西；
+</li><li>
+平台上開通的<strong>專用模型</strong>；
+</li><li>
+<strong>大模型通用辨識</strong>：依安全隱患類別（消防、電氣、環境衛生等）尋找。
+</li></ul>
+</li><li>
+點<strong>標註本圖 (P)</strong> 或<strong>批次預標註</strong>。用專用模型（例如垃圾分類）批次預標註很快：每次 8 張一批、兩批同時傳送；大模型和依專案類別辨識是一張一張處理，比較慢。
+</li><li>
+巡瞳 AI 每張圖計 1 次呼叫，會消耗你帳號的方案額度；批次處理前會提示。
+</li></ol>
+<h3 id="s6-4">6.4 辨識規則：告訴 AI 怎麼辨識</h3>
+<p>只有類別名稱，AI 不一定知道你要的到底是什麼。可以把規則寫清楚，或直接和 AI 聊：</p>
+<ol><li>
+在「AI 輔助」標題旁點<strong>辨識規則</strong>，右側會開啟辨識規則面板。
+</li><li>
+<strong>和 AI 聊</strong>：用白話說明要怎麼辨識，例如「戴了帽子但沒繫帶也算未戴安全帽」「反光衣不算」「只看畫面下半部的通道」，也可以問「這張圖左邊那個人為什麼沒認出來」。
+<ul><li>
+預設勾選<strong>附上目前這張圖</strong>，AI 會依新規則在這張圖上試辨識。
+</li><li>
+AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則」和具體內容，點<strong>採用這些規則</strong>才會儲存。
+</li><li>
+試辨識有結果時，點<strong>把試辨識的 N 個框加到這張圖</strong>，直接作為預標註使用。
+</li><li>
+<code>Ctrl+Enter</code> 傳送。每次對話都會使用巡瞳 AI 的額度。
+</li></ul>
+</li><li>
+<strong>目前規則</strong>：可以直接修改<strong>整體規則</strong>（適用於所有類別）和<strong>每個類別的辨識說明</strong>，點<strong>儲存規則</strong>。
+</li><li>
+之後用巡瞳 AI 的「依專案類別辨識」預標註時，就會依照這些規則。
+</li><li>
+（選用）在「目前規則」最下方點<strong>同步到巡瞳平台</strong>：把類別和規則存到巡瞳平台上。預設<strong>不啟用</strong>，不影響平台目前的辨識。綁定後，之後每次儲存或採用規則都會自動同步內容（不會改動你在巡瞳控制台中設定的啟用狀態和適用場景）。
+</li><li>
+想讓巡瞳平台自己的辨識（抓拍助手、警報推播）也只回報你要的類別，就開啟<strong>平台辨識也使用這套規則</strong>。注意：開啟後整個巡瞳帳號的辨識都會依照這個專案的類別，適用場景可以在巡瞳控制台的「辨識規則」中調整。不想同步時點<strong>解除綁定</strong>（平台上的規則不會刪除）。每個巡瞳帳號最多 20 套辨識規則。
+</li></ol>
+<p>限制：依專案類別辨識最多 30 個類別，類別名稱不超過 30 個字；整體規則最多 1000 字，每個類別的辨識說明最多 500 字。</p>
+<p>協作時，成員也能開啟辨識規則和 AI 聊（發起人開放 AI 輔助的話，使用的是發起人的額度）；能不能修改規則則依「成員可以新增、修改類別」開關而定。</p>
+<h3 id="s6-5">6.5 檢查輔助結果</h3>
+<p>AI 標出來的框、輪廓會以<strong>虛線</strong>顯示。檢查一遍：錯的刪掉，偏的拖正，漏的補上，然後按 <span class="kbd">Enter</span> 通過。</p>
+<h2 id="s7"><span class="num">07</span> 資料健檢</h2>
+<p>點左側的<strong>健檢</strong>，一鍵找出資料中的問題。</p>
+<ol><li>
+選擇檢查方式：
+<ul><li>
+有訓練好的模型：選擇「用模型檢查：模型名稱 · mAP50 …」，規則和模型一起檢查；
+</li><li>
+沒有模型：選擇「只做規則檢查（不用模型）」。
+</li></ul>
+</li><li>
+點<strong>開始健檢</strong>。
+</li><li>
+結果會依問題分類顯示：
+<div class="tbl"><table><thead><tr>
+<th>問題</th><th>意思</th><th>需要模型</th>
+</tr></thead><tbody>
+<tr><td>疑似漏標</td><td>模型很確定這裡有目標，但沒有標註</td><td>是</td></tr>
+<tr><td>疑似類別錯誤</td><td>框的位置對上了，但類別和模型判斷的不一樣</td><td>是</td></tr>
+<tr><td>框不準</td><td>類別一致，但框和模型預測的重疊程度低</td><td>是</td></tr>
+<tr><td>疑似多餘框</td><td>標了框，但模型在這個位置什麼都沒看到</td><td>是</td></tr>
+<tr><td>極小框</td><td>短邊小於 8 像素，模型幾乎學不到</td><td>否</td></tr>
+<tr><td>重複框</td><td>同一張圖中同類別的兩個框幾乎完全重疊</td><td>否</td></tr>
+<tr><td>重複圖片</td><td>畫面幾乎一樣的圖片，會讓評估結果虛高</td><td>否</td></tr>
+<tr><td>無類別</td><td>框沒有類別，不會參與訓練</td><td>否</td></tr>
+</tbody></table></div>
+</li><li>
+每一筆問題可以：
+<ul><li>
+<strong>前往修改</strong>：跳到標註頁，反白顯示這個框；
+</li><li>
+<strong>加為標註</strong>：疑似漏標時，直接依模型的判斷加一個框；
+</li><li>
+<strong>不是問題</strong>：忽略，以後健檢不再提示。
+</li></ul>
+</li><li>
+重複圖片會分組顯示，每組可以<strong>保留</strong>一張，刪除其餘的。
+</li><li>
+頁面下方還有<strong>類別分布</strong>（框數 · 圖片數）和<strong>框大小分布</strong>，類別太少、框太小時會給出建議。
+</li></ol>
+<h2 id="s8"><span class="num">08</span> 資料集版本</h2>
+<p>把某個時間點的資料存成快照，方便比較和還原。</p>
+<ol><li>
+在<strong>資料</strong>頁點<strong>管理 → 資料集版本（儲存快照、比較、還原）</strong>。
+</li><li>
+填寫<strong>版本名稱</strong>（如 v1、補充夜間圖）和<strong>備註</strong>（選填），點<strong>將目前資料儲存為新版本</strong>。
+<ul><li>
+版本中儲存的是目前已標註、已審核的圖和標註，以及訓練 / 驗證 / 測試的劃分。
+</li></ul>
+</li><li>
+版本清單中的每一列可以：
+<ul><li>
+<strong>和目前資料比較</strong>：查看新增的圖、移出的圖、標註有修改的圖，以及各類別標註數量的變化；
+</li><li>
+<strong>匯出這個版本</strong>；
+</li><li>
+<strong>還原到這個版本</strong>：還原前會自動把目前資料存成「還原前自動備份」版本，隨時能還原回來；
+</li><li>
+<strong>改名、備註</strong>、<strong>刪除這個版本</strong>（只刪除快照，不影響目前資料和已訓練的模型）。
+</li></ul>
+</li><li>
+在<strong>訓練</strong>頁的「訓練資料」中可以選擇某個版本來訓練（見 10.1）。
+</li></ol>
+<h2 id="s9"><span class="num">09</span> 多人協作</h2>
+<p>圖很多、一個人標不完時，有兩種方式：</p>
+<ul><li>
+<strong>即時協作</strong>：幾個人同時標同一個專案。你的電腦當主機，成員用瀏覽器開啟位址、登入後就能標，修改會即時同步。區域網路和外部網路都可以。
+</li><li>
+<strong>離線分包</strong>：沒有網路，或資料不能離開公司時，把圖分成標註包複製給其他人，標完再合併回來（見 9.10）。
+</li></ul>
+<h3 id="s9-1">9.1 開啟即時協作</h3>
+<ol><li>
+點左側的<strong>協作</strong>。
+</li><li>
+先在「成員」中新增成員：填寫<strong>名字</strong>（登入用），選擇<strong>角色</strong>，密碼預設隨機產生（可以修改），點<strong>新增</strong>。把跳出的帳號密碼複製下來傳給他（只顯示這一次，忘記了可以<strong>重設密碼</strong>）。
+<ul><li>
+<strong>標註員</strong>：只能檢視、修改分給自己的圖；
+</li><li>
+<strong>審核員</strong>：能檢視全部的圖，負責審核通過或退回；
+</li><li>
+你自己是<strong>管理員</strong>。
+</li></ul>
+</li><li>
+在「共用」中選擇共用方式：
+<ul><li>
+<strong>區域網路</strong>：成員和你在同一個公司網路、同一個 Wi-Fi，速度最快，資料不會離開公司。
+</li><li>
+<strong>線上 · 自建中繼</strong>：成員在外部網路（外包、在家工作）。需要一台你們自己的雲端伺服器安裝 Wulabel 中繼服務（儲存庫的 <code>relay/</code> 資料夾中有部署說明），填寫<strong>中繼位址</strong>和<strong>金鑰</strong>。資料只經過你們自己的伺服器。
+</li><li>
+<strong>線上 · 巡瞳官方中繼</strong>：成員在外部網路、又沒有自己的伺服器時使用。用你的巡瞳 API Key 連線到巡瞳的中繼伺服器。圖片和標註會經過巡瞳伺服器轉發（只轉發、不儲存），資料敏感的專案請用前兩種。
+</li></ul>
+</li><li>
+填寫<strong>你的名字</strong>（成員看到的發起人名字）。<strong>連接埠</strong>一般不用改（預設 8765）。
+</li><li>
+選項：
+<ul><li>
+<strong>成員可以使用 AI 輔助</strong>：SAM 智慧選取、模型預標註、文字提示，都在你的電腦上運算；和 AI 聊辨識規則會使用你的巡瞳額度。
+</li><li>
+<strong>成員可以新增、修改類別和辨識說明</strong>：刪除類別會刪掉它的全部標註，只有你能做。
+</li><li>
+<strong>成員的畫面疊加帶有他名字的浮水印</strong>：防止截圖外流，適合外包。
+</li></ul>
+</li><li>
+點<strong>開啟協作</strong>。頁面會顯示<strong>區域網路位址</strong>（如 <code>http://192.168.1.20:8765/</code>）；線上模式還會顯示<strong>外部網路位址</strong>（如 <code>https://relay.example.com/s/xxxxxxxxxxxx/</code>）。把位址和各自的帳號密碼傳給成員。
+<ul><li>
+第一次開啟時 Windows 可能跳出防火牆提示，請點<strong>允許</strong>。
+</li><li>
+協作開啟期間，三個選項可以隨時修改，立即生效。
+</li><li>
+點<strong>停止協作</strong>，成員會立即中斷連線，已經儲存的標註不受影響。切換專案、關閉 Wulabel 也會停止協作。
+</li></ul>
+</li></ol>
+<h3 id="s9-2">9.2 分配任務</h3>
+<ol><li>
+在「分配任務」中選擇標註員（可以點<strong>選擇全部標註員</strong>）。
+</li><li>
+選擇範圍：
+<ul><li>
+<strong>還沒分配給人的未標註圖</strong>（最常用）；
+</li><li>
+<strong>全部未標註圖</strong>（已分配的也重新分配）；
+</li><li>
+<strong>未審核的圖</strong>（未標註 + 已標註）。
+</li></ul>
+</li><li>
+<strong>每人 N 張</strong>：不填就把範圍內的圖平均分完。依圖片順序連續分配，影片的連續影格會分給同一個人。
+</li><li>
+點<strong>分配</strong>。成員那邊會自動重新整理出新任務。
+</li><li>
+在成員清單中能看到每個人分配了幾張、交了幾張、被退回幾張。點<strong>收回任務</strong>可以把他還沒交的圖收回，再分給其他人。
+</li></ol>
+<h3 id="s9-3">9.3 成員怎麼標（瀏覽器）</h3>
+<ol><li>
+用 Chrome 或 Edge 開啟發起人給的位址，填寫<strong>名字</strong>和<strong>密碼</strong>登入。自己的電腦可以勾選<strong>記住登入</strong>。不用安裝軟體。
+</li><li>
+進來就是標註頁，只會顯示分給自己的圖。操作和 Wulabel 中一樣：畫框、快速鍵、AI 輔助（發起人有開放的話）。右上角會顯示今天送出了幾張。
+</li><li>
+標完點<strong>送出並下一張</strong>（<code>Enter</code>），等待審核。
+</li><li>
+被退回的圖在篩選的<strong>被退回</strong>中，圖片上方會顯示退回原因，修改好再送出。
+</li><li>
+別人正在標的圖會提示「某某正在標這張圖」，只能檢視，他的修改會即時顯示；他離開後會自動變成可以編輯。
+</li><li>
+網路中斷時右上角會提示「即時連線中斷，正在重新連線」，恢復後會自動繼續，已經儲存的不會遺失。
+</li></ol>
+<h3 id="s9-4">9.4 審核</h3>
+<ol><li>
+審核員（或你自己）在標註頁篩選<strong>已標註</strong>，逐張檢查。
+</li><li>
+沒問題：點<strong>通過並下一張</strong>（<code>Enter</code>）。
+</li><li>
+有問題：點<strong>退回</strong>，勾選常見原因（漏標、框不準、類別標錯、多標了、關鍵點不對），或寫清楚哪裡要改，點<strong>退回</strong>。
+</li><li>
+退回的圖會回到原標註員的「被退回」中，他修改好再送出。
+</li></ol>
+<h3 id="s9-5">9.5 進度、工作量和紀錄</h3>
+<ul><li>
+<strong>線上</strong>：成員清單中會顯示誰在線上、正在看哪張圖，點一下就能跳過去看。左側導覽「協作」上的綠點表示協作已開啟。
+</li><li>
+<strong>進度與工作量</strong>：依今天 / 近 7 天 / 近 30 天 / 全部，統計每個人的送出張數、標註物件數、被通過和被退回次數、通過率、審核次數、工作時長（兩次操作間隔不超過 5 分鐘的時間累加）。點<strong>匯出 CSV</strong>，用 Excel 開啟，方便外包計件結算。
+</li><li>
+<strong>操作紀錄</strong>：誰在什麼時候登入、送出、審核、退回、修改類別、分配任務。點圖片編號可以跳過去看。勾選<strong>包含每次自動儲存</strong>可以看得更詳細。
+</li></ul>
+<h3 id="s9-6">9.6 三種共用方式怎麼選</h3>
+<div class="tbl"><table><thead><tr>
+<th></th><th>區域網路</th><th>線上 · 自建中繼</th><th>線上 · 巡瞳官方中繼</th>
+</tr></thead><tbody>
+<tr><td>適合</td><td>同一個公司網路、同一個 Wi-Fi</td><td>外包、在家工作，有自己的雲端伺服器</td><td>外包、在家工作，沒有伺服器</td></tr>
+<tr><td>成員存取的位址</td><td><code>http://你電腦的IP:8765/</code></td><td><code>https://你的中繼/s/編號/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/編號/</code></td></tr>
+<tr><td>速度</td><td>最快</td><td>取決於伺服器頻寬</td><td>取決於巡瞳伺服器頻寬</td></tr>
+<tr><td>資料經過</td><td>只在公司內部網路</td><td>你們自己的伺服器（只轉發、不儲存）</td><td>巡瞳的伺服器（只轉發、不儲存）</td></tr>
+<tr><td>需要準備</td><td>不用</td><td>一台雲端伺服器，依 <code>relay/README.md</code> 安裝中繼服務</td><td>巡瞳 AI 帳號（在設定中登入）</td></tr>
+</tbody></table></div>
+<ul><li>
+三種方式下，圖片和標註都只存在你的電腦上，中繼伺服器只負責轉發。
+</li><li>
+線上方式的共用編號固定不變：下次開啟還是同一個位址，成員加入書籤一次就好。
+</li><li>
+你的電腦要一直開著、Wulabel 要一直開著協作，成員才能連上；電腦進入睡眠時成員會看到「發起人不在線上」。建議在電源設定中關閉自動睡眠。
+</li></ul>
+<h3 id="s9-7">9.7 誰能做什麼</h3>
+<div class="tbl"><table><thead><tr>
+<th>能做的事</th><th>管理員（你）</th><th>審核員</th><th>標註員</th>
+</tr></thead><tbody>
+<tr><td>看到的圖</td><td>全部</td><td>全部</td><td>只有分給自己的</td></tr>
+<tr><td>畫框、改標註</td><td>✓</td><td>✓</td><td>✓（僅限自己的圖）</td></tr>
+<tr><td>送出</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>審核通過、退回</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>新增、修改類別和辨識說明</td><td>✓</td><td>依「成員可以新增、修改類別」開關</td><td>依開關</td></tr>
+<tr><td>刪除類別</td><td>✓</td><td></td><td></td></tr>
+<tr><td>SAM、模型預標註、文字提示</td><td>✓</td><td>依「成員可以使用 AI 輔助」開關（在你的電腦上運算）</td><td>依開關</td></tr>
+<tr><td>巡瞳 AI 預標註</td><td>✓</td><td></td><td></td></tr>
+<tr><td>和 AI 聊辨識規則</td><td>✓</td><td>依「AI 輔助」開關（使用你的巡瞳額度）</td><td>依開關</td></tr>
+<tr><td>分配任務、成員管理、統計</td><td>✓</td><td></td><td></td></tr>
+<tr><td>匯入、匯出、訓練、部署、健檢</td><td>✓</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>一張圖同一時間只有一個人能修改：誰先開啟誰就拿到「鎖」，其他人開啟時是唯讀，能即時看到他的修改。他翻到下一張、關閉頁面或斷線 90 秒後，鎖會自動釋放。</p>
+<h3 id="s9-8">9.8 一個完整的例子</h3>
+<p>以「外包團隊標 2000 張垃圾分類圖，自己團隊審核」為例：</p>
+<ol><li>
+<strong>準備</strong>：在 Wulabel 中建立偵測專案，匯入 2000 張圖，在右側新增好類別（資源回收、廚餘、有害垃圾、一般垃圾）。可以先用巡瞳 AI 的專用模型批次預標註一遍（見 16.4），標註員只需要修正錯誤，快很多。
+</li><li>
+<strong>新增成員</strong>：在「協作」頁新增 3 個標註員（外包的小明、小華、阿志）、1 個審核員（自己團隊的小陳），把帳號密碼分別傳給他們。
+</li><li>
+<strong>開啟協作</strong>：選擇「線上 · 巡瞳官方中繼」（或自建中繼），勾選「浮水印」，開啟後把外部網路位址傳給這 4 個人。
+</li><li>
+<strong>分配</strong>：選擇全部標註員，範圍選「還沒分配給人的未標註圖」，不填每人張數，點分配，每人大約 666 張。
+</li><li>
+<strong>標註</strong>：標註員用瀏覽器開啟位址登入，只會看到自己的圖，標完一張按 <code>Enter</code> 送出。
+</li><li>
+<strong>審核</strong>：小陳篩選「已標註」，逐張檢查。沒問題按 <code>Enter</code> 通過；有問題點「退回」，勾選「漏標」並寫上「右下角還有一個瓶子」。退回的圖會回到原標註員的「被退回」中，修改好再送出。
+</li><li>
+<strong>追進度</strong>：你在「協作」頁看誰在線上、誰標得快、誰被退回得多；有人進度落後時，用「收回任務」把他沒做完的圖收回，再分給其他人。
+</li><li>
+<strong>結算</strong>：在「進度與工作量」中選擇時間範圍，點「匯出 CSV」，依送出張數和通過率結算外包費用。
+</li><li>
+<strong>收尾</strong>：全部審核通過後，停止協作，回到 Wulabel 照常訓練、評估、部署。
+</li></ol>
+<h3 id="s9-9">9.9 常見問題</h3>
+<ul><li>
+<strong>成員打不開區域網路位址</strong>：
+<ul><li>
+確認他和你在同一個網路（連的是同一個公司網路或 Wi-Fi，訪客網路通常不通）；
+</li><li>
+第一次開啟時 Windows 防火牆的提示要點「允許」，如果點了「取消」，要到「Windows 安全性 → 防火牆與網路保護 → 允許應用程式通過防火牆」中勾選 Wulabel；
+</li><li>
+連接埠被占用時換一個，例如 8766。
+</li></ul>
+</li><li>
+<strong>成員看到「發起人不在線上」</strong>：你的 Wulabel 沒有開啟協作、電腦進入睡眠，或網路中斷了。重新開啟後請他重新整理頁面。
+</li><li>
+<strong>外部網路位址一直顯示「正在連線到中繼伺服器」</strong>：
+<ul><li>
+自建中繼：檢查位址和金鑰是否和部署時一樣；
+</li><li>
+官方中繼：確認已經登入巡瞳 AI 帳號。
+</li></ul>
+</li><li>
+<strong>成員看到「這張圖沒有分給你」</strong>：標註員只能開啟分給自己的圖。請管理員把圖分給他，或換一個人標。
+</li><li>
+<strong>兩個人想同時修改同一張圖</strong>：做不到，後開啟的人是唯讀。等前一個人翻到下一張就能修改。
+</li><li>
+<strong>成員斷線了，標的會不會遺失</strong>：已經儲存的不會遺失（每次修改都會自動儲存到你的電腦）。網路恢復後，頁面會自動重新連線。
+</li><li>
+<strong>能用手機標嗎</strong>：能開啟、能檢視，但畫框還是建議用電腦。
+</li><li>
+<strong>最多幾個人</strong>：沒有硬性限制，十幾個人同時標沒問題。人多時你的電腦要一直開著、網路要穩定。
+</li><li>
+<strong>停止協作或關閉 Wulabel 會怎樣</strong>：成員會立即中斷連線，看到「發起人已經停止了協作」；已經儲存的標註都在。下次開啟後他們重新整理頁面就能繼續。
+</li><li>
+<strong>切換了專案</strong>：協作會自動停止。協作是針對目前開啟的專案。
+</li></ul>
+<h3 id="s9-10">9.10 離線分包</h3>
+<p>沒有網路，或資料不能離開公司時使用。每個包是一個獨立的 Wulabel 專案，複製給其他人標，標完再合併回來。</p>
+<p><strong>分包：</strong></p>
+<ol><li>
+在<strong>資料</strong>頁點<strong>管理 → 多人協作（分包、合併回來）</strong>，切換到<strong>分包</strong>。
+</li><li>
+<strong>放在</strong>：選一個資料夾，標註包會建立在這裡。
+</li><li>
+填寫<strong>標註人員</strong>，每行一個（或用逗號隔開），例如「小明」「小華」。幾個人就分幾個包。
+</li><li>
+選擇範圍：<strong>只分配未標註的圖</strong> / <strong>未審核的</strong>（未標註 + 已標註待複核）/ <strong>全部</strong>（略過的除外）。
+</li><li>
+勾選<strong>帶上現有的標註</strong>：模型預標註過的圖，讓標註人員在上面修改，更快。
+</li><li>
+（選用）勾選<strong>給圖片打馬賽克</strong>，把人臉、車牌等隱私區域打上馬賽克後再傳出去（見 13.2）。
+</li><li>
+點<strong>分成 N 個包</strong>。完成後會自動開啟存放資料夾。把包資料夾複製給對應的人，對方用 Wulabel <strong>開啟專案</strong>就能標。
+</li></ol>
+<p><strong>合併回來：</strong></p>
+<ol><li>
+把標完的包資料夾複製回來。
+</li><li>
+開啟<strong>多人協作</strong>，切換到<strong>合併回來</strong>（或在「分出去的包」清單中直接點那個包的<strong>合併</strong>）。
+</li><li>
+選擇包資料夾。選項：<strong>衝突時用包裡的覆蓋</strong>（分包後原專案也改過的圖，預設不覆蓋）、<strong>標註人員在包裡新加入的圖也一併匯入</strong>。
+</li><li>
+點<strong>合併</strong>。結果會顯示合併了幾張、幾張沒有變化、新加入幾張、衝突幾張。有衝突時點<strong>逐張檢視</strong>。
+</li></ol>
+<h2 id="s10"><span class="num">10</span> 訓練</h2>
+<p>點左側的<strong>訓練</strong>。第一次訓練前要先裝好訓練環境（見第 2 章），沒裝時頁面會提示<strong>前往安裝</strong>。</p>
+<h3 id="s10-1">10.1 設定訓練參數</h3>
+<p>頁面上方會顯示「可訓練圖片」的數量。還沒劃分的圖，開始訓練時會依 8:2 自動分到訓練集和驗證集。</p>
+<div class="tbl"><table><thead><tr>
+<th>選項</th><th>說明</th>
+</tr></thead><tbody>
+<tr><td>起點</td><td>預設「從預訓練權重開始（從頭訓練）」。補充新資料後可以選「接續『某次訓練』繼續訓練」，比從頭訓練更快也更穩；類別有變動時，分類部分會重新學習。</td></tr>
+<tr><td>模型</td><td>依專案任務列出，標示「推薦」的是依這台電腦推薦的：偵測專案沒有獨立顯示卡時推薦 YOLOX-Tiny，4GB 以上顯示記憶體推薦 YOLOX-S，8GB 以上推薦 YOLOX-M，Mac 推薦 YOLOX-S。新建立的偵測專案預設 YOLOX-S。接續訓練時沿用那次的模型。</td></tr>
+<tr><td>訓練輪數</td><td>資料越少需要的輪數越多，一般 20~50。</td></tr>
+<tr><td>輸入尺寸</td><td>目標小（遠處的人、安全帽）時用大尺寸，速度會變慢。分類一般用 224。</td></tr>
+<tr><td>批次大小</td><td>顯示記憶體不足而報錯時請調小。</td></tr>
+<tr><td>訓練資料</td><td>「目前資料」或某個資料集版本。</td></tr>
+<tr><td>裝置</td><td>「自動（有顯示卡就用顯示卡）」或「只用 CPU」。</td></tr>
+<tr><td>只用已審核的圖片</td><td>勾選後只用審核過的圖訓練。</td></tr>
+</tbody></table></div>
+<p>輸入尺寸、批次大小、資料擴增、裝置、只用已審核的圖片這幾項放在「進階設定」中，預設收合，點「進階設定」展開；軟體會記住你上次是展開還是收合。</p>
+<p>訓練時顯示記憶體不足（v0.4.2 起）：軟體會自動把批次大小減半、從頭重新訓練，一直減到 1 為止，介面上會提示一次，訓練紀錄中也會寫「批次大小 2（顯示記憶體不足，從 8 自動調小）」。批次大小越小訓練越慢，顯示記憶體真的不夠時，也可以換小一級的模型或調小輸入尺寸。</p>
+<p>可選的模型：</p>
+<div class="tbl"><table><thead><tr>
+<th>任務</th><th>模型</th><th>特點</th>
+</tr></thead><tbody>
+<tr><td>偵測</td><td>YOLOX-Nano</td><td>YOLO 系列最輕量的一級，適合 CPU、手機和效能很弱的邊緣裝置；預設 416 輸入</td></tr>
+<tr><td>偵測</td><td>YOLOX-Tiny</td><td>很輕量，適合 CPU 和 NPU 邊緣運算盒即時推論；預設 416 輸入</td></tr>
+<tr><td>偵測</td><td>YOLOX-S</td><td>速度和精度最平衡，大多數專案先用它</td></tr>
+<tr><td>偵測</td><td>YOLOX-M</td><td>精度更高，建議 6GB 以上顯示記憶體</td></tr>
+<tr><td>偵測</td><td>YOLOX-L</td><td>精度最高、最慢，建議 8GB 以上顯示記憶體</td></tr>
+<tr><td>偵測</td><td>Faster R-CNN MobileNetV3</td><td>速度快、占用顯示記憶體少，適合入門和沒有獨立顯示卡的電腦</td></tr>
+<tr><td>偵測</td><td>Faster R-CNN ResNet50</td><td>精度更高、較慢，建議 6GB 以上顯示記憶體</td></tr>
+<tr><td>偵測</td><td>RetinaNet</td><td>單階段，精度接近 Faster R-CNN，轉 TensorRT 更順利</td></tr>
+<tr><td>偵測</td><td>FCOS</td><td>單階段、無錨框，結構簡單，適合部署</td></tr>
+<tr><td>偵測</td><td>SSDLite</td><td>單階段、很輕量，適合 CPU 和 NPU 邊緣裝置；固定 320 輸入，小目標表現普通</td></tr>
+<tr><td>分割</td><td>Mask R-CNN</td><td>實例分割，建議 6GB 以上顯示記憶體</td></tr>
+<tr><td>關鍵點</td><td>Keypoint R-CNN</td><td>人體 17 點能用上 COCO 預訓練</td></tr>
+<tr><td>分類</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>從輕快到更準</td></tr>
+</tbody></table></div>
+<h3 id="s10-2">10.2 YOLOX 模型</h3>
+<p>YOLOX 是曠視開源的 YOLO 系列偵測模型（Apache-2.0，可以放心商用），和巡瞳 AI 平台的專用模型是同一個系列。</p>
+<ul><li>
+<strong>預訓練權重</strong>：第一次訓練時會自動下載官方 COCO 預訓練權重（Nano 約 8MB、S 約 70MB、L 約 430MB），先從官網下載，失敗再從 GitHub 下載；下載過一次之後就不用再下載。
+</li><li>
+<strong>資料擴增</strong>：採用 YOLOX 官方的做法，Mosaic 拼接、MixUp、隨機縮放旋轉、色彩抖動、水平翻轉、多尺度訓練都會自動開啟，最後約 10% 的輪數會關閉強擴增收尾。所以選擇 YOLOX 時不會顯示下面的「資料擴增」設定。
+</li><li>
+<strong>訓練輪數</strong>：YOLOX 需要的輪數比 Faster R-CNN 多一些，建議 50 輪以上；資料少（幾百張）時 100 輪左右。
+</li><li>
+<strong>學習率</strong>：會依批次大小自動換算（介面上的學習率視為批次大小 64 時的值），一般不用改。
+</li><li>
+<strong>輸入尺寸</strong>：Nano、Tiny 預設 416，S、M、L 預設 640，可以修改，會取 32 的倍數。
+</li><li>
+<strong>為什麼不是 YOLOv5 / v8 / v11</strong>：它們採用 AGPL-3.0 授權，用在商業產品中有限制；YOLOX 是 Apache-2.0，和 Wulabel 一樣。在其他地方訓練好的 YOLOv5 / v8 / v11 模型仍然可以透過「匯入外部模型」匯入，用來預標註和評估。
+</li></ul>
+<p>訓練好的 YOLOX 模型和其他模型的用法一樣：評估、模型預標註、誤報測試、即時驗證、匯出部署、上傳巡瞳都支援。</p>
+<h3 id="s10-3">10.3 資料擴增</h3>
+<p>訓練時隨機改變圖片，讓模型看過更多樣貌，資料少時效果明顯。</p>
+<ol><li>
+在「資料擴增」中選擇預設組合：<strong>關閉</strong>、<strong>預設</strong>、<strong>輕度</strong>、<strong>標準</strong>、<strong>強（資料少時）</strong>。
+</li><li>
+想細部調整就展開，修改<strong>左右翻轉</strong>、<strong>上下翻轉</strong>、<strong>亮度</strong>、<strong>對比度</strong>、<strong>飽和度</strong>、<strong>色調</strong>、<strong>模糊</strong>（模擬對焦不準、動態模糊）、<strong>雜訊</strong>（模擬夜間低照度）、<strong>多尺度</strong>（對遠近大小變化大的目標有幫助）、<strong>旋轉</strong>、<strong>隨機裁切</strong>。修改後預設組合會顯示為「自訂」。
+</li><li>
+點<strong>預覽效果</strong>，查看幾張圖隨機擴增後的樣子（每張圖隨機變化兩次，紅框是跟著變換後的標註位置），確認不會太誇張。
+</li></ol>
+<h3 id="s10-4">10.4 開始訓練、查看過程</h3>
+<ol><li>
+點<strong>開始訓練</strong>。第一次會下載預訓練權重，顯示「正在準備…」。
+</li><li>
+訓練中會顯示「第 N / M 輪 · 本輪進度 · loss · 預估剩餘時間」，下方有<strong>損失 loss</strong> 曲線、<strong>驗證集</strong>指標曲線和<strong>日誌</strong>。
+</li><li>
+想提前結束時點<strong>停止</strong>（目前這批算完就停）。
+</li><li>
+訓練結束時會跳出系統通知、工作列圖示會閃一下（軟體在背景也能知道）；軟體右下角會提示「訓練完成」，可以直接點<strong>前往評估</strong>、<strong>前往預標註</strong>。
+</li></ol>
+<h3 id="s10-5">10.5 訓練紀錄和訓練比較</h3>
+<p>每次訓練都會自動存成一筆<strong>訓練紀錄</strong>，列出時間、模型、資料、輪數、指標、狀態（訓練中 / 完成 / 已停止 / 失敗）。每一筆可以：</p>
+<ul><li>
+<strong>查看評估</strong>、<strong>匯出 ONNX</strong>、<strong>開啟訓練資料夾</strong>、刪除。
+</li></ul>
+<p><strong>訓練比較</strong>：</p>
+<ol><li>
+在訓練紀錄中<strong>勾選兩次以上</strong>的訓練。
+</li><li>
+點<strong>比較所選（N）</strong>。
+</li><li>
+比較視窗中：參數和資料並排（不同的地方以粗體標示）、各項指標、損失曲線疊在一起，各類別結果會標出最好的一次。
+</li></ol>
+<h3 id="s10-6">10.6 匯入外部模型</h3>
+<p>在其他地方（例如 Ultralytics YOLO）訓練好的偵測模型，匯出成 ONNX 後可以匯入，用來預標註、健檢、評估和誤報測試（不能接續訓練或部署）。目前只支援偵測專案。</p>
+<ol><li>
+在訓練紀錄上方點<strong>匯入外部模型</strong>。
+</li><li>
+點<strong>選擇 .onnx 檔案</strong>。
+</li><li>
+軟體會自動辨識：
+<ul><li>
+<strong>格式</strong>：YOLOv8 / v11（Ultralytics）、YOLOv5 / v7、YOLOv10 等端到端模型、YOLOX、RT-DETR、DETR / RF-DETR、Wulabel 匯出的模型。辨識不對可以手動修改；
+</li><li>
+<strong>輸入尺寸</strong>；
+</li><li>
+<strong>類別名稱</strong>（每行一個，順序要和模型一致）。把英文類別名稱改成專案中的類別名稱就能對應上，例如把 person 改成「人」。
+</li></ul>
+</li><li>
+<strong>要使用的類別</strong>：沒勾選的類別在預標註時不會加進來；和專案同名的類別預設會勾選。
+</li><li>
+點<strong>匯入</strong>。訓練紀錄中會多一筆「…（外部）」。
+</li></ol>
+<h2 id="s11"><span class="num">11</span> 評估</h2>
+<p>點左側的<strong>評估</strong>，選擇一筆訓練紀錄。</p>
+<h3 id="s11-1">11.1 查看指標</h3>
+<ul><li>
+頂端會說明這次評估用的是哪一輪的最佳模型，可以在<strong>驗證集</strong>和<strong>測試集</strong>之間切換。
+</li><li>
+偵測、分割、關鍵點專案：<strong>mAP50</strong>（最常用的偵測指標）、<strong>mAP50-95</strong>（對框的準確度要求更高）、<strong>精確率</strong>（回報的框中正確的比例，偏低表示誤報多）、<strong>召回率</strong>（真實目標被找到的比例，偏低表示漏檢多）。分割、關鍵點依目標框計算。
+</li><li>
+分類專案：<strong>準確率</strong>、<strong>宏平均 F1</strong>、平均精確率、平均召回率。
+</li><li>
+滑鼠停在指標上會顯示解釋。
+</li><li>
+<strong>各類別</strong>表格：每個類別的圖片數、真實框數和各項指標。
+</li></ul>
+<h3 id="s11-2">11.2 混淆矩陣</h3>
+<p>列是真實類別，欄是模型預測。對角線是分對的，其他格子是把某類誤判成另一類。最後一欄「背景」是漏檢，最後一列「背景」是誤報。滑鼠停在格子上會顯示具體數字。</p>
+<h3 id="s11-3">11.3 錯誤案例</h3>
+<ul><li>
+列出有問題的圖，可以依<strong>有漏檢</strong>、<strong>有誤報</strong>、<strong>類別錯誤</strong>篩選。
+</li><li>
+<strong>點一張錯誤案例</strong>會直接跳到標註頁檢查和修改。改完再訓練，形成閉環。
+</li></ul>
+<h3 id="s11-4">11.4 信心值閾值</h3>
+<p>部署時警報要用多少閾值，看這裡：</p>
+<ol><li>
+軟體會推薦 F1 最高的閾值，並顯示這個閾值下的精確率、召回率。
+</li><li>
+曲線顯示精確率、召回率、F1 隨閾值的變化。<strong>拖曳滑桿</strong>查看不同閾值的效果：找對幾個、誤報幾個、漏掉幾個。
+</li><li>
+怎麼選：誤報多就調高閾值；漏報多就調低。
+</li><li>
+下方表格是<strong>各類別的建議閾值</strong>。
+</li></ol>
+<h3 id="s11-5">11.5 用目前資料評估</h3>
+<p>補充資料、修改標註後，不用重新訓練，點<strong>用目前資料評估</strong>，就會用現在的已標註資料（驗證集 / 測試集）重新計算一次指標。匯入的外部模型也用這個方式評估。</p>
+<h3 id="s11-6">11.6 誤報測試</h3>
+<p>用一段<strong>不該發出警報</strong>的影片（沒有目標，或只有容易認錯的東西，例如空曠的通道、晚上的廠區）測試模型會誤報幾次：</p>
+<ol><li>
+在「誤報測試」中點<strong>選擇影片檔案</strong>，或填寫 <code>rtsp://</code> / <code>http(s)://</code> 位址。
+</li><li>
+設定：<strong>每秒偵測 N 個影格</strong>、<strong>連續 N 次偵測到才算一次警報</strong>、<strong>測試 N 分鐘</strong>（影像串流用）。
+</li><li>
+點<strong>開始測試</strong>，隨時可以點<strong>提前結束</strong>。
+</li><li>
+結果：測試了多久、警報幾次、<strong>換算每小時</strong>幾次，依類別統計；下方是<strong>誤報的畫面</strong>（紅框是模型回報的）。
+</li><li>
+點<strong>把這些影格加進資料集當作負樣本</strong>：會以「已審核、沒有目標」的圖加入，下次訓練時模型會學著不在這類畫面上發出警報。如果其中有真正的目標，加入後到標註頁補上標註。
+</li></ol>
+<h3 id="s11-7">11.7 匯出交付報告</h3>
+<ol><li>
+點<strong>匯出報告</strong>，選擇儲存位置（預設檔名為「專案名稱_訓練名稱_模型報告.html」）。
+</li><li>
+報告是一個 HTML 檔案，包含資料概況、訓練參數、指標、曲線、混淆矩陣、錯誤案例、建議閾值和誤報測試結果，用瀏覽器直接開啟，可以交給客戶驗收。
+</li></ol>
+<h2 id="s12"><span class="num">12</span> 模型預標註和挑圖</h2>
+<h3 id="s12-1">12.1 用自己的模型預標註</h3>
+<ol><li>
+到<strong>標註</strong>頁，在右側「AI 輔助」中選擇<strong>我的模型</strong>，從下拉選單選一個訓練好的模型（會顯示名稱和 mAP50 / 準確率）。
+</li><li>
+調整<strong>信心值</strong>。
+</li><li>
+單張：按 <span class="kbd">P</span> 或點<strong>預測本圖 (P)</strong>。
+</li><li>
+批次：點<strong>批次預標註</strong>，替一批未標註的圖都標上。
+</li><li>
+預標註的框是虛線，檢查、修改好後按 <span class="kbd">Enter</span> 通過。分類專案會顯示「模型的候選」，前 3 個類別點一下就能採用。
+</li></ol>
+<p>標得越多 → 模型越準 → 預標註越省事。</p>
+<figure class="fig"><img src="../images/guide/prelabel.jpg" alt="模型預標註示意"><figcaption>預標註示意：模型會自動把目標框出來，你只需要審核、修正少數錯誤的。圖為「違規停車車輛」偵測結果。</figcaption></figure>
+<h3 id="s12-2">12.2 挑選最值得標註的圖</h3>
+<p>有了初版模型後，與其隨便標，不如先標模型最拿不準的圖：</p>
+<ol><li>
+在<strong>資料</strong>頁點<strong>管理 → 挑選最值得標註的圖（用模型）</strong>。
+</li><li>
+選擇模型，填寫<strong>挑選 N 張</strong>，點<strong>開始挑選</strong>。
+</li><li>
+結果會依「拿不準」程度從高到低排列。
+</li><li>
+點<strong>依這個順序去標註</strong>，標註頁只會顯示這批圖（頂端篩選會多一個「模型挑選」）。標完點它旁邊的 × 回到全部圖片。
+</li></ol>
+<h2 id="s13"><span class="num">13</span> 匯出資料集（含去識別化）</h2>
+<h3 id="s13-1">13.1 匯出</h3>
+<ol><li>
+在<strong>資料</strong>頁點<strong>匯出資料集</strong>。
+</li><li>
+<strong>格式</strong>（依專案任務）：
+<ul><li>
+偵測：YOLO、COCO、VOC；
+</li><li>
+分割：YOLO-seg、COCO、VOC（只有外接框）；
+</li><li>
+關鍵點：YOLO-pose、COCO 關鍵點、VOC（只有目標框）；
+</li><li>
+分類：分類資料夾（train/類別/圖片.jpg）。
+</li></ul>
+</li><li>
+<strong>範圍</strong>：未標註和已略過的圖不會匯出；勾選<strong>只匯出已審核的圖片</strong>則只匯出審核過的。已審核但沒有標註的圖會作為負樣本匯出。
+</li><li>
+<strong>訓練 / 驗證 / 測試 比例（%）</strong>：還沒劃分的圖會依這個比例分配。想全部重新分配，點<strong>全部重新劃分</strong>（之前的訓練結果將無法和新劃分直接比較）。
+</li><li>
+<strong>匯出到</strong>：點<strong>瀏覽</strong>選擇位置，<strong>資料夾名稱</strong>會自動產生，可以修改。
+</li><li>
+點<strong>匯出</strong>。完成後會顯示匯出了多少圖、多少標註、各劃分多少張。
+</li></ol>
+<p>匯出某個資料集版本：在資料集版本清單中點<strong>匯出這個版本</strong>，劃分會固定為版本中的劃分。</p>
+<h3 id="s13-2">13.2 去識別化</h3>
+<p>匯出資料集、匯出版本、分包時，都可以勾選<strong>給圖片打馬賽克</strong>：</p>
+<ol><li>
+<strong>依類別</strong>：在下拉選單中選擇要打馬賽克的類別，例如你標的「人臉」「車牌」。名稱中含「臉」「車牌」的類別會預設選取。
+</li><li>
+<strong>自動尋找</strong>：勾選<strong>自動尋找人臉</strong>、<strong>自動尋找車牌</strong>，軟體會用開放詞彙偵測模型找出來（第一次需要下載模型；有 GPU 會快很多）。
+</li><li>
+<strong>方式</strong>：<strong>馬賽克</strong>、<strong>模糊</strong>、<strong>塗黑</strong>。
+</li><li>
+匯出時會多一個「去識別化」階段的進度。
+</li></ol>
+<p>去識別化只修改匯出的副本，專案中的原圖不動。自動尋找可能會漏掉很小、側臉、遠處的目標，重要資料請抽查。</p>
+<h2 id="s14"><span class="num">14</span> 部署</h2>
+<p>點左側的<strong>部署</strong>，選擇一個訓練好的模型。頁面有四個分頁：<strong>即時驗證</strong>、<strong>匯出模型</strong>、<strong>推論服務包</strong>、<strong>現場回流</strong>。</p>
+<h3 id="s14-1">14.1 即時驗證</h3>
+<p>接上攝影機或影片，現場查看模型效果：</p>
+<ol><li>
+選擇<strong>RTSP 攝影機</strong>或<strong>本機影片</strong>。
+</li><li>
+填寫 RTSP 位址（例如 <code>rtsp://admin:密碼@192.168.1.64:554/Streaming/Channels/101</code>），或點<strong>選擇影片檔案</strong>。
+</li><li>
+點<strong>開始</strong>，畫面上會即時畫出偵測框，頂端顯示解析度，以及是用顯示卡還是 CPU 推論。
+</li><li>
+拖曳<strong>信心值</strong>滑桿調整閾值。
+</li><li>
+看到漏檢、誤報的畫面時，點<strong>截圖加入資料集</strong>，圖會以「未標註」加入，標註後再訓練。
+</li><li>
+點<strong>停止</strong>結束。
+</li></ol>
+<h3 id="s14-2">14.2 匯出模型</h3>
+<ol><li>
+選擇格式：
+<ul><li>
+<strong>ONNX（動態尺寸）</strong>：通用格式，onnxruntime 在 Windows / Linux / ARM 上都能執行；
+</li><li>
+<strong>ONNX（固定尺寸）</strong>：輸入固定為 [1,3,N,N]，給需要固定形狀的推論框架使用；
+</li><li>
+<strong>OpenVINO</strong>：Intel CPU、內顯、工業電腦加速，直接在軟體中轉換並驗證（首次使用會自動安裝 OpenVINO）；
+</li><li>
+<strong>TensorRT 轉換包</strong>：NVIDIA 顯示卡、Jetson，需要在目標裝置上執行腳本產生引擎；
+</li><li>
+<strong>RKNN 轉換包</strong>：瑞芯微 RK3588 / 3568 等，需要在 Ubuntu 上執行腳本轉換。
+</li></ul>
+</li><li>
+需要固定尺寸時設定尺寸。
+</li><li>
+選擇<strong>匯出到</strong>的位置、<strong>資料夾名稱</strong>，點<strong>匯出</strong>。每種格式會顯示成功或失敗，點<strong>開啟</strong>查看。
+</li></ol>
+<p>內建的 Faster R-CNN 是兩階段模型，NPU（RKNN）和舊版 TensorRT 對它的支援有限，轉換可能失敗或速度不理想；要用在這類裝置上，建議訓練 YOLOX 或其他單階段模型（RetinaNet、FCOS、SSDLite）。ONNX 和 OpenVINO 可以放心使用。</p>
+<p>YOLOX 模型匯出時：ONNX（動態尺寸）、OpenVINO 和其他模型一樣，模型中已經做好縮放、解碼和重複框過濾（NMS），直接輸出結果；ONNX（固定尺寸）、TensorRT、RKNN 轉換包使用的是 YOLOX 官方格式（輸入 BGR 0~255、左上角補 114，輸出未做 NMS），運算子都是一般卷積，NPU 和 TensorRT 都能完整執行，後處理請見轉換包中的 README。</p>
+<p>分割、關鍵點模型（Mask R-CNN、Keypoint R-CNN）也能匯出 ONNX、OpenVINO 等格式：分割模型多一個輸出 <code>masks</code>（每個目標的遮罩機率，大於 0.5 的是目標），關鍵點模型多 <code>keypoints</code>（每個點的 x、y、可見性）和 <code>keypoints_scores</code>。推論服務包和即時驗證目前只支援偵測模型。</p>
+<h3 id="s14-3">14.3 推論服務包</h3>
+<p>產生一個帶到現場電腦就能執行的偵測服務（目前支援偵測模型）：</p>
+<ol><li>
+<strong>影像串流</strong>：填寫名稱和位址（<code>rtsp://…</code> 或影片檔案路徑），點<strong>新增一路</strong>可以加入多路。
+</li><li>
+<strong>偵測間隔（秒）</strong>：每路影片每隔多久偵測一個影格。
+</li><li>
+<strong>警報規則</strong>：
+<ul><li>
+<strong>警報類別</strong>（不選表示所有類別都發出警報）；
+</li><li>
+<strong>信心值閾值</strong>（可以參考評估頁的建議閾值）；
+</li><li>
+<strong>重複過濾間隔（秒）</strong>：同一路影片同一類別，這段時間內只發出一次警報；
+</li><li>
+<strong>生效時段</strong>：全天，或如 <code>07:00-19:00</code>；
+</li><li>
+<strong>儲存警報截圖（含框）</strong>。
+</li></ul>
+</li><li>
+<strong>警報推播</strong>：
+<ul><li>
+Webhook：發出警報時 POST JSON 到這個位址，可選擇<strong>附上截圖（base64）</strong>；
+</li><li>
+MQTT：伺服器位址、主題、使用者名稱、密碼（不填則不推播）。
+</li></ul>
+</li><li>
+<strong>服務</strong>：<strong>HTTP API 連接埠</strong>；<strong>用顯示卡推論</strong>（現場電腦要安裝 onnxruntime-gpu，否則會自動改用 CPU）。
+</li><li>
+<strong>現場回流</strong>：模型拿不準（信心值在設定區間內）的畫面會存到服務包的 <code>reflux/</code> 資料夾。
+</li><li>
+選擇<strong>產生到</strong>的位置，點<strong>產生推論服務包</strong>。
+</li><li>
+把整個資料夾複製到現場電腦：Windows 按兩下 <code>run.bat</code>，Linux 執行 <code>sh run.sh</code>。設定在 <code>config.json</code>，說明見 <code>README.md</code>。現場電腦不需要 PyTorch 和顯示卡，只依賴 onnxruntime、OpenCV、numpy。
+</li></ol>
+<h3 id="s14-4">14.4 現場回流</h3>
+<ol><li>
+服務包在現場執行時，會把模型拿不準的畫面存到 <code>reflux/</code> 資料夾。
+</li><li>
+定期把 <code>reflux/</code> 複製回來，在<strong>現場回流</strong>分頁點<strong>匯入現場回流圖片</strong>，選擇這個資料夾。
+</li><li>
+點<strong>前往標註</strong>，篩選「未標註」，用模型預標註後再修正。
+</li><li>
+重新訓練，再產生新的服務包，取代現場的 <code>model.onnx</code>。模型會越用越準。
+</li></ol>
+<h3 id="s14-5">14.5 上傳到巡瞳 AI 平台</h3>
+<p>不想自己部署服務的話，可以把模型上傳到巡瞳 AI 平台，在平台上接攝影機、設定警報（目前支援物件偵測模型）：</p>
+<ol><li>
+先在<strong>設定</strong>中設定好巡瞳 AI（見 2.3）。
+</li><li>
+在<strong>部署 → 匯出模型</strong>最下方的「上傳到巡瞳 AI 平台」，修改一下<strong>模型名稱</strong>，點<strong>上傳</strong>。還沒匯出 ONNX 的會先自動匯出。
+</li><li>
+上傳後平台需要驗證幾秒到一分鐘，會顯示「平台正在驗證」，驗證通過後變成「驗證通過」（失敗會顯示原因）。評估頁算出的建議閾值會一起上傳，作為平台上的預設閾值。
+</li><li>
+點<strong>開啟控制台</strong>，到「自訂模型」中點<strong>啟用</strong>，就能接攝影機、設定警報了。
+</li><li>
+下方的「平台上的自訂模型」會列出已上傳的模型、驗證狀態和是否啟用。沒有開通託管的帳號只能放 1 個模型，要上傳新版本時請先<strong>刪除</strong>舊的。
+</li><li>
+平台上產生的警報圖片可以再拉回來標註（見 4.7）。
+</li></ol>
+<h2 id="s15"><span class="num">15</span> 回報問題</h2>
+<ol><li>
+點右上角的<strong>意見回饋</strong>。
+</li><li>
+寫下問題描述或建議。
+</li><li>
+（選填）<strong>電子郵件</strong>：問題處理好後，作者會寄信告訴你結果。填過一次之後軟體會記住，下次不用再填。
+</li><li>
+預設勾選<strong>附上目前介面截圖</strong>，可以查看預覽；不想附上就取消勾選。
+</li><li>
+預設勾選<strong>附上執行日誌</strong>（v0.4.2 起）：訓練環境、目前專案最近兩次訓練的日誌和錯誤訊息，點「查看內容」能看到具體傳送了什麼；路徑中的使用者名稱會換成 ~。不想附上就取消勾選。
+</li><li>
+點<strong>傳送</strong>。描述、截圖、日誌以及軟體版本、作業系統會傳給開發者，不會上傳你的專案圖片和標註。
+</li></ol>
+<p>也可以到 GitHub 開源儲存庫提 Issue。</p>
+<h2 id="s16"><span class="num">16</span> 巡瞳 AI 使用指南</h2>
+<p>巡瞳 AI（<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>）是一個 AI 辨識平台：有現成的專用辨識模型（垃圾分類、安全帽、煙火等）和大模型辨識，還能託管你自己的模型、接攝影機、推播警報。Wulabel 和它串接後，<strong>標註、訓練、上線、現場回流</strong>可以連成一個閉環。前面各章分散介紹過用法，這一章集中說明清楚。</p>
+<p>Wulabel 中用到巡瞳 AI 的地方：</p>
+<div class="tbl"><table><thead><tr>
+<th>在哪</th><th>做什麼</th><th>見</th>
+</tr></thead><tbody>
+<tr><td>設定 → 巡瞳 AI</td><td>登入帳號、查看額度</td><td>16.1、16.2</td></tr>
+<tr><td>標註頁 → AI 輔助 → 巡瞳 AI</td><td>用專用模型 / 大模型 / 依專案類別自動標註</td><td>16.3–16.5</td></tr>
+<tr><td>標註頁 → AI 輔助 → 辨識規則</td><td>寫辨識說明、和 AI 聊怎麼辨識、同步到平台</td><td>16.5</td></tr>
+<tr><td>部署 → 匯出模型 → 上傳到巡瞳 AI 平台</td><td>把訓練好的模型放到平台上使用</td><td>16.6</td></tr>
+<tr><td>資料 → 更多匯入方式 → 從巡瞳 AI 拉取警報圖片</td><td>把現場的誤報、漏報拉回來再標註</td><td>16.7</td></tr>
+<tr><td>協作 → 線上 · 巡瞳官方中繼</td><td>讓外部網路的成員連進來一起標</td><td>16.8</td></tr>
+</tbody></table></div>
+<h3 id="s16-1">16.1 登入帳號</h3>
+<ol><li>
+開啟<strong>設定</strong>，在「巡瞳 AI」這一欄點<strong>登入巡瞳 AI 帳號</strong>。
+</li><li>
+瀏覽器會開啟巡瞳 AI 的網頁：
+<ul><li>
+還沒登入就先登入（和平常登入巡瞳一樣，驗證碼、簡訊都可以）；
+</li><li>
+核對網頁上的確認碼和 Wulabel 視窗中的是否相同，點<strong>允許</strong>。
+</li></ul>
+</li><li>
+回到 Wulabel，幾秒後會顯示<strong>已登入</strong>、帳號名稱和方案、剩餘額度，以及可用的辨識方式。
+</li></ol>
+<p>說明：</p>
+<ul><li>
+不用到控制台建立、複製 API Key：登入時平台會發給這台電腦一個專用 Key，名稱是「Wulabel · 電腦名稱」，在巡瞳控制台的「API Key」頁能看到，也能停用。
+</li><li>
+同一台電腦重新登入時，會自動換掉舊的 Key。個人帳號最多 2 個 Key，滿了網頁上的「允許」會無法點選，請到控制台停用一個不用的 Key 再試。
+</li><li>
+瀏覽器沒有自動開啟：點視窗中的<strong>重新開啟</strong>，或複製位址自己開啟。登入碼 10 分鐘內有效。
+</li><li>
+<strong>登出</strong>：本機的 Key 會被刪除，登入時發的 Key 會在平台上停用。
+</li><li>
+已經有 API Key，或巡瞳是私有化部署的：點<strong>進階：手動填寫 API Key、私有化部署的平台位址</strong>。
+</li></ul>
+<h3 id="s16-2">16.2 額度和費用</h3>
+<ul><li>
+設定頁會顯示每種額度剩多少、什麼時候到期：大模型辨識、專用模型辨識、自帶模型辨識、加值包等，依你的方案而定。
+</li><li>
+怎麼計算：辨識一張圖算 1 張。批次預標註前會提示總張數；和 AI 聊辨識規則每一輪算 1 張大模型額度。
+</li><li>
+只會用到你自己帳號的額度；協作成員用 AI 聊天時，使用的是發起人的額度（發起人可以在協作頁關閉「成員可以使用 AI 輔助」）。
+</li><li>
+額度用完時會提示「額度不足」，批次預標註會停下來，已經標好的會保留。
+</li></ul>
+<h3 id="s16-3">16.3 四種辨識方式怎麼選</h3>
+<p>在標註頁右側「AI 輔助」中選擇<strong>巡瞳 AI</strong>，「選擇辨識模型」下拉選單中有：</p>
+<div class="tbl"><table><thead><tr>
+<th>辨識方式</th><th>適合</th><th>速度</th><th>額度</th>
+</tr></thead><tbody>
+<tr><td>專用模型（如垃圾分類、安全帽）</td><td>專案的類別和平台現成的模型對得上</td><td><strong>最快</strong>，批次時 8 張一批、兩批同時傳送</td><td>專用模型辨識</td></tr>
+<tr><td>你上傳並啟用的自帶模型</td><td>自己訓練過、上傳到平台上的模型</td><td>同上</td><td>自帶模型辨識</td></tr>
+<tr><td>依專案類別辨識（推薦）</td><td>平台沒有對得上的模型；只想找專案中這幾類</td><td>一張一張，比較慢</td><td>大模型辨識</td></tr>
+<tr><td>大模型通用辨識</td><td>依安全隱患大類（消防、電氣、環境衛生等）尋找</td><td>一張一張</td><td>大模型辨識</td></tr>
+</tbody></table></div>
+<p>選法很簡單：<strong>有對得上的專用模型就用專用模型</strong>（又快又準）；沒有就用<strong>依專案類別辨識</strong>，把每個類別的辨識說明寫清楚（16.5）。</p>
+<h3 id="s16-4">16.4 用專用模型批次自動標註</h3>
+<p>以垃圾分類為例：</p>
+<ol><li>
+建立偵測專案，匯入圖片。類別可以先不建立：模型辨識出的類別名稱（如「可回收物」）在專案中沒有時會自動新建。
+</li><li>
+開啟標註頁，右側「AI 輔助」選擇<strong>巡瞳 AI</strong>，模型選擇<strong>垃圾分類</strong>。
+</li><li>
+調整<strong>信心值</strong>：先用預設值，框太多就調高，漏得多就調低。
+</li><li>
+先按 <code>P</code> 標註目前這張看看效果，滿意了再點<strong>批次預標註</strong>。會對所有「未標註」且還沒有標註的圖逐批辨識，進度列會顯示進度。
+</li><li>
+辨識出的框是虛線（來源「巡瞳」）。逐張檢查：錯的刪掉、偏的拖正、漏的補上，按 <code>Enter</code> 通過。
+</li><li>
+想更快：標了幾百張後，用這些資料訓練自己的模型（第 10 章），之後在本機預標註，不花額度。
+</li></ol>
+<p>批次處理時遇到「呼叫太頻繁」會自動放慢並重試，不會重複扣額度；額度不足、模型未開通這類錯誤會停下來，並告訴你已經標了幾張。</p>
+<h3 id="s16-5">16.5 依專案類別辨識和辨識規則</h3>
+<p>平台沒有對得上的模型時，用「依專案類別辨識」：平台只找你專案中的類別，類別名稱原樣對應，<strong>清單以外的東西一律不回報</strong>。效果好不好，關鍵在於你有沒有把規則說清楚。</p>
+<p><strong>寫辨識說明：</strong></p>
+<ol><li>
+在類別旁的編輯按鈕中填寫<strong>辨識說明</strong>：這個類別具體指什麼、什麼算 / 不算。例如：
+<ul><li>
+未戴安全帽：頭上沒有安全帽的人；戴了帽子但沒繫帶也算；只框頭部和上半身。
+</li><li>
+電動車：兩輪電動機車、電動自行車；自行車、機車不算。
+</li></ul>
+</li><li>
+或在「AI 輔助」標題旁點<strong>辨識規則</strong>，在<strong>目前規則</strong>中集中修改<strong>整體規則</strong>（適用於所有類別，例如「只看畫面下半部的通道，忽略海報和螢幕中的內容」）和每個類別的說明，點<strong>儲存規則</strong>。
+</li></ol>
+<p><strong>和 AI 聊：</strong>不知道怎麼寫規則，就在<strong>辨識規則 → 和 AI 聊</strong>中用白話說明：</p>
+<ul><li>
+「戴了帽子但沒繫帶的也算未戴安全帽」
+</li><li>
+「反光衣不算安全帽」
+</li><li>
+「這張圖左邊那個人為什麼沒認出來？」
+</li></ul>
+<p>預設會附上目前這張圖，AI 回答後會依新規則在這張圖上試辨識。AI 建議修改規則時會列出具體內容，點<strong>採用這些規則</strong>才會儲存；試辨識有結果時，點<strong>把試辨識的框加到這張圖</strong>直接使用。</p>
+<p><strong>同步到巡瞳平台（選用）：</strong>在「目前規則」最下方點<strong>同步到巡瞳平台</strong>，規則會存到平台上。預設不啟用，不影響平台目前的辨識。</p>
+<p>想讓巡瞳平台自己的辨識（抓拍、警報推播）也只回報你專案中的類別，就開啟<strong>平台辨識也使用這套規則</strong>。注意：開啟後整個巡瞳帳號的辨識都會依照這套規則，適用場景可以在巡瞳控制台的「辨識規則」頁調整。</p>
+<p>綁定後，每次儲存或採用規則都會自動同步內容，但不會改動你在控制台設定的啟用狀態和場景。不想同步時點<strong>解除綁定</strong>，平台上的規則不會刪除。</p>
+<p><strong>限制：</strong>最多 30 個類別、類別名稱不超過 30 個字；整體規則最多 1000 字，每個類別的辨識說明最多 500 字；每個巡瞳帳號最多 20 套規則。</p>
+<h3 id="s16-6">16.6 把訓練好的模型上傳到巡瞳</h3>
+<ol><li>
+在 Wulabel 中訓練一個<strong>物件偵測</strong>模型（巡瞳目前只接受偵測模型）。
+</li><li>
+到<strong>部署 → 匯出模型</strong>，在最下方「上傳到巡瞳 AI 平台」修改模型名稱，點<strong>上傳</strong>。還沒匯出 ONNX 的會先自動匯出；評估頁的建議閾值會一起上傳。
+</li><li>
+平台驗證需要幾秒到一分鐘：會顯示「驗證中」→「驗證通過」（或「驗證失敗」和原因）。
+</li><li>
+點<strong>開啟控制台</strong>，到「自訂模型」中點<strong>啟用</strong>。啟用後就能在平台上接攝影機、設定警報，標註頁的模型清單中也能選到它。
+</li><li>
+下方的「平台上的自訂模型」會列出上傳過的模型、驗證狀態、是否啟用。沒有開通託管的帳號只能放 1 個模型，上傳新版本前請先<strong>刪除</strong>舊的。模型檔案最大 200MB。
+</li></ol>
+<h3 id="s16-7">16.7 拉回現場警報圖片，持續改進</h3>
+<p>模型上線後，現場的警報截圖中有誤報、漏報，正是最值得補充的資料：</p>
+<ol><li>
+<strong>資料 → 更多匯入方式 → 從巡瞳 AI 拉取警報圖片</strong>。
+</li><li>
+選擇時間範圍（最近 1 / 3 / 7 天）、哪個模型的警報、最多幾張。預設勾選<strong>將平台辨識出的框作為預標註</strong>。
+</li><li>
+拉回的圖在專案的 <code>images/xuntong_時間/</code> 資料夾，框是虛線（來源「巡瞳」）。
+</li><li>
+逐張修改：誤報的框刪掉（畫面中本來就沒有目標的圖直接<strong>通過</strong>，作為負樣本），漏的補上。
+</li><li>
+重新訓練、評估，再上傳新版本，取代平台上的舊模型。
+</li></ol>
+<p>注意：平台的警報圖片保留 7 天，記得定期拉取；只有設定了推播管道的帳號才會產生警報紀錄。</p>
+<p>這就是閉環：<strong>標註 → 訓練 → 上傳巡瞳 → 現場警報 → 拉回修正 → 再訓練</strong>，模型越用越準。</p>
+<h3 id="s16-8">16.8 協作中的巡瞳 AI</h3>
+<ul><li>
+<strong>官方中繼</strong>：在協作頁的共用方式選擇<strong>線上 · 巡瞳官方中繼</strong>，外部網路的成員透過巡瞳的伺服器連進來，不需要自己的伺服器。需要先登入巡瞳帳號。每個帳號最多同時開啟 3 個共用；圖片和標註經過巡瞳伺服器轉發、不儲存。資料敏感的專案請用區域網路或自建中繼。
+</li><li>
+<strong>成員能用什麼</strong>：成員不能直接用巡瞳 AI 預標註（會花你的額度）；開啟「成員可以使用 AI 輔助」時，成員可以開啟辨識規則和 AI 聊（使用你的額度）。能不能修改規則則依「成員可以新增、修改類別」開關而定。
+</li></ul>
+<h3 id="s16-9">16.9 常見問題</h3>
+<ul><li>
+<strong>點登入後瀏覽器沒有反應</strong>：點視窗中的<strong>重新開啟</strong>，或複製位址到瀏覽器中開啟。公司電腦禁止自動開啟瀏覽器時也這樣處理。
+</li><li>
+<strong>網頁上的「允許」點不了</strong>：帳號的 Key 數量已滿，請到巡瞳控制台「API Key」頁停用一個不用的。
+</li><li>
+<strong>顯示「連線失敗」</strong>：
+<ul><li>
+查看提示中的原因；
+</li><li>
+手動填入的 Key 請檢查是否完整複製（以 <code>sk-live-</code> 開頭）、在控制台中是否已啟用、有沒有設定 IP 白名單（登入時發的 Key 沒有白名單）；
+</li><li>
+也可以登出後重新登入。
+</li></ul>
+</li><li>
+<strong>提示「額度不足或呼叫太頻繁」</strong>：在設定頁查看剩餘額度；額度用完要到巡瞳續約或購買加值包。批次標註本身已經控制了速度。
+</li><li>
+<strong>模型清單中沒有某個專用模型</strong>：表示帳號沒有開通，請到巡瞳 AI 開通對應的方案。
+</li><li>
+<strong>辨識出的類別名稱和專案中的不一樣</strong>：專用模型會用它自己的類別名稱，專案中沒有的會自動新建。想統一名稱，可以用「依專案類別辨識」，或辨識後在類別編輯中把名稱改掉。
+</li><li>
+<strong>巡瞳私有化部署</strong>：在設定的「進階」中填寫你們自己的平台位址和 API Key。
+</li></ul>
+<h2 id="keys">快速鍵</h2>
+<p><strong>通用（標註頁）</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>按鍵</th><th>作用</th>
+</tr></thead><tbody>
+<tr><td>1–9</td><td>切換類別（分類專案：直接選類別）</td></tr>
+<tr><td>A / D 或 ← / →</td><td>上一張 / 下一張</td></tr>
+<tr><td>Enter</td><td>審核通過並跳下一張</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>復原 / 取消復原</td></tr>
+<tr><td>?</td><td>開啟快速鍵說明面板</td></tr>
+<tr><td>Ctrl+D</td><td>複製上一張的標註（分類：沿用上一張的類別）</td></tr>
+<tr><td>P</td><td>用 AI 輔助預測 / 標註本圖</td></tr>
+<tr><td>F</td><td>符合視窗大小</td></tr>
+<tr><td>滾輪</td><td>縮放</td></tr>
+<tr><td>空白鍵 + 拖曳 / 右鍵拖曳</td><td>移動畫面</td></tr>
+</tbody></table></div>
+<p><strong>偵測、分割、關鍵點</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>按鍵</th><th>作用</th>
+</tr></thead><tbody>
+<tr><td>R</td><td>畫框 / 畫輪廓 / 畫目標框</td></tr>
+<tr><td>V</td><td>選取、調整</td></tr>
+<tr><td>S</td><td>SAM 智慧選取</td></tr>
+<tr><td>Del / 退格鍵</td><td>刪除選取的物件</td></tr>
+<tr><td>H</td><td>隱藏 / 顯示類別名稱</td></tr>
+<tr><td>Esc</td><td>取消選取</td></tr>
+</tbody></table></div>
+<p><strong>畫多邊形時</strong>：按一下加點，按兩下或 Enter 閉合，退格鍵刪除上一個點。</p>
+<p><strong>點關鍵點時</strong>：按一下為可見，Shift+按一下為被遮擋，N 略過，退格鍵回到上一個點，Esc 或 Enter 結束。</p>
+<p><strong>SAM 選取時</strong>：按一下選取，Shift+按一下排除，退格鍵刪除最後一個點，Enter 採用，Esc 放棄。</p>
+<p><strong>分類專案</strong>：Del 清除類別。</p>
+
+    <hr>
+    <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
+  </article>
+</div>
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+    <div class="foot-links">
+      <a href="index.html">首頁</a>
+      <a href="guide.html">使用教學</a>
+      <a href="index.html#download">下載</a>
+      <a href="index.html#faq">常見問題</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · 作者 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · 以 Apache-2.0 授權開源</div>
+  </div>
+</footer>
+
+</body>
+</html>
