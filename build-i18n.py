@@ -237,7 +237,8 @@ def put(html: str, name: str, block: str, anchor: str, before: bool = True, css:
 
 SWITCH_CSS = (
     ".lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);"
-    "color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}"
+    "color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer;max-width:140px}"
+    "@media(max-width:1080px){.nav-links{display:none}}"
 )
 
 
