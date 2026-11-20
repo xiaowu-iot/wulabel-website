@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使い方ガイド — Wulabel</title>
+<meta name="description" content="Wulabel 使い方ガイド：ダウンロードとインストール、新規プロジェクト、データのインポート、アノテーション（検出、セグメンテーション、分類、キーポイント）、AI アシスト、学習、評価から、モデルによる事前アノテーション、エクスポートとデプロイまで、順を追って説明します。">
+<style>
+  :root{
+    --bg:#ffffff;--bg-soft:#f5f7fa;--bg-card:#ffffff;
+    --text:#1a2230;--text-soft:#5a6678;--text-faint:#8b96a6;
+    --border:#e6eaf0;--brand:#1e8e7e;--brand-2:#2563c9;--brand-ink:#0f6b5f;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;--maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;--bg-soft:#141922;--bg-card:#161c26;
+      --text:#e7ecf3;--text-soft:#a4b0c0;--text-faint:#6f7d8f;
+      --border:#232c38;--brand:#2fb3a0;--brand-2:#4d8bf0;--brand-ink:#5ad0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--text)}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a{color:var(--text-soft)}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .page{display:grid;grid-template-columns:230px 1fr;gap:48px;padding:48px 0 80px}
+  @media(max-width:860px){.page{grid-template-columns:1fr;gap:20px}}
+  .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+  .toc .t{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  .toc li{counter-increment:s;margin:2px 0}
+  .toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft)}
+  .toc a::before{content:counter(s) ". ";color:var(--text-faint)}
+  .toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  @media(max-width:860px){.toc{display:none}}
+
+  .doc h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;margin:0 0 6px;font-weight:800}
+  .doc .lead{color:var(--text-soft);font-size:18px;margin:0 0 10px}
+  .doc h2{font-size:24px;margin:52px 0 0;padding-top:14px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:84px}
+  .doc h2 .num{color:var(--brand);font-variant-numeric:tabular-nums}
+  .doc h3{font-size:17px;margin:26px 0 0;font-weight:700}
+  .doc p{margin:12px 0 0;color:var(--text-soft)}
+  .doc ul,.doc ol{margin:12px 0 0;padding-left:22px;color:var(--text-soft)}
+  .doc li{margin:6px 0}
+  .doc strong{color:var(--text)}
+  .doc code{background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:var(--brand-ink)}
+  .kbd{display:inline-block;min-width:20px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit;color:var(--text);font-weight:600}
+  .note{margin:18px 0 0;border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;background:var(--bg-soft);padding:14px 18px}
+  .note p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .note b{color:var(--text)}
+  .fig{margin:22px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:13px;color:var(--text-faint);padding:10px 15px;border-top:1px solid var(--border)}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+  hr{border:none;border-top:1px solid var(--border);margin:8px 0 0}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a{color:var(--text-soft)}
+  .foot-links a:hover{color:var(--brand)}
+  .doc ol ol,.doc ul ul,.doc ol ul,.doc ul ol{margin-top:6px}
+  .tbl{margin:14px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  .doc table{border-collapse:collapse;width:100%;font-size:14px}
+  .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
+  .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a href="index.html#why">選ばれる理由</a>
+      <a href="index.html#features">機能</a>
+      <a class="active" href="guide.html">使い方ガイド</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../guide.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/guide.html">繁體中文</option><option value="en" data-href="../en/guide.html">English</option><option value="ja" data-href="guide.html" selected>日本語</option><option value="ko" data-href="../ko/guide.html">한국어</option><option value="es" data-href="../es/guide.html">Español</option><option value="pt" data-href="../pt/guide.html">Português</option><option value="ru" data-href="../ru/guide.html">Русский</option><option value="de" data-href="../de/guide.html">Deutsch</option><option value="fr" data-href="../fr/guide.html">Français</option><option value="vi" data-href="../vi/guide.html">Tiếng Việt</option><option value="id" data-href="../id/guide.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-primary" href="index.html#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <aside class="toc">
+    <div class="t">目次</div>
+    <ol>
+      <li><a href="#s1">インストールと初回起動</a></li>
+      <li><a href="#s2">設定：学習環境、ダウンロード元、Xuntong AI</a></li>
+      <li><a href="#s3">プロジェクトの作成と開き方</a></li>
+      <li><a href="#s4">データのインポート</a></li>
+      <li><a href="#s5">アノテーション</a></li>
+      <li><a href="#s6">AI アシストによるアノテーション</a></li>
+      <li><a href="#s7">データのヘルスチェック</a></li>
+      <li><a href="#s8">データセットのバージョン</a></li>
+      <li><a href="#s9">複数人での共同作業</a></li>
+      <li><a href="#s10">学習</a></li>
+      <li><a href="#s11">評価</a></li>
+      <li><a href="#s12">モデルによる事前アノテーションと画像の選別</a></li>
+      <li><a href="#s13">データセットのエクスポート（モザイク処理を含む）</a></li>
+      <li><a href="#s14">デプロイ</a></li>
+      <li><a href="#s15">問題のフィードバック</a></li>
+      <li><a href="#s16">Xuntong AI 利用ガイド</a></li>
+      <li><a href="#keys">ショートカットキー</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+    <h1>使い方ガイド</h1>
+    <p class="lead">「どの画面で → どこをクリックし → 何を入力し → 何が表示されるか」の順に書いているので、そのとおりに進めればゼロからデプロイまでたどり着けます。全体の流れはパソコン上でオフラインで完結し、画像やデータがパソコンの外に出ることはありません（あなたが「Xuntong AI」によるアノテーション補助を使うときだけ、画像を Xuntong AI プラットフォームに送信します）。</p>
+
+<h2 id="s1"><span class="num">01</span> インストールと初回起動</h2>
+<h3 id="s1-1">1.1 ダウンロードとインストール</h3>
+<ol><li>
+公式サイト <a href="https://wulabel.xiaowuiot.com" target="_blank" rel="noopener">https://wulabel.xiaowuiot.com</a> を開いて右上の<strong>ダウンロード</strong>をクリックするか、GitHub の Release ページからダウンロードします。
+</li><li>
+Windows：<code>Wulabel_バージョン番号_x64-setup.exe</code> をダウンロードし、ダブルクリックして案内どおりにインストールします。インストール後、スタートメニューかデスクトップから <strong>Wulabel</strong> を開きます。
+</li><li>
+Mac：<code>Wulabel_バージョン番号_universal.dmg</code> をダウンロードしてダブルクリックで開き、Wulabel を「アプリケーション」フォルダーにドラッグします。
+</li><li>
+Linux（v0.4.0 から）：<code>Wulabel_バージョン番号_amd64.deb</code> をダウンロードし、ターミナルで <code>sudo apt install ./Wulabel_バージョン番号_amd64.deb</code> を実行します。インストール後、アプリケーションメニューから <strong>Wulabel</strong> を開きます。<code>.AppImage</code> をダウンロードして <code>chmod +x Wulabel_バージョン番号_amd64.AppImage</code> を実行し、ダブルクリックで起動することもできます（インストール不要）。ARM のパソコン（Phytium、Kunpeng）では <code>Wulabel_バージョン番号_arm64.deb</code> か <code>Wulabel_バージョン番号_aarch64.AppImage</code>（v0.4.2 から）をダウンロードします。使い方は同じです。
+</li></ol>
+<ul><li>
+動作環境：Windows 10 / 11（64 ビット）、macOS 11 以降（Apple シリコンと Intel の両方に対応）、Linux x86_64（Ubuntu 22.04 以降、Debian 12、UnionTech UOS、x86 パソコンの Kylin OS など）、Linux ARM64（v0.4.2 から。Phytium、Kunpeng のパソコンの Kylin OS、UnionTech UOS など。ファイル名に <code>arm64</code> か <code>aarch64</code> が付いたものをダウンロード）。
+</li><li>
+現在未対応：Loongson、HarmonyOS。HarmonyOS 端末ではブラウザーからチームの共同アノテーションに参加できます。
+</li><li>
+Windows で初回起動時に WebView2 がないと表示されたら、案内どおりにインストールしてください（ほとんどの Windows 10 / 11 には最初から入っています）。
+</li><li>
+Mac で初回起動時に「開発元を検証できません」と表示されます（Apple の開発者署名がないため）。「アプリケーション」で Wulabel を<strong>右クリック</strong> → 開く → もう一度「開く」をクリックします。macOS 15 以降では、まず一度ダブルクリックしてから「システム設定 → プライバシーとセキュリティ」の一番下で「このまま開く」をクリックします。「壊れている」と表示された場合は、ターミナルで <code>xattr -cr /Applications/Wulabel.app</code> を実行してから開きます。この操作は初回だけです。
+</li></ul>
+<h3 id="s1-2">1.2 メイン画面を知る</h3>
+<p>起動すると、まず<strong>プロジェクト</strong>画面が表示されます。プロジェクトを開くと、左側にナビゲーションバーが表示されます。上から順に次のとおりです。</p>
+<div class="tbl"><table><thead><tr>
+<th>画面</th><th>できること</th>
+</tr></thead><tbody>
+<tr><td>プロジェクト</td><td>プロジェクトの作成、開く、切り替え</td></tr>
+<tr><td>データ</td><td>画像 / 動画 / データセットのインポート、画像の管理、データセットのエクスポート</td></tr>
+<tr><td>アノテーション</td><td>ボックスやポリゴンの描画、クラスの選択、キーポイントの打点、AI アシストと事前アノテーション</td></tr>
+<tr><td>ヘルスチェック</td><td>アノテーション漏れ、アノテーション誤り、重複画像などの問題を見つける</td></tr>
+<tr><td>学習</td><td>モデルの選択、パラメーターの調整、学習の開始、学習記録の確認</td></tr>
+<tr><td>評価</td><td>指標、混同行列、誤りの例の確認、しきい値の推奨、誤検出テスト、レポートのエクスポート</td></tr>
+<tr><td>デプロイ</td><td>リアルタイム検証、モデルのエクスポート、推論サービスパッケージの作成、現場データの還流のインポート</td></tr>
+<tr><td>共同作業</td><td>複数人のリアルタイム共同作業：共有の開始（LAN / オンライン）、メンバー、タスクの割り当て、進捗の集計</td></tr>
+<tr><td>設定</td><td>学習環境のインストール、ダウンロード元、Xuntong AI</td></tr>
+</tbody></table></div>
+<p>右上に<strong>フィードバック</strong>ボタンと<strong>プロジェクトを閉じる</strong>があります。</p>
+<h2 id="s2"><span class="num">02</span> 設定：学習環境、ダウンロード元、Xuntong AI</h2>
+<p>アノテーションとインポート・エクスポートだけで学習しない場合は、この章は飛ばしてかまいません。</p>
+<h3 id="s2-1">2.1 学習環境をワンクリックでインストール</h3>
+<ol><li>
+左側の<strong>設定</strong>をクリックします。
+</li><li>
+「学習環境」の欄を確認します。
+<ul><li>
+<strong>GPU</strong> の行に、検出された GPU、GPU メモリ、ドライバー、対応する CUDA バージョンが表示されます。NVIDIA GPU がない場合は「CPU でしか学習できません（かなり遅くなります）」と表示されます。
+</li><li>
+<strong>PyTorch バージョン</strong>のドロップダウンでは、推奨バージョン（「推奨」と表示）が自動で選ばれます。通常は変更不要です。
+<ul><li>
+CUDA 12.8：RTX 50 シリーズなどの新しい GPU
+</li><li>
+CUDA 13.0：比較的新しいドライバーが必要
+</li><li>
+CUDA 11.8：古い GPU とドライバー
+</li><li>
+CPU 版：NVIDIA GPU がない場合
+</li></ul>
+</li></ul>
+</li><li>
+（任意）<strong>インストール先</strong>：既定では C ドライブのローカルデータフォルダーにインストールされます。C ドライブの空きが少ない場合は、選択をクリックして空きの多いドライブに変え、<strong>保存</strong>をクリックします。
+</li><li>
+<strong>ワンクリックでインストール</strong>をクリックします。GPU 版は約 3 GB で、uv、Python 3.11、PyTorch を自動でダウンロードします。プログレスバーの下に残り時間が表示されます。インストールは一度だけで済みます。
+</li><li>
+インストールが終わると状態が<strong>準備完了</strong>になり、その下に「GPU を利用可能（cuda）」と表示されます。
+</li></ol>
+<div class="note">
+<p>学習環境は独立しているので、システムにあるほかの Python には影響しません。</p>
+</div>
+<h3 id="s2-2">2.2 ダウンロード元</h3>
+<ol><li>
+「ダウンロード元」の欄で<strong>速度を測定して推奨</strong>をクリックします。公式ソースと中国国内ミラーからそれぞれ数 MB をダウンロードして速度を測り、速いほうを自動で選びます。
+</li><li>
+「中国国内ミラー」を選ぶと、SAM やテキストプロンプトなどの補助モデルも中国国内ミラー（hf-mirror.com）からダウンロードします。
+</li></ol>
+<h3 id="s2-3">2.3 Xuntong AI（任意）</h3>
+<p>Xuntong AI プラットフォームのモデルで自動アノテーションしたい、モデルをアップロードしたい、アラート画像を取得したい、または「Xuntong 公式中継」でオンライン共同作業をしたい場合にだけ必要です。</p>
+<ol><li>
+「Xuntong AI」の欄で <strong>Xuntong AI アカウントにログイン</strong>をクリックします。
+</li><li>
+ブラウザーで Xuntong AI のページが開きます。未ログインならまずログインします（普段 Xuntong にログインするときと同じです）。次に、ページに表示された確認コードが Wulabel に表示されたものと同じかを確かめて、<strong>許可</strong>をクリックします。
+</li><li>
+Wulabel に戻ると、数秒後に自動で<strong>ログイン中</strong>になり、アカウント名、プラン、残りの利用枠、使える認識方式（プロジェクトのクラスで認識、プラットフォームで有効にした専用モデル、大規模モデルによる汎用認識）が表示されます。Key をコピー＆ペーストする必要はありません。
+</li><li>
+ブラウザーが自動で開かない場合は、<strong>開き直す</strong>をクリックするか、ダイアログのアドレスをコピーして自分で開きます。
+</li><li>
+<strong>ログアウト</strong>：このパソコンの Key は削除され、ログイン時に自動作成された Key もプラットフォーム上で無効化されます。
+</li></ol>
+<p>API Key をすでに持っている場合や、Xuntong をプライベート環境に構築している場合は、<strong>詳細：API Key の手動入力、プライベート環境のプラットフォームのアドレス</strong>をクリックして入力し、<strong>保存して接続をテスト</strong>をクリックします。接続状態はこの欄に常に表示されます。</p>
+<h3 id="s2-4">2.4 既存の Python 環境を使う（上級者向け）</h3>
+<p>PyTorch 入りの Python 環境がすでにあるなら、改めてダウンロードせずに使えます。</p>
+<ol><li>
+「既存の Python 環境を使用（上級者向け）」を展開します。
+</li><li>
+<strong>python.exe を選択</strong>をクリックし、環境内の <code>python.exe</code>（例：<code>D:\envs\torch\Scripts\python.exe</code>）を選びます。
+</li><li>
+<strong>保存</strong>をクリックします。この環境には torch、torchvision、numpy、pillow が必要です。ONNX をエクスポートするには onnx も必要です。
+</li><li>
+ソフト独自の環境に戻すには、パスを空にして保存します。
+</li></ol>
+<h3 id="s2-5">2.5 更新の確認</h3>
+<p>ソフトは起動時に新しいバージョンがあるかを一度自動で確認し、あれば右下に通知を表示します。<strong>今すぐ更新</strong>をクリックすると、ソフトがバックグラウンドで新バージョンをダウンロードし、検証してから自動でインストールし、インストール後に自動で再起動します。途中でボタンを押す必要はありません（Windows ではインストールのプログレスバーが 1 つ表示されるだけです。Linux で .deb からインストールした場合も v0.4.2 から自動更新でき、インストール時にシステムのパスワードを一度求められることがあります）。プロジェクトとデータはそのまま残ります（v0.4.1 から）。「ダウンロード」をクリックしてダウンロードページを開くこともできます。あるバージョンの通知を今後表示したくない場合は、「このバージョンは今後通知しない」をクリックします。設定画面の一番下の「バージョン情報と更新」でも、手動で<strong>更新を確認</strong>をクリックできます。</p>
+<p>更新の確認で送信するのは、ソフトのバージョン、OS の種類、ランダムな匿名 ID だけです。おおよその利用者数を数えるためのもので、画像、プロジェクト、個人情報は一切含みません。ネット接続による確認をしたくない場合は、「バージョン情報と更新」で<strong>起動時に更新を自動確認</strong>をオフにします。</p>
+<h2 id="s3"><span class="num">03</span> プロジェクトの作成と開き方</h2>
+<p><strong>プロジェクトは 1 つのフォルダーです</strong>。画像（コピーしたもの）、アノテーション、モデル、学習記録はすべてその中にあります。フォルダーごと別のパソコンにコピーすれば、そのまま開けます。</p>
+<p>初めて使うときは、「プロジェクト」画面の上部に<strong>初心者ガイド</strong>が表示されます。学習環境のインストール、新規プロジェクト、画像のインポート、少量のアノテーション、学習、事前アノテーションとデプロイの 6 ステップを案内し、終わったステップには自動でチェックが付きます。右上の × で閉じられ、あとから「初心者ガイドを表示」で再表示できます。</p>
+<p>「最近のプロジェクト」のカードには、プロジェクトのカバー画像、画像数、アノテーション済みの枚数（プログレスバー）、学習回数が表示されるので、各プロジェクトの進み具合がひと目でわかります。</p>
+<h3 id="s3-1">3.1 新規プロジェクト</h3>
+<ol><li>
+<strong>プロジェクト</strong>画面で<strong>新規プロジェクト</strong>をクリックします。
+</li><li>
+<strong>プロジェクト名</strong>：例「工事現場のヘルメット検出」。
+</li><li>
+<strong>保存場所</strong>：<strong>参照</strong>をクリックしてフォルダーを選びます。プロジェクトはこのフォルダーの中に作られます。
+</li><li>
+<strong>タスクの種類</strong>（作成後は変更できません）：
+<div class="tbl"><table><thead><tr>
+<th>タスク</th><th>アノテーション方法</th><th>向いている用途</th>
+</tr></thead><tbody>
+<tr><td>物体検出</td><td>矩形ボックス</td><td>ヘルメット、車両、煙や炎の位置を見つける</td></tr>
+<tr><td>インスタンスセグメンテーション</td><td>ポリゴン</td><td>正確な形が必要なもの：水たまりの範囲、ごみの山、欠陥の領域</td></tr>
+<tr><td>画像分類</td><td>画像 1 枚に 1 クラス</td><td>画面の「正常 / 異常」、シーンの分類</td></tr>
+<tr><td>キーポイント</td><td>対象のボックス + テンプレートに沿って 1 点ずつ</td><td>人体の姿勢（転倒、よじ登り）、物体の重要な部位</td></tr>
+</tbody></table></div>
+</li><li>
+<strong>作成</strong>をクリックすると「プロジェクト「…」を作成しました」と表示され、自動で開きます。
+</li></ol>
+<h3 id="s3-2">3.2 プロジェクトを開く</h3>
+<ul><li>
+<strong>最近のプロジェクト</strong>の一覧でクリックすると開きます。一覧には各プロジェクトを最後に開いた日時が表示されます。
+</li><li>
+一覧にない場合は、<strong>プロジェクトを開く…</strong> をクリックしてプロジェクトフォルダーを選びます。
+</li><li>
+プロジェクトフォルダーを移動または削除すると、一覧に「フォルダーが見つかりません」と表示されます。「一覧から削除」をクリックできます（ファイルは削除されません）。
+</li></ul>
+<h2 id="s4"><span class="num">04</span> データのインポート</h2>
+<p>左側の<strong>データ</strong>をクリックします。</p>
+<h3 id="s4-1">4.1 画像やフォルダーをインポート</h3>
+<ol><li>
+まず画面上部でインポート方法を選びます。
+<ul><li>
+<strong>プロジェクトにコピー</strong>：画像をプロジェクトフォルダーにコピーします。プロジェクトを丸ごと持ち運べます（推奨）。
+</li><li>
+<strong>元のパスを参照するだけ</strong>：画像の元の場所だけを記録します。余分な容量は使いませんが、元画像を移動できなくなります。
+</li></ul>
+</li><li>
+インポートします。
+<ul><li>
+<strong>フォルダーをインポート</strong>をクリックしてフォルダーを選びます（サブフォルダー内の画像も自動で探します）。
+</li><li>
+または <strong>その他のインポート → 画像ファイルをインポート</strong>をクリックして画像を数枚選びます。
+</li><li>
+または画像やフォルダーを直接<strong>ウィンドウにドラッグ</strong>し、「マウスを離すと画像をインポート」と表示されたら離します。
+</li></ul>
+</li><li>
+インポート中は「N / M 枚を処理済み（フィンガープリント計算、サムネイル生成）」と進捗が表示されます。完了すると、追加した枚数と、重複でスキップした枚数が表示されます。
+</li></ol>
+<p>インポート時には自動で<strong>内容による重複除外</strong>（同じ画像は 2 回インポートされません）を行い、写真の EXIF 情報に従って<strong>向きを補正</strong>します。</p>
+<figure class="fig"><img src="../images/guide/data-examples.jpg" alt="巡回点検シーンのサンプル画像"><figcaption>例：インポートした巡回点検シーンの画像――消防通路への違法駐車、電動バイクのエレベーター乗り込み、ヘルメット未着用、ペットの立ち入り、喫煙、煙や火災など。</figcaption></figure>
+<h3 id="s4-2">4.2 動画をインポート（フレーム抽出）</h3>
+<ol><li>
+<strong>その他のインポート → 動画をインポート（フレーム抽出）</strong> をクリックし、動画ファイルを 1 つ以上選びます。
+</li><li>
+「動画からフレーム抽出」ダイアログで設定します。
+<ul><li>
+<strong>N 秒ごとに 1 フレーム抽出</strong>：対象の変化が遅いなら間隔を長めにして、ほとんど同じ画像が大量にできるのを避けます。
+</li><li>
+<strong>動画ごとの最大数</strong> N フレーム（0 = 無制限）。
+</li></ul>
+</li><li>
+<strong>フレーム抽出を開始</strong>をクリックします。初回は ffmpeg（約 90 MB）が自動でダウンロードされます。2 回目以降は不要です。
+</li><li>
+抽出したフレームはプロジェクトにコピーされ、内容で自動的に重複除外されます。完了すると「動画 N 本から M フレームを抽出：新規 K 枚」と表示されます。
+</li></ol>
+<h3 id="s4-3">4.3 動画ストリームからフレーム抽出（RTSP / ライブ / 録画再生）</h3>
+<ol><li>
+<strong>その他のインポート → 動画ストリームからフレーム抽出（RTSP / ライブ / 録画再生）</strong> をクリックします。
+</li><li>
+アドレスを入力します。RTSP カメラ（<code>rtsp://…</code>）、または http(s) のライブ、録画再生、オンデマンドの URL（mp4、m3u8、flv）です。
+<ul><li>
+Hikvision：<code>rtsp://ユーザー名:パスワード@IP:554/Streaming/Channels/101</code>（メインストリーム）または <code>102</code>（サブストリーム）
+</li><li>
+Dahua：<code>rtsp://ユーザー名:パスワード@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code>
+</li></ul>
+</li><li>
+<strong>接続をテスト</strong>をクリックすると、解像度と、「ライブストリーム（終わりがないので上限を設定）」か「録画再生ストリーム · 長さ …」かが表示されます。
+</li><li>
+設定します。
+<ul><li>
+<strong>N 秒ごとに 1 フレーム抽出</strong>
+</li><li>
+<strong>最大抽出数</strong> N フレーム、<strong>最大取得時間</strong> N 分（0 = 無制限。ライブのみ）。<strong>ライブは終わりのないストリームなので、どちらか一方は必ず設定します</strong>
+</li><li>
+<strong>ほぼ同じフレームをスキップ</strong>にチェック：画面が静止しているときに重複画像を減らします。
+</li></ul>
+</li><li>
+<strong>取得を開始</strong>をクリックします。画像は取得しながら取り込まれ、データ画面に 1 枚ずつ表示されていきます。
+</li><li>
+取得中に<strong>最小化</strong>をクリックすればほかの作業を続けられます。右下に「取得中 · N フレーム抽出済み」と表示され、<strong>展開</strong>で戻れます。<strong>取得を停止</strong>でいつでも終了でき、取得済みの画像は残ります。
+</li><li>
+取得した画像はプロジェクトの <code>images/stream_アドレス_日時/</code> フォルダーに保存されます。完了後に<strong>フォルダーを開く</strong>で確認できます。
+</li></ol>
+<div class="note">
+<p>アカウントとパスワードは取得時にだけ使います。パスワード入りのアドレスがプロジェクトのフォルダー名に書き込まれることはありません。</p>
+</div>
+<h3 id="s4-4">4.4 アノテーション付きデータセットをインポート</h3>
+<p>ほかで作ったアノテーション済みのデータは、アノテーションごとインポートできます。</p>
+<ol><li>
+<strong>その他のインポート</strong>をクリックし、プロジェクトの種類に応じて選びます。
+<ul><li>
+検出 / セグメンテーションのプロジェクト：<strong>アノテーション付きデータセットをインポート（YOLO / COCO / VOC）</strong>。YOLO（seg を含む）、COCO（セグメンテーションを含む）、VOC に対応しています。
+</li><li>
+キーポイントのプロジェクト：<strong>アノテーション付きデータセットをインポート（YOLO-pose / COCO キーポイント）</strong>。
+</li><li>
+分類のプロジェクト：<strong>分類データセットをインポート（クラスごとに 1 フォルダー）</strong>。選んだフォルダーの下のサブフォルダーがそれぞれ 1 クラスになります（その間に train / val の階層があってもかまいません）。
+</li></ul>
+</li><li>
+データセットのルートフォルダーを選ぶと、形式が自動で判別されます。
+</li><li>
+完了すると「YOLO データセットをインポートしました」などと、追加されたクラスが表示されます。
+</li></ol>
+<h3 id="s4-5">4.5 取り消し、削除、クリア</h3>
+<p>どれも<strong>管理</strong>メニューにあります。</p>
+<ul><li>
+<strong>前回のインポートを取り消す（N 枚）</strong>：インポートを間違えたときに、前回インポートした画像をワンクリックで削除します（動画ストリームの 1 回の取得も 1 回のインポートとして扱います）。
+</li><li>
+<strong>削除する画像を選択</strong>：選択モードに入り、画像をクリックしてチェックを付け（「このページをすべて選択」も可）、削除をクリックし、最後に<strong>完了</strong>をクリックして終了します。
+</li><li>
+<strong>すべての画像をクリア</strong>：プロジェクト内のすべての画像を削除します。
+</li></ul>
+<p>削除すると画像のアノテーションも一緒に削除され、元に戻せません。プロジェクトにコピーした画像の複製は削除されますが、パソコン上の元画像には影響しません。</p>
+<h3 id="s4-6">4.6 画像品質チェック</h3>
+<p>ぼやけた画像、暗すぎる画像、露出オーバーの画像はアノテーションしにくく、学習でもモデルを誤った方向に導きがちです。先に取り除いておきましょう。</p>
+<ol><li>
+<strong>管理 → 画像品質チェック（ぼやけ、暗すぎ、露出オーバー）</strong> をクリックします。
+</li><li>
+既定で<strong>未アノテーションの画像のみ表示</strong>にチェックが入っています。すべてを確認したい場合はチェックを外します。
+</li><li>
+<strong>チェックを開始</strong>をクリックします。
+</li><li>
+結果は問題ごとに分類されます：<strong>ぼやけ</strong>、<strong>暗すぎ</strong>、<strong>露出オーバー</strong>、<strong>コントラストが低い</strong>。上のタブをクリックして絞り込めます。各画像の下に、鮮明さ、明るさ、露出オーバーの割合、コントラストの数値が表示されます。
+</li><li>
+対処します。
+<ul><li>
+<strong>1 枚ずつ確認</strong>：アノテーション画面に移動して 1 枚ずつ見て、自分で判断します。
+</li><li>
+<strong>スキップにする</strong>：「スキップ」にして学習に使いません（画像は残り、あとで取り消せます）。
+</li><li>
+<strong>削除</strong>：そのまま削除します。
+</li></ul>
+</li></ol>
+<h3 id="s4-7">4.7 Xuntong AI からアラート画像を取得</h3>
+<p>モデルを Xuntong AI プラットフォームにデプロイしたあと、現場のアラートのスクリーンショット（特に誤検出や検出漏れ）は、最も補充する価値のあるデータです。</p>
+<ol><li>
+まず<strong>設定</strong>で Xuntong AI を設定します（2.3 を参照）。
+</li><li>
+<strong>データ</strong>画面で <strong>その他のインポート → Xuntong AI からアラート画像を取得</strong>をクリックします。
+</li><li>
+期間（直近 1 / 3 / 7 日。プラットフォームのアラート画像は 7 日間保存されるので、定期的に取得しましょう）、モデル（すべて、またはいずれか 1 つ）、<strong>最大 N 枚</strong>を選びます。アラート記録が作られるのは、通知チャネルを設定した Xuntong アカウントだけです。
+</li><li>
+既定で<strong>プラットフォームが認識したボックスを事前アノテーションとして使用</strong>にチェックが入っています。クラス名でプロジェクトのクラスに対応付け、ないものは新規作成します。
+</li><li>
+<strong>取得を開始</strong>をクリックします。画像はプロジェクトの <code>images/xuntong_日時/</code> フォルダーに保存され、認識したボックスは破線（ソースは「Xuntong」）で表示されます。
+</li><li>
+アノテーション画面で確認します。誤検出のボックスは削除し（対象のない画像はそのまま<strong>承認</strong>してネガティブサンプルにします）、漏れているものは追加して、再学習します。
+</li></ol>
+<h2 id="s5"><span class="num">05</span> アノテーション</h2>
+<p>左側の<strong>アノテーション</strong>をクリックします。</p>
+<h3 id="s5-1">5.1 アノテーション画面を知る</h3>
+<ul><li>
+<strong>上部</strong>：左右の矢印で画像を切り替え、現在の画像名と番号（何枚目 / 全何枚）、解像度、状態ラベル（未アノテーション / アノテーション済み / レビュー済み / スキップ済み）が表示されます。絞り込みボタンは<strong>すべて / 未アノテーション / アノテーション済み / レビュー済み</strong>です。右端には拡大率と保存状態（保存しました / 未保存 / 保存中… / 保存に失敗しました）が表示されます。
+</li><li>
+<strong>左側のツールバー</strong>：選択、ボックスを描く（またはポリゴンを描く）、SAM スマート選択、元に戻す、やり直す、前の画像をコピー、キーフレーム補間、後方へ追跡、ウィンドウに合わせる。マウスを重ねると説明とショートカットキーが表示されます。
+</li><li>
+<strong>中央</strong>：画像キャンバスです。マウスホイールで拡大・縮小し、スペースキーを押しながら、または右ボタンでドラッグして画面を動かします。
+</li><li>
+<strong>右側</strong>：「AI アシスト」、「クラス」、「この画像のオブジェクト」（分類プロジェクトでは「この画像のクラス」）、「レビュー」のパネルがあります。
+</li><li>
+<strong>キャンバスの下</strong>：現在のプロジェクトで使えるショートカットキーのヒントです。<strong>?</strong> を押すと、すべてのショートカットキーの説明パネルが開きます。
+</li><li>
+<strong>最下部</strong>：前後の画像のサムネイルバーです。クリックするとその画像に移動します。
+</li></ul>
+<p>変更は<strong>自動保存</strong>されるので、手動で保存する必要はありません。</p>
+<h3 id="s5-2">5.2 クラスの追加と管理</h3>
+<ol><li>
+右側の「クラス」の入力欄「新しいクラス名（Enter で追加）」にクラス名（例：「ヘルメット」）を入力し、Enter を押します。
+</li><li>
+最初の 9 クラスは数字キー <span class="kbd">1–9</span> ですばやく切り替えられます。現在のクラスはハイライト表示されます。
+</li><li>
+クラスの横の編集ボタンをクリックすると、次のことができます。
+<ul><li>
+名前や色の変更
+</li><li>
+<strong>英語プロンプト</strong>の入力（「テキストプロンプト」による自動アノテーション用。カンマ区切りで複数書けます。例：<code>helmet, hard hat</code>）
+</li><li>
+<strong>認識の説明</strong>の入力（Xuntong AI の「プロジェクトのクラスで認識」用。このクラスが具体的に何を指すか、どんな場合に該当する / しないか。例：「ヘルメットをかぶっていない人。かぶっていてもあご紐を締めていなければ該当」）
+</li><li>
+クラスの削除（このクラスのアノテーションも一緒に削除されます）
+</li></ul>
+</li></ol>
+<h3 id="s5-3">5.3 物体検出：ボックスを描く</h3>
+<ol><li>
+<span class="kbd">1–9</span> でクラスを選びます。
+</li><li>
+<span class="kbd">R</span> を押し（または左側のボックスツールをクリックし）、対象の上で<strong>マウスを押したままドラッグしてボックスを描きます</strong>。
+</li><li>
+調整：<span class="kbd">V</span> で選択ツールに切り替え、ボックスをクリックすると、ドラッグで移動したり、辺や角を引っ張ってサイズを変えたりできます。
+</li><li>
+削除：ボックスを選択して <span class="kbd">Del</span> か <span class="kbd">Backspace</span> を押します。<span class="kbd">Esc</span> で選択を解除します。
+</li><li>
+クラスの変更：ボックスを選択して数字キーを押すか、右側の「この画像のオブジェクト」で変更します。
+</li><li>
+<span class="kbd">H</span> でボックス上のクラス名を非表示 / 表示にします。ボックスが密集しているときに見やすくなります。
+</li></ol>
+<figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="アノテーションの例：ボックスを描いてクラスを選ぶ"><figcaption>アノテーションの例：画像上にボックスを描き、各ボックスにクラスを選びます。図では工事現場の写真 1 枚に「ヘルメット未着用」（赤）と「ヘルメット」（緑）の 2 つのクラスを付けています。</figcaption></figure>
+<h3 id="s5-4">5.4 インスタンスセグメンテーション：ポリゴンを描く</h3>
+<ol><li>
+クラスを選び、<span class="kbd">R</span> を押します。
+</li><li>
+対象の縁に沿って<strong>1 点ずつクリック</strong>します。
+</li><li>
+<strong>ダブルクリック</strong>するか <span class="kbd">Enter</span> を押すとポリゴンが閉じます。点を間違えたら <span class="kbd">Backspace</span> で直前の点を取り消します。
+</li><li>
+ポリゴンを選択すると、頂点をドラッグして微調整できます。
+</li><li>
+もっと速い方法は、<span class="kbd">S</span> を押して SAM スマート選択を使うことです。クリックするだけでポリゴンが自動で作られます（第 6 章を参照）。
+</li></ol>
+<h3 id="s5-5">5.5 画像分類：1 キーで 1 枚</h3>
+<ol><li>
+画像を見て、数字キー <span class="kbd">1–9</span> でクラスを選びます。画面の左上に現在のクラスが表示されます。
+</li><li>
+右側の<strong>選択後に次へ</strong>スイッチをオンにすると、数字キーを押したあと自動で次の画像に進みます。1 キーで 1 枚です。
+</li><li>
+<span class="kbd">Del</span> でこの画像のクラスをクリアします。<span class="kbd">Ctrl+D</span> で前の画像のクラスを引き継ぎます。
+</li></ol>
+<h3 id="s5-6">5.6 キーポイント</h3>
+<ol><li>
+まず右側の<strong>キーポイントテンプレート</strong>を確認します。既定は「COCO 人体 17 点」（鼻、左目、右目……左足首、右足首）です。変更するには<strong>編集</strong>をクリックします。
+<ul><li>
+<strong>テンプレート名</strong>
+</li><li>
+<strong>点の名前</strong>（1 行に 1 つ。点の順番がアノテーション時にクリックする順番になります）
+</li><li>
+<strong>接続線</strong>（1 行に番号のペアを 1 つ。例：<code>1-2</code>。骨格の描画に使います）
+</li><li>
+<strong>COCO 人体 17 点を使用</strong>をクリックして既定に戻すこともできます。
+</li><li>
+キーポイントのアノテーションがすでにある場合は、名前と接続線だけ変更でき、点の数は増減できません。
+</li></ul>
+</li><li>
+クラスを選び、<span class="kbd">R</span> で対象のボックスを描きます。
+</li><li>
+ボックスを描いたら、案内に従って<strong>キーポイントを順番にクリック</strong>します（画面の下に、次に打つ点が「左肩 をクリック（6/17）」のように表示されます）。
+<ul><li>
+普通のクリック：見えている点
+</li><li>
+<strong>Shift + クリック</strong>：隠れている点
+</li><li>
+<span class="kbd">N</span>：見えない点をスキップ
+</li><li>
+<span class="kbd">Backspace</span>：前の点に戻る
+</li><li>
+<span class="kbd">Esc</span>：この対象を終了
+</li></ul>
+</li><li>
+微調整：対象を選択すると、キーポイントを直接ドラッグできます。右側に各点の状態が一覧表示されます。名前をクリックするとその点だけ打ち直せ、状態をクリックすると「表示 / 隠れている」を切り替えられます。
+</li><li>
+対象を選択して<strong>キーポイントを打ち直す</strong>をクリックすると、最初の点からアノテーションし直せます。
+</li></ol>
+<h3 id="s5-7">5.7 前の画像をコピー、元に戻す・やり直す</h3>
+<ul><li>
+<span class="kbd">Ctrl+D</span>（または左側のコピーボタン）：前の画像のアノテーションを丸ごと持ってきます。似たシーンや連続フレームでとても便利です。分類プロジェクトでは、前の画像のクラスを引き継ぎます。
+</li><li>
+<span class="kbd">Ctrl+Z</span> で元に戻す、<span class="kbd">Ctrl+Y</span> でやり直します。
+</li></ul>
+<h3 id="s5-8">5.8 レビュー、スキップ</h3>
+<p>右側の「レビュー」パネル：</p>
+<ul><li>
+<strong>承認して次へ</strong>（ショートカットキー <span class="kbd">Enter</span>）：「レビュー済み」にして次の画像に進みます。
+</li><li>
+<strong>スキップ</strong>：「スキップ済み」にして、この画像を学習に使いません。ぼやけた画像や関係のない画像に向いています。
+</li><li>
+<strong>取り消す</strong>：「アノテーション済み」か「未アノテーション」に戻します。
+</li></ul>
+<p>上部の絞り込みボタンで「未アノテーション」の画像だけを表示すれば、1 枚終えるごとに 1 枚ずつ減っていきます。</p>
+<h3 id="s5-9">5.9 動画フレーム：キーフレーム補間、後方へ追跡</h3>
+<p>検出とキーポイントのプロジェクトで使えます。動画から抽出したフレーム（同じフォルダー内で、ファイル名順に並んだもの）は、1 フレームずつ描かなくても済みます。</p>
+<p><strong>キーフレーム補間</strong>（対象が一定の速さで動く区間）：</p>
+<ol><li>
+区間の最初のフレームに移動し、対象をすべてアノテーションします（これが「キーフレーム」です）。
+</li><li>
+区間の最後のフレームに移動し、同じ対象をアノテーションします。
+</li><li>
+最後のフレームで、左側の<strong>キーフレーム補間</strong>ボタンをクリックします。
+</li><li>
+クラスと位置をもとに両端の対象を 1 対 1 で対応付け、間のフレームを自動で補完します。「間の N フレームで M 個の対象を補間しました」と表示されます。両端で対応が取れない対象は別途知らせます。
+</li></ol>
+<p><strong>後方へ追跡</strong>（対象の動きが不規則なとき）：</p>
+<ol><li>
+現在のフレームで対象をアノテーションします。
+</li><li>
+左側の<strong>後方へ追跡</strong>ボタンをクリックし、表示された小さなウィンドウに<strong>フレーム数</strong>（既定 30、最大 500）を入力して<strong>追跡</strong>をクリックします。
+</li><li>
+このフレームのボックスから 1 フレームずつ追っていきます。対象が隠れたり見失ったりすると止まります。後ろに手動でアノテーションしたフレームがあればそこでも止まり、人のアノテーションを上書きすることはありません。
+</li><li>
+追跡が終わると、最後に追跡できたフレームに自動で移動します。ボックスがずれていたらドラッグして直し（ドラッグしたボックスは手動アノテーションになり、このフレームが新しいキーフレームになります）、もう一度<strong>後方へ追跡</strong>をクリックして続けます。
+</li></ol>
+<p>補間や追跡で作られたボックスは、右側の「この画像のオブジェクト」でソースが「補間」「追跡」と表示されます。補間や追跡をやり直すとこれらは置き換えられますが、手動で付けたボックスは変更されません。</p>
+<div class="note">
+<p>手間を省くコツ：まず少量（数十～200 枚ほど）を手でアノテーションして初版のモデルを学習し、そのモデルで残りの画像を事前アノテーションします（第 12 章）。あとは間違いを直すだけです。</p>
+</div>
+<h2 id="s6"><span class="num">06</span> AI アシストによるアノテーション</h2>
+<p>自分のモデルがまだなくても、AI にアノテーションを手伝ってもらえます。</p>
+<h3 id="s6-1">6.1 SAM スマート選択</h3>
+<ol><li>
+クラスを選び、<span class="kbd">S</span> を押します（または左側の SAM ボタンをクリック）。
+</li><li>
+初回はコンポーネントのインストールとモデルのダウンロードがあり、数分かかることがあります。画面に「SAM を準備中…」と表示されます。NVIDIA GPU があれば SAM ViT-B、なければ軽量な SlimSAM を使います。
+</li><li>
+対象の上で<strong>クリック</strong>すると、対象の輪郭が自動で選択されます（プレビュー）。
+<ul><li>
+選びすぎたとき：余分な部分を <strong>Shift + クリック</strong>して除外します。
+</li><li>
+足りないとき：選ばれていない部分をもう一度クリックします。
+</li><li>
+クリックを間違えたら <span class="kbd">Backspace</span> で最後の点を取り消します。
+</li><li>
+<strong>ボックスをドラッグ</strong>して対象を囲むこともできます。
+</li></ul>
+</li><li>
+よければ <span class="kbd">Enter</span> で現在のクラスとして採用します。<span class="kbd">Esc</span> で破棄します。
+</li><li>
+結果：セグメンテーションのプロジェクトではポリゴン、検出のプロジェクトでは対象にぴったり合ったボックス、キーポイントのプロジェクトでは新しい対象が 1 つできます（そのあと「キーポイントを打ち直す」で点を打ちます）。
+</li></ol>
+<h3 id="s6-2">6.2 テキストプロンプト</h3>
+<p>クラス名をもとに、画像内の対象を自動で探します。</p>
+<ol><li>
+右側の「AI アシスト」で<strong>テキストプロンプト</strong>を選びます。
+</li><li>
+モデルは英語しか理解しません。よく使われる中国語のクラス名（安全帽、人员、电动车、渣土车、锥桶など 100 以上）は自動で英語に対応付けられ、クラス名の後ろに「安全帽 · helmet」のように表示されます。クラス名にこれらの語が含まれていても対応します（例：中国語の「红色安全帽」）。日本語などほかの言語のクラス名や、対応しない・変えたいものは、クラスの編集で<strong>英語プロンプト</strong>を入力します。
+</li><li>
+<strong>信頼度</strong>を調整します。見つかりすぎるなら上げ、見つからないなら下げます。
+</li><li>
+<strong>この画像をアノテーション (P)</strong> で現在の画像を、<strong>一括事前アノテーション</strong>でまとめてアノテーションします。
+</li><li>
+初回はモデルのダウンロードがあり、数分かかります。セグメンテーションのプロジェクトでは、さらに SAM でポリゴンを作ります。
+</li></ol>
+<h3 id="s6-3">6.3 Xuntong AI</h3>
+<p>（Xuntong AI の詳しい使い方は第 16 章を参照してください。）</p>
+<ol><li>
+まず<strong>設定</strong>で Xuntong AI を設定します（2.3 を参照）。
+</li><li>
+「AI アシスト」で <strong>Xuntong AI</strong> を選び、「認識モデルを選択」で次のいずれかを選びます。
+<ul><li>
+<strong>プロジェクトのクラスで認識（推奨）</strong>：プロジェクトにあるクラスだけを探します。クラス名はそのまま対応し、各クラスの認識の説明と全体ルールに従うので、不要なものまで認識することはありません。
+</li><li>
+プラットフォームで有効にした<strong>専用モデル</strong>
+</li><li>
+<strong>大規模モデルによる汎用認識</strong>：安全上の危険要因のカテゴリ（消防、電気、環境衛生など）で探します。
+</li></ul>
+</li><li>
+<strong>この画像をアノテーション (P)</strong> か<strong>一括事前アノテーション</strong>をクリックします。専用モデル（ごみ分別など）での一括事前アノテーションは高速で、8 枚を 1 バッチとして 2 バッチを同時に送ります。大規模モデルとプロジェクトのクラスで認識は 1 枚ずつ処理するので、少し遅くなります。
+</li><li>
+Xuntong AI は画像 1 枚につき 1 回の呼び出しとしてカウントされ、アカウントのプランの利用枠を消費します。一括処理の前に確認が表示されます。
+</li></ol>
+<h3 id="s6-4">6.4 認識ルール：AI に認識方法を伝える</h3>
+<p>クラス名だけでは、AI はあなたが本当に求めているものがわからないことがあります。ルールをはっきり書くか、直接 AI とチャットしましょう。</p>
+<ol><li>
+「AI アシスト」の見出しの横にある<strong>認識ルール</strong>をクリックすると、右側に認識ルールのパネルが開きます。
+</li><li>
+<strong>AI とチャット</strong>：どう認識してほしいかを普段の言葉で伝えます。例：「ヘルメットをかぶっていてもあご紐を締めていなければ未着用とみなす」「反射ベストは対象外」「画面の下半分の通路だけを見る」。「この画像の左の人はなぜ認識されなかったの？」と質問することもできます。
+<ul><li>
+既定で<strong>現在の画像を添付</strong>にチェックが入っており、AI は新しいルールでこの画像を試し認識します。
+</li><li>
+AI がルールの更新を提案すると、「AI がルールの更新を提案」と具体的な内容が表示されます。<strong>このルールを適用</strong>をクリックしたときだけ保存されます。
+</li><li>
+試し認識の結果があれば、<strong>試し認識のボックス N 個をこの画像に追加</strong>をクリックすると、そのまま事前アノテーションとして使えます。
+</li><li>
+<code>Ctrl+Enter</code> で送信します。会話のたびに Xuntong AI の利用枠を消費します。
+</li></ul>
+</li><li>
+<strong>現在のルール</strong>：<strong>全体ルール</strong>（すべてのクラスに適用）と<strong>クラスごとの認識の説明</strong>を直接編集し、<strong>ルールを保存</strong>をクリックします。
+</li><li>
+以降、Xuntong AI の「プロジェクトのクラスで認識」で事前アノテーションすると、このルールに従います。
+</li><li>
+（任意）「現在のルール」の一番下で <strong>Xuntong プラットフォームに同期</strong>をクリックすると、クラスとルールが Xuntong プラットフォームに保存されます。既定では<strong>無効</strong>なので、プラットフォームの現在の認識には影響しません。紐付けたあとは、ルールを保存または適用するたびに内容が自動で同期されます（Xuntong コンソールで設定した有効 / 無効や適用シーンは変更しません）。
+</li><li>
+Xuntong プラットフォーム自体の認識（撮影アシスタント、アラート送信）でも必要なクラスだけを通知させたい場合は、<strong>プラットフォームの認識にもこのルールを使用</strong>をオンにします。注意：オンにすると、Xuntong アカウント全体の認識がこのプロジェクトのクラスに従います。適用シーンは Xuntong コンソールの「認識ルール」で調整できます。同期をやめるには<strong>紐付けを解除</strong>をクリックします（プラットフォーム上のルールは削除されません）。Xuntong アカウントごとに認識ルールは最大 20 セットまでです。
+</li></ol>
+<p>制限：プロジェクトのクラスで認識できるのは最大 30 クラス、クラス名は 30 文字以内です。全体ルールは最大 1000 文字、クラスごとの認識の説明は最大 500 文字です。</p>
+<p>共同作業中は、メンバーも認識ルールを開いて AI とチャットできます（ホストが AI アシストを許可している場合。ホストの利用枠を使います）。ルールを変更できるかどうかは、「メンバーはクラスと認識の説明を追加・変更できます」スイッチに従います。</p>
+<h3 id="s6-5">6.5 アシストの結果を確認する</h3>
+<p>AI が付けたボックスやポリゴンは<strong>破線</strong>で表示されます。一通り確認し、間違いは削除し、ずれは直し、漏れは追加してから、<span class="kbd">Enter</span> で承認します。</p>
+<h2 id="s7"><span class="num">07</span> データのヘルスチェック</h2>
+<p>左側の<strong>ヘルスチェック</strong>をクリックすると、データの問題をワンクリックで洗い出せます。</p>
+<ol><li>
+チェック方法を選びます。
+<ul><li>
+学習済みのモデルがある場合：「モデルでチェック：モデル名 · mAP50 …」を選ぶと、ルールとモデルの両方でチェックします。
+</li><li>
+モデルがない場合：「ルールチェックのみ（モデルを使わない）」を選びます。
+</li></ul>
+</li><li>
+<strong>ヘルスチェックを開始</strong>をクリックします。
+</li><li>
+結果は問題の種類ごとに表示されます。
+<div class="tbl"><table><thead><tr>
+<th>問題</th><th>意味</th><th>モデルが必要</th>
+</tr></thead><tbody>
+<tr><td>アノテーション漏れの疑い</td><td>モデルはここに対象があると強く判断しているが、アノテーションがない</td><td>はい</td></tr>
+<tr><td>クラス誤りの疑い</td><td>ボックスの位置は合っているが、クラスがモデルの判断と違う</td><td>はい</td></tr>
+<tr><td>ボックスが不正確</td><td>クラスは同じだが、ボックスとモデルの予測の重なりが小さい</td><td>はい</td></tr>
+<tr><td>余分なボックスの疑い</td><td>ボックスがあるが、モデルはその位置に何も見ていない</td><td>はい</td></tr>
+<tr><td>極小ボックス</td><td>短辺が 8 ピクセル未満で、モデルはほとんど学習できない</td><td>いいえ</td></tr>
+<tr><td>重複ボックス</td><td>同じ画像で同じクラスの 2 つのボックスがほぼ完全に重なっている</td><td>いいえ</td></tr>
+<tr><td>重複画像</td><td>画面がほぼ同じ画像。評価結果が実際より高く出る原因になる</td><td>いいえ</td></tr>
+<tr><td>クラスなし</td><td>ボックスにクラスがなく、学習に使われない</td><td>いいえ</td></tr>
+</tbody></table></div>
+</li><li>
+各問題に対して、次の操作ができます。
+<ul><li>
+<strong>修正する</strong>：アノテーション画面に移動し、そのボックスをハイライト表示します。
+</li><li>
+<strong>アノテーションとして追加</strong>：アノテーション漏れの疑いのとき、モデルの判断どおりにボックスを追加します。
+</li><li>
+<strong>問題ではありません</strong>：無視して、今後のヘルスチェックで指摘しないようにします。
+</li></ul>
+</li><li>
+重複画像はグループごとに表示され、グループごとに 1 枚を<strong>残す</strong>と、ほかは削除されます。
+</li><li>
+画面の下には<strong>クラスの分布</strong>（ボックス数 · 画像数）と<strong>ボックスサイズの分布</strong>もあり、クラスが少なすぎるときやボックスが小さすぎるときはアドバイスが表示されます。
+</li></ol>
+<h2 id="s8"><span class="num">08</span> データセットのバージョン</h2>
+<p>ある時点のデータをスナップショットとして保存しておけば、比較や巻き戻しが簡単です。</p>
+<ol><li>
+<strong>データ</strong>画面で <strong>管理 → データセットのバージョン（スナップショット保存、比較、復元）</strong> をクリックします。
+</li><li>
+<strong>バージョン名</strong>（例：v1、夜間画像を追加）と<strong>メモ</strong>（任意）を入力し、<strong>現在のデータを新しいバージョンとして保存</strong>をクリックします。
+<ul><li>
+バージョンに保存されるのは、現在のアノテーション済み・レビュー済みの画像とアノテーション、および学習 / 検証 / テストの分割です。
+</li></ul>
+</li><li>
+バージョン一覧の各行では、次の操作ができます。
+<ul><li>
+<strong>現在のデータと比較</strong>：追加された画像、外された画像、アノテーションが変更された画像と、クラスごとのアノテーション数の変化を確認します。
+</li><li>
+<strong>このバージョンをエクスポート</strong>
+</li><li>
+<strong>このバージョンに復元</strong>：復元の前に、現在のデータを「復元前の自動バックアップ」バージョンとして自動保存するので、いつでも元に戻せます。
+</li><li>
+<strong>名前・メモを変更</strong>、<strong>このバージョンを削除</strong>（削除されるのはスナップショットだけで、現在のデータや学習済みのモデルには影響しません）
+</li></ul>
+</li><li>
+<strong>学習</strong>画面の「学習データ」で、特定のバージョンを選んで学習できます（10.1 を参照）。
+</li></ol>
+<h2 id="s9"><span class="num">09</span> 複数人での共同作業</h2>
+<p>画像が多くて 1 人では終わらないときは、2 つの方法があります。</p>
+<ul><li>
+<strong>リアルタイム共同作業</strong>：複数人で同じプロジェクトを同時にアノテーションします。あなたのパソコンがホストになり、メンバーはブラウザーでアドレスを開いてログインすればアノテーションでき、変更はリアルタイムに同期されます。LAN でもインターネット越しでも使えます。
+</li><li>
+<strong>オフラインのパッケージ分割</strong>：ネットワークがない場合や、データを社外に出せない場合に、画像をアノテーションパッケージに分けてほかの人にコピーで渡し、アノテーション後にマージして戻します（9.10 を参照）。
+</li></ul>
+<h3 id="s9-1">9.1 リアルタイム共同作業を開始する</h3>
+<ol><li>
+左側の<strong>共同作業</strong>をクリックします。
+</li><li>
+まず「メンバー」でメンバーを追加します。<strong>名前</strong>（ログイン用）を入力し、<strong>役割</strong>を選びます。パスワードは既定でランダムに作られます（変更可）。<strong>追加</strong>をクリックします。表示されたアカウントとパスワードをコピーして本人に送ります（表示されるのはこの 1 回だけです。忘れたら<strong>パスワードを再設定</strong>できます）。
+<ul><li>
+<strong>アノテーター</strong>：自分に割り当てられた画像だけを閲覧・編集できます。
+</li><li>
+<strong>レビュアー</strong>：すべての画像を閲覧でき、承認や差し戻しを担当します。
+</li><li>
+あなた自身は<strong>管理者</strong>です。
+</li></ul>
+</li><li>
+「共有」で共有方法を選びます。
+<ul><li>
+<strong>LAN</strong>：メンバーがあなたと同じ社内ネットワーク、同じ Wi-Fi にいる場合。最も速く、データが社外に出ません。
+</li><li>
+<strong>オンライン · 自前の中継</strong>：メンバーがインターネット越し（外注先、在宅勤務）の場合。自前のクラウドサーバーに Wulabel の中継サービスをインストールする必要があります（リポジトリの <code>relay/</code> フォルダーにデプロイ手順があります）。<strong>中継 URL</strong> と<strong>シークレット</strong>を入力します。データは自前のサーバーだけを経由します。
+</li><li>
+<strong>オンライン · Xuntong 公式中継</strong>：メンバーがインターネット越しで、自前のサーバーもない場合に使います。あなたの Xuntong API Key で Xuntong の中継サーバーに接続します。画像とアノテーションは Xuntong のサーバーを経由して転送されます（転送のみで保存はしません）。データが機密性の高いプロジェクトでは、ほかの 2 つの方法を使ってください。
+</li></ul>
+</li><li>
+<strong>あなたの名前</strong>（メンバーに表示されるホスト名）を入力します。<strong>ポート</strong>は通常変更不要です（既定 8765）。
+</li><li>
+オプション：
+<ul><li>
+<strong>メンバーは AI アシストを使えます</strong>：SAM スマート選択、モデルの事前アノテーション、テキストプロンプトはすべてあなたのパソコンで計算します。AI との認識ルールのチャットはあなたの Xuntong の利用枠を使います。
+</li><li>
+<strong>メンバーはクラスと認識の説明を追加・変更できます</strong>：クラスを削除するとそのアノテーションもすべて消えるため、クラスの削除はあなただけが行えます。
+</li><li>
+<strong>メンバーの画面に本人の名前入りの透かしを重ねる</strong>：スクリーンショットの流出を防ぎます。外注向けです。
+</li></ul>
+</li><li>
+<strong>共同作業を開始</strong>をクリックします。画面に <strong>LAN アドレス</strong>（例：<code>http://192.168.1.20:8765/</code>）が表示されます。オンラインモードでは<strong>外部アドレス</strong>（例：<code>https://relay.example.com/s/xxxxxxxxxxxx/</code>）も表示されます。アドレスと各自のアカウント・パスワードをメンバーに送ります。
+<ul><li>
+初めて開始するとき、Windows のファイアウォールの確認が表示されることがあります。<strong>アクセスを許可する</strong>をクリックします。
+</li><li>
+共同作業中でも、3 つのオプションはいつでも変更でき、すぐに反映されます。
+</li><li>
+<strong>共同作業を停止</strong>をクリックすると、メンバーはすぐに切断されます。保存済みのアノテーションには影響しません。プロジェクトを切り替えたり Wulabel を閉じたりしても停止します。
+</li></ul>
+</li></ol>
+<h3 id="s9-2">9.2 タスクの割り当て</h3>
+<ol><li>
+「タスクを割り当て」でアノテーターを選びます（<strong>すべてのアノテーターを選択</strong>も可）。
+</li><li>
+範囲を選びます。
+<ul><li>
+<strong>まだ誰にも割り当てていない未アノテーションの画像</strong>（最もよく使います）
+</li><li>
+<strong>未アノテーションの画像すべて</strong>（割り当て済みも再割り当て）
+</li><li>
+<strong>未レビューの画像</strong>（未アノテーション + アノテーション済み）
+</li></ul>
+</li><li>
+<strong>1 人あたり</strong> N 枚：空欄なら範囲内の画像を均等に割り振ります。画像の順番どおりに連続して割り当てるので、動画の連続フレームは同じ人に割り当てられます。
+</li><li>
+<strong>割り当て</strong>をクリックします。メンバー側では新しいタスクが自動で表示されます。
+</li><li>
+メンバー一覧で、各メンバーの割り当て枚数、提出枚数、差し戻し枚数を確認できます。<strong>タスクを回収</strong>をクリックすると、その人がまだ提出していない画像を回収し、ほかの人に割り当て直せます。
+</li></ol>
+<h3 id="s9-3">9.3 メンバーのアノテーション方法（ブラウザー）</h3>
+<ol><li>
+Chrome か Edge でホストから届いたアドレスを開き、<strong>名前</strong>と<strong>パスワード</strong>を入力してログインします。自分のパソコンなら<strong>ログイン状態を保持</strong>にチェックを入れてもかまいません。ソフトのインストールは不要です。
+</li><li>
+ログインするとアノテーション画面になり、自分に割り当てられた画像だけが表示されます。操作は Wulabel と同じです：ボックスの描画、ショートカットキー、AI アシスト（ホストが許可している場合）。右上に今日の提出枚数が表示されます。
+</li><li>
+アノテーションが終わったら<strong>提出して次へ</strong>（<code>Enter</code>）をクリックし、レビューを待ちます。
+</li><li>
+差し戻された画像は絞り込みの<strong>差し戻し</strong>にあり、画像の上に差し戻しの理由が表示されます。修正してから再提出します。
+</li><li>
+ほかの人がアノテーション中の画像では「「○○」がこの画像をアノテーション中です」と表示され、閲覧のみになります。相手の変更はリアルタイムに表示され、相手が離れると自動で編集できるようになります。
+</li><li>
+ネットワークが切れると右上に「リアルタイム接続が切れました。再接続中…」と表示されます。復旧すると自動で再開し、保存済みのものは失われません。
+</li></ol>
+<h3 id="s9-4">9.4 レビュー</h3>
+<ol><li>
+レビュアー（またはあなた自身）がアノテーション画面で<strong>アノテーション済み</strong>に絞り込み、1 枚ずつ確認します。
+</li><li>
+問題がなければ：<strong>承認して次へ</strong>（<code>Enter</code>）をクリックします。
+</li><li>
+問題があれば：<strong>差し戻し</strong>をクリックし、よくある理由（アノテーション漏れ、ボックスが不正確、クラスの誤り、余分なアノテーション、キーポイントが不正確）にチェックを入れるか、どこを直すべきかを書いて、<strong>差し戻し</strong>をクリックします。
+</li><li>
+差し戻された画像は元のアノテーターの「差し戻し」に戻り、本人が修正して再提出します。
+</li></ol>
+<h3 id="s9-5">9.5 進捗、作業量、履歴</h3>
+<ul><li>
+<strong>オンライン</strong>：メンバー一覧に、誰がオンラインか、どの画像を見ているかが表示されます。クリックするとその画像に移動して確認できます。左側のナビゲーションの「共同作業」に付く緑の点は、共同作業中であることを示します。
+</li><li>
+<strong>進捗と作業量</strong>：今日 / 直近 7 日 / 直近 30 日 / すべての期間で、メンバーごとの提出枚数、アノテーションのオブジェクト数、承認と差し戻しの回数、承認率、レビュー回数、作業時間（操作の間隔が 5 分以内のものを合計）を集計します。<strong>CSV をエクスポート</strong>をクリックして Excel で開けば、外注の出来高精算に使えます。
+</li><li>
+<strong>操作履歴</strong>：誰がいつログイン、提出、レビュー、差し戻し、クラスの変更、タスクの割り当てをしたかを記録します。画像番号をクリックするとその画像に移動します。<strong>自動保存もすべて含める</strong>にチェックを入れると、より細かく確認できます。
+</li></ul>
+<h3 id="s9-6">9.6 3 つの共有方法の選び方</h3>
+<div class="tbl"><table><thead><tr>
+<th></th><th>LAN</th><th>オンライン · 自前の中継</th><th>オンライン · Xuntong 公式中継</th>
+</tr></thead><tbody>
+<tr><td>向いている場面</td><td>同じ社内ネットワーク、同じ Wi-Fi</td><td>外注、在宅勤務で、自前のクラウドサーバーがある</td><td>外注、在宅勤務で、サーバーがない</td></tr>
+<tr><td>メンバーがアクセスするアドレス</td><td><code>http://あなたのパソコンのIP:8765/</code></td><td><code>https://あなたの中継/s/ID/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/ID/</code></td></tr>
+<tr><td>速度</td><td>最速</td><td>サーバーの帯域幅しだい</td><td>Xuntong のサーバーの帯域幅しだい</td></tr>
+<tr><td>データの経路</td><td>社内ネットワーク内のみ</td><td>自前のサーバー（転送のみで保存しない）</td><td>Xuntong のサーバー（転送のみで保存しない）</td></tr>
+<tr><td>必要な準備</td><td>不要</td><td>クラウドサーバー 1 台に <code>relay/README.md</code> に従って中継サービスをインストール</td><td>Xuntong AI アカウント（設定でログイン）</td></tr>
+</tbody></table></div>
+<ul><li>
+どの方法でも、画像とアノテーションはあなたのパソコンにだけ保存され、中継サーバーは転送だけを担当します。
+</li><li>
+オンライン方式の共有 ID は固定です。次に開始しても同じアドレスなので、メンバーは一度ブックマークすれば済みます。
+</li><li>
+メンバーが接続できるのは、あなたのパソコンが起動していて、Wulabel が共同作業を続けている間だけです。パソコンがスリープすると、メンバーには「ホストの Wulabel は現在オフラインです」と表示されます。電源設定で自動スリープをオフにしておくことをおすすめします。
+</li></ul>
+<h3 id="s9-7">9.7 誰が何をできるか</h3>
+<div class="tbl"><table><thead><tr>
+<th>できること</th><th>管理者（あなた）</th><th>レビュアー</th><th>アノテーター</th>
+</tr></thead><tbody>
+<tr><td>閲覧できる画像</td><td>すべて</td><td>すべて</td><td>自分に割り当てられたものだけ</td></tr>
+<tr><td>ボックスの描画、アノテーションの変更</td><td>✓</td><td>✓</td><td>✓（自分の画像のみ）</td></tr>
+<tr><td>提出</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>承認、差し戻し</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>クラスと認識の説明の追加・変更</td><td>✓</td><td>「メンバーはクラスと認識の説明を追加・変更できます」スイッチしだい</td><td>スイッチしだい</td></tr>
+<tr><td>クラスの削除</td><td>✓</td><td></td><td></td></tr>
+<tr><td>SAM、モデルの事前アノテーション、テキストプロンプト</td><td>✓</td><td>「メンバーは AI アシストを使えます」スイッチしだい（あなたのパソコンで計算）</td><td>スイッチしだい</td></tr>
+<tr><td>Xuntong AI による事前アノテーション</td><td>✓</td><td></td><td></td></tr>
+<tr><td>AI との認識ルールのチャット</td><td>✓</td><td>「AI アシスト」スイッチしだい（あなたの Xuntong の利用枠を使用）</td><td>スイッチしだい</td></tr>
+<tr><td>タスクの割り当て、メンバー管理、集計</td><td>✓</td><td></td><td></td></tr>
+<tr><td>インポート、エクスポート、学習、デプロイ、ヘルスチェック</td><td>✓</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>1 枚の画像を同時に編集できるのは 1 人だけです。先に開いた人が「ロック」を取り、ほかの人が開くと閲覧のみになり、相手の変更をリアルタイムに見られます。ロックを持つ人が次の画像に移るか、ページを閉じるか、ネットワークが 90 秒切れると、ロックは自動で解除されます。</p>
+<h3 id="s9-8">9.8 一通りの例</h3>
+<p>「外注チームがごみ分別の画像 2000 枚をアノテーションし、自社チームがレビューする」場合を例にします。</p>
+<ol><li>
+<strong>準備</strong>：Wulabel で検出プロジェクトを新規作成し、画像 2000 枚をインポートして、右側でクラス（資源ごみ、生ごみ、有害ごみ、その他のごみ）を追加します。先に Xuntong AI の専用モデルで一括事前アノテーションしておけば（16.4 を参照）、アノテーターは間違いを直すだけなので、ずっと速くなります。
+</li><li>
+<strong>メンバーの追加</strong>：「共同作業」画面でアノテーター 3 人（外注の山田さん、佐藤さん、鈴木さん）とレビュアー 1 人（自社チームの田中さん）を追加し、それぞれにアカウントとパスワードを送ります。
+</li><li>
+<strong>共同作業の開始</strong>：「オンライン · Xuntong 公式中継」（または自前の中継）を選び、「透かし」にチェックを入れて開始し、外部アドレスを 4 人に送ります。
+</li><li>
+<strong>割り当て</strong>：すべてのアノテーターを選び、範囲は「まだ誰にも割り当てていない未アノテーションの画像」、1 人あたりの枚数は空欄のまま割り当てをクリックします。1 人約 666 枚になります。
+</li><li>
+<strong>アノテーション</strong>：アノテーターはブラウザーでアドレスを開いてログインします。自分の画像だけが表示され、1 枚終えるごとに <code>Enter</code> で提出します。
+</li><li>
+<strong>レビュー</strong>：田中さんは「アノテーション済み」に絞り込み、1 枚ずつ確認します。問題がなければ <code>Enter</code> で承認し、問題があれば「差し戻し」をクリックして「アノテーション漏れ」にチェックを入れ、「右下にもう 1 本ボトルがある」と書きます。差し戻された画像は元のアノテーターの「差し戻し」に戻り、修正後に再提出されます。
+</li><li>
+<strong>進捗の確認</strong>：「共同作業」画面で、誰がオンラインか、誰が速いか、誰の差し戻しが多いかを確認します。遅れている人がいたら、「タスクを回収」でその人の未着手の画像を回収し、ほかの人に割り当てます。
+</li><li>
+<strong>精算</strong>：「進捗と作業量」で期間を選び、「CSV をエクスポート」をクリックして、提出枚数と承認率に応じて外注費用を精算します。
+</li><li>
+<strong>仕上げ</strong>：すべてのレビューが承認されたら共同作業を停止し、Wulabel に戻っていつもどおり学習、評価、デプロイを行います。
+</li></ol>
+<h3 id="s9-9">9.9 よくある質問</h3>
+<ul><li>
+<strong>メンバーが LAN アドレスを開けない</strong>：
+<ul><li>
+相手があなたと同じネットワークにいるか確認します（同じ社内ネットワークや Wi-Fi に接続しているか。ゲストネットワークは通常つながりません）。
+</li><li>
+初めて開始したときの Windows ファイアウォールの確認では「アクセスを許可する」をクリックする必要があります。「キャンセル」をクリックした場合は、「Windows セキュリティ → ファイアウォールとネットワーク保護 → ファイアウォールによるアプリケーションの許可」で Wulabel にチェックを入れます。
+</li><li>
+ポートが使用中なら、8766 などに変更します。
+</li></ul>
+</li><li>
+<strong>メンバーに「ホストの Wulabel は現在オフラインです」と表示される</strong>：あなたの Wulabel で共同作業が開始されていないか、パソコンがスリープしたか、ネットワークが切れています。開始し直してから、相手にページを再読み込みしてもらいます。
+</li><li>
+<strong>外部アドレスがずっと「中継サーバーに接続中…」のまま</strong>：
+<ul><li>
+自前の中継：アドレスとシークレットがデプロイ時と同じか確認します。
+</li><li>
+公式中継：Xuntong AI アカウントにログインしているか確認します。
+</li></ul>
+</li><li>
+<strong>メンバーに「この画像はあなたに割り当てられていません」と表示される</strong>：アノテーターは自分に割り当てられた画像しか開けません。管理者からその画像を割り当ててもらうか、別の人がアノテーションします。
+</li><li>
+<strong>2 人が同時に同じ画像を編集したい</strong>：できません。後から開いた人は閲覧のみになります。先の人が次の画像に移れば編集できます。
+</li><li>
+<strong>メンバーのネットワークが切れたら、アノテーションは消える？</strong>：保存済みのものは消えません（変更のたびにあなたのパソコンへ自動保存されます）。ネットワークが復旧すると、ページは自動で再接続します。
+</li><li>
+<strong>スマートフォンでアノテーションできる？</strong>：開いて閲覧はできますが、ボックスの描画はパソコンをおすすめします。
+</li><li>
+<strong>最大何人まで？</strong>：厳密な上限はありません。十数人が同時にアノテーションしても問題ありません。人数が多いときは、あなたのパソコンを起動したままにし、ネットワークを安定させてください。
+</li><li>
+<strong>共同作業を停止したり Wulabel を閉じたりするとどうなる？</strong>：メンバーはすぐに切断され、「ホストが共同作業を停止しました」と表示されます。保存済みのアノテーションはすべて残ります。次に開始したら、メンバーはページを再読み込みすれば続けられます。
+</li><li>
+<strong>プロジェクトを切り替えた</strong>：共同作業は自動で停止します。共同作業は現在開いているプロジェクトが対象です。
+</li></ul>
+<h3 id="s9-10">9.10 オフラインのパッケージ分割</h3>
+<p>ネットワークがない場合や、データを社外に出せない場合に使います。各パッケージは独立した Wulabel プロジェクトで、ほかの人にコピーで渡してアノテーションしてもらい、終わったらマージして戻します。</p>
+<p><strong>パッケージに分割：</strong></p>
+<ol><li>
+<strong>データ</strong>画面で <strong>管理 → 複数人での共同作業（パッケージ分割、マージして戻す）</strong> をクリックし、<strong>パッケージに分割</strong>に切り替えます。
+</li><li>
+<strong>保存先</strong>：フォルダーを選びます。アノテーションパッケージはここに作られます。
+</li><li>
+<strong>アノテーター</strong>を 1 行に 1 人（またはカンマ区切り）で入力します。例：「山田」「佐藤」。人数分のパッケージに分けられます。
+</li><li>
+範囲を選びます：<strong>未アノテーションの画像のみ割り当て</strong> / <strong>未レビュー</strong>（未アノテーション + アノテーション済みで確認待ち）/ <strong>すべて</strong>（スキップを除く）。
+</li><li>
+<strong>既存のアノテーションも含める</strong>にチェックを入れます：モデルで事前アノテーションした画像なら、アノテーターはそれを修正するだけなので速くなります。
+</li><li>
+（任意）<strong>画像にモザイクをかける</strong>にチェックを入れると、顔やナンバープレートなどのプライバシー領域にモザイクをかけてから渡せます（13.2 を参照）。
+</li><li>
+<strong>N 個のパッケージに分割</strong>をクリックします。完了すると保存先のフォルダーが自動で開きます。パッケージのフォルダーをそれぞれの担当者にコピーで渡せば、相手は Wulabel の<strong>プロジェクトを開く</strong>でアノテーションできます。
+</li></ol>
+<p><strong>マージして戻す：</strong></p>
+<ol><li>
+アノテーションが終わったパッケージのフォルダーをコピーして戻します。
+</li><li>
+<strong>複数人での共同作業</strong>を開き、<strong>マージして戻す</strong>に切り替えます（または「配布したパッケージ」の一覧で、そのパッケージの<strong>マージ</strong>を直接クリックします）。
+</li><li>
+パッケージのフォルダーを選びます。オプション：<strong>競合時はパッケージ側で上書き</strong>（パッケージ分割後に元のプロジェクトでも変更した画像は、既定では上書きしません）、<strong>アノテーターがパッケージに追加した画像もインポート</strong>。
+</li><li>
+<strong>マージ</strong>をクリックします。マージした枚数、変化のなかった枚数、新しく追加された枚数、競合した枚数が表示されます。競合がある場合は<strong>1 枚ずつ確認</strong>をクリックします。
+</li></ol>
+<h2 id="s10"><span class="num">10</span> 学習</h2>
+<p>左側の<strong>学習</strong>をクリックします。初めて学習する前に学習環境をインストールしておく必要があります（第 2 章を参照）。未インストールの場合は画面に<strong>インストール</strong>が表示されます。</p>
+<h3 id="s10-1">10.1 学習パラメーターの設定</h3>
+<p>画面の上部に「学習に使える画像」の枚数が表示されます。まだ分割していない画像は、学習の開始時に 8:2 で学習セットと検証セットに自動で分けられます。</p>
+<div class="tbl"><table><thead><tr>
+<th>項目</th><th>説明</th>
+</tr></thead><tbody>
+<tr><td>開始点</td><td>既定は「事前学習済み重みから開始（ゼロから学習）」です。新しいデータを追加したあとは「「ある回の学習」の続きから学習」を選べます。ゼロから学習するより速く、安定します。クラスが変わった場合、分類の部分は学習し直されます。</td></tr>
+<tr><td>モデル</td><td>プロジェクトのタスクに応じて一覧表示されます。「推奨」と付いたものは、このパソコンに合わせた推奨です。検出プロジェクトでは、専用 GPU がなければ YOLOX-Tiny、GPU メモリ 4 GB 以上なら YOLOX-S、8 GB 以上なら YOLOX-M、Mac では YOLOX-S を推奨します。新規作成した検出プロジェクトの既定は YOLOX-S です。続きから学習する場合は、その回のモデルを引き継ぎます。</td></tr>
+<tr><td>学習エポック数</td><td>データが少ないほど多くのエポックが必要です。通常は 20～50 です。</td></tr>
+<tr><td>入力サイズ</td><td>対象が小さい（遠くの人、ヘルメット）場合は大きいサイズを使います。速度は遅くなります。分類では通常 224 です。</td></tr>
+<tr><td>バッチサイズ</td><td>GPU メモリ不足でエラーになったら小さくします。</td></tr>
+<tr><td>学習データ</td><td>「現在のデータ」またはデータセットのバージョン。</td></tr>
+<tr><td>デバイス</td><td>「自動（GPU があれば GPU を使用）」または「CPU のみ使用」。</td></tr>
+<tr><td>レビュー済みの画像のみ使用</td><td>チェックを入れると、レビュー済みの画像だけで学習します。</td></tr>
+</tbody></table></div>
+<p>入力サイズ、バッチサイズ、データ拡張、デバイス、レビュー済みの画像のみ使用は「詳細設定」にまとめてあり、既定では閉じています。「詳細設定」をクリックすると展開します。前回展開したか閉じたかはソフトが覚えています。</p>
+<p>学習中に GPU メモリが足りなくなったとき（v0.4.2 から）：ソフトがバッチサイズを自動で半分にしてゼロから学習し直し、1 になるまで繰り返します。画面に一度通知が表示され、学習記録にも「バッチサイズ 2（GPU メモリ不足のため 8 から自動で縮小）」と記録されます。バッチサイズが小さいほど学習は遅くなります。GPU メモリがどうしても足りない場合は、1 段階小さいモデルに変えるか、入力サイズを小さくすることもできます。</p>
+<p>選べるモデル：</p>
+<div class="tbl"><table><thead><tr>
+<th>タスク</th><th>モデル</th><th>特徴</th>
+</tr></thead><tbody>
+<tr><td>検出</td><td>YOLOX-Nano</td><td>YOLO 系列で最も軽いサイズ。CPU、スマートフォン、非力なエッジデバイス向け。既定の入力は 416</td></tr>
+<tr><td>検出</td><td>YOLOX-Tiny</td><td>とても軽量。CPU や NPU エッジボックスでのリアルタイム推論向け。既定の入力は 416</td></tr>
+<tr><td>検出</td><td>YOLOX-S</td><td>速度と精度のバランスが最も良い。ほとんどのプロジェクトはまずこれで</td></tr>
+<tr><td>検出</td><td>YOLOX-M</td><td>精度がより高い。GPU メモリ 6 GB 以上を推奨</td></tr>
+<tr><td>検出</td><td>YOLOX-L</td><td>精度が最も高く、最も遅い。GPU メモリ 8 GB 以上を推奨</td></tr>
+<tr><td>検出</td><td>Faster R-CNN MobileNetV3</td><td>高速で GPU メモリの使用量が少ない。入門や専用 GPU のないパソコン向け</td></tr>
+<tr><td>検出</td><td>Faster R-CNN ResNet50</td><td>精度がより高いが遅い。GPU メモリ 6 GB 以上を推奨</td></tr>
+<tr><td>検出</td><td>RetinaNet</td><td>1 段階型。精度は Faster R-CNN に近く、TensorRT への変換がスムーズ</td></tr>
+<tr><td>検出</td><td>FCOS</td><td>1 段階型、アンカーフリー。構造がシンプルでデプロイ向き</td></tr>
+<tr><td>検出</td><td>SSDLite</td><td>1 段階型でとても軽量。CPU や NPU エッジデバイス向け。入力は 320 固定で、小さな対象は苦手</td></tr>
+<tr><td>セグメンテーション</td><td>Mask R-CNN</td><td>インスタンスセグメンテーション。GPU メモリ 6 GB 以上を推奨</td></tr>
+<tr><td>キーポイント</td><td>Keypoint R-CNN</td><td>人体 17 点なら COCO の事前学習を活用できる</td></tr>
+<tr><td>分類</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>軽くて速いものから、より高精度なものまで</td></tr>
+</tbody></table></div>
+<h3 id="s10-2">10.2 YOLOX モデル</h3>
+<p>YOLOX は Megvii がオープンソースで公開している YOLO 系列の検出モデルで（Apache-2.0。安心して商用利用できます）、Xuntong AI プラットフォームの専用モデルと同じ系列です。</p>
+<ul><li>
+<strong>事前学習済み重み</strong>：初回の学習時に公式の COCO 事前学習済み重み（Nano 約 8 MB、S 約 70 MB、L 約 430 MB）を自動でダウンロードします。まず公式サイトから取得し、失敗したら GitHub から取得します。一度ダウンロードすれば、次回からは不要です。
+</li><li>
+<strong>データ拡張</strong>：YOLOX 公式の方法を使い、Mosaic、MixUp、ランダムな拡大縮小と回転、色の揺らぎ、水平反転、マルチスケール学習をすべて自動で有効にします。最後の約 10% のエポックでは強い拡張をオフにして仕上げます。そのため、YOLOX を選んだときは下の「データ拡張」の設定は表示されません。
+</li><li>
+<strong>学習エポック数</strong>：YOLOX は Faster R-CNN より多くのエポックが必要です。50 エポック以上を推奨します。データが少ない（数百枚）場合は 100 エポック程度です。
+</li><li>
+<strong>学習率</strong>：バッチサイズに応じて自動で換算されます（画面の学習率はバッチサイズ 64 のときの値として扱います）。通常は変更不要です。
+</li><li>
+<strong>入力サイズ</strong>：Nano と Tiny は既定 416、S、M、L は既定 640 です。変更でき、32 の倍数に丸められます。
+</li><li>
+<strong>なぜ YOLOv5 / v8 / v11 ではないのか</strong>：これらは AGPL-3.0 ライセンスで、商用製品での利用に制限があります。YOLOX は Apache-2.0 で、Wulabel と同じです。ほかで学習した YOLOv5 / v8 / v11 のモデルは、「外部モデルをインポート」で取り込んで事前アノテーションや評価に使えます。
+</li></ul>
+<p>学習した YOLOX モデルは、ほかのモデルと同じように使えます。評価、モデルによる事前アノテーション、誤検出テスト、リアルタイム検証、エクスポートとデプロイ、Xuntong へのアップロードのすべてに対応しています。</p>
+<h3 id="s10-3">10.3 データ拡張</h3>
+<p>学習時に画像をランダムに変化させ、モデルにより多様な見え方を経験させます。データが少ないときに特に効果があります。</p>
+<ol><li>
+「データ拡張」でプリセットを選びます：<strong>オフ</strong>、<strong>既定</strong>、<strong>弱</strong>、<strong>標準</strong>、<strong>強（データが少ないとき）</strong>。
+</li><li>
+細かく調整したい場合は展開して、<strong>左右反転</strong>、<strong>上下反転</strong>、<strong>明るさ</strong>、<strong>コントラスト</strong>、<strong>彩度</strong>、<strong>色相</strong>、<strong>ぼかし</strong>（ピンぼけや動きによるぶれを再現）、<strong>ノイズ</strong>（夜間の低照度を再現）、<strong>マルチスケール</strong>（遠近で大きさが大きく変わる対象に有効）、<strong>回転</strong>、<strong>ランダムな切り抜き</strong>を変更します。変更するとプリセットは「カスタム」と表示されます。
+</li><li>
+<strong>効果をプレビュー</strong>をクリックすると、何枚かの画像にランダムな拡張をかけた結果が表示されます（各画像を 2 回ランダムに変化させ、赤いボックスは変換に合わせて動いたアノテーションの位置です）。やりすぎになっていないか確認します。
+</li></ol>
+<h3 id="s10-4">10.4 学習の開始と経過の確認</h3>
+<ol><li>
+<strong>学習を開始</strong>をクリックします。初回は事前学習済み重みをダウンロードするため、「準備中…」と表示されます。
+</li><li>
+学習中は「エポック N / M · イテレーション · loss · 残り約」が表示され、その下に<strong>損失 loss</strong> の曲線、<strong>検証セット</strong>の指標の曲線、<strong>ログ</strong>があります。
+</li><li>
+途中で終えたいときは<strong>停止</strong>をクリックします（現在のバッチの計算が終わると止まります）。
+</li><li>
+学習が終わると、システム通知が表示され、タスクバーのアイコンが一度点滅します（ソフトがバックグラウンドにあってもわかります）。ソフトの右下に「学習が完了しました」と表示され、そのまま<strong>評価する</strong>や<strong>事前アノテーション</strong>をクリックできます。
+</li></ol>
+<h3 id="s10-5">10.5 学習記録と学習の比較</h3>
+<p>学習のたびに自動で<strong>学習記録</strong>が 1 件保存され、日時、モデル、データ、エポック数、指標、状態（学習中 / 完了 / 停止しました / 失敗）が一覧表示されます。各記録では次の操作ができます。</p>
+<ul><li>
+<strong>評価を見る</strong>、<strong>ONNX をエクスポート</strong>、<strong>学習フォルダーを開く</strong>、削除。
+</li></ul>
+<p><strong>学習の比較</strong>：</p>
+<ol><li>
+学習記録で<strong>2 つ以上の学習にチェック</strong>を入れます。
+</li><li>
+<strong>選択したものを比較（N）</strong> をクリックします。
+</li><li>
+比較ウィンドウでは、パラメーターとデータが並べて表示され（違うところは太字）、各指標、重ねた損失曲線、クラスごとの結果で最も良かった回が示されます。
+</li></ol>
+<h3 id="s10-6">10.6 外部モデルをインポート</h3>
+<p>ほかで（たとえば Ultralytics YOLO で）学習した検出モデルは、ONNX にエクスポートすれば取り込めます。事前アノテーション、ヘルスチェック、評価、誤検出テストに使えます（続きからの学習やデプロイはできません）。現在は検出プロジェクトのみ対応しています。</p>
+<ol><li>
+学習記録の上にある<strong>外部モデルをインポート</strong>をクリックします。
+</li><li>
+<strong>.onnx ファイルを選択</strong>をクリックします。
+</li><li>
+ソフトが自動で判別します。
+<ul><li>
+<strong>形式</strong>：YOLOv8 / v11（Ultralytics）、YOLOv5 / v7、YOLOv10 などのエンドツーエンド型、YOLOX、RT-DETR、DETR / RF-DETR、Wulabel でエクスポートしたモデル。判別が違っていたら手動で変更できます。
+</li><li>
+<strong>入力サイズ</strong>
+</li><li>
+<strong>クラス名</strong>（1 行に 1 つ。順番はモデルと同じにします）。英語のクラス名をプロジェクトのクラス名に書き換えれば対応付けられます。たとえば person を「人」に変えます。
+</li></ul>
+</li><li>
+<strong>使用するクラス</strong>：チェックのないクラスは事前アノテーション時に追加されません。プロジェクトと同じ名前のクラスには既定でチェックが入ります。
+</li><li>
+<strong>インポート</strong>をクリックします。学習記録に「…（外部）」が 1 件追加されます。
+</li></ol>
+<h2 id="s11"><span class="num">11</span> 評価</h2>
+<p>左側の<strong>評価</strong>をクリックし、学習記録を 1 つ選びます。</p>
+<h3 id="s11-1">11.1 指標を見る</h3>
+<ul><li>
+上部に、今回の評価がどのエポックの最良モデルを使っているかが表示されます。<strong>検証セット</strong>と<strong>テストセット</strong>を切り替えられます。
+</li><li>
+検出、セグメンテーション、キーポイントのプロジェクト：<strong>mAP50</strong>（最もよく使われる検出の指標）、<strong>mAP50-95</strong>（ボックスの正確さにより厳しい指標）、<strong>適合率</strong>（出力したボックスのうち正しいものの割合。低いと誤検出が多い）、<strong>再現率</strong>（実際の対象のうち見つけられたものの割合。低いと検出漏れが多い）。セグメンテーションとキーポイントは対象のボックスで計算します。
+</li><li>
+分類のプロジェクト：<strong>正解率</strong>、<strong>マクロ平均 F1</strong>、平均適合率、平均再現率。
+</li><li>
+指標にマウスを重ねると説明が表示されます。
+</li><li>
+<strong>クラス別</strong>の表：クラスごとの画像数、正解ボックス数、各指標。
+</li></ul>
+<h3 id="s11-2">11.2 混同行列</h3>
+<p>行が実際のクラス、列がモデルの予測です。対角線は正しく分類されたもので、それ以外のマスはあるクラスを別のクラスと誤判定したものです。最後の列の「背景」は検出漏れ、最後の行の「背景」は誤検出です。マウスを重ねると具体的な数値が表示されます。</p>
+<h3 id="s11-3">11.3 誤りの例</h3>
+<ul><li>
+問題のある画像が一覧表示され、<strong>検出漏れあり</strong>、<strong>誤検出あり</strong>、<strong>クラス誤り</strong>で絞り込めます。
+</li><li>
+<strong>誤りの例をクリック</strong>すると、アノテーション画面に移動して確認・修正できます。修正してから再学習すれば、改善のサイクルが回ります。
+</li></ul>
+<h3 id="s11-4">11.4 信頼度のしきい値</h3>
+<p>デプロイ時にアラートに使うしきい値は、ここで決めます。</p>
+<ol><li>
+ソフトは F1 が最も高くなるしきい値を推奨し、そのしきい値での適合率と再現率を表示します。
+</li><li>
+曲線は、しきい値に応じた適合率、再現率、F1 の変化を示します。<strong>スライダーをドラッグ</strong>すると、しきい値ごとの結果（正解、誤検出、検出漏れの数）を確認できます。
+</li><li>
+選び方：誤検出が多ければしきい値を上げ、見逃しが多ければ下げます。
+</li><li>
+下の表は<strong>クラスごとの推奨しきい値</strong>です。
+</li></ol>
+<h3 id="s11-5">11.5 現在のデータで評価</h3>
+<p>データを追加したりアノテーションを修正したりしたあと、再学習しなくても<strong>現在のデータで評価</strong>をクリックすれば、今のアノテーション済みデータ（検証セット / テストセット）で指標を計算し直せます。インポートした外部モデルもこれで評価します。</p>
+<h3 id="s11-6">11.6 誤検出テスト</h3>
+<p><strong>アラートが出てはいけない</strong>動画（対象がない、または誤認しやすいものだけが映っている動画。たとえば誰もいない通路や夜の工場敷地）を使って、モデルが何回誤検出するかをテストします。</p>
+<ol><li>
+「誤検出テスト」で<strong>動画ファイルを選択</strong>をクリックするか、<code>rtsp://</code> / <code>http(s)://</code> のアドレスを入力します。
+</li><li>
+設定します：<strong>1 秒あたり N フレーム検出</strong>、<strong>N 回連続検出で 1 回のアラート</strong>、<strong>テスト時間 N 分</strong>（動画ストリーム用）。
+</li><li>
+<strong>テストを開始</strong>をクリックします。いつでも<strong>早期終了</strong>をクリックできます。
+</li><li>
+結果：テストした時間、アラート回数、<strong>1 時間あたり</strong>の回数がクラス別に集計されます。その下に<strong>誤検出の画面</strong>が表示されます（赤いボックスはモデルが検出したもの）。
+</li><li>
+<strong>これらのフレームをネガティブサンプルとしてデータセットに追加</strong>をクリックすると、「レビュー済み、対象なし」の画像として追加され、次の学習でモデルはこうした画面でアラートを出さないように学びます。中に本物の対象が含まれていた場合は、追加後にアノテーション画面でアノテーションを付けてください。
+</li></ol>
+<h3 id="s11-7">11.7 納品レポートのエクスポート</h3>
+<ol><li>
+<strong>レポートをエクスポート</strong>をクリックし、保存場所を選びます（既定のファイル名は「プロジェクト名_学習名_モデルレポート.html」）。
+</li><li>
+レポートは 1 つの HTML ファイルで、データの状況、学習パラメーター、指標、曲線、混同行列、誤りの例、推奨しきい値、誤検出テストの結果を含みます。ブラウザーでそのまま開けるので、顧客の検収用に送れます。
+</li></ol>
+<h2 id="s12"><span class="num">12</span> モデルによる事前アノテーションと画像の選別</h2>
+<h3 id="s12-1">12.1 自分のモデルで事前アノテーション</h3>
+<ol><li>
+<strong>アノテーション</strong>画面に移動し、右側の「AI アシスト」で<strong>マイモデル</strong>を選び、ドロップダウンで学習済みのモデルを選びます（名前と mAP50 / 正解率が表示されます）。
+</li><li>
+<strong>信頼度</strong>を調整します。
+</li><li>
+1 枚ずつ：<span class="kbd">P</span> を押すか、<strong>この画像を予測 (P)</strong> をクリックします。
+</li><li>
+一括：<strong>一括事前アノテーション</strong>をクリックすると、未アノテーションの画像をまとめてアノテーションします。
+</li><li>
+事前アノテーションのボックスは破線です。確認して修正したら <span class="kbd">Enter</span> で承認します。分類プロジェクトでは「モデルの候補」が表示され、上位 3 クラスはクリックするだけで採用できます。
+</li></ol>
+<p>アノテーションするほど → モデルが正確になり → 事前アノテーションが楽になります。</p>
+<figure class="fig"><img src="../images/guide/prelabel.jpg" alt="モデルによる事前アノテーションの例"><figcaption>事前アノテーションの例：モデルが対象を自動でボックスで囲むので、あなたはレビューして少数の間違いを直すだけ。図は「違法駐車車両」の検出結果です。</figcaption></figure>
+<h3 id="s12-2">12.2 アノテーションする価値が最も高い画像を選ぶ</h3>
+<p>初版のモデルができたら、適当にアノテーションするより、モデルが最も判断に迷う画像を先にアノテーションしましょう。</p>
+<ol><li>
+<strong>データ</strong>画面で <strong>管理 → アノテーションする価値が最も高い画像を選ぶ（モデルを使用）</strong> をクリックします。
+</li><li>
+モデルを選び、<strong>選ぶ</strong> N 枚を入力して、<strong>選別を開始</strong>をクリックします。
+</li><li>
+結果は「判断が難しい」順に並びます。
+</li><li>
+<strong>この順番でアノテーション</strong>をクリックすると、アノテーション画面にはこの画像群だけが表示されます（上部の絞り込みに「モデルによる選別」が追加されます）。終わったら、その横の × をクリックするとすべての画像の表示に戻ります。
+</li></ol>
+<h2 id="s13"><span class="num">13</span> データセットのエクスポート（モザイク処理を含む）</h2>
+<h3 id="s13-1">13.1 エクスポート</h3>
+<ol><li>
+<strong>データ</strong>画面で<strong>データセットをエクスポート</strong>をクリックします。
+</li><li>
+<strong>形式</strong>（プロジェクトのタスクによる）：
+<ul><li>
+検出：YOLO、COCO、VOC
+</li><li>
+セグメンテーション：YOLO-seg、COCO、VOC（外接ボックスのみ）
+</li><li>
+キーポイント：YOLO-pose、COCO キーポイント、VOC（対象のボックスのみ）
+</li><li>
+分類：クラス別フォルダー（train/クラス/画像.jpg）
+</li></ul>
+</li><li>
+<strong>範囲</strong>：未アノテーションとスキップ済みの画像はエクスポートされません。<strong>レビュー済みの画像のみエクスポート</strong>にチェックを入れると、レビュー済みのものだけをエクスポートします。レビュー済みでアノテーションのない画像は、ネガティブサンプルとしてエクスポートされます。
+</li><li>
+<strong>学習 / 検証 / テストの比率（%）</strong>：まだ分割していない画像は、この比率で割り振られます。すべてを分割し直したい場合は<strong>すべて再分割</strong>をクリックします（それまでの学習結果は、新しい分割とは直接比較できなくなります）。
+</li><li>
+<strong>エクスポート先</strong>：<strong>参照</strong>をクリックして場所を選びます。<strong>フォルダー名</strong>は自動で作られ、変更もできます。
+</li><li>
+<strong>エクスポート</strong>をクリックします。完了すると、エクスポートした画像の数、アノテーションの数、分割ごとの枚数が表示されます。
+</li></ol>
+<p>データセットのバージョンをエクスポートする場合：データセットのバージョン一覧で<strong>このバージョンをエクスポート</strong>をクリックします。分割はバージョン内の分割に固定されます。</p>
+<h3 id="s13-2">13.2 モザイク処理</h3>
+<p>データセットのエクスポート、バージョンのエクスポート、パッケージ分割のときに、<strong>画像にモザイクをかける</strong>にチェックを入れられます。</p>
+<ol><li>
+<strong>クラス別</strong>：ドロップダウンでモザイクをかけるクラスを選びます。たとえば自分でアノテーションした「顔」「ナンバープレート」です。名前に「face」「plate」（または中国語の「脸」「车牌」「牌照」）を含むクラスは既定で選ばれます。
+</li><li>
+<strong>自動検出</strong>：<strong>顔を自動検出</strong>、<strong>ナンバープレートを自動検出</strong>にチェックを入れると、オープンボキャブラリー検出モデルで見つけます（初回はモデルのダウンロードが必要です。GPU があればずっと速くなります）。
+</li><li>
+<strong>方法</strong>：<strong>モザイク</strong>、<strong>ぼかし</strong>、<strong>黒塗り</strong>。
+</li><li>
+エクスポート時には「モザイク」段階の進捗が加わります。
+</li></ol>
+<p>モザイク処理で変更するのはエクスポートしたコピーだけで、プロジェクト内の元画像はそのままです。自動検出では、とても小さいもの、横顔、遠くの対象を見逃すことがあります。重要なデータは抜き取りで確認してください。</p>
+<h2 id="s14"><span class="num">14</span> デプロイ</h2>
+<p>左側の<strong>デプロイ</strong>をクリックし、学習済みのモデルを 1 つ選びます。画面には 4 つのタブがあります：<strong>リアルタイム検証</strong>、<strong>モデルをエクスポート</strong>、<strong>推論サービスパッケージ</strong>、<strong>現場データの還流</strong>。</p>
+<h3 id="s14-1">14.1 リアルタイム検証</h3>
+<p>カメラや動画につないで、モデルの効果をその場で確認します。</p>
+<ol><li>
+<strong>RTSP カメラ</strong>か<strong>ローカル動画</strong>を選びます。
+</li><li>
+RTSP のアドレス（例：<code>rtsp://admin:パスワード@192.168.1.64:554/Streaming/Channels/101</code>）を入力するか、<strong>動画ファイルを選択</strong>をクリックします。
+</li><li>
+<strong>開始</strong>をクリックすると、画面に検出ボックスがリアルタイムに描かれ、上部に解像度と、GPU と CPU のどちらで推論しているかが表示されます。
+</li><li>
+<strong>信頼度</strong>スライダーをドラッグしてしきい値を調整します。
+</li><li>
+検出漏れや誤検出の画面を見つけたら、<strong>スクリーンショットをデータセットに追加</strong>をクリックします。画像は「未アノテーション」として追加されるので、アノテーションしてから再学習します。
+</li><li>
+<strong>停止</strong>をクリックして終了します。
+</li></ol>
+<h3 id="s14-2">14.2 モデルをエクスポート</h3>
+<ol><li>
+形式を選びます。
+<ul><li>
+<strong>ONNX（動的サイズ）</strong>：汎用形式。onnxruntime で Windows / Linux / ARM のどれでも動きます。
+</li><li>
+<strong>ONNX（固定サイズ）</strong>：入力を [1,3,N,N] に固定します。固定の形状が必要な推論フレームワーク向けです。
+</li><li>
+<strong>OpenVINO</strong>：Intel の CPU、内蔵 GPU、産業用 PC での高速化用。ソフト内で直接変換して検証します（初回は OpenVINO を自動でインストールします）。
+</li><li>
+<strong>TensorRT 変換パッケージ</strong>：NVIDIA GPU、Jetson 向け。対象デバイス上でスクリプトを実行してエンジンを生成する必要があります。
+</li><li>
+<strong>RKNN 変換パッケージ</strong>：Rockchip RK3588 / 3568 など向け。Ubuntu 上でスクリプトを実行して変換する必要があります。
+</li></ul>
+</li><li>
+固定サイズが必要な場合は、サイズを設定します。
+</li><li>
+<strong>エクスポート先</strong>の場所と<strong>フォルダー名</strong>を選び、<strong>エクスポート</strong>をクリックします。形式ごとに成功か失敗かが表示されます。<strong>開く</strong>をクリックすると確認できます。
+</li></ol>
+<p>内蔵の Faster R-CNN は 2 段階型のモデルで、NPU（RKNN）や古いバージョンの TensorRT ではサポートが限られ、変換に失敗したり速度が出なかったりすることがあります。こうしたデバイスで使うなら、YOLOX かほかの 1 段階型モデル（RetinaNet、FCOS、SSDLite）を学習することをおすすめします。ONNX と OpenVINO は安心して使えます。</p>
+<p>YOLOX モデルをエクスポートする場合：ONNX（動的サイズ）と OpenVINO はほかのモデルと同じで、モデル内でリサイズ、デコード、重複ボックスの除去（NMS）まで済ませてあり、そのまま結果を出力します。ONNX（固定サイズ）、TensorRT、RKNN の変換パッケージは YOLOX 公式の形式を使います（入力は BGR 0～255、左上を基準に 114 でパディング、出力は NMS 未処理）。演算子はすべて普通の畳み込みなので、NPU でも TensorRT でも完全に動きます。後処理は変換パッケージ内の README を参照してください。</p>
+<p>セグメンテーションとキーポイントのモデル（Mask R-CNN、Keypoint R-CNN）も ONNX や OpenVINO などの形式でエクスポートできます。セグメンテーションモデルには出力 <code>masks</code>（対象ごとのマスクの確率。0.5 より大きい部分が対象）が、キーポイントモデルには <code>keypoints</code>（各点の x、y、可視性）と <code>keypoints_scores</code> が追加されます。推論サービスパッケージとリアルタイム検証は、現在は検出モデルにのみ対応しています。</p>
+<h3 id="s14-3">14.3 推論サービスパッケージ</h3>
+<p>現場のパソコンに持っていけばそのまま動く検出サービスを作成します（現在は検出モデルに対応）。</p>
+<ol><li>
+<strong>動画ストリーム</strong>：名前とアドレス（<code>rtsp://…</code> または動画ファイルのパス）を入力します。<strong>映像を追加</strong>をクリックすると複数の映像を追加できます。
+</li><li>
+<strong>検出間隔（秒）</strong>：映像ごとに何秒おきに 1 フレームを検出するか。
+</li><li>
+<strong>アラートルール</strong>：
+<ul><li>
+<strong>アラート対象のクラス</strong>（何も選ばなければすべてのクラスでアラート）
+</li><li>
+<strong>信頼度のしきい値</strong>（評価画面の推奨しきい値を参考にできます）
+</li><li>
+<strong>重複除外の間隔（秒）</strong>：同じ映像の同じクラスについて、この時間内はアラートを 1 回だけ出します。
+</li><li>
+<strong>有効時間帯</strong>：終日、または <code>07:00-19:00</code> のように指定
+</li><li>
+<strong>アラートのスクリーンショットを保存（ボックス付き）</strong>
+</li></ul>
+</li><li>
+<strong>アラート送信</strong>：
+<ul><li>
+Webhook：アラート時にこのアドレスへ JSON を POST します。任意で<strong>スクリーンショットを添付（base64）</strong> できます。
+</li><li>
+MQTT：サーバーアドレス、トピック、ユーザー名、パスワード（空欄なら送信しません）。
+</li></ul>
+</li><li>
+<strong>サービス</strong>：<strong>HTTP API ポート</strong>、<strong>GPU で推論</strong>（現場のパソコンに onnxruntime-gpu が必要。なければ自動で CPU を使います）。
+</li><li>
+<strong>現場データの還流</strong>：モデルが判断に迷った（信頼度が設定した範囲内の）画面を、サービスパッケージの <code>reflux/</code> フォルダーに保存します。
+</li><li>
+<strong>出力先</strong>の場所を選び、<strong>推論サービスパッケージを作成</strong>をクリックします。
+</li><li>
+フォルダーごと現場のパソコンにコピーします。Windows では <code>run.bat</code> をダブルクリック、Linux では <code>sh run.sh</code> を実行します。設定は <code>config.json</code>、説明は <code>README.md</code> にあります。現場のパソコンに PyTorch や GPU は不要で、必要なのは onnxruntime、OpenCV、numpy だけです。
+</li></ol>
+<h3 id="s14-4">14.4 現場データの還流</h3>
+<ol><li>
+サービスパッケージは現場で動いている間、モデルが判断に迷った画面を <code>reflux/</code> フォルダーに保存します。
+</li><li>
+定期的に <code>reflux/</code> をコピーして持ち帰り、<strong>現場データの還流</strong>タブで<strong>現場から戻った画像をインポート</strong>をクリックして、このフォルダーを選びます。
+</li><li>
+<strong>アノテーションへ</strong>をクリックし、「未アノテーション」に絞り込んで、モデルで事前アノテーションしてから修正します。
+</li><li>
+再学習して新しいサービスパッケージを作成し、現場の <code>model.onnx</code> を置き換えます。使うほどモデルが正確になります。
+</li></ol>
+<h3 id="s14-5">14.5 Xuntong AI プラットフォームにアップロード</h3>
+<p>自分でサービスをデプロイしたくない場合は、モデルを Xuntong AI プラットフォームにアップロードし、プラットフォーム上でカメラの接続やアラートの設定ができます（現在は物体検出モデルに対応）。</p>
+<ol><li>
+まず<strong>設定</strong>で Xuntong AI を設定します（2.3 を参照）。
+</li><li>
+<strong>デプロイ → モデルをエクスポート</strong>の一番下にある「Xuntong AI プラットフォームにアップロード」で<strong>モデル名</strong>を変更し、<strong>アップロード</strong>をクリックします。まだ ONNX をエクスポートしていない場合は、先に自動でエクスポートされます。
+</li><li>
+アップロード後、プラットフォームでの検証に数秒～1 分かかります。「プラットフォームで検証中です」と表示され、合格すると「検証に合格しました」に変わります（失敗した場合は理由が表示されます）。評価画面で計算した推奨しきい値も一緒にアップロードされ、プラットフォーム上の既定のしきい値になります。
+</li><li>
+<strong>コンソールを開く</strong>をクリックし、「カスタムモデル」で<strong>有効にする</strong>をクリックすれば、カメラの接続やアラートの設定ができるようになります。
+</li><li>
+その下の「プラットフォーム上のカスタムモデル」に、アップロード済みのモデル、検証状態、有効かどうかが一覧表示されます。ホスティングを契約していないアカウントではモデルを 1 つしか置けないので、新しいバージョンをアップロードする前に古いものを<strong>削除</strong>します。
+</li><li>
+プラットフォームで発生したアラート画像は、取り込んで再びアノテーションできます（4.7 を参照）。
+</li></ol>
+<h2 id="s15"><span class="num">15</span> 問題のフィードバック</h2>
+<ol><li>
+右上の<strong>フィードバック</strong>をクリックします。
+</li><li>
+問題の内容や提案を書きます。
+</li><li>
+（任意）<strong>メールアドレス</strong>：問題が解決したら、作者がメールで結果をお知らせします。一度入力すればソフトが覚えているので、次回からは入力不要です。
+</li><li>
+既定で<strong>現在の画面のスクリーンショットを添付</strong>にチェックが入っており、プレビューを確認できます。添付したくなければチェックを外します。
+</li><li>
+既定で<strong>実行ログを添付</strong>（v0.4.2 から）にチェックが入っています。学習環境、現在のプロジェクトの直近 2 回の学習のログとエラー情報です。「内容を見る」をクリックすると、実際に送信される内容を確認できます。パス内のユーザー名は ~ に置き換えられます。添付したくなければチェックを外します。
+</li><li>
+<strong>送信</strong>をクリックします。内容、スクリーンショット、ログ、ソフトのバージョン、OS が開発者に送信されます。プロジェクトの画像やアノテーションはアップロードされません。
+</li></ol>
+<p>GitHub のオープンソースリポジトリで Issue を立てることもできます。</p>
+<h2 id="s16"><span class="num">16</span> Xuntong AI 利用ガイド</h2>
+<p>Xuntong AI（<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>）は AI 認識プラットフォームです。すぐに使える専用の認識モデル（ごみ分別、ヘルメット、煙や炎など）と大規模モデルによる認識があり、自分のモデルのホスティング、カメラの接続、アラートの送信もできます。Wulabel と連携すると、<strong>アノテーション、学習、運用開始、現場データの還流</strong>を 1 つのサイクルにつなげられます。これまでの章で個別に説明してきた使い方を、この章でまとめて説明します。</p>
+<p>Wulabel で Xuntong AI を使う場所：</p>
+<div class="tbl"><table><thead><tr>
+<th>場所</th><th>できること</th><th>参照</th>
+</tr></thead><tbody>
+<tr><td>設定 → Xuntong AI</td><td>アカウントへのログイン、利用枠の確認</td><td>16.1、16.2</td></tr>
+<tr><td>アノテーション画面 → AI アシスト → Xuntong AI</td><td>専用モデル / 大規模モデル / プロジェクトのクラスで自動アノテーション</td><td>16.3–16.5</td></tr>
+<tr><td>アノテーション画面 → AI アシスト → 認識ルール</td><td>認識の説明を書く、認識方法を AI とチャット、プラットフォームに同期</td><td>16.5</td></tr>
+<tr><td>デプロイ → モデルをエクスポート → Xuntong AI プラットフォームにアップロード</td><td>学習済みのモデルをプラットフォームで使う</td><td>16.6</td></tr>
+<tr><td>データ → その他のインポート → Xuntong AI からアラート画像を取得</td><td>現場の誤検出や検出漏れを取り込んで再アノテーション</td><td>16.7</td></tr>
+<tr><td>共同作業 → オンライン · Xuntong 公式中継</td><td>インターネット越しのメンバーと一緒にアノテーション</td><td>16.8</td></tr>
+</tbody></table></div>
+<h3 id="s16-1">16.1 アカウントにログイン</h3>
+<ol><li>
+<strong>設定</strong>を開き、「Xuntong AI」の欄で <strong>Xuntong AI アカウントにログイン</strong>をクリックします。
+</li><li>
+ブラウザーで Xuntong AI のページが開きます。
+<ul><li>
+未ログインならまずログインします（普段 Xuntong にログインするときと同じで、認証コードや SMS も使えます）。
+</li><li>
+ページの確認コードが Wulabel のダイアログのものと同じかを確かめ、<strong>許可</strong>をクリックします。
+</li></ul>
+</li><li>
+Wulabel に戻ると、数秒後に<strong>ログイン中</strong>になり、アカウント名とプラン、残りの利用枠、使える認識方式が表示されます。
+</li></ol>
+<p>補足：</p>
+<ul><li>
+コンソールで API Key を作成・コピーする必要はありません。ログイン時にプラットフォームがこのパソコン専用の Key を発行します。名前は「Wulabel · パソコン名」で、Xuntong コンソールの「API Key」ページで確認・無効化できます。
+</li><li>
+同じパソコンでログインし直すと、古い Key は自動で置き換えられます。個人アカウントの Key は最大 2 つで、上限に達するとページの「許可」をクリックできません。コンソールで使っていない Key を 1 つ無効にしてから再試行してください。
+</li><li>
+ブラウザーが自動で開かない場合：ダイアログの<strong>開き直す</strong>をクリックするか、アドレスをコピーして自分で開きます。ログインコードの有効期限は 10 分です。
+</li><li>
+<strong>ログアウト</strong>：このパソコンの Key は削除され、ログイン時に発行された Key もプラットフォーム上で無効になります。
+</li><li>
+API Key をすでに持っている場合や、Xuntong をプライベート環境に構築している場合：<strong>詳細：API Key の手動入力、プライベート環境のプラットフォームのアドレス</strong>をクリックします。
+</li></ul>
+<h3 id="s16-2">16.2 利用枠と料金</h3>
+<ul><li>
+設定画面に、種類ごとの利用枠の残りと有効期限が表示されます：大規模モデルによる認識、専用モデルによる認識、自前のモデルによる認識、追加パックなど。内容はプランによって異なります。
+</li><li>
+カウント方法：画像 1 枚の認識を 1 枚と数えます。一括事前アノテーションの前に合計枚数が表示されます。AI との認識ルールのチャットは、1 往復ごとに大規模モデルの利用枠を 1 枚分消費します。
+</li><li>
+消費するのは自分のアカウントの利用枠だけです。共同作業のメンバーが AI とチャットするときは、ホストの利用枠を使います（ホストは共同作業画面で「メンバーは AI アシストを使えます」をオフにできます）。
+</li><li>
+利用枠を使い切ると「利用枠が不足しています」と表示され、一括事前アノテーションは止まります。アノテーション済みのものは残ります。
+</li></ul>
+<h3 id="s16-3">16.3 4 つの認識方式の選び方</h3>
+<p>アノテーション画面右側の「AI アシスト」で <strong>Xuntong AI</strong> を選ぶと、「認識モデルを選択」のドロップダウンに次のものがあります。</p>
+<div class="tbl"><table><thead><tr>
+<th>認識方式</th><th>向いている場面</th><th>速度</th><th>利用枠</th>
+</tr></thead><tbody>
+<tr><td>専用モデル（ごみ分別、ヘルメットなど）</td><td>プロジェクトのクラスがプラットフォームの既存モデルと合っている</td><td><strong>最速</strong>。一括時は 8 枚を 1 バッチとして 2 バッチを同時に送信</td><td>専用モデルによる認識</td></tr>
+<tr><td>自分でアップロードして有効にした自前のモデル</td><td>自分で学習してプラットフォームにアップロードしたモデル</td><td>同上</td><td>自前のモデルによる認識</td></tr>
+<tr><td>プロジェクトのクラスで認識（推奨）</td><td>プラットフォームに合うモデルがない。プロジェクトのクラスだけを探したい</td><td>1 枚ずつで少し遅い</td><td>大規模モデルによる認識</td></tr>
+<tr><td>大規模モデルによる汎用認識</td><td>安全上の危険要因の大分類（消防、電気、環境衛生など）で探す</td><td>1 枚ずつ</td><td>大規模モデルによる認識</td></tr>
+</tbody></table></div>
+<p>選び方は簡単です。<strong>合う専用モデルがあれば専用モデルを使います</strong>（速くて正確です）。なければ<strong>プロジェクトのクラスで認識</strong>を使い、各クラスの認識の説明をはっきり書きます（16.5）。</p>
+<h3 id="s16-4">16.4 専用モデルで一括自動アノテーション</h3>
+<p>ごみ分別を例にします。</p>
+<ol><li>
+検出プロジェクトを新規作成し、画像をインポートします。クラスは先に作らなくてもかまいません。モデルが認識したクラス名（中国語の「可回收物」〈資源ごみ〉など）がプロジェクトになければ自動で作られます。
+</li><li>
+アノテーション画面を開き、右側の「AI アシスト」で <strong>Xuntong AI</strong> を選び、モデルで<strong>ごみ分別</strong>を選びます。
+</li><li>
+<strong>信頼度</strong>を調整します。まずは既定値で試し、ボックスが多すぎれば上げ、漏れが多ければ下げます。
+</li><li>
+まず <code>P</code> で現在の画像をアノテーションして結果を確かめ、よければ<strong>一括事前アノテーション</strong>をクリックします。「未アノテーション」でまだアノテーションのない画像すべてをバッチごとに認識し、プログレスバーに進捗が表示されます。
+</li><li>
+認識したボックスは破線（ソースは「Xuntong」）です。1 枚ずつ確認し、間違いは削除し、ずれは直し、漏れは追加して、<code>Enter</code> で承認します。
+</li><li>
+もっと速くするには：数百枚アノテーションしたら、そのデータで自分のモデルを学習し（第 10 章）、以降はパソコン上で事前アノテーションすれば利用枠を使いません。
+</li></ol>
+<p>一括処理中に「呼び出しが多すぎる」状態になると、自動で速度を落として再試行します。利用枠が二重に引かれることはありません。利用枠の不足やモデル未契約といったエラーの場合は停止し、何枚までアノテーションしたかを知らせます。</p>
+<h3 id="s16-5">16.5 プロジェクトのクラスで認識と認識ルール</h3>
+<p>プラットフォームに合うモデルがないときは、「プロジェクトのクラスで認識」を使います。プラットフォームはプロジェクトにあるクラスだけを探し、クラス名はそのまま対応し、<strong>リストにないものは一切報告しません</strong>。うまくいくかどうかは、ルールをどれだけはっきり書いたかで決まります。</p>
+<p><strong>認識の説明を書く：</strong></p>
+<ol><li>
+クラスの横の編集ボタンで<strong>認識の説明</strong>を入力します。このクラスが具体的に何を指すか、何が該当し何が該当しないかを書きます。例：
+<ul><li>
+ヘルメット未着用：ヘルメットをかぶっていない人。かぶっていてもあご紐を締めていなければ該当。頭と上半身だけを囲む。
+</li><li>
+電動バイク：二輪の電動バイク、電動自転車。自転車とオートバイは該当しない。
+</li></ul>
+</li><li>
+または「AI アシスト」の見出しの横で<strong>認識ルール</strong>をクリックし、<strong>現在のルール</strong>で<strong>全体ルール</strong>（すべてのクラスに適用。例：「画面の下半分の通路だけを見て、ポスターや画面の中の内容は無視する」）と各クラスの説明をまとめて編集し、<strong>ルールを保存</strong>をクリックします。
+</li></ol>
+<p><strong>AI とチャット：</strong> ルールの書き方がわからなければ、<strong>認識ルール → AI とチャット</strong>で普段の言葉で伝えます。</p>
+<ul><li>
+「ヘルメットをかぶっていてもあご紐を締めていなければ未着用とみなす」
+</li><li>
+「反射ベストはヘルメットではない」
+</li><li>
+「この画像の左の人はなぜ認識されなかったの？」
+</li></ul>
+<p>既定で現在の画像が添付され、AI は回答後に新しいルールでこの画像を試し認識します。AI がルールの変更を提案すると具体的な内容が表示され、<strong>このルールを適用</strong>をクリックしたときだけ保存されます。試し認識の結果があれば、<strong>試し認識のボックスをこの画像に追加</strong>をクリックするとそのまま使えます。</p>
+<p><strong>Xuntong プラットフォームに同期（任意）：</strong>「現在のルール」の一番下で <strong>Xuntong プラットフォームに同期</strong>をクリックすると、ルールがプラットフォームに保存されます。既定では無効なので、プラットフォームの現在の認識には影響しません。</p>
+<p>Xuntong プラットフォーム自体の認識（撮影、アラート送信）でもプロジェクトのクラスだけを報告させたい場合は、<strong>プラットフォームの認識にもこのルールを使用</strong>をオンにします。注意：オンにすると、Xuntong アカウント全体の認識がこのルールに従います。適用シーンは Xuntong コンソールの「認識ルール」ページで調整できます。</p>
+<p>紐付けたあとは、ルールを保存または適用するたびに内容が自動で同期されますが、コンソールで設定した有効 / 無効やシーンは変更しません。同期をやめるには<strong>紐付けを解除</strong>をクリックします。プラットフォーム上のルールは削除されません。</p>
+<p><strong>制限：</strong> 最大 30 クラス、クラス名は 30 文字以内です。全体ルールは最大 1000 文字、クラスごとの認識の説明は最大 500 文字です。Xuntong アカウントごとにルールは最大 20 セットまでです。</p>
+<h3 id="s16-6">16.6 学習済みのモデルを Xuntong にアップロード</h3>
+<ol><li>
+Wulabel で<strong>物体検出</strong>モデルを学習します（Xuntong が現在受け付けるのは検出モデルだけです）。
+</li><li>
+<strong>デプロイ → モデルをエクスポート</strong>の一番下にある「Xuntong AI プラットフォームにアップロード」でモデル名を変更し、<strong>アップロード</strong>をクリックします。まだ ONNX をエクスポートしていない場合は先に自動でエクスポートされ、評価画面の推奨しきい値も一緒にアップロードされます。
+</li><li>
+プラットフォームでの検証に数秒～1 分かかります。「検証中」→「検証に合格しました」（または「検証に失敗しました」と理由）と表示されます。
+</li><li>
+<strong>コンソールを開く</strong>をクリックし、「カスタムモデル」で<strong>有効にする</strong>をクリックします。有効にすると、プラットフォーム上でカメラの接続やアラートの設定ができ、アノテーション画面のモデル一覧でも選べるようになります。
+</li><li>
+その下の「プラットフォーム上のカスタムモデル」に、アップロードしたモデル、検証状態、有効かどうかが一覧表示されます。ホスティングを契約していないアカウントではモデルを 1 つしか置けないので、新しいバージョンをアップロードする前に古いものを<strong>削除</strong>します。モデルファイルの上限は 200 MB です。
+</li></ol>
+<h3 id="s16-7">16.7 現場のアラート画像を取り込んで改善を続ける</h3>
+<p>モデルを運用し始めると、現場のアラートのスクリーンショットには誤検出や検出漏れが含まれます。これこそ最も補充する価値のあるデータです。</p>
+<ol><li>
+<strong>データ → その他のインポート → Xuntong AI からアラート画像を取得</strong>。
+</li><li>
+期間（直近 1 / 3 / 7 日）、どのモデルのアラートか、最大何枚かを選びます。既定で<strong>プラットフォームが認識したボックスを事前アノテーションとして使用</strong>にチェックが入っています。
+</li><li>
+取り込んだ画像はプロジェクトの <code>images/xuntong_日時/</code> フォルダーにあり、ボックスは破線（ソースは「Xuntong」）です。
+</li><li>
+1 枚ずつ修正します。誤検出のボックスは削除し（もともと対象が映っていない画像はそのまま<strong>承認</strong>してネガティブサンプルにします）、漏れは追加します。
+</li><li>
+再学習と評価をして新しいバージョンをアップロードし、プラットフォーム上の古いモデルを置き換えます。
+</li></ol>
+<p>注意：プラットフォームのアラート画像は 7 日間保存されるので、定期的に取得しましょう。アラート記録が作られるのは、通知チャネルを設定したアカウントだけです。</p>
+<p>これで改善のサイクルが完成します：<strong>アノテーション → 学習 → Xuntong にアップロード → 現場でアラート → 取り込んで修正 → 再学習</strong>。使うほどモデルが正確になります。</p>
+<h3 id="s16-8">16.8 共同作業での Xuntong AI</h3>
+<ul><li>
+<strong>公式中継</strong>：共同作業画面の共有方法で<strong>オンライン · Xuntong 公式中継</strong>を選ぶと、インターネット越しのメンバーが Xuntong のサーバー経由で接続でき、自前のサーバーは不要です。先に Xuntong アカウントにログインしておく必要があります。1 アカウントで同時に開ける共有は最大 3 つです。画像とアノテーションは Xuntong のサーバーを経由して転送され、保存はされません。データが機密性の高いプロジェクトでは、LAN か自前の中継を使ってください。
+</li><li>
+<strong>メンバーが使えるもの</strong>：メンバーは Xuntong AI で直接事前アノテーションすることはできません（あなたの利用枠を使ってしまうため）。「メンバーは AI アシストを使えます」がオンなら、メンバーは認識ルールを開いて AI とチャットできます（あなたの利用枠を使います）。ルールを変更できるかどうかは、「メンバーはクラスと認識の説明を追加・変更できます」スイッチに従います。
+</li></ul>
+<h3 id="s16-9">16.9 よくある質問</h3>
+<ul><li>
+<strong>ログインをクリックしてもブラウザーが反応しない</strong>：ダイアログの<strong>開き直す</strong>をクリックするか、アドレスをコピーしてブラウザーで開きます。会社のパソコンでブラウザーの自動起動が禁止されている場合も同じです。
+</li><li>
+<strong>ページの「許可」をクリックできない</strong>：アカウントの Key が上限に達しています。Xuntong コンソールの「API Key」ページで、使っていないものを 1 つ無効にします。
+</li><li>
+<strong>「接続に失敗しました」と表示される</strong>：
+<ul><li>
+表示された理由を確認します。
+</li><li>
+手動で入力した Key なら、完全にコピーできているか（<code>sk-live-</code> で始まる）、コンソールで有効になっているか、IP ホワイトリストを設定していないかを確認します（ログインで発行された Key にはホワイトリストはありません）。
+</li><li>
+ログアウトしてからログインし直すこともできます。
+</li></ul>
+</li><li>
+<strong>「利用枠が不足しているか、呼び出しが多すぎます」と表示される</strong>：設定画面で残りの利用枠を確認します。使い切った場合は、Xuntong で更新するか追加パックを購入します。一括アノテーション自体はすでに速度を制御しています。
+</li><li>
+<strong>モデル一覧に特定の専用モデルがない</strong>：アカウントで契約していないということです。Xuntong AI で対応するプランを契約してください。
+</li><li>
+<strong>認識されたクラス名がプロジェクトのものと違う</strong>：専用モデルは独自のクラス名を使い、プロジェクトにないものは自動で作られます。名前をそろえたい場合は「プロジェクトのクラスで認識」を使うか、認識後にクラスの編集で名前を変更します。
+</li><li>
+<strong>Xuntong のプライベート環境</strong>：設定の「詳細」で、自社のプラットフォームのアドレスと API Key を入力します。
+</li></ul>
+<h2 id="keys">ショートカットキー</h2>
+<p><strong>共通（アノテーション画面）</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>キー</th><th>動作</th>
+</tr></thead><tbody>
+<tr><td>1–9</td><td>クラスの切り替え（分類プロジェクト：そのままクラスを選択）</td></tr>
+<tr><td>A / D または ← / →</td><td>前の画像 / 次の画像</td></tr>
+<tr><td>Enter</td><td>承認して次へ</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>元に戻す / やり直す</td></tr>
+<tr><td>?</td><td>ショートカットキーの説明パネルを開く</td></tr>
+<tr><td>Ctrl+D</td><td>前の画像のアノテーションをコピー（分類：前の画像のクラスを引き継ぐ）</td></tr>
+<tr><td>P</td><td>AI アシストで予測 / この画像をアノテーション</td></tr>
+<tr><td>F</td><td>ウィンドウに合わせる</td></tr>
+<tr><td>マウスホイール</td><td>拡大・縮小</td></tr>
+<tr><td>スペース + ドラッグ / 右ドラッグ</td><td>画面を移動</td></tr>
+</tbody></table></div>
+<p><strong>検出、セグメンテーション、キーポイント</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>キー</th><th>動作</th>
+</tr></thead><tbody>
+<tr><td>R</td><td>ボックスを描く / ポリゴンを描く / 対象のボックスを描く</td></tr>
+<tr><td>V</td><td>選択、調整</td></tr>
+<tr><td>S</td><td>SAM スマート選択</td></tr>
+<tr><td>Del / Backspace</td><td>選択したオブジェクトを削除</td></tr>
+<tr><td>H</td><td>クラス名を非表示 / 表示</td></tr>
+<tr><td>Esc</td><td>選択を解除</td></tr>
+</tbody></table></div>
+<p><strong>ポリゴンを描くとき</strong>：クリックで点を追加、ダブルクリックか Enter で閉じる、Backspace で直前の点を取り消し。</p>
+<p><strong>キーポイントを打つとき</strong>：クリックで表示、Shift+クリックで隠れている、N でスキップ、Backspace で前の点に戻る、Esc か Enter で終了。</p>
+<p><strong>SAM で選択するとき</strong>：クリックで選択、Shift+クリックで除外、Backspace で最後の点を取り消し、Enter で採用、Esc で破棄。</p>
+<p><strong>分類プロジェクト</strong>：Del でクラスをクリア。</p>
+
+    <hr>
+    <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
+  </article>
+</div>
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+    <div class="foot-links">
+      <a href="index.html">ホーム</a>
+      <a href="guide.html">使い方ガイド</a>
+      <a href="index.html#download">ダウンロード</a>
+      <a href="index.html#faq">よくある質問</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · 作者 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Apache-2.0 ライセンスでオープンソース公開</div>
+  </div>
+</footer>
+
+</body>
+</html>

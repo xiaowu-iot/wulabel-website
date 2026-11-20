@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng — Wulabel</title>
+<meta name="description" content="Hướng dẫn sử dụng Wulabel: từ tải và cài đặt, tạo dự án, nhập dữ liệu, gán nhãn (phát hiện, phân đoạn, phân loại, điểm khóa), hỗ trợ AI, huấn luyện, đánh giá, đến gán nhãn trước bằng mô hình và xuất để triển khai, đi qua từng bước.">
+<style>
+  :root{
+    --bg:#ffffff;--bg-soft:#f5f7fa;--bg-card:#ffffff;
+    --text:#1a2230;--text-soft:#5a6678;--text-faint:#8b96a6;
+    --border:#e6eaf0;--brand:#1e8e7e;--brand-2:#2563c9;--brand-ink:#0f6b5f;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;--maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;--bg-soft:#141922;--bg-card:#161c26;
+      --text:#e7ecf3;--text-soft:#a4b0c0;--text-faint:#6f7d8f;
+      --border:#232c38;--brand:#2fb3a0;--brand-2:#4d8bf0;--brand-ink:#5ad0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--text)}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a{color:var(--text-soft)}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .page{display:grid;grid-template-columns:230px 1fr;gap:48px;padding:48px 0 80px}
+  @media(max-width:860px){.page{grid-template-columns:1fr;gap:20px}}
+  .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+  .toc .t{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  .toc li{counter-increment:s;margin:2px 0}
+  .toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft)}
+  .toc a::before{content:counter(s) ". ";color:var(--text-faint)}
+  .toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  @media(max-width:860px){.toc{display:none}}
+
+  .doc h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;margin:0 0 6px;font-weight:800}
+  .doc .lead{color:var(--text-soft);font-size:18px;margin:0 0 10px}
+  .doc h2{font-size:24px;margin:52px 0 0;padding-top:14px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:84px}
+  .doc h2 .num{color:var(--brand);font-variant-numeric:tabular-nums}
+  .doc h3{font-size:17px;margin:26px 0 0;font-weight:700}
+  .doc p{margin:12px 0 0;color:var(--text-soft)}
+  .doc ul,.doc ol{margin:12px 0 0;padding-left:22px;color:var(--text-soft)}
+  .doc li{margin:6px 0}
+  .doc strong{color:var(--text)}
+  .doc code{background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:var(--brand-ink)}
+  .kbd{display:inline-block;min-width:20px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit;color:var(--text);font-weight:600}
+  .note{margin:18px 0 0;border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;background:var(--bg-soft);padding:14px 18px}
+  .note p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .note b{color:var(--text)}
+  .fig{margin:22px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:13px;color:var(--text-faint);padding:10px 15px;border-top:1px solid var(--border)}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+  hr{border:none;border-top:1px solid var(--border);margin:8px 0 0}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a{color:var(--text-soft)}
+  .foot-links a:hover{color:var(--brand)}
+  .doc ol ol,.doc ul ul,.doc ol ul,.doc ul ol{margin-top:6px}
+  .tbl{margin:14px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  .doc table{border-collapse:collapse;width:100%;font-size:14px}
+  .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
+  .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a href="index.html#why">Vì sao nên dùng</a>
+      <a href="index.html#features">Tính năng</a>
+      <a class="active" href="guide.html">Hướng dẫn sử dụng</a>
+      <a href="index.html#faq">Câu hỏi thường gặp</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../guide.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/guide.html">繁體中文</option><option value="en" data-href="../en/guide.html">English</option><option value="ja" data-href="../ja/guide.html">日本語</option><option value="ko" data-href="../ko/guide.html">한국어</option><option value="es" data-href="../es/guide.html">Español</option><option value="pt" data-href="../pt/guide.html">Português</option><option value="ru" data-href="../ru/guide.html">Русский</option><option value="de" data-href="../de/guide.html">Deutsch</option><option value="fr" data-href="../fr/guide.html">Français</option><option value="vi" data-href="guide.html" selected>Tiếng Việt</option><option value="id" data-href="../id/guide.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-primary" href="index.html#download">Tải xuống</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <aside class="toc">
+    <div class="t">Mục lục</div>
+    <ol>
+      <li><a href="#s1">Cài đặt và khởi động lần đầu</a></li>
+      <li><a href="#s2">Cài đặt: môi trường huấn luyện, nguồn tải, Xuntong AI</a></li>
+      <li><a href="#s3">Tạo và mở dự án</a></li>
+      <li><a href="#s4">Nhập dữ liệu</a></li>
+      <li><a href="#s5">Gán nhãn</a></li>
+      <li><a href="#s6">Gán nhãn có hỗ trợ AI</a></li>
+      <li><a href="#s7">Kiểm tra sức khỏe dữ liệu</a></li>
+      <li><a href="#s8">Phiên bản tập dữ liệu</a></li>
+      <li><a href="#s9">Cộng tác nhiều người</a></li>
+      <li><a href="#s10">Huấn luyện</a></li>
+      <li><a href="#s11">Đánh giá</a></li>
+      <li><a href="#s12">Gán nhãn trước bằng mô hình và chọn ảnh</a></li>
+      <li><a href="#s13">Xuất tập dữ liệu (kèm làm mờ)</a></li>
+      <li><a href="#s14">Triển khai</a></li>
+      <li><a href="#s15">Gửi phản hồi</a></li>
+      <li><a href="#s16">Hướng dẫn dùng Xuntong AI</a></li>
+      <li><a href="#keys">Phím tắt</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+    <h1>Hướng dẫn sử dụng</h1>
+    <p class="lead">Viết từng bước theo trình tự “ở trang nào → nhấn vào đâu → điền gì → thấy gì”, làm theo là đi được từ con số không đến triển khai. Toàn bộ quy trình chạy ngoại tuyến trên máy, ảnh và dữ liệu không rời khỏi máy tính của bạn (chỉ khi bạn chủ động dùng “Xuntong AI” để gán nhãn hỗ trợ thì ảnh mới được gửi tới nền tảng Xuntong AI).</p>
+
+<h2 id="s1"><span class="num">01</span> Cài đặt và khởi động lần đầu</h2>
+<h3 id="s1-1">1.1 Tải và cài đặt</h3>
+<ol><li>
+Mở trang chủ <a href="https://wulabel.xiaowuiot.com" target="_blank" rel="noopener">https://wulabel.xiaowuiot.com</a>, nhấn <strong>Tải xuống</strong> ở góc trên bên phải, hoặc tải từ trang Release trên GitHub.
+</li><li>
+Windows: tải <code>Wulabel_&lt;phiên-bản&gt;_x64-setup.exe</code>, nhấp đúp và cài theo hướng dẫn. Cài xong, mở <strong>Wulabel</strong> từ menu Start hoặc màn hình nền.
+</li><li>
+Mac: tải <code>Wulabel_&lt;phiên-bản&gt;_universal.dmg</code>, nhấp đúp để mở, rồi kéo Wulabel vào thư mục “Ứng dụng” (Applications).
+</li><li>
+Linux (từ v0.4.0): tải <code>Wulabel_&lt;phiên-bản&gt;_amd64.deb</code>, chạy <code>sudo apt install ./Wulabel_&lt;phiên-bản&gt;_amd64.deb</code> trong terminal, cài xong thì mở <strong>Wulabel</strong> từ menu ứng dụng. Bạn cũng có thể tải <code>.AppImage</code>, chạy <code>chmod +x Wulabel_&lt;phiên-bản&gt;_amd64.AppImage</code> rồi nhấp đúp để chạy, không cần cài. Máy ARM (Phytium, Kunpeng) thì tải <code>Wulabel_&lt;phiên-bản&gt;_arm64.deb</code> hoặc <code>Wulabel_&lt;phiên-bản&gt;_aarch64.AppImage</code> (từ v0.4.2), cách dùng giống hệt.
+</li></ol>
+<ul><li>
+Yêu cầu hệ thống: Windows 10 / 11 (64 bit); macOS 11 trở lên (chạy được cả trên chip Apple và Intel); Linux x86_64 (Ubuntu 22.04 trở lên, Debian 12, UOS, Kylin trên máy x86…); Linux ARM64 (từ v0.4.2, Kylin, UOS… trên máy Phytium, Kunpeng; tải tệp có <code>arm64</code> hoặc <code>aarch64</code> trong tên).
+</li><li>
+Chưa hỗ trợ: Loongson, HarmonyOS. Thiết bị HarmonyOS có thể tham gia gán nhãn cộng tác nhóm qua trình duyệt.
+</li><li>
+Lần đầu mở trên Windows, nếu báo thiếu WebView2 thì cài theo hướng dẫn là được (đa số máy Win10 / 11 đã có sẵn).
+</li><li>
+Lần đầu mở trên Mac sẽ báo “không thể xác minh nhà phát triển” (phần mềm chưa có chữ ký nhà phát triển của Apple): trong “Ứng dụng”, <strong>nhấp chuột phải</strong> vào Wulabel → Mở → nhấn “Mở” thêm lần nữa. Từ macOS 15 trở đi, hãy nhấp đúp một lần trước, rồi vào “Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật”, kéo xuống cuối và nhấn “Vẫn mở”. Nếu báo “đã bị hỏng”, chạy <code>xattr -cr /Applications/Wulabel.app</code> trong terminal rồi mở lại. Chỉ lần đầu mới phải làm vậy.
+</li></ul>
+<h3 id="s1-2">1.2 Làm quen với giao diện chính</h3>
+<p>Mở phần mềm, bạn sẽ thấy trang <strong>Dự án</strong> trước tiên. Sau khi mở một dự án, bên trái là thanh điều hướng, từ trên xuống dưới gồm:</p>
+<div class="tbl"><table><thead><tr>
+<th>Trang</th><th>Dùng để làm gì</th>
+</tr></thead><tbody>
+<tr><td>Dự án</td><td>Tạo, mở, chuyển đổi dự án</td></tr>
+<tr><td>Dữ liệu</td><td>Nhập ảnh / video / tập dữ liệu, quản lý ảnh, xuất tập dữ liệu</td></tr>
+<tr><td>Gán nhãn</td><td>Vẽ khung, vẽ đa giác, chọn lớp, chấm điểm khóa, hỗ trợ AI và gán nhãn trước</td></tr>
+<tr><td>Kiểm tra sức khỏe</td><td>Tìm ra các vấn đề như gán thiếu, gán sai, ảnh trùng lặp</td></tr>
+<tr><td>Huấn luyện</td><td>Chọn mô hình, chỉnh tham số, bắt đầu huấn luyện, xem lịch sử huấn luyện</td></tr>
+<tr><td>Đánh giá</td><td>Xem chỉ số, ma trận nhầm lẫn, ca sai, ngưỡng đề xuất, kiểm thử báo nhầm, xuất báo cáo</td></tr>
+<tr><td>Triển khai</td><td>Kiểm thử trực tiếp, xuất mô hình, tạo gói dịch vụ suy luận, nhập dữ liệu hồi lưu từ hiện trường</td></tr>
+<tr><td>Cộng tác</td><td>Cộng tác nhiều người thời gian thực: bật chia sẻ (mạng LAN / trực tuyến), thành viên, giao nhiệm vụ, thống kê tiến độ</td></tr>
+<tr><td>Cài đặt</td><td>Cài môi trường huấn luyện, nguồn tải, Xuntong AI</td></tr>
+</tbody></table></div>
+<p>Góc trên bên phải có nút <strong>Phản hồi</strong> và <strong>Đóng dự án</strong>.</p>
+<h2 id="s2"><span class="num">02</span> Cài đặt: môi trường huấn luyện, nguồn tải, Xuntong AI</h2>
+<p>Nếu bạn chỉ gán nhãn, nhập và xuất dữ liệu mà không huấn luyện, có thể tạm bỏ qua chương này.</p>
+<h3 id="s2-1">2.1 Cài môi trường huấn luyện một chạm</h3>
+<ol><li>
+Nhấn <strong>Cài đặt</strong> ở bên trái.
+</li><li>
+Xem mục “Môi trường huấn luyện”:
+<ul><li>
+Dòng <strong>GPU</strong> hiện GPU đã phát hiện, VRAM, driver và phiên bản CUDA được hỗ trợ. Nếu không có GPU NVIDIA sẽ báo “chỉ có thể huấn luyện bằng CPU (sẽ chậm hơn nhiều)”.
+</li><li>
+Ô chọn <strong>Phiên bản PyTorch</strong> sẽ tự chọn sẵn phiên bản khuyên dùng (có chữ “Khuyên dùng”), thường không cần đổi:
+<ul><li>
+CUDA 12.8: GPU đời mới như dòng RTX 50;
+</li><li>
+CUDA 13.0: cần driver mới;
+</li><li>
+CUDA 11.8: GPU và driver đời cũ;
+</li><li>
+Bản CPU: không có GPU NVIDIA.
+</li></ul>
+</li></ul>
+</li><li>
+(Không bắt buộc) <strong>Vị trí cài đặt</strong>: mặc định cài vào thư mục dữ liệu cục bộ trên ổ C. Nếu ổ C sắp đầy, nhấn chọn để chuyển sang ổ còn nhiều dung lượng, rồi nhấn <strong>Lưu</strong>.
+</li><li>
+Nhấn <strong>Cài đặt</strong>. Bản GPU khoảng 3 GB, sẽ tự tải uv, Python 3.11, PyTorch, dưới thanh tiến trình có hiện thời gian còn lại. Chỉ cần cài một lần.
+</li><li>
+Cài xong, trạng thái chuyển thành <strong>Sẵn sàng</strong>, bên dưới hiện “GPU khả dụng (cuda)”.
+</li></ol>
+<div class="note">
+<p>Môi trường huấn luyện là độc lập, không ảnh hưởng đến các bản Python khác trong hệ thống.</p>
+</div>
+<h3 id="s2-2">2.2 Nguồn tải</h3>
+<ol><li>
+Ở mục “Nguồn tải”, nhấn <strong>Đo tốc độ và đề xuất</strong>. Phần mềm sẽ tải thử vài MB từ nguồn chính thức và từ mirror Trung Quốc để đo tốc độ, rồi tự chọn nguồn nhanh hơn.
+</li><li>
+Khi chọn “Mirror Trung Quốc”, các mô hình hỗ trợ như SAM, gợi ý bằng văn bản cũng sẽ được tải từ mirror Trung Quốc (hf-mirror.com).
+</li></ol>
+<h3 id="s2-3">2.3 Xuntong AI (không bắt buộc)</h3>
+<p>Bạn chỉ cần phần này khi muốn dùng mô hình của nền tảng Xuntong AI để tự động gán nhãn, tải mô hình lên, lấy ảnh cảnh báo về, hoặc dùng “Trung chuyển chính thức của Xuntong” để cộng tác trực tuyến:</p>
+<ol><li>
+Ở mục “Xuntong AI”, nhấn <strong>Đăng nhập tài khoản Xuntong AI</strong>.
+</li><li>
+Trình duyệt sẽ mở trang web Xuntong AI: nếu chưa đăng nhập thì đăng nhập trước (giống như khi bạn đăng nhập Xuntong bình thường), rồi đối chiếu mã xác nhận trên trang web với mã hiện trong Wulabel, thấy giống nhau thì nhấn <strong>Cho phép</strong>.
+</li><li>
+Quay lại Wulabel, sau vài giây sẽ tự hiện <strong>Đã đăng nhập</strong>, tên tài khoản, gói dịch vụ và hạn mức còn lại, cùng các cách nhận diện có thể dùng (nhận diện theo lớp của dự án, mô hình chuyên dụng đã đăng ký trên nền tảng, nhận diện tổng quát bằng mô hình lớn). Không cần sao chép dán Key.
+</li><li>
+Nếu trình duyệt không tự mở, nhấn <strong>Mở lại</strong>, hoặc sao chép địa chỉ trong hộp thoại rồi tự mở.
+</li><li>
+<strong>Đăng xuất</strong>: Key trên máy tính này sẽ bị xóa, Key được tạo tự động khi đăng nhập cũng sẽ bị thu hồi trên nền tảng.
+</li></ol>
+<p>Nếu bạn đã có API Key, hoặc Xuntong được triển khai riêng (private), nhấn <strong>Nâng cao: nhập thủ công API Key, địa chỉ nền tảng triển khai riêng</strong>, điền xong thì nhấn <strong>Lưu và kiểm tra kết nối</strong>. Trạng thái kết nối sẽ luôn hiện trong mục này.</p>
+<h3 id="s2-4">2.4 Dùng môi trường Python có sẵn (nâng cao)</h3>
+<p>Nếu bạn đã có môi trường Python cài sẵn PyTorch, có thể không cần tải lại:</p>
+<ol><li>
+Mở rộng mục “Dùng môi trường Python có sẵn (nâng cao)”.
+</li><li>
+Nhấn <strong>Chọn python.exe</strong>, chọn <code>python.exe</code> trong môi trường đó (ví dụ <code>D:\envs\torch\Scripts\python.exe</code>).
+</li><li>
+Nhấn <strong>Lưu</strong>. Môi trường này cần có torch, torchvision, numpy, pillow; muốn xuất ONNX thì cần thêm onnx.
+</li><li>
+Muốn quay lại môi trường của phần mềm: xóa trống đường dẫn rồi lưu.
+</li></ol>
+<h3 id="s2-5">2.5 Kiểm tra cập nhật</h3>
+<p>Mỗi lần khởi động, phần mềm tự kiểm tra một lần xem có phiên bản mới không; nếu có, góc dưới bên phải sẽ hiện thông báo. Nhấn <strong>Cập nhật ngay</strong>, phần mềm sẽ tải bản mới ở chế độ nền, kiểm tra xong thì tự cài, cài xong tự mở lại, bạn không phải nhấn nút nào (Windows chỉ hiện một thanh tiến trình cài đặt; trên Linux, nếu cài bằng .deb thì từ v0.4.2 cũng tự cập nhật được, khi cài có thể cần nhập mật khẩu hệ thống một lần). Dự án và dữ liệu đều được giữ nguyên (từ v0.4.1). Bạn cũng có thể nhấn “Tải xuống” để mở trang tải. Không muốn thấy thông báo của một phiên bản nào đó nữa thì nhấn “Không nhắc lại phiên bản này”. Trong mục “Giới thiệu &amp; cập nhật” ở cuối trang Cài đặt, bạn cũng có thể nhấn <strong>Kiểm tra cập nhật</strong> thủ công.</p>
+<p>Khi kiểm tra cập nhật, phần mềm chỉ gửi phiên bản phần mềm, loại hệ điều hành và một mã ẩn danh ngẫu nhiên, dùng để ước tính khoảng bao nhiêu người đang dùng; không có ảnh, dự án hay bất kỳ thông tin cá nhân nào. Không muốn kết nối mạng để kiểm tra thì tắt <strong>Tự động kiểm tra cập nhật khi khởi động</strong> trong “Giới thiệu &amp; cập nhật”.</p>
+<h2 id="s3"><span class="num">03</span> Tạo và mở dự án</h2>
+<p><strong>Mỗi dự án là một thư mục</strong>: ảnh (bản sao chép vào), nhãn, mô hình, lịch sử huấn luyện đều nằm trong đó. Chép cả thư mục sang máy khác là mở được ngay.</p>
+<p>Nếu là lần đầu dùng, phía trên trang “Dự án” có <strong>hướng dẫn cho người mới</strong>, dẫn bạn đi qua sáu bước: cài môi trường huấn luyện, tạo dự án, nhập ảnh, gán nhãn một ít, huấn luyện, gán nhãn trước và triển khai; bước nào làm xong sẽ tự được đánh dấu. Nhấn × ở góc trên bên phải để đóng, sau này nhấn “Hiện hướng dẫn cho người mới” để mở lại.</p>
+<p>Thẻ của mỗi dự án trong “Dự án gần đây” hiện ảnh bìa, số ảnh, số ảnh đã gán nhãn (thanh tiến độ) và số lần đã huấn luyện, giúp bạn nhìn qua là biết dự án đang đến đâu.</p>
+<h3 id="s3-1">3.1 Tạo dự án</h3>
+<ol><li>
+Ở trang <strong>Dự án</strong>, nhấn <strong>Dự án mới</strong>.
+</li><li>
+<strong>Tên dự án</strong>: ví dụ “Phát hiện mũ bảo hộ ở công trường”.
+</li><li>
+<strong>Vị trí lưu</strong>: nhấn <strong>Duyệt tệp</strong> để chọn một thư mục, dự án sẽ được tạo bên trong thư mục này.
+</li><li>
+<strong>Loại nhiệm vụ</strong> (không đổi được sau khi tạo):
+<div class="tbl"><table><thead><tr>
+<th>Nhiệm vụ</th><th>Cách gán nhãn</th><th>Phù hợp với</th>
+</tr></thead><tbody>
+<tr><td>Phát hiện đối tượng</td><td>Khung chữ nhật</td><td>Tìm vị trí mũ bảo hộ, xe cộ, khói lửa</td></tr>
+<tr><td>Phân đoạn đối tượng</td><td>Đường viền đa giác</td><td>Cần hình dạng chính xác: vùng nước đọng, đống rác, vùng lỗi</td></tr>
+<tr><td>Phân loại ảnh</td><td>Mỗi ảnh một lớp</td><td>Ảnh “bình thường / bất thường”, phân loại cảnh</td></tr>
+<tr><td>Điểm khóa</td><td>Khung đối tượng + chấm từng điểm theo mẫu</td><td>Tư thế người (ngã, leo trèo), các bộ phận quan trọng của vật thể</td></tr>
+</tbody></table></div>
+</li><li>
+Nhấn <strong>Tạo</strong>, sẽ hiện thông báo “Đã tạo dự án “…”” và dự án tự mở ra.
+</li></ol>
+<h3 id="s3-2">3.2 Mở dự án</h3>
+<ul><li>
+Nhấp một lần vào dự án trong danh sách <strong>Dự án gần đây</strong> để mở; danh sách hiện thời gian mở gần nhất của từng dự án.
+</li><li>
+Dự án không có trong danh sách thì nhấn <strong>Mở dự án…</strong> rồi chọn thư mục dự án.
+</li><li>
+Nếu thư mục dự án đã bị di chuyển hoặc xóa, danh sách sẽ báo “Không tìm thấy thư mục”; bạn có thể nhấn “Gỡ khỏi danh sách” (không xóa tệp).
+</li></ul>
+<h2 id="s4"><span class="num">04</span> Nhập dữ liệu</h2>
+<p>Nhấn <strong>Dữ liệu</strong> ở bên trái.</p>
+<h3 id="s4-1">4.1 Nhập ảnh hoặc thư mục</h3>
+<ol><li>
+Trước tiên, chọn cách nhập ở đầu trang:
+<ul><li>
+<strong>Sao chép vào dự án</strong>: ảnh được chép vào thư mục dự án, có thể mang cả dự án đi nơi khác (khuyên dùng);
+</li><li>
+<strong>Chỉ tham chiếu đường dẫn gốc</strong>: chỉ ghi lại vị trí gốc của ảnh, không tốn thêm dung lượng, nhưng không được di chuyển ảnh gốc.
+</li></ul>
+</li><li>
+Nhập:
+<ul><li>
+Nhấn <strong>Nhập thư mục</strong>, chọn một thư mục (sẽ tự tìm ảnh trong các thư mục con);
+</li><li>
+Hoặc nhấn <strong>Thêm cách nhập → Nhập tệp ảnh</strong>, chọn vài ảnh;
+</li><li>
+Hoặc <strong>kéo thả</strong> thẳng ảnh, thư mục <strong>vào cửa sổ</strong>, khi thấy “Thả chuột để nhập ảnh” thì thả ra.
+</li></ul>
+</li><li>
+Trong lúc nhập sẽ hiện tiến độ “Đã xử lý N / M ảnh (tính dấu vân tay, tạo ảnh thu nhỏ)”. Xong sẽ báo đã thêm bao nhiêu ảnh, bỏ qua bao nhiêu ảnh trùng.
+</li></ol>
+<p>Khi nhập, phần mềm tự <strong>loại trùng theo nội dung</strong> (cùng một ảnh không bị nhập hai lần) và <strong>xoay đúng chiều</strong> theo thông tin EXIF của ảnh.</p>
+<figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Ảnh mẫu cảnh tuần tra"><figcaption>Ví dụ: ảnh cảnh tuần tra đã nhập — xe đỗ chắn lối thoát hiểm, xe điện vào thang máy, không đội mũ bảo hộ, thú cưng đi vào, hút thuốc, khói và lửa…</figcaption></figure>
+<h3 id="s4-2">4.2 Nhập video (trích khung hình)</h3>
+<ol><li>
+Nhấn <strong>Thêm cách nhập → Nhập video (trích khung hình)</strong>, chọn một hoặc nhiều tệp video.
+</li><li>
+Trong hộp thoại “Trích khung hình từ video”, thiết lập:
+<ul><li>
+<strong>Mỗi N giây trích 1 khung hình</strong>: đối tượng thay đổi chậm thì đặt khoảng cách dài hơn, tránh ra một loạt ảnh gần như giống nhau;
+</li><li>
+<strong>Tối đa mỗi video N khung hình</strong> (0 = không giới hạn).
+</li></ul>
+</li><li>
+Nhấn <strong>Bắt đầu trích khung hình</strong>. Lần đầu dùng sẽ tự tải ffmpeg (khoảng 90 MB), sau đó không cần tải lại.
+</li><li>
+Các khung hình trích ra được chép vào dự án và tự loại trùng theo nội dung. Xong sẽ báo “Đã trích M khung hình từ N video: thêm mới K ảnh”.
+</li></ol>
+<h3 id="s4-3">4.3 Trích khung hình từ luồng video (RTSP / trực tiếp / phát lại)</h3>
+<ol><li>
+Nhấn <strong>Thêm cách nhập → Trích khung hình từ luồng video (RTSP / trực tiếp / phát lại)</strong>.
+</li><li>
+Điền địa chỉ: camera RTSP (<code>rtsp://…</code>), hoặc địa chỉ phát trực tiếp, phát lại, video theo yêu cầu dạng http(s) (mp4, m3u8, flv).
+<ul><li>
+Hikvision: <code>rtsp://&lt;tài-khoản&gt;:&lt;mật-khẩu&gt;@IP:554/Streaming/Channels/101</code> (luồng chính) hoặc <code>102</code> (luồng phụ)
+</li><li>
+Dahua: <code>rtsp://&lt;tài-khoản&gt;:&lt;mật-khẩu&gt;@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code>
+</li></ul>
+</li><li>
+Nhấn <strong>Kiểm tra kết nối</strong>, sẽ hiện độ phân giải và cho biết đây là “Luồng trực tiếp (vô hạn, cần đặt giới hạn)” hay “Luồng phát lại · Thời lượng …”.
+</li><li>
+Thiết lập:
+<ul><li>
+<strong>Mỗi N giây trích 1 khung hình</strong>;
+</li><li>
+<strong>Trích tối đa N khung hình</strong>, <strong>Thu tối đa N phút</strong> (0 = không giới hạn, chỉ dùng cho phát trực tiếp). <strong>Phát trực tiếp là luồng vô hạn, phải đặt ít nhất một trong hai giới hạn này</strong>;
+</li><li>
+Chọn <strong>Bỏ qua khung hình gần như giống hệt</strong>: khi cảnh đứng yên sẽ đỡ lưu ảnh trùng.
+</li></ul>
+</li><li>
+Nhấn <strong>Bắt đầu thu thập</strong>. Ảnh vừa thu vừa được đưa vào dự án, bạn sẽ thấy từng ảnh lần lượt xuất hiện ở trang Dữ liệu.
+</li><li>
+Trong lúc thu, bạn có thể nhấn <strong>Thu nhỏ</strong> để làm việc khác, góc dưới bên phải sẽ hiện “Đang thu · đã trích N khung hình”, nhấn <strong>Mở rộng</strong> để quay lại; nhấn <strong>Dừng thu thập</strong> để kết thúc bất cứ lúc nào, ảnh đã thu vẫn được giữ lại.
+</li><li>
+Ảnh thu được lưu trong thư mục <code>images/stream_&lt;địa-chỉ&gt;_&lt;thời-gian&gt;/</code> của dự án, xong có thể nhấn <strong>Mở thư mục</strong> để xem.
+</li></ol>
+<div class="note">
+<p>Tài khoản và mật khẩu chỉ được dùng khi thu thập, phần mềm không ghi địa chỉ có mật khẩu vào tên thư mục dự án.</p>
+</div>
+<h3 id="s4-4">4.4 Nhập tập dữ liệu có nhãn</h3>
+<p>Nếu đã có dữ liệu được gán nhãn ở nơi khác, bạn có thể nhập cả nhãn vào:</p>
+<ol><li>
+Nhấn <strong>Thêm cách nhập</strong>, chọn theo loại dự án:
+<ul><li>
+Dự án phát hiện / phân đoạn: <strong>Nhập tập dữ liệu có nhãn (YOLO / COCO / VOC)</strong>, hỗ trợ YOLO (kể cả seg), COCO (kể cả phân đoạn), VOC;
+</li><li>
+Dự án điểm khóa: <strong>Nhập tập dữ liệu có nhãn (YOLO-pose / điểm khóa COCO)</strong>;
+</li><li>
+Dự án phân loại: <strong>Nhập tập dữ liệu phân loại (mỗi lớp một thư mục)</strong>, mỗi thư mục con trong thư mục đã chọn là một lớp (cũng có thể có thêm một tầng train / val).
+</li></ul>
+</li><li>
+Chọn thư mục gốc của tập dữ liệu, phần mềm tự nhận dạng định dạng.
+</li><li>
+Xong sẽ báo “Đã nhập tập dữ liệu YOLO” hoặc tương tự, kèm các lớp mới được thêm.
+</li></ol>
+<h3 id="s4-5">4.5 Hoàn tác, xóa, xóa sạch</h3>
+<p>Tất cả nằm trong menu <strong>Quản lý</strong>:</p>
+<ul><li>
+<strong>Hoàn tác lần nhập trước (N ảnh)</strong>: vừa nhập nhầm thì một nhấn là xóa hết ảnh của lần nhập trước (một lần thu từ luồng video tính là một lần nhập).
+</li><li>
+<strong>Chọn ảnh để xóa</strong>: vào chế độ chọn, nhấp vào ảnh để chọn (có thể “Chọn tất cả trên trang”), rồi nhấn xóa, cuối cùng nhấn <strong>Xong</strong> để thoát.
+</li><li>
+<strong>Xóa toàn bộ ảnh</strong>: xóa mọi ảnh trong dự án.
+</li></ul>
+<p>Khi xóa, nhãn của ảnh cũng bị xóa theo và không khôi phục được; bản sao ảnh đã chép vào dự án sẽ bị xóa, ảnh gốc trên máy tính của bạn không bị ảnh hưởng.</p>
+<h3 id="s4-6">4.6 Sàng lọc chất lượng ảnh</h3>
+<p>Ảnh mờ, quá tối, cháy sáng vừa khó gán nhãn, vừa dễ làm mô hình học lệch khi huấn luyện. Bạn có thể lọc chúng ra trước:</p>
+<ol><li>
+Nhấn <strong>Quản lý → Sàng lọc chất lượng ảnh (mờ, quá tối, cháy sáng)</strong>.
+</li><li>
+Mặc định chọn sẵn <strong>Chỉ xem ảnh chưa gán nhãn</strong>; muốn kiểm tra tất cả thì bỏ chọn.
+</li><li>
+Nhấn <strong>Bắt đầu sàng lọc</strong>.
+</li><li>
+Kết quả được chia theo vấn đề: <strong>Mờ</strong>, <strong>Quá tối</strong>, <strong>Cháy sáng</strong>, <strong>Độ tương phản thấp</strong>; nhấp vào các nhãn phía trên để lọc. Dưới mỗi ảnh có giá trị độ nét, độ sáng, tỉ lệ cháy sáng, độ tương phản.
+</li><li>
+Xử lý:
+<ul><li>
+<strong>Xem từng ảnh</strong>: chuyển sang trang Gán nhãn để xem từng ảnh và tự quyết định;
+</li><li>
+<strong>Đặt thành bỏ qua</strong>: đánh dấu “Bỏ qua”, không dùng để huấn luyện (ảnh vẫn còn, sau này có thể hoàn tác);
+</li><li>
+<strong>Xóa</strong>: xóa luôn.
+</li></ul>
+</li></ol>
+<h3 id="s4-7">4.7 Lấy ảnh cảnh báo từ Xuntong AI</h3>
+<p>Sau khi mô hình được triển khai lên nền tảng Xuntong AI, ảnh chụp cảnh báo ở hiện trường (nhất là báo nhầm, bỏ sót) chính là dữ liệu đáng bổ sung nhất:</p>
+<ol><li>
+Trước tiên cấu hình Xuntong AI trong <strong>Cài đặt</strong> (xem 2.3).
+</li><li>
+Ở trang <strong>Dữ liệu</strong>, nhấn <strong>Thêm cách nhập → Lấy ảnh cảnh báo từ Xuntong AI</strong>.
+</li><li>
+Chọn khoảng thời gian (1 / 3 / 7 ngày gần đây; nền tảng chỉ giữ ảnh cảnh báo 7 ngày, nhớ lấy về định kỳ), mô hình (tất cả hoặc một mô hình), <strong>Tối đa N ảnh</strong>. Chỉ tài khoản Xuntong đã cấu hình kênh đẩy thông báo mới có bản ghi cảnh báo.
+</li><li>
+Mặc định chọn sẵn <strong>Dùng khung nền tảng nhận diện được làm nhãn trước</strong>: khớp theo tên lớp với các lớp trong dự án, lớp nào chưa có sẽ được tạo mới.
+</li><li>
+Nhấn <strong>Bắt đầu lấy về</strong>. Ảnh được lưu trong thư mục <code>images/xuntong_&lt;thời-gian&gt;/</code> của dự án, khung nhận diện hiện bằng nét đứt (nguồn “Xuntong”).
+</li><li>
+Vào trang Gán nhãn để kiểm tra: xóa khung báo nhầm (ảnh không có đối tượng thì <strong>Duyệt</strong> luôn, dùng làm mẫu âm), bổ sung chỗ bỏ sót, rồi huấn luyện lại.
+</li></ol>
+<h2 id="s5"><span class="num">05</span> Gán nhãn</h2>
+<p>Nhấn <strong>Gán nhãn</strong> ở bên trái.</p>
+<h3 id="s5-1">5.1 Làm quen với trang Gán nhãn</h3>
+<ul><li>
+<strong>Phía trên</strong>: mũi tên trái phải để chuyển ảnh, tên và số thứ tự ảnh hiện tại (ảnh thứ mấy / tổng số), độ phân giải, nhãn trạng thái (Chưa gán nhãn / Đã gán nhãn / Đã duyệt / Đã bỏ qua); các nút lọc <strong>Tất cả / Chưa gán nhãn / Đã gán nhãn / Đã duyệt</strong>; ngoài cùng bên phải là tỉ lệ thu phóng và trạng thái lưu (Đã lưu / Chưa lưu / Đang lưu… / Lưu thất bại).
+</li><li>
+<strong>Thanh công cụ bên trái</strong>: chọn, vẽ khung (hoặc vẽ đa giác), chọn thông minh SAM, hoàn tác, làm lại, sao chép ảnh trước, nội suy khung hình chính, theo dõi về sau, vừa cửa sổ. Rê chuột lên sẽ hiện mô tả và phím tắt.
+</li><li>
+<strong>Ở giữa</strong>: khung vẽ ảnh. Cuộn chuột để thu phóng, giữ phím cách hoặc kéo chuột phải để di chuyển ảnh.
+</li><li>
+<strong>Bên phải</strong>: các khối “Hỗ trợ AI”, “Lớp”, “Đối tượng trong ảnh” (dự án phân loại là “Lớp của ảnh”), “Duyệt”.
+</li><li>
+<strong>Dưới khung vẽ</strong>: gợi ý các phím tắt dùng được trong dự án hiện tại; nhấn <strong>?</strong> để mở bảng mô tả toàn bộ phím tắt.
+</li><li>
+<strong>Dưới cùng</strong>: dải ảnh thu nhỏ của các ảnh trước và sau, nhấp một lần là chuyển tới ảnh đó.
+</li></ul>
+<p>Mọi thay đổi đều được <strong>tự động lưu</strong>, không cần lưu thủ công.</p>
+<h3 id="s5-2">5.2 Thêm và quản lý lớp</h3>
+<ol><li>
+Trong khối “Lớp” bên phải, gõ vào ô “Tên lớp mới, nhấn Enter để thêm”, ví dụ “mũ bảo hộ”, rồi nhấn Enter.
+</li><li>
+9 lớp đầu có thể đổi nhanh bằng phím số <span class="kbd">1–9</span>, lớp hiện tại được tô sáng.
+</li><li>
+Nhấn nút chỉnh sửa cạnh lớp để:
+<ul><li>
+Đổi tên, đổi màu;
+</li><li>
+Điền <strong>từ gợi ý tiếng Anh</strong> (dùng cho tự động gán nhãn bằng “Gợi ý bằng văn bản”, có thể viết nhiều từ, cách nhau bằng dấu phẩy, ví dụ <code>helmet, hard hat</code>);
+</li><li>
+Điền <strong>mô tả nhận diện</strong> (dùng cho “Nhận diện theo lớp của dự án” của Xuntong AI: lớp này cụ thể là gì, trường hợp nào tính / không tính, ví dụ “người không đội mũ bảo hộ; đội mũ nhưng không cài quai cũng tính”);
+</li><li>
+Xóa lớp (nhãn của lớp này sẽ bị xóa theo).
+</li></ul>
+</li></ol>
+<h3 id="s5-3">5.3 Phát hiện đối tượng: vẽ khung</h3>
+<ol><li>
+Nhấn <span class="kbd">1–9</span> để chọn lớp.
+</li><li>
+Nhấn <span class="kbd">R</span> (hoặc nhấn công cụ vẽ khung bên trái), rồi <strong>giữ chuột và kéo ra một khung</strong> trên đối tượng.
+</li><li>
+Điều chỉnh: nhấn <span class="kbd">V</span> để chuyển sang công cụ chọn, nhấp vào khung rồi kéo để di chuyển, kéo cạnh và góc để đổi kích thước.
+</li><li>
+Xóa: chọn khung rồi nhấn <span class="kbd">Del</span> hoặc <span class="kbd">Backspace</span>; nhấn <span class="kbd">Esc</span> để bỏ chọn.
+</li><li>
+Đổi lớp: chọn khung rồi nhấn phím số, hoặc đổi trong “Đối tượng trong ảnh” bên phải.
+</li><li>
+Nhấn <span class="kbd">H</span> để ẩn / hiện tên lớp trên khung, tiện khi khung dày đặc.
+</li></ol>
+<figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Minh họa gán nhãn: vẽ khung và chọn lớp cho khung"><figcaption>Minh họa gán nhãn: vẽ khung trên ảnh, chọn lớp cho từng khung. Trong ảnh, một bức ảnh công trường được gán cùng lúc hai lớp “không đội mũ bảo hộ” (đỏ) và “mũ bảo hộ” (xanh lá).</figcaption></figure>
+<h3 id="s5-4">5.4 Phân đoạn đối tượng: vẽ đa giác</h3>
+<ol><li>
+Chọn lớp, nhấn <span class="kbd">R</span>.
+</li><li>
+<strong>Nhấp từng điểm một</strong> dọc theo mép đối tượng.
+</li><li>
+<strong>Nhấp đúp</strong> hoặc nhấn <span class="kbd">Enter</span> để khép đa giác; nhấp nhầm thì nhấn <span class="kbd">Backspace</span> để bỏ điểm vừa đặt.
+</li><li>
+Chọn đa giác rồi kéo các đỉnh để tinh chỉnh.
+</li><li>
+Cách nhanh hơn là nhấn <span class="kbd">S</span> để dùng chọn thông minh SAM, nhấp một lần là tự ra đường viền (xem chương 6).
+</li></ol>
+<h3 id="s5-5">5.5 Phân loại ảnh: một phím một ảnh</h3>
+<ol><li>
+Xem ảnh, nhấn phím số <span class="kbd">1–9</span> để chọn lớp. Góc trên bên trái khung hình hiện lớp hiện tại.
+</li><li>
+Bật công tắc <strong>Chọn xong sang ảnh sau</strong> ở bên phải, nhấn phím số xong là tự chuyển sang ảnh sau, một phím một ảnh.
+</li><li>
+Nhấn <span class="kbd">Del</span> để xóa lớp của ảnh này; nhấn <span class="kbd">Ctrl+D</span> để dùng lại lớp của ảnh trước.
+</li></ol>
+<h3 id="s5-6">5.6 Điểm khóa</h3>
+<ol><li>
+Trước tiên xem <strong>Mẫu điểm khóa</strong> ở bên phải. Mặc định là “COCO người 17 điểm” (mũi, mắt trái, mắt phải… mắt cá chân trái, mắt cá chân phải). Muốn đổi thì nhấn <strong>Chỉnh sửa</strong>:
+<ul><li>
+<strong>Tên mẫu</strong>;
+</li><li>
+<strong>Tên điểm</strong> (mỗi dòng một tên, thứ tự điểm chính là thứ tự nhấp khi gán nhãn);
+</li><li>
+<strong>Đường nối</strong> (mỗi dòng một cặp số thứ tự, ví dụ <code>1-2</code>, dùng để vẽ khung xương);
+</li><li>
+Cũng có thể nhấn <strong>Dùng COCO người 17 điểm</strong> để về mặc định.
+</li><li>
+Khi đã có nhãn điểm khóa thì chỉ đổi được tên và đường nối, không thêm bớt số điểm được.
+</li></ul>
+</li><li>
+Chọn lớp, nhấn <span class="kbd">R</span> để vẽ khung đối tượng.
+</li><li>
+Vẽ khung xong, làm theo gợi ý để <strong>lần lượt chấm từng điểm khóa</strong> (dưới khung hình có gợi ý điểm cần chấm hiện tại, ví dụ “Nhấp Vai trái (6/17)”):
+<ul><li>
+Nhấp bình thường: điểm nhìn thấy;
+</li><li>
+<strong>Shift + nhấp</strong>: điểm bị che khuất;
+</li><li>
+<span class="kbd">N</span>: bỏ qua điểm không nhìn thấy;
+</li><li>
+<span class="kbd">Backspace</span>: quay lại điểm trước;
+</li><li>
+<span class="kbd">Esc</span>: kết thúc đối tượng này.
+</li></ul>
+</li><li>
+Tinh chỉnh: chọn đối tượng rồi kéo trực tiếp các điểm khóa. Bên phải liệt kê trạng thái của từng điểm; nhấp vào tên để đặt lại riêng điểm đó; nhấp vào trạng thái để chuyển giữa “nhìn thấy / bị che khuất”.
+</li><li>
+Chọn đối tượng rồi nhấn <strong>Đặt lại điểm khóa</strong> để gán lại từ điểm đầu tiên.
+</li></ol>
+<h3 id="s5-7">5.7 Sao chép ảnh trước, hoàn tác và làm lại</h3>
+<ul><li>
+<span class="kbd">Ctrl+D</span> (hoặc nút sao chép bên trái): mang toàn bộ nhãn của ảnh trước sang, rất tiện khi cảnh giống nhau hoặc khung hình liên tiếp. Với dự án phân loại là dùng lại lớp của ảnh trước.
+</li><li>
+<span class="kbd">Ctrl+Z</span> để hoàn tác, <span class="kbd">Ctrl+Y</span> để làm lại.
+</li></ul>
+<h3 id="s5-8">5.8 Duyệt, bỏ qua</h3>
+<p>Khối “Duyệt” bên phải:</p>
+<ul><li>
+<strong>Duyệt và ảnh sau</strong> (phím tắt <span class="kbd">Enter</span>): đánh dấu “Đã duyệt” và chuyển sang ảnh sau.
+</li><li>
+<strong>Bỏ qua</strong>: đánh dấu “Đã bỏ qua”, ảnh này không dùng để huấn luyện. Phù hợp với ảnh mờ, không liên quan.
+</li><li>
+<strong>Hoàn tác trạng thái</strong>: trả về “Đã gán nhãn” hoặc “Chưa gán nhãn”.
+</li></ul>
+<p>Các nút lọc phía trên cho phép chỉ xem ảnh “Chưa gán nhãn”, gán xong ảnh nào bớt ảnh đó.</p>
+<h3 id="s5-9">5.9 Khung hình video: nội suy khung hình chính, theo dõi về sau</h3>
+<p>Dùng cho dự án phát hiện và điểm khóa. Khung hình trích từ video (cùng một thư mục, sắp theo tên tệp) không cần vẽ từng khung hình một.</p>
+<p><strong>Nội suy khung hình chính</strong> (đoạn đối tượng di chuyển đều):</p>
+<ol><li>
+Chuyển tới khung hình đầu đoạn, gán nhãn đủ các đối tượng (đây là một “khung hình chính”).
+</li><li>
+Chuyển tới khung hình cuối đoạn, cũng gán nhãn các đối tượng đó.
+</li><li>
+Ở khung hình cuối này, nhấn nút <strong>Nội suy khung hình chính</strong> bên trái.
+</li><li>
+Phần mềm ghép các đối tượng ở hai đầu theo lớp và vị trí, rồi tự bổ sung các khung hình ở giữa. Sẽ báo “Đã nội suy M đối tượng trên N khung hình ở giữa”; đối tượng nào ở hai đầu không khớp sẽ được nói rõ riêng.
+</li></ol>
+<p><strong>Theo dõi về sau</strong> (khi đối tượng di chuyển không đều):</p>
+<ol><li>
+Gán nhãn đủ các đối tượng ở khung hình hiện tại.
+</li><li>
+Nhấn nút <strong>Theo dõi về sau</strong> bên trái, trong cửa sổ nhỏ hiện ra điền <strong>Số khung hình</strong> (mặc định 30, tối đa 500), nhấn <strong>Theo dõi</strong>.
+</li><li>
+Phần mềm bắt đầu từ các khung của khung hình này và theo dõi lần lượt từng khung hình. Đối tượng bị che hoặc bị mất dấu thì dừng; gặp khung hình phía sau đã gán nhãn thủ công cũng dừng, không ghi đè nhãn do người gán.
+</li><li>
+Theo dõi xong sẽ tự chuyển tới khung hình cuối cùng theo dõi được. Khung nào lệch thì kéo lại cho đúng (khung đã kéo sẽ thành nhãn thủ công, khung hình đó trở thành khung hình chính mới), rồi nhấn <strong>Theo dõi về sau</strong> để theo dõi tiếp.
+</li></ol>
+<p>Khung tạo ra bằng nội suy và theo dõi hiện nguồn là “Nội suy”, “Theo dõi” trong “Đối tượng trong ảnh” bên phải. Nội suy hoặc theo dõi lại sẽ thay thế các khung này, khung gán thủ công không bị đụng tới.</p>
+<div class="note">
+<p>Mẹo đỡ tốn công: gán nhãn tay một ít trước (vài chục đến một hai trăm ảnh), huấn luyện một mô hình bản đầu, rồi dùng nó gán nhãn trước các ảnh còn lại (chương 12), bạn chỉ cần sửa chỗ sai.</p>
+</div>
+<h2 id="s6"><span class="num">06</span> Gán nhãn có hỗ trợ AI</h2>
+<p>Kể cả khi chưa có mô hình của riêng mình, bạn vẫn có thể nhờ AI gán nhãn giúp.</p>
+<h3 id="s6-1">6.1 Chọn thông minh SAM</h3>
+<ol><li>
+Chọn lớp, nhấn <span class="kbd">S</span> (hoặc nhấn nút SAM bên trái).
+</li><li>
+Lần đầu dùng cần cài thành phần và tải mô hình, có thể mất vài phút, trên khung hình hiện “Đang chuẩn bị SAM…”. Có GPU NVIDIA thì dùng SAM ViT-B, nếu không thì dùng SlimSAM gọn nhẹ.
+</li><li>
+<strong>Nhấp một lần</strong> lên đối tượng, phần mềm tự chọn ra đường viền của đối tượng (bản xem trước).
+<ul><li>
+Chọn thừa: <strong>Shift + nhấp</strong> vào phần thừa để loại trừ;
+</li><li>
+Chọn thiếu: nhấp tiếp vào phần chưa được chọn;
+</li><li>
+Nhấp nhầm thì nhấn <span class="kbd">Backspace</span> để bỏ điểm cuối cùng;
+</li><li>
+Cũng có thể <strong>kéo một khung</strong> bao lấy đối tượng.
+</li></ul>
+</li><li>
+Ưng ý thì nhấn <span class="kbd">Enter</span> để nhận thành lớp hiện tại; nhấn <span class="kbd">Esc</span> để bỏ.
+</li><li>
+Kết quả: dự án phân đoạn nhận được đa giác, dự án phát hiện nhận được khung ôm sát, dự án điểm khóa nhận được một đối tượng mới (sau đó nhấn “Đặt lại điểm khóa” để chấm điểm).
+</li></ol>
+<h3 id="s6-2">6.2 Gợi ý bằng văn bản</h3>
+<p>Tự động tìm đối tượng trong ảnh theo tên lớp:</p>
+<ol><li>
+Trong “Hỗ trợ AI” bên phải, chọn <strong>Gợi ý bằng văn bản</strong>.
+</li><li>
+Mô hình chỉ hiểu tiếng Anh. Tên lớp tiếng Anh được dùng trực tiếp. Hơn một trăm tên lớp tiếng Trung thường gặp (như 安全帽, 人员, 电动车, 渣土车, 锥桶) sẽ tự động ứng với từ tiếng Anh và hiện sau tên lớp, ví dụ “安全帽 · helmet”; tên lớp tiếng Trung có chứa các từ này cũng được, ví dụ “红色安全帽” (mũ bảo hộ màu đỏ). Tên lớp bằng tiếng Việt hoặc ngôn ngữ khác, tên không khớp, hoặc muốn đổi thì điền <strong>từ gợi ý tiếng Anh</strong> trong phần chỉnh sửa lớp.
+</li><li>
+Chỉnh <strong>Độ tin cậy</strong>: tìm ra quá nhiều thì tăng lên, không tìm thấy thì giảm xuống.
+</li><li>
+Nhấn <strong>Gán nhãn ảnh này (P)</strong> để gán nhãn ảnh hiện tại, hoặc nhấn <strong>Gán nhãn trước hàng loạt</strong> để gán một loạt ảnh.
+</li><li>
+Lần đầu dùng cần tải mô hình, mất vài phút. Dự án phân đoạn sẽ dùng thêm SAM để tạo đường viền.
+</li></ol>
+<h3 id="s6-3">6.3 Xuntong AI</h3>
+<p>(Cách dùng đầy đủ của Xuntong AI xem chương 16.)</p>
+<ol><li>
+Trước tiên cấu hình Xuntong AI trong <strong>Cài đặt</strong> (xem 2.3).
+</li><li>
+Trong “Hỗ trợ AI”, chọn <strong>Xuntong AI</strong>, rồi trong “Chọn mô hình nhận diện” chọn:
+<ul><li>
+<strong>Nhận diện theo lớp của dự án (khuyên dùng)</strong>: chỉ tìm các lớp trong dự án, tên lớp được giữ nguyên, làm theo mô tả nhận diện của từng lớp và quy tắc chung, không nhận ra thêm những thứ bạn không cần;
+</li><li>
+<strong>Mô hình chuyên dụng</strong> đã đăng ký trên nền tảng;
+</li><li>
+<strong>Nhận diện tổng quát bằng mô hình lớn</strong>: tìm theo các nhóm nguy cơ an toàn (phòng cháy, điện, vệ sinh môi trường…).
+</li></ul>
+</li><li>
+Nhấn <strong>Gán nhãn ảnh này (P)</strong> hoặc <strong>Gán nhãn trước hàng loạt</strong>. Dùng mô hình chuyên dụng (ví dụ phân loại rác) để gán nhãn trước hàng loạt rất nhanh: mỗi lô 8 ảnh, gửi hai lô cùng lúc; mô hình lớn và nhận diện theo lớp của dự án thì xử lý từng ảnh một, chậm hơn.
+</li><li>
+Xuntong AI tính 1 lượt gọi cho mỗi ảnh, sẽ trừ vào hạn mức gói dịch vụ của tài khoản bạn; trước khi chạy hàng loạt sẽ có thông báo.
+</li></ol>
+<h3 id="s6-4">6.4 Quy tắc nhận diện: nói với AI cách nhận diện</h3>
+<p>Chỉ có tên lớp thì AI chưa chắc biết bạn thực sự cần gì. Bạn có thể viết rõ quy tắc, hoặc trò chuyện trực tiếp với AI:</p>
+<ol><li>
+Nhấn <strong>Quy tắc nhận diện</strong> cạnh tiêu đề “Hỗ trợ AI”, bảng quy tắc nhận diện sẽ mở ra ở bên phải.
+</li><li>
+<strong>Trò chuyện với AI</strong>: nói bằng lời lẽ đơn giản cách bạn muốn nhận diện, ví dụ “đội mũ nhưng không cài quai cũng tính là không đội mũ bảo hộ”, “áo phản quang không tính”, “chỉ xem lối đi ở nửa dưới khung hình”, hoặc hỏi “vì sao người bên trái ảnh này không được nhận ra”.
+<ul><li>
+Mặc định chọn sẵn <strong>Đính kèm ảnh hiện tại</strong>, AI sẽ thử nhận diện trên ảnh này theo quy tắc mới.
+</li><li>
+Sau khi AI trả lời, nếu nó đề xuất cập nhật quy tắc, sẽ hiện “AI đề xuất cập nhật quy tắc” cùng nội dung cụ thể; chỉ khi bạn nhấn <strong>Áp dụng các quy tắc này</strong> thì mới được lưu.
+</li><li>
+Khi nhận diện thử có kết quả, nhấn <strong>Thêm N khung nhận diện thử vào ảnh này</strong> để dùng luôn làm nhãn trước.
+</li><li>
+<code>Ctrl+Enter</code> để gửi. Mỗi lần trò chuyện sẽ dùng hạn mức Xuntong AI.
+</li></ul>
+</li><li>
+<strong>Quy tắc hiện tại</strong>: có thể sửa trực tiếp <strong>Quy tắc chung</strong> (áp dụng cho mọi lớp) và <strong>Mô tả nhận diện cho từng lớp</strong>, rồi nhấn <strong>Lưu quy tắc</strong>.
+</li><li>
+Từ đó trở đi, khi dùng “Nhận diện theo lớp của dự án” của Xuntong AI để gán nhãn trước, hệ thống sẽ làm theo các quy tắc này.
+</li><li>
+(Không bắt buộc) Ở cuối “Quy tắc hiện tại”, nhấn <strong>Đồng bộ lên nền tảng Xuntong</strong>: lưu lớp và quy tắc lên nền tảng Xuntong. Mặc định <strong>không bật</strong>, không ảnh hưởng đến nhận diện hiện tại của nền tảng. Sau khi liên kết, mỗi lần lưu hoặc áp dụng quy tắc sẽ tự đồng bộ nội dung (không thay đổi trạng thái bật / tắt và cảnh áp dụng mà bạn đặt trong bảng điều khiển Xuntong).
+</li><li>
+Muốn nhận diện của chính nền tảng Xuntong (trợ lý chụp ảnh, đẩy cảnh báo) cũng chỉ báo các lớp bạn cần, hãy bật <strong>Nhận diện trên nền tảng cũng dùng bộ quy tắc này</strong>. Lưu ý: sau khi bật, mọi nhận diện của cả tài khoản Xuntong sẽ làm theo các lớp của dự án này; cảnh áp dụng có thể điều chỉnh trong “Quy tắc nhận diện” ở bảng điều khiển Xuntong. Không muốn đồng bộ nữa thì nhấn <strong>Hủy liên kết</strong> (quy tắc trên nền tảng không bị xóa). Mỗi tài khoản Xuntong có tối đa 20 bộ quy tắc nhận diện.
+</li></ol>
+<p>Giới hạn: nhận diện theo lớp của dự án tối đa 30 lớp, tên lớp không quá 30 ký tự; quy tắc chung tối đa 1000 ký tự, mô tả nhận diện của mỗi lớp tối đa 500 ký tự.</p>
+<p>Khi cộng tác, thành viên cũng có thể mở quy tắc nhận diện và trò chuyện với AI (nếu người chủ trì cho phép hỗ trợ AI, sẽ dùng hạn mức của người chủ trì); có được sửa quy tắc hay không thì theo công tắc “Thành viên có thể thêm, sửa lớp”.</p>
+<h3 id="s6-5">6.5 Kiểm tra kết quả hỗ trợ</h3>
+<p>Khung và đa giác do AI gán hiện bằng <strong>nét đứt</strong>. Hãy kiểm tra một lượt: xóa cái sai, kéo lại cái lệch, bổ sung chỗ thiếu, rồi nhấn <span class="kbd">Enter</span> để duyệt.</p>
+<h2 id="s7"><span class="num">07</span> Kiểm tra sức khỏe dữ liệu</h2>
+<p>Nhấn <strong>Kiểm tra sức khỏe</strong> ở bên trái, một nhấn là tìm ra các vấn đề trong dữ liệu.</p>
+<ol><li>
+Chọn cách kiểm tra:
+<ul><li>
+Đã có mô hình huấn luyện xong: chọn “Kiểm tra bằng mô hình: tên mô hình · mAP50 …”, kiểm tra theo quy tắc kết hợp với mô hình;
+</li><li>
+Chưa có mô hình: chọn “Chỉ kiểm tra theo quy tắc (không dùng mô hình)”.
+</li></ul>
+</li><li>
+Nhấn <strong>Bắt đầu kiểm tra sức khỏe</strong>.
+</li><li>
+Kết quả được hiển thị theo loại vấn đề:
+<div class="tbl"><table><thead><tr>
+<th>Vấn đề</th><th>Ý nghĩa</th><th>Cần mô hình</th>
+</tr></thead><tbody>
+<tr><td>Nghi là gán thiếu</td><td>Mô hình rất chắc chỗ này có đối tượng, nhưng chưa có nhãn</td><td>Có</td></tr>
+<tr><td>Nghi là sai lớp</td><td>Vị trí khung khớp, nhưng lớp khác với phán đoán của mô hình</td><td>Có</td></tr>
+<tr><td>Khung không chính xác</td><td>Cùng lớp, nhưng khung trùng khớp thấp với dự đoán của mô hình</td><td>Có</td></tr>
+<tr><td>Nghi là khung thừa</td><td>Có gán khung, nhưng mô hình không thấy gì ở vị trí này</td><td>Có</td></tr>
+<tr><td>Khung quá nhỏ</td><td>Cạnh ngắn dưới 8 pixel, mô hình gần như không học được</td><td>Không</td></tr>
+<tr><td>Khung trùng lặp</td><td>Hai khung cùng lớp trong cùng một ảnh gần như chồng khít lên nhau</td><td>Không</td></tr>
+<tr><td>Ảnh trùng lặp</td><td>Các ảnh có nội dung gần như giống hệt, làm kết quả đánh giá cao ảo</td><td>Không</td></tr>
+<tr><td>Không có lớp</td><td>Khung chưa có lớp, sẽ không được dùng để huấn luyện</td><td>Không</td></tr>
+</tbody></table></div>
+</li><li>
+Với mỗi vấn đề, bạn có thể:
+<ul><li>
+<strong>Đi sửa</strong>: chuyển sang trang Gán nhãn và tô sáng khung này;
+</li><li>
+<strong>Thêm thành nhãn</strong>: với nghi là gán thiếu, thêm luôn một khung theo phán đoán của mô hình;
+</li><li>
+<strong>Không phải lỗi</strong>: bỏ qua, những lần kiểm tra sau không báo nữa.
+</li></ul>
+</li><li>
+Ảnh trùng lặp được hiển thị theo nhóm, mỗi nhóm có thể <strong>Giữ lại</strong> một ảnh và xóa các ảnh còn lại.
+</li><li>
+Phía dưới trang còn có <strong>Phân bố lớp</strong> (số khung · số ảnh) và <strong>Phân bố kích thước khung</strong>; khi lớp quá ít hoặc khung quá nhỏ sẽ có đề xuất.
+</li></ol>
+<h2 id="s8"><span class="num">08</span> Phiên bản tập dữ liệu</h2>
+<p>Lưu dữ liệu tại một thời điểm thành ảnh chụp nhanh, tiện để so sánh và quay lại.</p>
+<ol><li>
+Ở trang <strong>Dữ liệu</strong>, nhấn <strong>Quản lý → Phiên bản tập dữ liệu (lưu ảnh chụp nhanh, so sánh, khôi phục)</strong>.
+</li><li>
+Điền <strong>tên phiên bản</strong> (ví dụ v1, bổ sung ảnh ban đêm) và <strong>Ghi chú</strong> (không bắt buộc), nhấn <strong>Lưu dữ liệu hiện tại thành phiên bản mới</strong>.
+<ul><li>
+Phiên bản lưu các ảnh đã gán nhãn, đã duyệt cùng nhãn hiện tại, và cách chia huấn luyện / kiểm định / kiểm tra.
+</li></ul>
+</li><li>
+Mỗi dòng trong danh sách phiên bản có thể:
+<ul><li>
+<strong>So sánh với dữ liệu hiện tại</strong>: xem ảnh được thêm, ảnh bị bỏ ra, ảnh có nhãn đã sửa, và thay đổi số lượng nhãn của từng lớp;
+</li><li>
+<strong>Xuất phiên bản này</strong>;
+</li><li>
+<strong>Khôi phục về phiên bản này</strong>: trước khi khôi phục, dữ liệu hiện tại sẽ tự động được lưu thành phiên bản “Sao lưu tự động trước khi khôi phục”, có thể khôi phục lại bất cứ lúc nào;
+</li><li>
+<strong>Đổi tên, ghi chú</strong>, <strong>Xóa phiên bản này</strong> (chỉ xóa ảnh chụp nhanh, không ảnh hưởng đến dữ liệu hiện tại và các mô hình đã huấn luyện).
+</li></ul>
+</li><li>
+Trong “Dữ liệu huấn luyện” ở trang <strong>Huấn luyện</strong>, bạn có thể chọn một phiên bản để huấn luyện (xem 10.1).
+</li></ol>
+<h2 id="s9"><span class="num">09</span> Cộng tác nhiều người</h2>
+<p>Khi có nhiều ảnh, một người gán không xuể, có hai cách:</p>
+<ul><li>
+<strong>Cộng tác thời gian thực</strong>: nhiều người cùng gán nhãn một dự án. Máy tính của bạn làm máy chủ, thành viên mở địa chỉ bằng trình duyệt, đăng nhập là gán nhãn được, thay đổi được đồng bộ ngay. Dùng được cả trong mạng LAN lẫn qua Internet.
+</li><li>
+<strong>Chia gói ngoại tuyến</strong>: khi không có mạng, hoặc dữ liệu không được mang ra khỏi công ty, hãy chia ảnh thành các gói gán nhãn rồi chép cho người khác, gán xong thì gộp lại (xem 9.10).
+</li></ul>
+<h3 id="s9-1">9.1 Bật cộng tác thời gian thực</h3>
+<ol><li>
+Nhấn <strong>Cộng tác</strong> ở bên trái.
+</li><li>
+Trước tiên, thêm thành viên trong mục “Thành viên”: điền <strong>Tên</strong> (dùng để đăng nhập), chọn <strong>Vai trò</strong>, mật khẩu mặc định được tạo ngẫu nhiên (có thể đổi), nhấn <strong>Thêm</strong>. Hãy sao chép tài khoản và mật khẩu hiện ra để gửi cho người đó (chỉ hiện một lần này, quên thì có thể <strong>Đặt lại mật khẩu</strong>).
+<ul><li>
+<strong>Người gán nhãn</strong>: chỉ xem và sửa được ảnh giao cho mình;
+</li><li>
+<strong>Người duyệt</strong>: xem được toàn bộ ảnh, phụ trách duyệt hoặc trả lại;
+</li><li>
+Bạn là <strong>Quản trị viên</strong>.
+</li></ul>
+</li><li>
+Trong mục “Chia sẻ”, chọn cách chia sẻ:
+<ul><li>
+<strong>Mạng LAN</strong>: thành viên ở cùng mạng công ty, cùng Wi-Fi với bạn; nhanh nhất, dữ liệu không ra khỏi công ty.
+</li><li>
+<strong>Trực tuyến · Trung chuyển tự dựng</strong>: thành viên ở ngoài Internet (thuê ngoài, làm việc tại nhà). Cần một máy chủ đám mây của riêng bạn cài dịch vụ trung chuyển Wulabel (thư mục <code>relay/</code> trong kho mã có hướng dẫn triển khai), điền <strong>Địa chỉ trung chuyển</strong> và <strong>Khóa bí mật</strong>. Dữ liệu chỉ đi qua máy chủ của bạn.
+</li><li>
+<strong>Trực tuyến · Trung chuyển chính thức của Xuntong</strong>: dùng khi thành viên ở ngoài Internet mà bạn không có máy chủ riêng. Dùng API Key Xuntong của bạn để kết nối máy chủ trung chuyển của Xuntong. Ảnh và nhãn sẽ được chuyển tiếp qua máy chủ Xuntong (chỉ chuyển tiếp, không lưu); dự án có dữ liệu nhạy cảm hãy dùng hai cách trước.
+</li></ul>
+</li><li>
+Điền <strong>Tên của bạn</strong> (tên người chủ trì mà thành viên nhìn thấy). <strong>Cổng</strong> thường không cần đổi (mặc định 8765).
+</li><li>
+Tùy chọn:
+<ul><li>
+<strong>Thành viên có thể dùng hỗ trợ AI</strong>: chọn thông minh SAM, mô hình gán nhãn trước, gợi ý bằng văn bản đều chạy trên máy tính của bạn; trò chuyện với AI về quy tắc nhận diện sẽ dùng hạn mức Xuntong của bạn.
+</li><li>
+<strong>Thành viên có thể thêm, sửa lớp và mô tả nhận diện</strong>: xóa lớp sẽ xóa toàn bộ nhãn của lớp đó, chỉ bạn mới làm được.
+</li><li>
+<strong>Phủ hình mờ có tên thành viên lên màn hình của họ</strong>: chống phát tán ảnh chụp màn hình, phù hợp khi thuê ngoài.
+</li></ul>
+</li><li>
+Nhấn <strong>Bật cộng tác</strong>. Trang sẽ hiện <strong>Địa chỉ LAN</strong> (ví dụ <code>http://192.168.1.20:8765/</code>); chế độ trực tuyến còn hiện thêm <strong>Địa chỉ Internet</strong> (ví dụ <code>https://relay.example.com/s/xxxxxxxxxxxx/</code>). Gửi địa chỉ cùng tài khoản và mật khẩu của từng người cho thành viên.
+<ul><li>
+Lần đầu bật, Windows có thể hiện thông báo tường lửa, hãy nhấn <strong>Cho phép</strong> (Allow).
+</li><li>
+Trong lúc cộng tác đang bật, ba tùy chọn trên có thể đổi bất cứ lúc nào và có hiệu lực ngay.
+</li><li>
+Nhấn <strong>Dừng cộng tác</strong>, thành viên bị ngắt kết nối ngay, nhãn đã lưu không bị ảnh hưởng. Đổi dự án hoặc đóng Wulabel cũng sẽ dừng cộng tác.
+</li></ul>
+</li></ol>
+<h3 id="s9-2">9.2 Giao nhiệm vụ</h3>
+<ol><li>
+Trong “Giao nhiệm vụ”, chọn người gán nhãn (có thể nhấn <strong>Chọn tất cả người gán nhãn</strong>).
+</li><li>
+Chọn phạm vi:
+<ul><li>
+<strong>Ảnh chưa gán nhãn chưa giao cho ai</strong> (hay dùng nhất);
+</li><li>
+<strong>Tất cả ảnh chưa gán nhãn</strong> (chia lại cả ảnh đã giao);
+</li><li>
+<strong>Ảnh chưa duyệt</strong> (chưa gán nhãn + đã gán nhãn).
+</li></ul>
+</li><li>
+<strong>Mỗi người N ảnh</strong>: không điền thì chia đều hết số ảnh trong phạm vi. Ảnh được chia liên tiếp theo thứ tự, các khung hình liên tiếp của video sẽ giao cho cùng một người.
+</li><li>
+Nhấn <strong>Giao việc</strong>. Bên thành viên sẽ tự làm mới và hiện nhiệm vụ mới.
+</li><li>
+Trong danh sách thành viên có thể xem mỗi người được giao bao nhiêu ảnh, đã nộp bao nhiêu, bị trả lại bao nhiêu. Nhấn <strong>Thu hồi nhiệm vụ</strong> để thu hồi các ảnh người đó chưa nộp, rồi giao lại cho người khác.
+</li></ol>
+<h3 id="s9-3">9.3 Thành viên gán nhãn thế nào (trình duyệt)</h3>
+<ol><li>
+Mở địa chỉ người chủ trì gửi bằng Chrome hoặc Edge, điền <strong>Tên</strong> và <strong>Mật khẩu</strong> để đăng nhập. Trên máy tính của mình thì có thể chọn <strong>Ghi nhớ đăng nhập</strong>. Không cần cài phần mềm.
+</li><li>
+Vào là thấy ngay trang Gán nhãn, chỉ hiện ảnh giao cho mình. Thao tác giống trong Wulabel: vẽ khung, phím tắt, hỗ trợ AI (nếu người chủ trì cho phép). Góc trên bên phải hiện hôm nay đã nộp bao nhiêu ảnh.
+</li><li>
+Gán xong nhấn <strong>Nộp và ảnh sau</strong> (<code>Enter</code>), chờ duyệt.
+</li><li>
+Ảnh bị trả lại nằm trong bộ lọc <strong>Bị trả lại</strong>, phía trên ảnh có hiện lý do trả lại; sửa xong thì nộp lại.
+</li><li>
+Ảnh người khác đang gán sẽ báo “«tên» đang gán nhãn ảnh này”, bạn chỉ xem được, thay đổi của họ hiển thị trực tiếp; họ rời đi thì ảnh tự chuyển sang sửa được.
+</li><li>
+Khi mất mạng, góc trên bên phải sẽ báo “Mất kết nối thời gian thực, đang kết nối lại…”, có mạng lại thì tự tiếp tục, phần đã lưu không bị mất.
+</li></ol>
+<h3 id="s9-4">9.4 Duyệt</h3>
+<ol><li>
+Người duyệt (hoặc chính bạn) lọc <strong>Đã gán nhãn</strong> trong trang Gán nhãn, xem từng ảnh.
+</li><li>
+Không có vấn đề: nhấn <strong>Duyệt và ảnh sau</strong> (<code>Enter</code>).
+</li><li>
+Có vấn đề: nhấn <strong>Trả lại</strong>, chọn các lý do thường gặp (gán thiếu, khung không chính xác, gán sai lớp, gán thừa, điểm khóa sai), hoặc ghi rõ chỗ cần sửa, rồi nhấn <strong>Trả lại</strong>.
+</li><li>
+Ảnh bị trả lại quay về mục “Bị trả lại” của người gán nhãn ban đầu, họ sửa xong thì nộp lại.
+</li></ol>
+<h3 id="s9-5">9.5 Tiến độ, khối lượng công việc và nhật ký</h3>
+<ul><li>
+<strong>Trực tuyến</strong>: danh sách thành viên hiện ai đang trực tuyến, đang xem ảnh nào; nhấp một lần để chuyển tới xem. Chấm xanh trên mục “Cộng tác” ở thanh điều hướng bên trái nghĩa là cộng tác đang bật.
+</li><li>
+<strong>Tiến độ và khối lượng công việc</strong>: theo hôm nay / 7 ngày gần đây / 30 ngày gần đây / tất cả, thống kê của từng người số ảnh đã nộp, số đối tượng đã gán nhãn, số lần được duyệt và bị trả lại, tỉ lệ được duyệt, số lần duyệt, thời gian làm việc (cộng dồn các khoảng cách giữa hai thao tác không quá 5 phút). Nhấn <strong>Xuất CSV</strong> rồi mở bằng Excel, tiện tính công theo sản phẩm khi thuê ngoài.
+</li><li>
+<strong>Nhật ký thao tác</strong>: ai đăng nhập, nộp, duyệt, trả lại, sửa lớp, giao nhiệm vụ vào lúc nào. Nhấp vào số ảnh để chuyển tới xem. Chọn <strong>Bao gồm mọi lần tự động lưu</strong> để xem chi tiết hơn.
+</li></ul>
+<h3 id="s9-6">9.6 Chọn cách chia sẻ nào</h3>
+<div class="tbl"><table><thead><tr>
+<th></th><th>Mạng LAN</th><th>Trực tuyến · Trung chuyển tự dựng</th><th>Trực tuyến · Trung chuyển chính thức của Xuntong</th>
+</tr></thead><tbody>
+<tr><td>Phù hợp</td><td>Cùng mạng công ty, cùng Wi-Fi</td><td>Thuê ngoài, làm việc tại nhà, có máy chủ đám mây riêng</td><td>Thuê ngoài, làm việc tại nhà, không có máy chủ</td></tr>
+<tr><td>Địa chỉ thành viên truy cập</td><td><code>http://&lt;IP-máy-bạn&gt;:8765/</code></td><td><code>https://&lt;máy-chủ-trung-chuyển-của-bạn&gt;/s/&lt;mã&gt;/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/&lt;mã&gt;/</code></td></tr>
+<tr><td>Tốc độ</td><td>Nhanh nhất</td><td>Tùy băng thông máy chủ</td><td>Tùy băng thông máy chủ Xuntong</td></tr>
+<tr><td>Dữ liệu đi qua</td><td>Chỉ trong mạng nội bộ công ty</td><td>Máy chủ của bạn (chỉ chuyển tiếp, không lưu)</td><td>Máy chủ Xuntong (chỉ chuyển tiếp, không lưu)</td></tr>
+<tr><td>Cần chuẩn bị</td><td>Không cần</td><td>Một máy chủ đám mây, cài dịch vụ trung chuyển theo <code>relay/README.md</code></td><td>Tài khoản Xuntong AI (đăng nhập trong Cài đặt)</td></tr>
+</tbody></table></div>
+<ul><li>
+Với cả ba cách, ảnh và nhãn chỉ nằm trên máy tính của bạn, máy chủ trung chuyển chỉ có nhiệm vụ chuyển tiếp.
+</li><li>
+Với cách trực tuyến, mã chia sẻ cố định: lần sau bật vẫn là địa chỉ cũ, thành viên chỉ cần lưu dấu trang một lần.
+</li><li>
+Máy tính của bạn phải luôn bật, Wulabel phải luôn bật cộng tác thì thành viên mới kết nối được; máy tính ngủ thì thành viên sẽ thấy “người chủ trì không trực tuyến”. Nên tắt chế độ ngủ tự động trong cài đặt nguồn điện.
+</li></ul>
+<h3 id="s9-7">9.7 Ai làm được gì</h3>
+<div class="tbl"><table><thead><tr>
+<th>Việc</th><th>Quản trị viên (bạn)</th><th>Người duyệt</th><th>Người gán nhãn</th>
+</tr></thead><tbody>
+<tr><td>Ảnh xem được</td><td>Tất cả</td><td>Tất cả</td><td>Chỉ ảnh giao cho mình</td></tr>
+<tr><td>Vẽ khung, sửa nhãn</td><td>✓</td><td>✓</td><td>✓ (chỉ ảnh của mình)</td></tr>
+<tr><td>Nộp</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Duyệt, trả lại</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Thêm, sửa lớp và mô tả nhận diện</td><td>✓</td><td>Theo công tắc “Thành viên có thể thêm, sửa lớp”</td><td>Theo công tắc</td></tr>
+<tr><td>Xóa lớp</td><td>✓</td><td></td><td></td></tr>
+<tr><td>SAM, mô hình gán nhãn trước, gợi ý bằng văn bản</td><td>✓</td><td>Theo công tắc “Thành viên có thể dùng hỗ trợ AI” (chạy trên máy của bạn)</td><td>Theo công tắc</td></tr>
+<tr><td>Gán nhãn trước bằng Xuntong AI</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Trò chuyện với AI về quy tắc nhận diện</td><td>✓</td><td>Theo công tắc “Hỗ trợ AI” (dùng hạn mức Xuntong của bạn)</td><td>Theo công tắc</td></tr>
+<tr><td>Giao nhiệm vụ, quản lý thành viên, thống kê</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Nhập, xuất, huấn luyện, triển khai, kiểm tra sức khỏe</td><td>✓</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Mỗi ảnh tại một thời điểm chỉ một người được sửa: ai mở trước thì giữ “khóa”, người khác mở ra chỉ xem được và thấy trực tiếp thay đổi của người đó. Khi người đó chuyển sang ảnh sau, đóng trang hoặc mất mạng 90 giây, khóa sẽ tự được nhả.</p>
+<h3 id="s9-8">9.8 Một ví dụ hoàn chỉnh</h3>
+<p>Lấy ví dụ “nhóm thuê ngoài gán nhãn 2000 ảnh phân loại rác, nhóm của bạn duyệt”:</p>
+<ol><li>
+<strong>Chuẩn bị</strong>: trong Wulabel, tạo dự án phát hiện, nhập 2000 ảnh, thêm sẵn các lớp ở bên phải (rác tái chế, rác thực phẩm, rác nguy hại, rác khác). Có thể dùng mô hình chuyên dụng của Xuntong AI gán nhãn trước hàng loạt một lượt (xem 16.4), người gán nhãn chỉ cần sửa chỗ sai, nhanh hơn nhiều.
+</li><li>
+<strong>Thêm thành viên</strong>: ở trang “Cộng tác”, thêm 3 người gán nhãn (An, Bình, Châu bên thuê ngoài) và 1 người duyệt (Dũng trong nhóm của bạn), rồi gửi tài khoản và mật khẩu cho từng người.
+</li><li>
+<strong>Bật cộng tác</strong>: chọn “Trực tuyến · Trung chuyển chính thức của Xuntong” (hoặc trung chuyển tự dựng), chọn “Hình mờ”, bật lên, rồi gửi địa chỉ Internet cho 4 người.
+</li><li>
+<strong>Giao việc</strong>: chọn tất cả người gán nhãn, phạm vi “Ảnh chưa gán nhãn chưa giao cho ai”, không điền số ảnh mỗi người, nhấn Giao việc, mỗi người khoảng 666 ảnh.
+</li><li>
+<strong>Gán nhãn</strong>: người gán nhãn mở địa chỉ bằng trình duyệt và đăng nhập, chỉ thấy ảnh của mình, gán xong một ảnh thì nhấn <code>Enter</code> để nộp.
+</li><li>
+<strong>Duyệt</strong>: Dũng lọc “Đã gán nhãn” và kiểm tra từng ảnh. Không có vấn đề thì nhấn <code>Enter</code> để duyệt; có vấn đề thì nhấn “Trả lại”, chọn “Gán thiếu” và ghi “góc dưới bên phải còn một cái chai”. Ảnh bị trả lại quay về mục “Bị trả lại” của người gán ban đầu, sửa xong thì nộp lại.
+</li><li>
+<strong>Theo dõi tiến độ</strong>: ở trang “Cộng tác”, bạn xem ai đang trực tuyến, ai gán nhanh, ai bị trả lại nhiều; ai bị tụt lại thì dùng “Thu hồi nhiệm vụ” để thu hồi ảnh họ chưa làm rồi giao cho người khác.
+</li><li>
+<strong>Thanh toán</strong>: trong “Tiến độ và khối lượng công việc”, chọn khoảng thời gian, nhấn “Xuất CSV”, rồi tính tiền thuê ngoài theo số ảnh đã nộp và tỉ lệ được duyệt.
+</li><li>
+<strong>Kết thúc</strong>: khi mọi ảnh đã được duyệt, dừng cộng tác, quay lại Wulabel để huấn luyện, đánh giá, triển khai như bình thường.
+</li></ol>
+<h3 id="s9-9">9.9 Câu hỏi thường gặp</h3>
+<ul><li>
+<strong>Thành viên không mở được địa chỉ LAN</strong>:
+<ul><li>
+Kiểm tra họ có ở cùng mạng với bạn không (cùng mạng công ty hoặc cùng Wi-Fi; mạng khách thường không thông);
+</li><li>
+Lần đầu bật, thông báo tường lửa của Windows phải nhấn “Cho phép”. Nếu đã nhấn “Hủy”, hãy vào “Bảo mật Windows → Tường lửa &amp; bảo vệ mạng → Cho phép ứng dụng qua tường lửa” và chọn Wulabel;
+</li><li>
+Nếu cổng bị chiếm thì đổi sang cổng khác, ví dụ 8766.
+</li></ul>
+</li><li>
+<strong>Thành viên thấy “người chủ trì không trực tuyến”</strong>: Wulabel của bạn chưa bật cộng tác, máy tính đang ngủ, hoặc mất mạng. Bật lại rồi bảo họ tải lại trang.
+</li><li>
+<strong>Địa chỉ Internet cứ hiện “Đang kết nối máy chủ trung chuyển…”</strong>:
+<ul><li>
+Trung chuyển tự dựng: kiểm tra địa chỉ và khóa bí mật có giống lúc triển khai không;
+</li><li>
+Trung chuyển chính thức: kiểm tra đã đăng nhập tài khoản Xuntong AI chưa.
+</li></ul>
+</li><li>
+<strong>Thành viên báo “Ảnh này không được giao cho bạn”</strong>: người gán nhãn chỉ mở được ảnh giao cho mình. Nhờ quản trị viên giao ảnh cho họ, hoặc đổi người khác gán.
+</li><li>
+<strong>Hai người muốn cùng sửa một ảnh</strong>: không làm được, người mở sau chỉ xem được. Đợi người trước chuyển sang ảnh sau là sửa được.
+</li><li>
+<strong>Thành viên mất mạng, phần đã gán có mất không</strong>: phần đã lưu không mất (mỗi thay đổi đều tự động lưu vào máy tính của bạn). Có mạng lại, trang sẽ tự kết nối lại.
+</li><li>
+<strong>Gán nhãn bằng điện thoại được không</strong>: mở và xem được, nhưng vẽ khung thì vẫn nên dùng máy tính.
+</li><li>
+<strong>Tối đa bao nhiêu người</strong>: không có giới hạn cứng, mười mấy người gán cùng lúc vẫn ổn. Đông người thì máy tính của bạn phải luôn bật và mạng phải ổn định.
+</li><li>
+<strong>Dừng cộng tác hoặc đóng Wulabel thì sao</strong>: thành viên bị ngắt kết nối ngay và thấy “Người chủ trì đã dừng cộng tác”; nhãn đã lưu vẫn còn đủ. Lần sau bật lại, họ tải lại trang là tiếp tục được.
+</li><li>
+<strong>Đổi dự án</strong>: cộng tác sẽ tự dừng. Cộng tác chỉ áp dụng cho dự án đang mở.
+</li></ul>
+<h3 id="s9-10">9.10 Chia gói ngoại tuyến</h3>
+<p>Dùng khi không có mạng, hoặc dữ liệu không được mang ra khỏi công ty. Mỗi gói là một dự án Wulabel độc lập, chép cho người khác gán nhãn, gán xong thì gộp lại.</p>
+<p><strong>Chia gói:</strong></p>
+<ol><li>
+Ở trang <strong>Dữ liệu</strong>, nhấn <strong>Quản lý → Cộng tác nhiều người (chia gói, gộp lại)</strong>, chuyển sang <strong>Chia gói</strong>.
+</li><li>
+<strong>Lưu tại</strong>: chọn một thư mục, các gói gán nhãn sẽ được tạo ở đây.
+</li><li>
+Điền <strong>Người gán nhãn</strong>, mỗi dòng một người (hoặc cách nhau bằng dấu phẩy), ví dụ “An”, “Bình”. Có bao nhiêu người thì chia bấy nhiêu gói.
+</li><li>
+Chọn phạm vi: <strong>Chỉ chia ảnh chưa gán nhãn</strong> / <strong>Chưa duyệt</strong> (chưa gán nhãn + đã gán nhãn chờ duyệt lại) / <strong>Tất cả</strong> (trừ ảnh bỏ qua).
+</li><li>
+Chọn <strong>Mang theo nhãn hiện có</strong>: ảnh đã được mô hình gán nhãn trước thì người gán nhãn sửa trên đó, nhanh hơn.
+</li><li>
+(Không bắt buộc) Chọn <strong>Làm mờ ảnh</strong> để làm mờ khuôn mặt, biển số xe và các vùng riêng tư khác trước khi gửi đi (xem 13.2).
+</li><li>
+Nhấn <strong>Chia thành N gói</strong>. Xong sẽ tự mở thư mục lưu. Chép thư mục gói cho đúng người, họ dùng <strong>Mở dự án…</strong> trong Wulabel là gán nhãn được.
+</li></ol>
+<p><strong>Gộp lại:</strong></p>
+<ol><li>
+Chép các thư mục gói đã gán xong về.
+</li><li>
+Mở <strong>Cộng tác nhiều người</strong>, chuyển sang <strong>Gộp lại</strong> (hoặc nhấn thẳng <strong>Gộp</strong> của gói đó trong danh sách “Các gói đã chia ra”).
+</li><li>
+Chọn thư mục gói. Tùy chọn: <strong>Khi xung đột thì ghi đè bằng bản trong gói</strong> (những ảnh cũng đã được sửa trong dự án gốc sau khi chia gói; mặc định không ghi đè), <strong>Nhập cả ảnh mà người gán nhãn thêm mới vào gói</strong>.
+</li><li>
+Nhấn <strong>Gộp</strong>. Kết quả hiện số ảnh đã gộp, số ảnh không thay đổi, số ảnh thêm mới, số ảnh xung đột. Khi có xung đột, nhấn <strong>Xem từng ảnh</strong>.
+</li></ol>
+<h2 id="s10"><span class="num">10</span> Huấn luyện</h2>
+<p>Nhấn <strong>Huấn luyện</strong> ở bên trái. Trước lần huấn luyện đầu tiên cần cài môi trường huấn luyện (xem chương 2); nếu chưa cài, trang sẽ nhắc bạn <strong>Cài đặt</strong>.</p>
+<h3 id="s10-1">10.1 Thiết lập tham số huấn luyện</h3>
+<p>Phía trên trang hiện số “Ảnh dùng được để huấn luyện”. Ảnh chưa chia sẽ được tự động phân vào tập huấn luyện và tập kiểm định theo tỉ lệ 8:2 khi bắt đầu huấn luyện.</p>
+<div class="tbl"><table><thead><tr>
+<th>Tùy chọn</th><th>Mô tả</th>
+</tr></thead><tbody>
+<tr><td>Điểm bắt đầu</td><td>Mặc định là “Bắt đầu từ trọng số tiền huấn luyện (huấn luyện từ đầu)”. Sau khi bổ sung dữ liệu mới, có thể chọn “Huấn luyện tiếp từ “một lần huấn luyện””, nhanh hơn và ổn định hơn huấn luyện từ đầu; khi lớp có thay đổi, phần phân loại sẽ được học lại.</td></tr>
+<tr><td>Mô hình</td><td>Liệt kê theo nhiệm vụ của dự án, mô hình có nhãn “Khuyên dùng” là gợi ý theo máy tính này: dự án phát hiện không có GPU rời thì khuyên dùng YOLOX-Tiny, VRAM từ 4 GB khuyên dùng YOLOX-S, từ 8 GB khuyên dùng YOLOX-M, Mac khuyên dùng YOLOX-S. Dự án phát hiện mới tạo mặc định là YOLOX-S. Khi huấn luyện tiếp sẽ dùng lại mô hình của lần đó.</td></tr>
+<tr><td>Số epoch</td><td>Dữ liệu càng ít thì càng cần nhiều epoch, thường là 20~50.</td></tr>
+<tr><td>Kích thước đầu vào</td><td>Đối tượng nhỏ (người ở xa, mũ bảo hộ) thì dùng kích thước lớn, tốc độ sẽ chậm hơn. Phân loại thường dùng 224.</td></tr>
+<tr><td>Kích thước batch</td><td>Giảm xuống nếu báo lỗi thiếu bộ nhớ GPU.</td></tr>
+<tr><td>Dữ liệu huấn luyện</td><td>“Dữ liệu hiện tại” hoặc một phiên bản tập dữ liệu.</td></tr>
+<tr><td>Thiết bị</td><td>“Tự động (có GPU thì dùng GPU)” hoặc “Chỉ dùng CPU”.</td></tr>
+<tr><td>Chỉ dùng ảnh đã duyệt</td><td>Chọn thì chỉ dùng ảnh đã duyệt để huấn luyện.</td></tr>
+</tbody></table></div>
+<p>Kích thước đầu vào, kích thước batch, tăng cường dữ liệu, thiết bị và chỉ dùng ảnh đã duyệt nằm trong “Cài đặt nâng cao”, mặc định thu gọn, nhấn “Cài đặt nâng cao” để mở rộng; phần mềm sẽ nhớ lần trước bạn mở rộng hay thu gọn.</p>
+<p>Khi huấn luyện thiếu bộ nhớ GPU (từ v0.4.2): phần mềm tự giảm một nửa kích thước batch và huấn luyện lại từ đầu, giảm dần đến 1 thì thôi; giao diện sẽ báo một lần, lịch sử huấn luyện cũng ghi “Kích thước batch 2 (không đủ bộ nhớ GPU, tự động giảm từ 8)”. Kích thước batch càng nhỏ thì huấn luyện càng chậm; nếu bộ nhớ GPU thực sự không đủ, bạn cũng có thể đổi sang mô hình nhỏ hơn một bậc hoặc giảm kích thước đầu vào.</p>
+<p>Các mô hình có thể chọn:</p>
+<div class="tbl"><table><thead><tr>
+<th>Nhiệm vụ</th><th>Mô hình</th><th>Đặc điểm</th>
+</tr></thead><tbody>
+<tr><td>Phát hiện</td><td>YOLOX-Nano</td><td>Mức nhẹ nhất của dòng YOLO, phù hợp CPU, điện thoại và thiết bị biên rất yếu; mặc định đầu vào 416</td></tr>
+<tr><td>Phát hiện</td><td>YOLOX-Tiny</td><td>Rất nhẹ, phù hợp suy luận thời gian thực trên CPU và hộp biên NPU; mặc định đầu vào 416</td></tr>
+<tr><td>Phát hiện</td><td>YOLOX-S</td><td>Cân bằng nhất giữa tốc độ và độ chính xác, đa số dự án nên dùng nó trước</td></tr>
+<tr><td>Phát hiện</td><td>YOLOX-M</td><td>Độ chính xác cao hơn, nên có từ 6 GB VRAM trở lên</td></tr>
+<tr><td>Phát hiện</td><td>YOLOX-L</td><td>Độ chính xác cao nhất, chậm nhất, nên có từ 8 GB VRAM trở lên</td></tr>
+<tr><td>Phát hiện</td><td>Faster R-CNN MobileNetV3</td><td>Nhanh, tốn ít VRAM, phù hợp người mới và máy không có GPU rời</td></tr>
+<tr><td>Phát hiện</td><td>Faster R-CNN ResNet50</td><td>Độ chính xác cao hơn, chậm hơn, nên có từ 6 GB VRAM trở lên</td></tr>
+<tr><td>Phát hiện</td><td>RetinaNet</td><td>Một giai đoạn, độ chính xác gần với Faster R-CNN, chuyển sang TensorRT suôn sẻ hơn</td></tr>
+<tr><td>Phát hiện</td><td>FCOS</td><td>Một giai đoạn, không dùng anchor, cấu trúc đơn giản, phù hợp triển khai</td></tr>
+<tr><td>Phát hiện</td><td>SSDLite</td><td>Một giai đoạn, rất nhẹ, phù hợp thiết bị biên CPU và NPU; cố định đầu vào 320, đối tượng nhỏ ở mức trung bình</td></tr>
+<tr><td>Phân đoạn</td><td>Mask R-CNN</td><td>Phân đoạn đối tượng, nên có từ 6 GB VRAM trở lên</td></tr>
+<tr><td>Điểm khóa</td><td>Keypoint R-CNN</td><td>Tư thế người 17 điểm dùng được tiền huấn luyện COCO</td></tr>
+<tr><td>Phân loại</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>Từ nhẹ, nhanh đến chính xác hơn</td></tr>
+</tbody></table></div>
+<h3 id="s10-2">10.2 Mô hình YOLOX</h3>
+<p>YOLOX là mô hình phát hiện dòng YOLO do Megvii mở mã nguồn (Apache-2.0, yên tâm dùng cho mục đích thương mại), cùng dòng với các mô hình chuyên dụng của nền tảng Xuntong AI.</p>
+<ul><li>
+<strong>Trọng số tiền huấn luyện</strong>: lần huấn luyện đầu tiên sẽ tự tải trọng số tiền huấn luyện COCO chính thức (Nano khoảng 8 MB, S khoảng 70 MB, L khoảng 430 MB), tải từ trang chính thức trước, thất bại thì tải từ GitHub; đã tải một lần thì không cần tải lại.
+</li><li>
+<strong>Tăng cường dữ liệu</strong>: dùng cách làm chính thức của YOLOX: Mosaic, MixUp, co giãn và xoay ngẫu nhiên, nhiễu màu, lật ngang, huấn luyện đa tỉ lệ đều được bật tự động; khoảng 10% số epoch cuối sẽ tắt tăng cường mạnh để hoàn thiện. Vì vậy khi chọn YOLOX sẽ không hiện phần thiết lập “Tăng cường dữ liệu” bên dưới.
+</li><li>
+<strong>Số epoch</strong>: YOLOX cần nhiều epoch hơn Faster R-CNN một chút, nên từ 50 epoch trở lên; dữ liệu ít (vài trăm ảnh) thì khoảng 100 epoch.
+</li><li>
+<strong>Tốc độ học</strong>: được quy đổi tự động theo kích thước batch (tốc độ học trên giao diện được coi là giá trị khi kích thước batch là 64), thường không cần đổi.
+</li><li>
+<strong>Kích thước đầu vào</strong>: Nano, Tiny mặc định 416; S, M, L mặc định 640; có thể đổi, sẽ được làm tròn về bội số của 32.
+</li><li>
+<strong>Vì sao không phải YOLOv5 / v8 / v11</strong>: các mô hình này dùng giấy phép AGPL-3.0, có hạn chế khi dùng trong sản phẩm thương mại; YOLOX dùng Apache-2.0, giống Wulabel. Mô hình YOLOv5 / v8 / v11 đã huấn luyện ở nơi khác vẫn có thể nhập vào qua “Nhập mô hình bên ngoài” để gán nhãn trước và đánh giá.
+</li></ul>
+<p>Mô hình YOLOX đã huấn luyện dùng giống như các mô hình khác: đều hỗ trợ đánh giá, gán nhãn trước bằng mô hình, kiểm thử báo nhầm, kiểm thử trực tiếp, xuất để triển khai, tải lên Xuntong.</p>
+<h3 id="s10-3">10.3 Tăng cường dữ liệu</h3>
+<p>Khi huấn luyện, ảnh được biến đổi ngẫu nhiên để mô hình thấy được nhiều dạng hơn, hiệu quả rõ rệt khi dữ liệu ít.</p>
+<ol><li>
+Trong “Tăng cường dữ liệu”, chọn mẫu thiết lập: <strong>Đóng</strong>, <strong>Mặc định</strong>, <strong>Nhẹ</strong>, <strong>Tiêu chuẩn</strong>, <strong>Mạnh (khi ít dữ liệu)</strong>.
+</li><li>
+Muốn tinh chỉnh thì mở rộng ra, đổi <strong>Lật ngang</strong>, <strong>Lật dọc</strong>, <strong>Độ sáng</strong>, <strong>Độ tương phản</strong>, <strong>Độ bão hòa</strong>, <strong>Sắc độ</strong>, <strong>Mờ</strong> (mô phỏng lấy nét sai, nhòe chuyển động), <strong>Nhiễu</strong> (mô phỏng ánh sáng yếu ban đêm), <strong>Đa tỉ lệ</strong> (có ích với đối tượng thay đổi kích thước nhiều theo khoảng cách), <strong>Xoay</strong>, <strong>Cắt ngẫu nhiên</strong>. Đổi xong, mẫu thiết lập sẽ hiện là “Tùy chỉnh”.
+</li><li>
+Nhấn <strong>Xem trước hiệu quả</strong> để xem vài ảnh sau khi tăng cường ngẫu nhiên (mỗi ảnh biến đổi ngẫu nhiên hai lần, khung đỏ là vị trí nhãn sau khi biến đổi), xác nhận không quá đà.
+</li></ol>
+<h3 id="s10-4">10.4 Bắt đầu huấn luyện, theo dõi quá trình</h3>
+<ol><li>
+Nhấn <strong>Bắt đầu huấn luyện</strong>. Lần đầu sẽ tải trọng số tiền huấn luyện, hiện “Đang chuẩn bị…”.
+</li><li>
+Trong lúc huấn luyện sẽ hiện “Epoch N / M · tiến độ epoch hiện tại · loss · thời gian còn lại dự kiến”, bên dưới có đường cong <strong>Hàm mất mát (loss)</strong>, đường cong chỉ số trên <strong>Tập kiểm định</strong> và <strong>Nhật ký</strong>.
+</li><li>
+Muốn kết thúc sớm thì nhấn <strong>Dừng</strong> (tính xong lô hiện tại là dừng).
+</li><li>
+Khi huấn luyện xong sẽ hiện thông báo hệ thống, biểu tượng trên thanh tác vụ nhấp nháy một cái (phần mềm chạy nền cũng biết được); trong phần mềm, góc dưới bên phải báo “Huấn luyện xong”, có thể nhấn thẳng <strong>Đánh giá</strong>, <strong>Gán nhãn trước</strong>.
+</li></ol>
+<h3 id="s10-5">10.5 Lịch sử huấn luyện và so sánh huấn luyện</h3>
+<p>Mỗi lần huấn luyện được tự động lưu thành một dòng trong <strong>Lịch sử huấn luyện</strong>, liệt kê thời gian, mô hình, dữ liệu, số epoch, chỉ số, trạng thái (Đang huấn luyện / Xong / Đã dừng / Thất bại). Với mỗi dòng, bạn có thể:</p>
+<ul><li>
+<strong>Xem đánh giá</strong>, <strong>Xuất ONNX</strong>, <strong>Mở thư mục huấn luyện</strong>, xóa.
+</li></ul>
+<p><strong>So sánh huấn luyện</strong>:</p>
+<ol><li>
+Trong lịch sử huấn luyện, <strong>chọn từ 2 lần huấn luyện trở lên</strong>.
+</li><li>
+Nhấn <strong>So sánh mục đã chọn (N)</strong>.
+</li><li>
+Trong cửa sổ so sánh: tham số và dữ liệu đặt cạnh nhau (chỗ khác nhau được in đậm), các chỉ số, đường cong mất mát chồng lên nhau; kết quả theo từng lớp đánh dấu lần tốt nhất.
+</li></ol>
+<h3 id="s10-6">10.6 Nhập mô hình bên ngoài</h3>
+<p>Mô hình phát hiện đã huấn luyện ở nơi khác (ví dụ Ultralytics YOLO), sau khi xuất ra ONNX có thể nhập vào để gán nhãn trước, kiểm tra sức khỏe, đánh giá và kiểm thử báo nhầm (không huấn luyện tiếp hay triển khai được). Hiện chỉ hỗ trợ dự án phát hiện.</p>
+<ol><li>
+Nhấn <strong>Nhập mô hình bên ngoài</strong> phía trên lịch sử huấn luyện.
+</li><li>
+Nhấn <strong>Chọn tệp .onnx</strong>.
+</li><li>
+Phần mềm tự nhận dạng:
+<ul><li>
+<strong>Định dạng</strong>: YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, YOLOv10 và các mô hình end-to-end, YOLOX, RT-DETR, DETR / RF-DETR, mô hình xuất từ Wulabel. Nhận dạng sai thì có thể đổi thủ công;
+</li><li>
+<strong>Kích thước đầu vào</strong>;
+</li><li>
+<strong>Tên lớp</strong> (mỗi dòng một tên, thứ tự phải khớp với mô hình). Đổi tên lớp tiếng Anh thành tên lớp trong dự án là khớp được, ví dụ đổi person thành “người”.
+</li></ul>
+</li><li>
+<strong>Lớp sẽ dùng</strong>: lớp nào không chọn sẽ không được thêm vào khi gán nhãn trước; lớp trùng tên với dự án được chọn sẵn.
+</li><li>
+Nhấn <strong>Nhập</strong>. Lịch sử huấn luyện sẽ có thêm một dòng “… (bên ngoài)”.
+</li></ol>
+<h2 id="s11"><span class="num">11</span> Đánh giá</h2>
+<p>Nhấn <strong>Đánh giá</strong> ở bên trái, chọn một dòng trong lịch sử huấn luyện.</p>
+<h3 id="s11-1">11.1 Xem chỉ số</h3>
+<ul><li>
+Phía trên cho biết lần đánh giá này dùng mô hình tốt nhất ở epoch nào, có thể chuyển giữa <strong>Tập kiểm định</strong> và <strong>Tập kiểm tra</strong>.
+</li><li>
+Dự án phát hiện, phân đoạn, điểm khóa: <strong>mAP50</strong> (chỉ số phát hiện thông dụng nhất), <strong>mAP50-95</strong> (đòi hỏi khung chính xác hơn), <strong>Độ chuẩn xác (Precision)</strong> (tỉ lệ khung đúng trong số khung được báo ra; thấp nghĩa là báo nhầm nhiều), <strong>Độ phủ (Recall)</strong> (tỉ lệ đối tượng thực được tìm thấy; thấp nghĩa là bỏ sót nhiều). Phân đoạn và điểm khóa được tính theo khung đối tượng.
+</li><li>
+Dự án phân loại: <strong>Độ chính xác</strong>, <strong>Macro F1</strong>, Precision trung bình, Recall trung bình.
+</li><li>
+Rê chuột lên chỉ số sẽ có giải thích.
+</li><li>
+Bảng <strong>Theo lớp</strong>: số ảnh, số khung thực tế và các chỉ số của từng lớp.
+</li></ul>
+<h3 id="s11-2">11.2 Ma trận nhầm lẫn</h3>
+<p>Hàng là lớp thực tế, cột là dự đoán của mô hình. Đường chéo là phần đoán đúng, các ô khác là trường hợp đoán nhầm lớp này thành lớp kia. Cột cuối “Nền” là bỏ sót, hàng cuối “Nền” là báo nhầm. Rê chuột lên sẽ hiện con số cụ thể.</p>
+<h3 id="s11-3">11.3 Ca sai</h3>
+<ul><li>
+Liệt kê các ảnh có vấn đề, có thể lọc theo <strong>Bỏ sót</strong>, <strong>Báo nhầm</strong>, <strong>Sai lớp</strong>.
+</li><li>
+<strong>Nhấp vào một ca sai</strong> để chuyển thẳng sang trang Gán nhãn kiểm tra và sửa. Sửa xong thì huấn luyện lại, tạo thành vòng khép kín.
+</li></ul>
+<h3 id="s11-4">11.4 Ngưỡng tin cậy</h3>
+<p>Khi triển khai, cảnh báo nên dùng ngưỡng bao nhiêu thì xem ở đây:</p>
+<ol><li>
+Phần mềm đề xuất ngưỡng có F1 cao nhất, hiện Precision và Recall ở ngưỡng đó.
+</li><li>
+Đường cong cho thấy Precision, Recall, F1 thay đổi theo ngưỡng. <strong>Kéo thanh trượt</strong> để xem hiệu quả ở các ngưỡng khác nhau: đúng bao nhiêu, báo nhầm bao nhiêu, bỏ sót bao nhiêu.
+</li><li>
+Cách chọn: báo nhầm nhiều thì tăng ngưỡng; bỏ sót nhiều thì giảm ngưỡng.
+</li><li>
+Bảng bên dưới là <strong>ngưỡng đề xuất cho từng lớp</strong>.
+</li></ol>
+<h3 id="s11-5">11.5 Đánh giá bằng dữ liệu hiện tại</h3>
+<p>Sau khi bổ sung dữ liệu, sửa nhãn, không cần huấn luyện lại, chỉ cần nhấn <strong>Đánh giá bằng dữ liệu hiện tại</strong> để tính lại chỉ số bằng dữ liệu đã gán nhãn hiện tại (tập kiểm định / tập kiểm tra). Mô hình bên ngoài đã nhập cũng được đánh giá bằng cách này.</p>
+<h3 id="s11-6">11.6 Kiểm thử báo nhầm</h3>
+<p>Dùng một đoạn video <strong>không nên có cảnh báo</strong> (không có đối tượng, hoặc chỉ có thứ dễ nhận nhầm, như lối đi trống, khu nhà xưởng ban đêm) để kiểm tra mô hình báo nhầm bao nhiêu lần:</p>
+<ol><li>
+Trong “Kiểm thử báo nhầm”, nhấn <strong>Chọn tệp video</strong>, hoặc điền địa chỉ <code>rtsp://</code> / <code>http(s)://</code>.
+</li><li>
+Thiết lập: <strong>Phát hiện N khung hình mỗi giây</strong>, <strong>Phát hiện liên tiếp N lần tính là một cảnh báo</strong>, <strong>Kiểm thử N phút</strong> (dùng cho luồng video).
+</li><li>
+Nhấn <strong>Bắt đầu kiểm thử</strong>, có thể nhấn <strong>Kết thúc sớm</strong> bất cứ lúc nào.
+</li><li>
+Kết quả: đã kiểm thử bao lâu, cảnh báo bao nhiêu lần, <strong>quy đổi mỗi giờ</strong> bao nhiêu lần, thống kê theo lớp; bên dưới là <strong>khung hình báo nhầm</strong> (khung đỏ là do mô hình báo).
+</li><li>
+Nhấn <strong>Thêm các khung hình này vào tập dữ liệu làm mẫu âm</strong>: các ảnh được thêm vào với trạng thái “đã duyệt, không có đối tượng”, lần huấn luyện sau mô hình sẽ học cách không cảnh báo với những cảnh như vậy. Nếu trong đó có đối tượng thật, hãy bổ sung nhãn ở trang Gán nhãn sau khi thêm.
+</li></ol>
+<h3 id="s11-7">11.7 Xuất báo cáo bàn giao</h3>
+<ol><li>
+Nhấn <strong>Xuất báo cáo</strong>, chọn vị trí lưu (tên tệp mặc định là “&lt;tên dự án&gt;_&lt;tên lần huấn luyện&gt;_bao_cao_mo_hinh.html”).
+</li><li>
+Báo cáo là một tệp HTML, gồm tình hình dữ liệu, tham số huấn luyện, chỉ số, đường cong, ma trận nhầm lẫn, ca sai, ngưỡng đề xuất và kết quả kiểm thử báo nhầm; mở thẳng bằng trình duyệt, có thể gửi khách hàng để nghiệm thu.
+</li></ol>
+<h2 id="s12"><span class="num">12</span> Gán nhãn trước bằng mô hình và chọn ảnh</h2>
+<h3 id="s12-1">12.1 Gán nhãn trước bằng mô hình của bạn</h3>
+<ol><li>
+Vào trang <strong>Gán nhãn</strong>, trong “Hỗ trợ AI” bên phải chọn <strong>Mô hình của tôi</strong>, rồi chọn một mô hình đã huấn luyện trong ô chọn (hiện tên và mAP50 / độ chính xác).
+</li><li>
+Chỉnh <strong>Độ tin cậy</strong>.
+</li><li>
+Một ảnh: nhấn <span class="kbd">P</span> hoặc nhấn <strong>Dự đoán ảnh này (P)</strong>.
+</li><li>
+Hàng loạt: nhấn <strong>Gán nhãn trước hàng loạt</strong> để gán nhãn cho một loạt ảnh chưa gán nhãn.
+</li><li>
+Khung gán nhãn trước là nét đứt; kiểm tra, sửa xong thì nhấn <span class="kbd">Enter</span> để duyệt. Dự án phân loại sẽ hiện “Đề xuất của mô hình”, nhấp vào một trong 3 lớp đầu là áp dụng được.
+</li></ol>
+<p>Gán nhãn càng nhiều → mô hình càng chính xác → gán nhãn trước càng đỡ công.</p>
+<figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Minh họa gán nhãn trước bằng mô hình"><figcaption>Minh họa gán nhãn trước: mô hình tự khoanh khung các đối tượng, bạn chỉ cần duyệt và sửa vài chỗ sai. Ảnh là kết quả phát hiện “xe đỗ sai quy định”.</figcaption></figure>
+<h3 id="s12-2">12.2 Chọn ra những ảnh đáng gán nhãn nhất</h3>
+<p>Khi đã có mô hình bản đầu, thay vì gán nhãn tùy ý, hãy gán trước những ảnh mà mô hình chưa chắc chắn nhất:</p>
+<ol><li>
+Ở trang <strong>Dữ liệu</strong>, nhấn <strong>Quản lý → Chọn ra những ảnh đáng gán nhãn nhất (dùng mô hình)</strong>.
+</li><li>
+Chọn mô hình, điền <strong>Chọn N ảnh</strong>, nhấn <strong>Bắt đầu chọn lọc</strong>.
+</li><li>
+Kết quả được xếp theo mức độ “chưa chắc chắn” từ cao xuống thấp.
+</li><li>
+Nhấn <strong>Gán nhãn theo thứ tự này</strong>, trang Gán nhãn sẽ chỉ hiện loạt ảnh này (phía trên có thêm bộ lọc “Mô hình chọn”). Gán xong, nhấn dấu × bên cạnh để quay về toàn bộ ảnh.
+</li></ol>
+<h2 id="s13"><span class="num">13</span> Xuất tập dữ liệu (kèm làm mờ)</h2>
+<h3 id="s13-1">13.1 Xuất</h3>
+<ol><li>
+Ở trang <strong>Dữ liệu</strong>, nhấn <strong>Xuất tập dữ liệu</strong>.
+</li><li>
+<strong>Định dạng</strong> (theo nhiệm vụ của dự án):
+<ul><li>
+Phát hiện: YOLO, COCO, VOC;
+</li><li>
+Phân đoạn: YOLO-seg, COCO, VOC (chỉ có khung bao ngoài);
+</li><li>
+Điểm khóa: YOLO-pose, điểm khóa COCO, VOC (chỉ có khung đối tượng);
+</li><li>
+Phân loại: thư mục theo lớp (train/&lt;lớp&gt;/&lt;ảnh&gt;.jpg).
+</li></ul>
+</li><li>
+<strong>Phạm vi</strong>: ảnh chưa gán nhãn và ảnh đã bỏ qua không được xuất; chọn <strong>Chỉ xuất ảnh đã duyệt</strong> thì chỉ xuất ảnh đã duyệt. Ảnh đã duyệt nhưng không có nhãn sẽ được xuất làm mẫu âm.
+</li><li>
+<strong>Tỉ lệ huấn luyện / kiểm định / kiểm tra (%)</strong>: ảnh chưa chia sẽ được phân bổ theo tỉ lệ này. Muốn chia lại tất cả thì nhấn <strong>Chia lại toàn bộ</strong> (kết quả huấn luyện trước đó sẽ không so sánh trực tiếp được với cách chia mới).
+</li><li>
+<strong>Xuất đến</strong>: nhấn <strong>Duyệt tệp</strong> để chọn vị trí, <strong>Tên thư mục</strong> được tạo tự động, có thể đổi.
+</li><li>
+Nhấn <strong>Xuất</strong>. Xong sẽ hiện đã xuất bao nhiêu ảnh, bao nhiêu nhãn, mỗi phần chia có bao nhiêu ảnh.
+</li></ol>
+<p>Xuất một phiên bản tập dữ liệu: trong danh sách phiên bản tập dữ liệu, nhấn <strong>Xuất phiên bản này</strong>, cách chia được giữ cố định theo phiên bản.</p>
+<h3 id="s13-2">13.2 Làm mờ</h3>
+<p>Khi xuất tập dữ liệu, xuất phiên bản, chia gói, bạn đều có thể chọn <strong>Làm mờ ảnh</strong>:</p>
+<ol><li>
+<strong>Theo lớp</strong>: trong ô chọn, chọn các lớp cần làm mờ, ví dụ lớp “khuôn mặt”, “biển số xe” mà bạn đã gán nhãn. Lớp có tên chứa “face”, “plate” (hoặc “脸”, “车牌” trong tên tiếng Trung) sẽ được chọn sẵn.
+</li><li>
+<strong>Tự động tìm</strong>: chọn <strong>Tự động tìm khuôn mặt</strong>, <strong>Tự động tìm biển số xe</strong>, phần mềm sẽ dùng mô hình phát hiện từ vựng mở để tìm (lần đầu cần tải mô hình; có GPU sẽ nhanh hơn nhiều).
+</li><li>
+<strong>Cách làm mờ</strong>: <strong>Mosaic</strong>, <strong>Mờ</strong>, <strong>Tô đen</strong>.
+</li><li>
+Khi xuất sẽ có thêm tiến độ của giai đoạn “Làm mờ”.
+</li></ol>
+<p>Làm mờ chỉ sửa bản sao được xuất, ảnh gốc trong dự án giữ nguyên. Tự động tìm có thể bỏ sót đối tượng rất nhỏ, mặt nghiêng, ở xa; với dữ liệu quan trọng, hãy kiểm tra ngẫu nhiên.</p>
+<h2 id="s14"><span class="num">14</span> Triển khai</h2>
+<p>Nhấn <strong>Triển khai</strong> ở bên trái, chọn một mô hình đã huấn luyện. Trang có bốn thẻ: <strong>Kiểm thử trực tiếp</strong>, <strong>Xuất mô hình</strong>, <strong>Gói dịch vụ suy luận</strong>, <strong>Dữ liệu hồi lưu từ hiện trường</strong>.</p>
+<h3 id="s14-1">14.1 Kiểm thử trực tiếp</h3>
+<p>Kết nối camera hoặc video để xem trực tiếp hiệu quả của mô hình:</p>
+<ol><li>
+Chọn <strong>Camera RTSP</strong> hoặc <strong>Video cục bộ</strong>.
+</li><li>
+Điền địa chỉ RTSP (ví dụ <code>rtsp://admin:&lt;mật-khẩu&gt;@192.168.1.64:554/Streaming/Channels/101</code>), hoặc nhấn <strong>Chọn tệp video</strong>.
+</li><li>
+Nhấn <strong>Bắt đầu</strong>, khung phát hiện được vẽ trực tiếp lên hình, phía trên hiện độ phân giải và đang suy luận bằng GPU hay CPU.
+</li><li>
+Kéo thanh trượt <strong>Độ tin cậy</strong> để chỉnh ngưỡng.
+</li><li>
+Thấy khung hình bỏ sót, báo nhầm thì nhấn <strong>Chụp ảnh đưa vào tập dữ liệu</strong>, ảnh sẽ được thêm vào với trạng thái “Chưa gán nhãn”, gán nhãn xong thì huấn luyện lại.
+</li><li>
+Nhấn <strong>Dừng</strong> để kết thúc.
+</li></ol>
+<h3 id="s14-2">14.2 Xuất mô hình</h3>
+<ol><li>
+Chọn định dạng:
+<ul><li>
+<strong>ONNX (kích thước động)</strong>: định dạng phổ thông, onnxruntime chạy được trên Windows / Linux / ARM;
+</li><li>
+<strong>ONNX (kích thước cố định)</strong>: đầu vào cố định là [1,3,N,N], dành cho các framework suy luận cần hình dạng cố định;
+</li><li>
+<strong>OpenVINO</strong>: tăng tốc cho CPU Intel, GPU tích hợp, máy tính công nghiệp; chuyển đổi và kiểm chứng ngay trong phần mềm (lần đầu dùng sẽ tự cài OpenVINO);
+</li><li>
+<strong>Gói chuyển đổi TensorRT</strong>: GPU NVIDIA, Jetson; cần chạy script trên thiết bị đích để tạo engine;
+</li><li>
+<strong>Gói chuyển đổi RKNN</strong>: Rockchip RK3588 / 3568…; cần chạy script trên Ubuntu để chuyển đổi.
+</li></ul>
+</li><li>
+Nếu cần kích thước cố định thì đặt kích thước.
+</li><li>
+Chọn vị trí <strong>Xuất đến</strong>, <strong>Tên thư mục</strong>, nhấn <strong>Xuất</strong>. Mỗi định dạng sẽ hiện thành công hay thất bại, nhấn <strong>Mở</strong> để xem.
+</li></ol>
+<p>Faster R-CNN tích hợp sẵn là mô hình hai giai đoạn, NPU (RKNN) và TensorRT bản cũ hỗ trợ hạn chế, việc chuyển đổi có thể thất bại hoặc tốc độ không như mong muốn; nếu cần chạy trên các thiết bị này, nên huấn luyện YOLOX hoặc mô hình một giai đoạn khác (RetinaNet, FCOS, SSDLite). ONNX và OpenVINO thì có thể yên tâm sử dụng.</p>
+<p>Khi xuất mô hình YOLOX: ONNX (kích thước động) và OpenVINO giống các mô hình khác, trong mô hình đã làm sẵn co giãn, giải mã và loại khung trùng (NMS), cho ra kết quả trực tiếp; ONNX (kích thước cố định), gói chuyển đổi TensorRT, RKNN dùng định dạng chính thức của YOLOX (đầu vào BGR 0~255, đệm giá trị 114 ở góc trên bên trái, đầu ra chưa làm NMS), các toán tử đều là tích chập thông thường, NPU và TensorRT đều chạy trọn vẹn được; phần hậu xử lý xem README trong gói chuyển đổi.</p>
+<p>Mô hình phân đoạn, điểm khóa (Mask R-CNN, Keypoint R-CNN) cũng xuất được ONNX, OpenVINO và các định dạng khác: mô hình phân đoạn có thêm đầu ra <code>masks</code> (xác suất mặt nạ của từng đối tượng, lớn hơn 0.5 là đối tượng), mô hình điểm khóa có thêm <code>keypoints</code> (x, y, độ hiển thị của từng điểm) và <code>keypoints_scores</code>. Gói dịch vụ suy luận và kiểm thử trực tiếp hiện chỉ hỗ trợ mô hình phát hiện.</p>
+<h3 id="s14-3">14.3 Gói dịch vụ suy luận</h3>
+<p>Tạo một dịch vụ phát hiện mang đến máy tính ở hiện trường là chạy được (hiện hỗ trợ mô hình phát hiện):</p>
+<ol><li>
+<strong>Luồng video</strong>: điền tên và địa chỉ (<code>rtsp://…</code> hoặc đường dẫn tệp video), nhấn <strong>Thêm một luồng</strong> để thêm nhiều luồng.
+</li><li>
+<strong>Khoảng cách phát hiện (giây)</strong>: mỗi luồng video cứ bao lâu thì phát hiện một khung hình.
+</li><li>
+<strong>Quy tắc cảnh báo</strong>:
+<ul><li>
+<strong>Lớp cảnh báo</strong> (không chọn nghĩa là cảnh báo với mọi lớp);
+</li><li>
+<strong>Ngưỡng tin cậy</strong> (có thể tham khảo ngưỡng đề xuất ở trang Đánh giá);
+</li><li>
+<strong>Khoảng cách chống trùng (giây)</strong>: cùng một luồng video, cùng một lớp, trong khoảng thời gian này chỉ cảnh báo một lần;
+</li><li>
+<strong>Khung giờ hiệu lực</strong>: cả ngày, hoặc ví dụ <code>07:00-19:00</code>;
+</li><li>
+<strong>Lưu ảnh chụp cảnh báo (có khung)</strong>.
+</li></ul>
+</li><li>
+<strong>Đẩy cảnh báo</strong>:
+<ul><li>
+Webhook: khi có cảnh báo sẽ POST JSON tới địa chỉ này, có thể chọn <strong>Kèm ảnh chụp (base64)</strong>;
+</li><li>
+MQTT: địa chỉ máy chủ, chủ đề (topic), tên người dùng, mật khẩu (không điền thì không đẩy).
+</li></ul>
+</li><li>
+<strong>Dịch vụ</strong>: <strong>Cổng HTTP API</strong>; <strong>Suy luận bằng GPU</strong> (máy tính ở hiện trường cần cài onnxruntime-gpu, nếu không sẽ tự dùng CPU).
+</li><li>
+<strong>Dữ liệu hồi lưu từ hiện trường</strong>: khung hình mà mô hình chưa chắc chắn (độ tin cậy nằm trong khoảng đã đặt) sẽ được lưu vào thư mục <code>reflux/</code> của gói dịch vụ.
+</li><li>
+Chọn vị trí <strong>Xuất ra</strong>, nhấn <strong>Tạo gói dịch vụ suy luận</strong>.
+</li><li>
+Chép cả thư mục sang máy tính ở hiện trường: Windows nhấp đúp <code>run.bat</code>, Linux chạy <code>sh run.sh</code>. Cấu hình nằm trong <code>config.json</code>, hướng dẫn xem <code>README.md</code>. Máy tính ở hiện trường không cần PyTorch và GPU, chỉ cần onnxruntime, OpenCV, numpy.
+</li></ol>
+<h3 id="s14-4">14.4 Dữ liệu hồi lưu từ hiện trường</h3>
+<ol><li>
+Khi gói dịch vụ chạy ở hiện trường, nó sẽ lưu các khung hình mà mô hình chưa chắc chắn vào thư mục <code>reflux/</code>.
+</li><li>
+Định kỳ chép <code>reflux/</code> về, ở thẻ <strong>Dữ liệu hồi lưu từ hiện trường</strong> nhấn <strong>Nhập ảnh thu từ hiện trường</strong>, chọn thư mục này.
+</li><li>
+Nhấn <strong>Đi gán nhãn</strong>, lọc “Chưa gán nhãn”, dùng mô hình gán nhãn trước rồi chỉnh sửa.
+</li><li>
+Huấn luyện lại, tạo gói dịch vụ mới, thay <code>model.onnx</code> ở hiện trường. Mô hình sẽ càng dùng càng chính xác.
+</li></ol>
+<h3 id="s14-5">14.5 Tải lên nền tảng Xuntong AI</h3>
+<p>Nếu không muốn tự triển khai dịch vụ, bạn có thể tải mô hình lên nền tảng Xuntong AI, rồi kết nối camera, cấu hình cảnh báo trên nền tảng (hiện hỗ trợ mô hình phát hiện đối tượng):</p>
+<ol><li>
+Trước tiên cấu hình Xuntong AI trong <strong>Cài đặt</strong> (xem 2.3).
+</li><li>
+Ở mục “Tải lên nền tảng Xuntong AI” cuối thẻ <strong>Triển khai → Xuất mô hình</strong>, sửa <strong>Tên mô hình</strong>, nhấn <strong>Tải lên</strong>. Nếu chưa xuất ONNX, phần mềm sẽ tự xuất trước.
+</li><li>
+Sau khi tải lên, nền tảng cần kiểm tra từ vài giây đến một phút, hiện “nền tảng đang kiểm tra”; kiểm tra đạt thì chuyển thành “Kiểm tra đạt” (thất bại sẽ hiện nguyên nhân). Ngưỡng đề xuất tính ở trang Đánh giá sẽ được tải lên cùng, làm ngưỡng mặc định trên nền tảng.
+</li><li>
+Nhấn <strong>Mở bảng điều khiển</strong>, vào “Mô hình tùy chỉnh” rồi nhấn <strong>Bật</strong>, là có thể kết nối camera, cấu hình cảnh báo.
+</li><li>
+Mục “Mô hình tùy chỉnh trên nền tảng” bên dưới liệt kê các mô hình đã tải lên, trạng thái kiểm tra và có đang bật hay không. Tài khoản chưa đăng ký lưu trữ (hosting) chỉ đặt được 1 mô hình; muốn tải phiên bản mới thì <strong>Xóa</strong> bản cũ trước.
+</li><li>
+Ảnh cảnh báo phát sinh trên nền tảng có thể lấy về để gán nhãn tiếp (xem 4.7).
+</li></ol>
+<h2 id="s15"><span class="num">15</span> Gửi phản hồi</h2>
+<ol><li>
+Nhấn <strong>Phản hồi</strong> ở góc trên bên phải.
+</li><li>
+Viết mô tả vấn đề hoặc góp ý.
+</li><li>
+(Không bắt buộc) <strong>Email</strong>: khi vấn đề được xử lý, tác giả sẽ gửi email báo kết quả cho bạn. Điền một lần là phần mềm sẽ nhớ, lần sau không cần điền lại.
+</li><li>
+Mặc định chọn sẵn <strong>Đính kèm ảnh chụp giao diện hiện tại</strong>, có thể xem trước; không muốn gửi kèm thì bỏ chọn.
+</li><li>
+Mặc định chọn sẵn <strong>Đính kèm nhật ký chạy</strong> (từ v0.4.2): môi trường huấn luyện, nhật ký và thông tin lỗi của hai lần huấn luyện gần nhất trong dự án hiện tại; nhấn “Xem nội dung” để xem cụ thể những gì được gửi; tên người dùng trong đường dẫn sẽ được thay bằng ~. Không muốn gửi kèm thì bỏ chọn.
+</li><li>
+Nhấn <strong>Gửi</strong>. Mô tả, ảnh chụp, nhật ký cùng phiên bản phần mềm, hệ điều hành sẽ được gửi cho nhà phát triển; ảnh và nhãn trong dự án của bạn sẽ không bị tải lên.
+</li></ol>
+<p>Bạn cũng có thể tạo Issue trên kho mã nguồn mở GitHub.</p>
+<h2 id="s16"><span class="num">16</span> Hướng dẫn dùng Xuntong AI</h2>
+<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) là một nền tảng nhận diện AI: có sẵn các mô hình nhận diện chuyên dụng (phân loại rác, mũ bảo hộ, khói lửa…) và nhận diện bằng mô hình lớn, còn có thể lưu trữ mô hình của riêng bạn, kết nối camera, đẩy cảnh báo. Khi Wulabel kết nối với nền tảng này, <strong>gán nhãn, huấn luyện, đưa vào vận hành, hồi lưu từ hiện trường</strong> có thể nối thành một vòng khép kín. Các chương trước đã nói rải rác cách dùng, chương này gom lại cho rõ ràng.</p>
+<p>Những chỗ dùng Xuntong AI trong Wulabel:</p>
+<div class="tbl"><table><thead><tr>
+<th>Ở đâu</th><th>Làm gì</th><th>Xem</th>
+</tr></thead><tbody>
+<tr><td>Cài đặt → Xuntong AI</td><td>Đăng nhập tài khoản, xem hạn mức</td><td>16.1, 16.2</td></tr>
+<tr><td>Trang Gán nhãn → Hỗ trợ AI → Xuntong AI</td><td>Tự động gán nhãn bằng mô hình chuyên dụng / mô hình lớn / theo lớp của dự án</td><td>16.3–16.5</td></tr>
+<tr><td>Trang Gán nhãn → Hỗ trợ AI → Quy tắc nhận diện</td><td>Viết mô tả nhận diện, trò chuyện với AI về cách nhận diện, đồng bộ lên nền tảng</td><td>16.5</td></tr>
+<tr><td>Triển khai → Xuất mô hình → Tải lên nền tảng Xuntong AI</td><td>Đưa mô hình đã huấn luyện lên nền tảng để dùng</td><td>16.6</td></tr>
+<tr><td>Dữ liệu → Thêm cách nhập → Lấy ảnh cảnh báo từ Xuntong AI</td><td>Lấy các ca báo nhầm, bỏ sót ở hiện trường về để gán nhãn lại</td><td>16.7</td></tr>
+<tr><td>Cộng tác → Trực tuyến · Trung chuyển chính thức của Xuntong</td><td>Thành viên ngoài Internet kết nối vào cùng gán nhãn</td><td>16.8</td></tr>
+</tbody></table></div>
+<h3 id="s16-1">16.1 Đăng nhập tài khoản</h3>
+<ol><li>
+Mở <strong>Cài đặt</strong>, ở mục “Xuntong AI” nhấn <strong>Đăng nhập tài khoản Xuntong AI</strong>.
+</li><li>
+Trình duyệt sẽ mở trang web Xuntong AI:
+<ul><li>
+Nếu chưa đăng nhập thì đăng nhập trước (giống như khi bạn đăng nhập Xuntong bình thường, dùng mã xác minh hay SMS đều được);
+</li><li>
+Đối chiếu mã xác nhận trên trang web với mã trong hộp thoại của Wulabel, giống nhau thì nhấn <strong>Cho phép</strong>.
+</li></ul>
+</li><li>
+Quay lại Wulabel, sau vài giây sẽ hiện <strong>Đã đăng nhập</strong>, tên tài khoản và gói dịch vụ, hạn mức còn lại, cùng các cách nhận diện có thể dùng.
+</li></ol>
+<p>Lưu ý:</p>
+<ul><li>
+Không cần vào bảng điều khiển để tạo, sao chép API Key: khi đăng nhập, nền tảng sẽ cấp cho máy tính này một Key riêng, tên là “Wulabel · &lt;tên máy tính&gt;”; bạn xem được Key này ở trang “API Key” trong bảng điều khiển Xuntong, và cũng có thể vô hiệu hóa nó.
+</li><li>
+Đăng nhập lại trên cùng một máy tính sẽ tự thay Key cũ. Tài khoản cá nhân tối đa 2 Key; khi đã đủ, nút “Cho phép” trên trang web sẽ không nhấn được, hãy vào bảng điều khiển vô hiệu hóa một Key không dùng rồi thử lại.
+</li><li>
+Trình duyệt không tự mở: nhấn <strong>Mở lại</strong> trong hộp thoại, hoặc sao chép địa chỉ rồi tự mở. Mã đăng nhập có hiệu lực 10 phút.
+</li><li>
+<strong>Đăng xuất</strong>: Key trên máy bị xóa, Key được cấp khi đăng nhập sẽ bị vô hiệu hóa trên nền tảng.
+</li><li>
+Nếu đã có API Key, hoặc Xuntong được triển khai riêng: nhấn <strong>Nâng cao: nhập thủ công API Key, địa chỉ nền tảng triển khai riêng</strong>.
+</li></ul>
+<h3 id="s16-2">16.2 Hạn mức và chi phí</h3>
+<ul><li>
+Trang Cài đặt hiện mỗi loại hạn mức còn bao nhiêu và khi nào hết hạn: nhận diện bằng mô hình lớn, nhận diện bằng mô hình chuyên dụng, nhận diện bằng mô hình tự mang, gói bổ sung…, tùy theo gói dịch vụ của bạn.
+</li><li>
+Cách tính: nhận diện một ảnh tính là 1 ảnh. Trước khi gán nhãn trước hàng loạt sẽ báo tổng số ảnh; mỗi lượt trò chuyện với AI về quy tắc nhận diện tính 1 ảnh vào hạn mức mô hình lớn.
+</li><li>
+Chỉ trừ hạn mức của tài khoản bạn; khi thành viên cộng tác trò chuyện với AI, hạn mức được dùng là của người chủ trì (người chủ trì có thể tắt “Thành viên có thể dùng hỗ trợ AI” ở trang Cộng tác).
+</li><li>
+Khi hết hạn mức sẽ báo “không đủ hạn mức”, gán nhãn trước hàng loạt sẽ dừng lại, phần đã gán được giữ lại.
+</li></ul>
+<h3 id="s16-3">16.3 Chọn cách nào trong bốn cách nhận diện</h3>
+<p>Ở trang Gán nhãn, trong “Hỗ trợ AI” bên phải chọn <strong>Xuntong AI</strong>, ô “Chọn mô hình nhận diện” có:</p>
+<div class="tbl"><table><thead><tr>
+<th>Cách nhận diện</th><th>Phù hợp</th><th>Tốc độ</th><th>Hạn mức</th>
+</tr></thead><tbody>
+<tr><td>Mô hình chuyên dụng (như phân loại rác, mũ bảo hộ)</td><td>Các lớp của dự án khớp với mô hình có sẵn của nền tảng</td><td><strong>Nhanh nhất</strong>, khi chạy hàng loạt mỗi lô 8 ảnh, gửi hai lô cùng lúc</td><td>Nhận diện bằng mô hình chuyên dụng</td></tr>
+<tr><td>Mô hình tự mang mà bạn đã tải lên và bật</td><td>Mô hình bạn tự huấn luyện và đưa lên nền tảng</td><td>Như trên</td><td>Nhận diện bằng mô hình tự mang</td></tr>
+<tr><td>Nhận diện theo lớp của dự án (khuyên dùng)</td><td>Nền tảng không có mô hình phù hợp; chỉ muốn tìm vài lớp trong dự án</td><td>Từng ảnh một, chậm hơn</td><td>Nhận diện bằng mô hình lớn</td></tr>
+<tr><td>Nhận diện tổng quát bằng mô hình lớn</td><td>Tìm theo các nhóm nguy cơ an toàn lớn (phòng cháy, điện, vệ sinh môi trường…)</td><td>Từng ảnh một</td><td>Nhận diện bằng mô hình lớn</td></tr>
+</tbody></table></div>
+<p>Cách chọn rất đơn giản: <strong>có mô hình chuyên dụng phù hợp thì dùng mô hình chuyên dụng</strong> (vừa nhanh vừa chuẩn); không có thì dùng <strong>Nhận diện theo lớp của dự án</strong>, và viết rõ mô tả nhận diện cho từng lớp (16.5).</p>
+<h3 id="s16-4">16.4 Tự động gán nhãn hàng loạt bằng mô hình chuyên dụng</h3>
+<p>Lấy phân loại rác làm ví dụ:</p>
+<ol><li>
+Tạo dự án phát hiện, nhập ảnh. Có thể chưa cần tạo lớp: nếu dự án chưa có tên lớp mà mô hình nhận diện ra (như “rác tái chế”), lớp đó sẽ tự được tạo.
+</li><li>
+Mở trang Gán nhãn, trong “Hỗ trợ AI” bên phải chọn <strong>Xuntong AI</strong>, mô hình chọn <strong>Phân loại rác</strong>.
+</li><li>
+Chỉnh <strong>Độ tin cậy</strong>: trước hết dùng giá trị mặc định, khung quá nhiều thì tăng lên, bỏ sót nhiều thì giảm xuống.
+</li><li>
+Trước tiên nhấn <code>P</code> để gán nhãn ảnh hiện tại xem hiệu quả, ưng ý rồi mới nhấn <strong>Gán nhãn trước hàng loạt</strong>. Phần mềm sẽ nhận diện theo từng lô tất cả ảnh “Chưa gán nhãn” và chưa có nhãn nào, thanh tiến trình hiện tiến độ.
+</li><li>
+Khung nhận diện được là nét đứt (nguồn “Xuntong”). Kiểm tra từng ảnh: xóa cái sai, kéo lại cái lệch, bổ sung chỗ thiếu, nhấn <code>Enter</code> để duyệt.
+</li><li>
+Muốn nhanh hơn nữa: gán được vài trăm ảnh thì dùng dữ liệu này huấn luyện mô hình của riêng bạn (chương 10), sau này gán nhãn trước ngay trên máy, không tốn hạn mức.
+</li></ol>
+<p>Khi chạy hàng loạt mà gặp “gọi quá thường xuyên”, phần mềm sẽ tự giảm tốc rồi thử lại, không trừ hạn mức hai lần; gặp lỗi như không đủ hạn mức, mô hình chưa được đăng ký thì sẽ dừng lại và cho bạn biết đã gán được bao nhiêu ảnh.</p>
+<h3 id="s16-5">16.5 Nhận diện theo lớp của dự án và quy tắc nhận diện</h3>
+<p>Khi nền tảng không có mô hình phù hợp, hãy dùng “Nhận diện theo lớp của dự án”: nền tảng chỉ tìm các lớp trong dự án của bạn, tên lớp được giữ nguyên, <strong>thứ gì ngoài danh sách đều không báo</strong>. Hiệu quả tốt hay không chủ yếu phụ thuộc vào việc bạn viết quy tắc có rõ ràng không.</p>
+<p><strong>Viết mô tả nhận diện:</strong></p>
+<ol><li>
+Trong nút chỉnh sửa cạnh lớp, điền <strong>mô tả nhận diện</strong>: lớp này cụ thể là gì, cái gì tính / không tính. Ví dụ:
+<ul><li>
+Không đội mũ bảo hộ: người không đội mũ bảo hộ; đội mũ nhưng không cài quai cũng tính; chỉ khoanh đầu và nửa thân trên.
+</li><li>
+Xe điện: xe điện hai bánh, xe đạp điện; xe đạp, xe máy không tính.
+</li></ul>
+</li><li>
+Hoặc nhấn <strong>Quy tắc nhận diện</strong> cạnh tiêu đề “Hỗ trợ AI”, rồi trong <strong>Quy tắc hiện tại</strong> sửa tập trung <strong>Quy tắc chung</strong> (áp dụng cho mọi lớp, ví dụ “chỉ xem lối đi ở nửa dưới khung hình, bỏ qua nội dung trong áp phích và màn hình”) và mô tả của từng lớp, nhấn <strong>Lưu quy tắc</strong>.
+</li></ol>
+<p><strong>Trò chuyện với AI:</strong> không biết viết quy tắc thế nào, hãy vào <strong>Quy tắc nhận diện → Trò chuyện với AI</strong> và nói bằng lời lẽ đơn giản:</p>
+<ul><li>
+“Đội mũ nhưng không cài quai cũng tính là không đội mũ bảo hộ”
+</li><li>
+“Áo phản quang không tính là mũ bảo hộ”
+</li><li>
+“Vì sao người bên trái ảnh này không được nhận ra?”
+</li></ul>
+<p>Mặc định sẽ đính kèm ảnh hiện tại, AI trả lời xong sẽ thử nhận diện trên ảnh này theo quy tắc mới. Khi AI đề xuất sửa quy tắc, nó sẽ liệt kê nội dung cụ thể, chỉ khi bạn nhấn <strong>Áp dụng các quy tắc này</strong> thì mới được lưu; khi nhận diện thử có kết quả, nhấn <strong>Thêm khung nhận diện thử vào ảnh này</strong> để dùng luôn.</p>
+<p><strong>Đồng bộ lên nền tảng Xuntong (không bắt buộc):</strong> ở cuối “Quy tắc hiện tại”, nhấn <strong>Đồng bộ lên nền tảng Xuntong</strong>, quy tắc sẽ được lưu lên nền tảng. Mặc định không bật, không ảnh hưởng đến nhận diện hiện tại của nền tảng.</p>
+<p>Muốn nhận diện của chính nền tảng Xuntong (chụp ảnh, đẩy cảnh báo) cũng chỉ báo các lớp trong dự án của bạn, hãy bật <strong>Nhận diện trên nền tảng cũng dùng bộ quy tắc này</strong>. Lưu ý: sau khi bật, mọi nhận diện của cả tài khoản Xuntong sẽ làm theo bộ quy tắc này; cảnh áp dụng có thể điều chỉnh ở trang “Quy tắc nhận diện” trong bảng điều khiển Xuntong.</p>
+<p>Sau khi liên kết, mỗi lần lưu hoặc áp dụng quy tắc sẽ tự đồng bộ nội dung, nhưng không thay đổi trạng thái bật / tắt và cảnh áp dụng mà bạn đặt trong bảng điều khiển. Không muốn đồng bộ nữa thì nhấn <strong>Hủy liên kết</strong>, quy tắc trên nền tảng không bị xóa.</p>
+<p><strong>Giới hạn:</strong> tối đa 30 lớp, tên lớp không quá 30 ký tự; quy tắc chung tối đa 1000 ký tự, mô tả nhận diện của mỗi lớp tối đa 500 ký tự; mỗi tài khoản Xuntong tối đa 20 bộ quy tắc.</p>
+<h3 id="s16-6">16.6 Đưa mô hình đã huấn luyện lên Xuntong</h3>
+<ol><li>
+Huấn luyện một mô hình <strong>phát hiện đối tượng</strong> trong Wulabel (hiện Xuntong chỉ nhận mô hình phát hiện).
+</li><li>
+Vào <strong>Triển khai → Xuất mô hình</strong>, ở mục “Tải lên nền tảng Xuntong AI” cuối trang, sửa tên mô hình, nhấn <strong>Tải lên</strong>. Nếu chưa xuất ONNX, phần mềm sẽ tự xuất trước; ngưỡng đề xuất ở trang Đánh giá sẽ được tải lên cùng.
+</li><li>
+Nền tảng kiểm tra từ vài giây đến một phút: hiện “Đang kiểm tra” → “Kiểm tra đạt” (hoặc “Kiểm tra thất bại” kèm nguyên nhân).
+</li><li>
+Nhấn <strong>Mở bảng điều khiển</strong>, vào “Mô hình tùy chỉnh” rồi nhấn <strong>Bật</strong>. Bật xong là có thể kết nối camera, cấu hình cảnh báo trên nền tảng, và cũng chọn được mô hình này trong danh sách mô hình ở trang Gán nhãn.
+</li><li>
+Mục “Mô hình tùy chỉnh trên nền tảng” bên dưới liệt kê các mô hình đã tải lên, trạng thái kiểm tra, có đang bật hay không. Tài khoản chưa đăng ký lưu trữ (hosting) chỉ đặt được 1 mô hình; trước khi tải phiên bản mới, hãy <strong>Xóa</strong> bản cũ. Tệp mô hình tối đa 200 MB.
+</li></ol>
+<h3 id="s16-7">16.7 Lấy ảnh cảnh báo ở hiện trường về, cải thiện liên tục</h3>
+<p>Sau khi mô hình đi vào vận hành, các ca báo nhầm, bỏ sót trong ảnh chụp cảnh báo ở hiện trường chính là dữ liệu đáng bổ sung nhất:</p>
+<ol><li>
+<strong>Dữ liệu → Thêm cách nhập → Lấy ảnh cảnh báo từ Xuntong AI</strong>.
+</li><li>
+Chọn khoảng thời gian (1 / 3 / 7 ngày gần đây), cảnh báo của mô hình nào, tối đa bao nhiêu ảnh. Mặc định chọn sẵn <strong>Dùng khung nền tảng nhận diện được làm nhãn trước</strong>.
+</li><li>
+Ảnh lấy về nằm trong thư mục <code>images/xuntong_&lt;thời-gian&gt;/</code> của dự án, khung là nét đứt (nguồn “Xuntong”).
+</li><li>
+Sửa từng ảnh: xóa khung báo nhầm (ảnh vốn không có đối tượng thì <strong>Duyệt</strong> luôn, dùng làm mẫu âm), bổ sung chỗ bỏ sót.
+</li><li>
+Huấn luyện lại, đánh giá, rồi tải phiên bản mới lên, thay mô hình cũ trên nền tảng.
+</li></ol>
+<p>Lưu ý: nền tảng chỉ giữ ảnh cảnh báo 7 ngày, nhớ lấy về định kỳ; chỉ tài khoản đã cấu hình kênh đẩy thông báo mới có bản ghi cảnh báo.</p>
+<p>Đây chính là vòng khép kín: <strong>gán nhãn → huấn luyện → tải lên Xuntong → cảnh báo ở hiện trường → lấy về sửa lỗi → huấn luyện lại</strong>, mô hình càng dùng càng chính xác.</p>
+<h3 id="s16-8">16.8 Xuntong AI trong cộng tác</h3>
+<ul><li>
+<strong>Trung chuyển chính thức</strong>: ở trang Cộng tác, chọn cách chia sẻ <strong>Trực tuyến · Trung chuyển chính thức của Xuntong</strong>, thành viên ngoài Internet sẽ kết nối vào qua máy chủ của Xuntong, bạn không cần máy chủ riêng. Cần đăng nhập tài khoản Xuntong trước. Mỗi tài khoản tối đa 3 phiên chia sẻ cùng lúc; ảnh và nhãn được chuyển tiếp qua máy chủ Xuntong, không lưu lại. Dự án có dữ liệu nhạy cảm hãy dùng mạng LAN hoặc trung chuyển tự dựng.
+</li><li>
+<strong>Thành viên dùng được gì</strong>: thành viên không dùng trực tiếp Xuntong AI để gán nhãn trước được (vì sẽ tốn hạn mức của bạn); khi bật “Thành viên có thể dùng hỗ trợ AI”, thành viên có thể mở quy tắc nhận diện và trò chuyện với AI (dùng hạn mức của bạn). Có được sửa quy tắc hay không thì theo công tắc “Thành viên có thể thêm, sửa lớp”.
+</li></ul>
+<h3 id="s16-9">16.9 Câu hỏi thường gặp</h3>
+<ul><li>
+<strong>Nhấn đăng nhập mà trình duyệt không phản hồi</strong>: nhấn <strong>Mở lại</strong> trong hộp thoại, hoặc sao chép địa chỉ vào trình duyệt để mở. Máy tính công ty chặn tự mở trình duyệt cũng làm như vậy.
+</li><li>
+<strong>Không nhấn được “Cho phép” trên trang web</strong>: số Key của tài khoản đã đủ, hãy vào trang “API Key” trong bảng điều khiển Xuntong vô hiệu hóa một Key không dùng.
+</li><li>
+<strong>Hiện “kết nối thất bại”</strong>:
+<ul><li>
+Xem nguyên nhân trong thông báo;
+</li><li>
+Với Key nhập thủ công, kiểm tra đã sao chép đầy đủ chưa (bắt đầu bằng <code>sk-live-</code>), đã bật trong bảng điều khiển chưa, có đặt danh sách trắng IP không (Key cấp khi đăng nhập không có danh sách trắng);
+</li><li>
+Cũng có thể đăng xuất rồi đăng nhập lại.
+</li></ul>
+</li><li>
+<strong>Báo “không đủ hạn mức hoặc gọi quá thường xuyên”</strong>: xem hạn mức còn lại ở trang Cài đặt; hết hạn mức thì cần gia hạn hoặc mua gói bổ sung trên Xuntong. Bản thân việc gán nhãn hàng loạt đã được kiểm soát tốc độ.
+</li><li>
+<strong>Danh sách mô hình không có một mô hình chuyên dụng nào đó</strong>: nghĩa là tài khoản chưa đăng ký, hãy đăng ký gói tương ứng trên Xuntong AI.
+</li><li>
+<strong>Tên lớp nhận diện được khác với tên trong dự án</strong>: mô hình chuyên dụng dùng tên lớp của riêng nó, lớp nào dự án chưa có sẽ tự được tạo. Muốn thống nhất tên, hãy dùng “Nhận diện theo lớp của dự án”, hoặc sau khi nhận diện thì đổi tên trong phần chỉnh sửa lớp.
+</li><li>
+<strong>Xuntong triển khai riêng</strong>: trong phần “Nâng cao” ở Cài đặt, điền địa chỉ nền tảng của bạn và API Key.
+</li></ul>
+<h2 id="keys">Phím tắt</h2>
+<p><strong>Chung (trang Gán nhãn)</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Phím</th><th>Tác dụng</th>
+</tr></thead><tbody>
+<tr><td>1–9</td><td>Đổi lớp (dự án phân loại: chọn lớp trực tiếp)</td></tr>
+<tr><td>A / D hoặc ← / →</td><td>Ảnh trước / ảnh sau</td></tr>
+<tr><td>Enter</td><td>Duyệt và chuyển sang ảnh sau</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>Hoàn tác / làm lại</td></tr>
+<tr><td>?</td><td>Mở bảng mô tả phím tắt</td></tr>
+<tr><td>Ctrl+D</td><td>Sao chép nhãn của ảnh trước (phân loại: dùng lại lớp của ảnh trước)</td></tr>
+<tr><td>P</td><td>Dự đoán / gán nhãn ảnh này bằng hỗ trợ AI</td></tr>
+<tr><td>F</td><td>Vừa cửa sổ</td></tr>
+<tr><td>Cuộn chuột</td><td>Thu phóng</td></tr>
+<tr><td>Phím cách + kéo / kéo chuột phải</td><td>Di chuyển ảnh</td></tr>
+</tbody></table></div>
+<p><strong>Phát hiện, phân đoạn, điểm khóa</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Phím</th><th>Tác dụng</th>
+</tr></thead><tbody>
+<tr><td>R</td><td>Vẽ khung / vẽ đa giác / vẽ khung đối tượng</td></tr>
+<tr><td>V</td><td>Chọn, điều chỉnh</td></tr>
+<tr><td>S</td><td>Chọn thông minh SAM</td></tr>
+<tr><td>Del / Backspace</td><td>Xóa đối tượng đang chọn</td></tr>
+<tr><td>H</td><td>Ẩn / hiện tên lớp</td></tr>
+<tr><td>Esc</td><td>Bỏ chọn</td></tr>
+</tbody></table></div>
+<p><strong>Khi vẽ đa giác</strong>: nhấp để thêm điểm, nhấp đúp hoặc Enter để khép, Backspace để bỏ điểm vừa đặt.</p>
+<p><strong>Khi chấm điểm khóa</strong>: nhấp là nhìn thấy, Shift+nhấp là bị che khuất, N để bỏ qua, Backspace để quay lại điểm trước, Esc hoặc Enter để kết thúc.</p>
+<p><strong>Khi chọn bằng SAM</strong>: nhấp để chọn, Shift+nhấp để loại trừ, Backspace để bỏ điểm cuối cùng, Enter để nhận, Esc để bỏ.</p>
+<p><strong>Dự án phân loại</strong>: Del để xóa lớp.</p>
+
+    <hr>
+    <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
+  </article>
+</div>
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+    <div class="foot-links">
+      <a href="index.html">Trang chủ</a>
+      <a href="guide.html">Hướng dẫn sử dụng</a>
+      <a href="index.html#download">Tải xuống</a>
+      <a href="index.html#faq">Câu hỏi thường gặp</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · Tác giả 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Mã nguồn mở theo giấy phép Apache-2.0</div>
+  </div>
+</footer>
+
+</body>
+</html>

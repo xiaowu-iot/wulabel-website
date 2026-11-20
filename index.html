@@ -179,8 +179,8 @@
   .foot .muted{font-size:14px}
   .foot-links{display:flex;gap:22px;font-size:14px}
   .foot-links a:hover{color:var(--brand)}
-</style>
-</head>
+/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--><!--lang-auto--><script>(function(){try{var a=["zh-TW", "en", "ja", "ko", "es", "pt", "ru", "de", "fr", "vi", "id"],s=localStorage.getItem('wulabel-lang'),l=s;if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0];if(l!=='zh'&&a.indexOf(l)<0)l='en'}if(l!=='zh'&&a.indexOf(l)>=0){var p=location.pathname.split('/').pop()||'index.html';location.replace(l+'/'+p+location.hash)}}catch(e){}})();</script><!--/lang-auto--></head>
 <body>
 
 <header class="nav">
@@ -193,7 +193,7 @@
       <a class="muted" href="#faq">常见问题</a>
       <a class="muted" href="#contact">联系作者</a>
     </nav>
-    <div class="nav-cta">
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="index.html" selected>简体中文</option><option value="zh-TW" data-href="zh-TW/index.html">繁體中文</option><option value="en" data-href="en/index.html">English</option><option value="ja" data-href="ja/index.html">日本語</option><option value="ko" data-href="ko/index.html">한국어</option><option value="es" data-href="es/index.html">Español</option><option value="pt" data-href="pt/index.html">Português</option><option value="ru" data-href="ru/index.html">Русский</option><option value="de" data-href="de/index.html">Deutsch</option><option value="fr" data-href="fr/index.html">Français</option><option value="vi" data-href="vi/index.html">Tiếng Việt</option><option value="id" data-href="id/index.html">Bahasa Indonesia</option></select><!--/lang-switch-->
       <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">源码</a>
       <a class="btn btn-primary" href="#download">下载</a>
     </div>

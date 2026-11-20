@@ -219,10 +219,13 @@ def page_href(from_lang: str, to_lang: str, page: str) -> str:
     return f"../{page}" if to_lang == "zh" else (page if to_lang == from_lang else f"../{to_lang}/{page}")
 
 
-def put(html: str, name: str, block: str, anchor: str, before: bool = True) -> str:
-    """把 block 放在 anchor 前（或后），用注释标记，重复运行会替换旧的"""
+def put(html: str, name: str, block: str, anchor: str, before: bool = True, css: bool = False) -> str:
+    """把 block 放在 anchor 前（或后），用注释标记，重复运行会替换旧的（样式表里用 CSS 注释）"""
+    a, b = ("/*%s*/", "/*/%s*/") if css else ("<!--%s-->", "<!--/%s-->")
+    html = re.sub(re.escape(a % name) + ".*?" + re.escape(b % name), "", html, flags=re.S)
+    # 以前用 HTML 注释包过样式，一起清掉
     html = re.sub(r"<!--%s-->.*?<!--/%s-->" % (name, name), "", html, flags=re.S)
-    piece = f"<!--{name}-->{block}<!--/{name}-->"
+    piece = (a % name) + block + (b % name)
     i = html.find(anchor)
     if i < 0:
         return html
@@ -249,7 +252,7 @@ def decorate(html: str, lang: str, page: str) -> str:
         'location.href=this.options[this.selectedIndex].dataset.href">' + opts + "</select>"
     )
     html = put(html, "lang-switch", select, '<div class="nav-cta">', before=False)
-    html = put(html, "lang-css", SWITCH_CSS, "</style>")
+    html = put(html, "lang-css", SWITCH_CSS, "</style>", css=True)
     alts = "".join(
         f'<link rel="alternate" hreflang="{h}" href="{SITE}/{"" if c == "zh" else c + "/"}{page}">'
         for c, h, _ in LANGS

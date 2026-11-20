@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wulabel — Software de anotación y entrenamiento con IA sin conexión</title>
+<meta name="description" content="Importa, anota, entrena, evalúa, preanota, exporta y despliega con un solo programa. Totalmente sin conexión, tus datos no salen de tu equipo, de código abierto y gratis. Windows primero.">
+<!--
+  开源仓库：GitHub github.com/xiaowu-iot/wulabel（主）、Gitee gitee.com/xiaowu-iot/wulabel（镜像，自动同步）。
+  下载按钮指向各自仓库的 Release 页；安装包发布在 Release，不经自己服务器。
+  软件内反馈服务见 server/feedback/。
+-->
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f5f7fa;
+    --bg-card:#ffffff;
+    --text:#1a2230;
+    --text-soft:#5a6678;
+    --text-faint:#8b96a6;
+    --border:#e6eaf0;
+    --brand:#1e8e7e;
+    --brand-2:#2563c9;
+    --brand-ink:#0f6b5f;
+    --accent:#0ea5a0;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;
+      --bg-soft:#141922;
+      --bg-card:#161c26;
+      --text:#e7ecf3;
+      --text-soft:#a4b0c0;
+      --text-faint:#6f7d8f;
+      --border:#232c38;
+      --brand:#2fb3a0;
+      --brand-2:#4d8bf0;
+      --brand-ink:#5ad0bd;
+      --accent:#2fb3a0;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(30,142,126,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,142,126,.36)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{background:var(--bg-soft)}
+  .muted{color:var(--text-soft)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a.muted:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:84px 0 72px;background:
+    radial-gradient(900px 420px at 80% -10%,rgba(37,99,201,.12),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(30,142,126,.14),transparent 55%)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:5px 12px;border-radius:999px;font-weight:600}
+  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-1px;margin:22px 0 0;font-weight:800;max-width:14ch}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--text-soft);margin:20px 0 0;max-width:52ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-sub{margin-top:18px;font-size:14px;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:16px}
+  .hero-sub span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+  /* flow strip */
+  .flow{margin-top:56px}
+  .flow-track{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .flow-step{flex:1;min-width:150px;padding:18px 16px;position:relative;border-right:1px solid var(--border)}
+  .flow-step:last-child{border-right:none}
+  .flow-step .n{font-size:12px;color:var(--text-faint);font-weight:700}
+  .flow-step .t{font-weight:700;margin-top:4px}
+  .flow-step .d{font-size:13px;color:var(--text-soft);margin-top:3px}
+  @media(max-width:720px){.flow-step{flex-basis:50%;border-bottom:1px solid var(--border)}}
+
+  section{padding:76px 0}
+  .sec-head{max-width:640px}
+  .sec-head .kicker{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.3px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 0;letter-spacing:-.5px;font-weight:800}
+  .sec-head p{color:var(--text-soft);margin:14px 0 0;font-size:17px}
+
+  .grid{display:grid;gap:18px;margin-top:40px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);margin-bottom:16px}
+  .card h3{margin:0;font-size:19px;font-weight:700}
+  .card p{margin:9px 0 0;color:var(--text-soft);font-size:15px}
+  .card svg{width:22px;height:22px}
+
+  .feat{background:var(--bg-soft)}
+  .feat .grid-2 .card{display:flex;gap:16px;align-items:flex-start}
+  .feat .card .ic{flex:0 0 auto;margin:0}
+  .feat .card .bd h3{font-size:17px}
+  .feat .card .bd p{font-size:14px}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+
+  /* download */
+  .dl{background:
+    radial-gradient(700px 300px at 50% 0%,rgba(30,142,126,.14),transparent 60%)}
+  .dl-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:42px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .dl-box .left{flex:1;min-width:260px}
+  .dl-box h2{font-size:30px;margin:0;letter-spacing:-.5px}
+  .dl-box p{color:var(--text-soft);margin:12px 0 0}
+  .dl-cta{display:flex;flex-direction:column;gap:12px;min-width:240px}
+  .dl-cta .btn{justify-content:center;font-size:16px;padding:15px 24px}
+  .req{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:13px;color:var(--text-faint)}
+  .req b{color:var(--text-soft);font-weight:600}
+  @media(max-width:520px){
+    .dl-box{padding:24px;gap:24px}
+    .dl-box .left,.dl-cta{min-width:0;width:100%}
+    .dl-cta .btn{white-space:normal}
+    .nav-cta .btn-ghost{display:none}
+  }
+  .pill{font-size:12px;font-weight:700;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 10px;border-radius:999px}
+  .sys{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  .sys th{text-align:left;font-weight:600;color:var(--text-faint);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .sys td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-soft)}
+  .sys td b{color:var(--text)}
+  .sys tr.no td{color:var(--text-faint)}
+  .dl-alt{text-align:center;font-size:13px;color:var(--brand);margin-top:-4px}
+  .history{margin-top:14px;font-size:14px;color:var(--text-soft)}
+  .history summary{cursor:pointer;color:var(--text-soft);font-weight:600}
+  .history ul{margin:8px 0 6px;padding-left:20px}
+  .history li{margin:4px 0}
+  .history a{color:var(--brand)}
+  .history p{margin:6px 0 0;font-size:13px}
+
+  /* faq */
+  .faq details{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);padding:4px 20px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--text-faint);font-size:22px;font-weight:400}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:0 0 18px;color:var(--text-soft);font-size:15px}
+
+  /* contact */
+  .contact{background:var(--bg-soft)}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.contact-grid{grid-template-columns:1fr}}
+  .contact .card{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .contact .qr{width:168px;height:168px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--border);margin-bottom:16px}
+  .contact .card p{font-size:14px}
+  .contact .card .btn{margin-top:16px}
+  .contact .star{width:168px;height:168px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:15px;font-weight:700}
+  .contact .star svg{width:54px;height:54px;display:block;margin:0 auto 8px}
+
+  footer{border-top:1px solid var(--border);padding:44px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot .muted{font-size:14px}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a:hover{color:var(--brand)}
+/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--lang-auto--><script>(function(){try{var a=["zh-TW", "en", "ja", "ko", "es", "pt", "ru", "de", "fr", "vi", "id"],s=localStorage.getItem('wulabel-lang'),l=s;if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0];if(l!=='zh'&&a.indexOf(l)<0)l='en'}if(l!=='zh'&&a.indexOf(l)>=0){var p=location.pathname.split('/').pop()||'index.html';location.replace(l+'/'+p+location.hash)}}catch(e){}})();</script><!--/lang-auto--><!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a class="muted" href="#why">Por qué usarlo</a>
+      <a class="muted" href="#features">Funciones</a>
+      <a class="muted" href="guide.html">Tutorial</a>
+      <a class="muted" href="#faq">Preguntas frecuentes</a>
+      <a class="muted" href="#contact">Contacto</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../index.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/index.html">繁體中文</option><option value="en" data-href="../en/index.html">English</option><option value="ja" data-href="../ja/index.html">日本語</option><option value="ko" data-href="../ko/index.html">한국어</option><option value="es" data-href="index.html" selected>Español</option><option value="pt" data-href="../pt/index.html">Português</option><option value="ru" data-href="../ru/index.html">Русский</option><option value="de" data-href="../de/index.html">Deutsch</option><option value="fr" data-href="../fr/index.html">Français</option><option value="vi" data-href="../vi/index.html">Tiếng Việt</option><option value="id" data-href="../id/index.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Código fuente</a>
+      <a class="btn btn-primary" href="#download">Descargar</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="dot"></span>Totalmente sin conexión · Código abierto y gratis · Tus datos no salen de tu equipo</span>
+      <h1>Anotar, entrenar y desplegar,<br><span class="grad">todo con un solo programa.</span></h1>
+      <p class="lead">Importa imágenes y empieza a anotar; con un lote pequeño ya puedes entrenar, y luego usa el modelo que has entrenado para preanotar el resto. Evaluar, exportar y probar en vivo en el lugar de instalación: todo en un único programa sin conexión.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Descargar para Windows</a>
+        <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Ver el código en GitHub</a>
+      </div>
+      <div class="hero-sub">
+        <span><span class="dot"></span>No necesita conexión; los datos se quedan siempre en tu equipo</span>
+        <span><span class="dot"></span>Entorno de entrenamiento con un clic y detección automática de la GPU</span>
+        <span><span class="dot"></span>Licencia Apache-2.0</span>
+      </div>
+
+      <!-- flow strip -->
+      <div class="flow">
+        <div class="flow-track">
+          <div class="flow-step"><div class="n">01</div><div class="t">Importar</div><div class="d">Imágenes / carpetas / conjuntos de datos existentes</div></div>
+          <div class="flow-step"><div class="n">02</div><div class="t">Anotar</div><div class="d">Cuadros, contornos, clasificación, puntos clave</div></div>
+          <div class="flow-step"><div class="n">03</div><div class="t">Entrenar</div><div class="d">Curvas de loss / mAP en tiempo real</div></div>
+          <div class="flow-step"><div class="n">04</div><div class="t">Evaluar</div><div class="d">Métricas, matriz de confusión, errores</div></div>
+          <div class="flow-step"><div class="n">05</div><div class="t">Preanotar</div><div class="d">El modelo anota el resto de imágenes</div></div>
+          <div class="flow-step"><div class="n">06</div><div class="t">Desplegar</div><div class="d">Exportar el modelo / prueba en vivo</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Por qué usarlo</div>
+        <h2>Toda una cadena de herramientas en una sola ventana</h2>
+        <p>Olvídate de mover datos entre la herramienta de anotación, los scripts de entrenamiento, el código de evaluación y la conversión para exportar. Lo instalas y funciona; cuanto más anotas, menos esfuerzo te cuesta.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Totalmente sin conexión: tus datos no salen de tu equipo</h3>
+          <p>Las imágenes, las anotaciones y los modelos se guardan siempre en tus propias carpetas: nada se sube, no se abren puertos y no depende de ningún servicio en la nube. Puedes usarlo con tranquilidad en entornos confidenciales y redes internas. Las funciones auxiliares que necesitan conexión (como Xuntong AI) son opcionales: si no las activas, no se usan.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div>
+          <h3>Cada vez más rápido</h3>
+          <p>Con un lote pequeño ya puedes empezar a entrenar, y el modelo entrenado te ayuda a preanotar el resto de imágenes: tú solo corriges los errores. Cuantos más datos, más trabajo manual te ahorras.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Entorno sin configuración</h3>
+          <p>Instala el entorno de entrenamiento con un clic: detecta la GPU, elige la versión correcta de PyTorch e incluye espejos de China para acelerar la descarga. Sin pelearte con CUDA ni con dependencias.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/><path d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.5-6.5-2 2m-7 7-2 2m0-11 2 2m7 7 2 2"/></svg></div>
+          <h3>Hasta el despliegue en el lugar de instalación</h3>
+          <p>Exporta a ONNX / OpenVINO, prueba en vivo con cámaras RTSP y genera paquetes de servicio de inferencia que leen transmisiones y lanzan alarmas directamente. No solo anota: te lleva hasta la puesta en marcha.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/><path d="m16 17 2 2 4-4"/></svg></div>
+          <h3>Diagnóstico de datos</h3>
+          <p>Encuentra automáticamente cuadros diminutos, cuadros duplicados, imágenes casi duplicadas y clases desequilibradas, y con un modelo detecta posibles objetos sin anotar y anotaciones incorrectas. Corrígelo con un clic y vuelve a entrenar.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+          <h3>Código abierto y gratis</h3>
+          <p>Licencia Apache-2.0: gratis para uso personal y comercial. Para entrenar usa YOLOX (Apache-2.0) y modelos de torchvision (licencia BSD), y SAM y OWL, usados en la anotación asistida, también son Apache-2.0, así que puedes usar comercialmente los modelos que entrenes sin preocupaciones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="feat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Funciones</div>
+        <h2>De una imagen a un modelo que funciona</h2>
+        <p>Desde v0.2.0, el instalador incluye las cuatro tareas (detección, segmentación, clasificación y puntos clave), la anotación asistida por IA, la colaboración en equipo y la integración con Xuntong AI. Funciona en Windows, macOS y Linux.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><path d="M14 4h7l-2 6h-5z"/><circle cx="6.5" cy="17.5" r="3.5"/><path d="m15 15 2 2 4-4"/></svg></div><div class="bd"><h3>Cuatro tareas</h3><p>Además de la detección de objetos: segmentación de instancias (contornos poligonales), clasificación de imágenes (una tecla por imagen) y puntos clave (plantillas editables, pose humana, etc.). Cada tarea se puede anotar, entrenar, evaluar y preanotar.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/></svg></div><div class="bd"><h3>Gestión de datos</h3><p>Importa imágenes, carpetas o arrastrando; deduplicación por contenido y orientación corregida automáticamente; importa conjuntos YOLO / COCO / VOC anotados con detección automática del formato; división en entrenamiento/validación/prueba y exportación con un clic; extracción de fotogramas de videos y de transmisiones RTSP / en directo / grabaciones (se guardan mientras se capturan); revisión de calidad de imágenes; y un modelo que elige las imágenes que más vale la pena anotar primero.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="7" height="6" rx="1"/></svg></div><div class="bd"><h3>Mesa de anotación</h3><p>Dibuja, selecciona, mueve y redimensiona cuadros; cambia de clase con las teclas 1–9, deshaz y rehaz, copia la imagen anterior, guardado automático; revisa / omite, preanotación con modelo (una imagen o por lotes); anotación de polígonos, clasificación y puntos clave; interpolación de fotogramas clave y seguimiento automático hacia adelante en fotogramas de video.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>Anotación asistida por IA</h3><p>Selección inteligente de SAM: un clic y obtienes el contorno o un cuadro ajustado; prompt de texto: busca objetos automáticamente por nombre de clase; Xuntong AI reconoce según tus clases y solo detecta lo que buscas. Incluso puedes decirle a la IA «un casco sin la correa abrochada también cuenta como sin casco», y la IA lo convierte en una regla de reconocimiento y te lo prueba al momento.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>Diagnóstico de datos</h3><p>La comprobación de reglas detecta cuadros diminutos, cuadros duplicados, imágenes casi duplicadas y clases desequilibradas; la revisión con modelo detecta posibles objetos sin anotar, clases incorrectas, cuadros imprecisos y cuadros de más. Añádelos como anotación o ignóralos con un clic, o salta a la página de anotación con el problema resaltado.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>Colaboración en equipo en tiempo real</h3><p>Tu equipo es el anfitrión y los miembros anotan contigo iniciando sesión desde el navegador, sin instalar nada; en LAN o en línea. Asignación de tareas, bloqueo por imagen con sincronización en tiempo real, revisión y rechazo, estado en línea, estadísticas de carga de trabajo (exportables para pago por pieza) y marca de agua contra filtraciones. Sin red, también puedes repartir en paquetes sin conexión y fusionarlos de vuelta; y el conjunto de datos admite instantáneas de versiones.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>Entrenar</h3><p>YOLOX de la serie YOLO (Nano / Tiny / S / M / L, con los aumentos oficiales Mosaic y MixUp y pesos preentrenados en COCO) <span class="new">v0.3.0</span>; Faster R-CNN (MobileNetV3 / ResNet50), curvas de loss y mAP en tiempo real, registro de entrenamiento, detención a mitad, historial de entrenamientos; RetinaNet / FCOS / SSDLite de una etapa, Mask / Keypoint R-CNN, modelos de clasificación; aumento de datos (preajustes + vista previa); continuar desde un modelo existente; importar modelos ONNX externos (YOLOv5/v8/v11, YOLOX, RT-DETR, etc.); comparación de entrenamientos.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>Evaluar</h3><p>mAP50, mAP50-95, precisión, exhaustividad, métricas por clase, matriz de confusión; navegación por errores: un clic y vuelves a corregir la anotación; umbral recomendado; prueba de falsos positivos (con un video sin objetos, calcula los falsos positivos por hora y añade los fotogramas erróneos como muestras negativas con un clic); reevaluación con los datos actuales; exportación del informe de entrega.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>Desplegar</h3><p>Prueba en vivo con cámaras RTSP / videos locales y captura de fotogramas de vuelta al conjunto de datos; exportación a ONNX / OpenVINO y paquetes de conversión TensorRT / RKNN; paquetes de servicio de inferencia (varias transmisiones, reglas de alarma, envío por Webhook / MQTT, API HTTP, retorno de datos de campo); subida con un clic a la plataforma Xuntong AI y vuelta de las imágenes de alarmas de la plataforma para anotarlas.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>Anonimización</h3><p>Al exportar el conjunto de datos o repartir en paquetes, aplica mosaico / desenfoque / tapado en negro a caras, matrículas y otras zonas: según las clases que hayas anotado o con detección automática. Solo se modifican las copias exportadas; las imágenes originales no se tocan.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="dl">
+    <div class="wrap">
+      <div class="dl-box">
+        <div class="left">
+          <span class="pill">Última versión v0.4.2</span>
+          <h2 style="margin-top:14px">Descarga y empieza</h2>
+          <p>Descarga, instala y listo; la primera vez te guía para instalar el entorno de entrenamiento con un clic. Si tienes v0.2.1 o posterior, la aplicación te avisará de las actualizaciones; desde v0.4.1, al hacer clic en «Actualizar ahora» se descarga, se instala y se reinicia sola, sin que tengas que hacer nada.</p>
+          <table class="sys">
+            <thead><tr><th>Sistema</th><th>Versiones compatibles</th><th>Instalador</th></tr></thead>
+            <tbody>
+              <tr><td><b>Windows</b></td><td>Windows 10 / 11 (64 bits)</td><td>Instalador .exe</td></tr>
+              <tr><td><b>macOS</b></td><td>macOS 11 o posterior, universal para chips Apple e Intel</td><td>.dmg</td></tr>
+              <tr><td><b>Linux</b></td><td>x86_64: Ubuntu 22.04 o posterior, Debian 12, UOS, Kylin / NeoKylin (equipos x86), etc.</td><td>.deb、.AppImage</td></tr>
+              <tr><td><b>Linux ARM64</b></td><td>Kylin, UOS, etc. en equipos ARM como Phytium y Kunpeng (desde v0.4.2)</td><td>.deb、.AppImage</td></tr>
+              <tr class="no"><td><b>Aún no compatible</b></td><td>Loongson y HarmonyOS. En dispositivos HarmonyOS puedes participar en la anotación colaborativa desde el navegador</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="req">
+            <span><b>Entrenamiento</b>: se recomienda una GPU NVIDIA o un chip Apple; también funciona solo con CPU</span>
+            <span><b>Licencia</b>　Apache-2.0</span>
+          </div>
+          <p style="font-size:13px;margin-top:12px;color:var(--text-faint)">La primera vez que lo abras: si Windows muestra «Windows protegió su PC», haz clic en «Más información → Ejecutar de todas formas»; en Mac, haz clic derecho en Wulabel en «Aplicaciones» → Abrir; en Linux, instala el .deb con <code>sudo apt install ./nombre-del-archivo.deb</code>, o da permiso de ejecución al .AppImage (<code>chmod +x</code>) y ejecútalo directamente.</p>
+          <p style="font-size:14px;margin-top:16px">Si tienes problemas o quieres alguna función nueva, puedes <a href="#contact" style="color:var(--brand);font-weight:600">agregar al autor en WeChat</a> y hablar directamente.</p>
+          <details class="history">
+            <summary>Versiones anteriores</summary>
+            <ul>
+              <li><b>v0.4.1</b>　<a href="/download/Wulabel_0.4.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.1_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.1_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.1_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.4.0</b>　<a href="/download/Wulabel_0.4.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.0_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.0_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.0_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.3.0</b>　<a href="/download/Wulabel_0.3.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.3.0_universal.dmg">Mac</a></li>
+              <li><b>v0.2.1</b>　<a href="/download/Wulabel_0.2.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.1_universal.dmg">Mac</a></li>
+              <li><b>v0.2.0</b>　<a href="/download/Wulabel_0.2.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.0_universal.dmg">Mac</a></li>
+              <li><b>v0.1.0</b>　<a href="/download/Wulabel_0.1.0_x64-setup.exe">Windows</a></li>
+            </ul>
+            <p>Las novedades de cada versión están en las <a href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener">releases de GitHub</a>.</p>
+          </details>
+        </div>
+        <div class="dl-cta">
+          <a class="btn btn-primary" href="/download/Wulabel_0.4.2_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Descargar para Windows v0.4.2</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.4.2_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Descargar para Mac v0.4.2</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.4.2_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Descargar para Linux v0.4.2 (.deb)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.4.2_amd64.AppImage">Linux sin instalación (.AppImage)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.4.2_arm64.deb">Linux ARM64 (Phytium, Kunpeng, .deb)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.4.2_aarch64.AppImage">ARM64 sin instalación (.AppImage)</a>
+          <a class="btn btn-ghost" href="https://gitee.com/xiaowu-iot/wulabel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg> Espejo del código en Gitee</a>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Descargar desde GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head" style="margin-bottom:34px">
+        <div class="kicker">Preguntas frecuentes</div>
+        <h2>Quizá te preguntes</h2>
+      </div>
+      <details open>
+        <summary>¿De verdad es totalmente gratis?</summary>
+        <p>Sí. El software usa la licencia de código abierto Apache-2.0: es gratis para uso personal y comercial, sin funciones bloqueadas, sin cuentas y sin comprobaciones en línea.</p>
+      </details>
+      <details>
+        <summary>¿Se suben mis imágenes y mis datos?</summary>
+        <p>No. Todas las imágenes, las anotaciones y los modelos entrenados se guardan en la carpeta del proyecto en tu equipo; la aplicación no necesita conexión para funcionar y no abre puertos de red. Solo se conecta para descargar cuando tú instalas el entorno de entrenamiento o descargas pesos preentrenados y modelos de anotación asistida; y solo envía imágenes a la plataforma Xuntong AI cuando tú eliges usar la anotación asistida de «Xuntong AI». Además, al iniciarse, la aplicación busca actualizaciones una vez y solo envía el número de versión, el tipo de sistema y un identificador anónimo aleatorio (para estimar cuántas personas la usan), sin imágenes ni datos personales; puedes desactivarlo en los ajustes.</p>
+      </details>
+      <details>
+        <summary>¿Se pueden anotar videos?</summary>
+        <p>Sí. Importa videos locales y extrae fotogramas a intervalos, o conecta directamente una cámara RTSP o una dirección en directo / de grabación y las imágenes se guardan mientras se capturan. Al anotar, puedes interpolar automáticamente entre dos fotogramas clave o seguir automáticamente hacia adelante desde un fotograma, sin dibujar fotograma a fotograma.</p>
+      </details>
+      <details>
+        <summary>¿Y si queremos anotar entre varias personas?</summary>
+        <p>Admite colaboración en tiempo real: tu equipo es el anfitrión y los miembros abren una dirección en el navegador e inician sesión para anotar, sin instalar nada. En la misma LAN se conectan directamente; las subcontratas que están fuera pueden entrar a través de vuestro propio servidor de retransmisión o de la retransmisión oficial de Xuntong. Puedes asignar tareas, revisar y rechazar, y ver la carga de trabajo de cada persona. Sin red, también puedes repartir en paquetes sin conexión y fusionarlos de vuelta cuando terminen.</p>
+      </details>
+      <details>
+        <summary>¿Entrena con YOLO? ¿Qué versión de YOLO?</summary>
+        <p>Desde v0.3.0 puedes entrenar YOLOX, de la serie YOLO, en cinco tamaños: Nano, Tiny, S, M y L. Nano y Tiny son para CPU y equipos de borde con NPU; S tiene el mejor equilibrio entre velocidad y precisión; M y L son para cuando tienes GPU y necesitas precisión. Usa los aumentos de datos oficiales de YOLOX, como Mosaic y MixUp, y pesos preentrenados en COCO. Una vez entrenado, puedes evaluarlo, preanotar, exportarlo a ONNX / OpenVINO / TensorRT / RKNN o subirlo directamente a la plataforma Xuntong AI.</p>
+        <p>No usa YOLOv5 / v8 / v11 porque tienen licencia AGPL-3.0, que impone restricciones en productos comerciales; YOLOX es Apache-2.0, así que puedes usar comercialmente los modelos que entrenes sin preocupaciones. Los modelos YOLOv5 / v8 / v11 entrenados en otro lugar, exportados a ONNX, también se pueden importar en Wulabel para preanotar y evaluar. Además, puedes entrenar Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN y otros modelos.</p>
+      </details>
+      <details>
+        <summary>¿Funciona sin GPU?</summary>
+        <p>Sí. Anotar, hacer diagnósticos y exportar no necesitan GPU. El entrenamiento también funciona solo con CPU, aunque más despacio; si tienes una GPU NVIDIA, se usa automáticamente.</p>
+      </details>
+      <details>
+        <summary>¿Qué formatos de conjunto de datos admite?</summary>
+        <p>Para importar y exportar admite los tres formatos más usados, YOLO, COCO y VOC, y al importar detecta automáticamente cuál es; también admite YOLO-seg / pose, segmentación / puntos clave de COCO y carpetas de clasificación. Los modelos se pueden exportar a ONNX, con conversión a OpenVINO, TensorRT y RKNN; y también puedes importar modelos de detección ONNX entrenados en otro lugar (YOLOv5/v8/v11, YOLOX, RT-DETR, etc.) para preanotar y evaluar.</p>
+      </details>
+      <details>
+        <summary>¿En qué se diferencia de las plataformas de anotación en línea?</summary>
+        <p>Reúne anotación, entrenamiento, evaluación, preanotación y despliegue en un único programa sin conexión: no tienes que subir tus datos a la nube ni montar tu propio entorno de entrenamiento. El modelo que entrenas con tus datos vuelve directamente a ayudarte a preanotar, y cada vez vas más rápido.</p>
+      </details>
+      <details>
+        <summary>¿Qué hago si Windows muestra «Windows protegió su PC» o el navegador dice que no es seguro?</summary>
+        <p>Ocurre porque el instalador aún no tiene firma de código y no lo descarga mucha gente, así que Windows y los navegadores no reconocen al editor. Pasa con todo programa pequeño recién publicado; no es un virus. El instalador se descarga desde esta web y desde GitHub, y todo el código fuente es público y se puede revisar.</p>
+        <p>Si al instalar aparece la ventana azul «Windows protegió su PC»: haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. Si al descargar el navegador avisa de que «no se descarga con frecuencia» o «puede ser perjudicial»: en la lista de descargas, haz clic en <b>⋯ → Conservar</b> (en Edge, luego también en «Conservar de todas formas»). Si un antivirus lo bloquea, elige <b>Permitir</b> o añádelo a la lista de confianza.</p>
+      </details>
+      <details>
+        <summary>¿Qué sistemas admite? ¿Funciona en Linux, Kylin, UOS o HarmonyOS?</summary>
+        <p>Windows 10 / 11 (64 bits), macOS 11 o posterior (universal para chips Apple e Intel) y, desde v0.4.0, Linux (x86_64, .deb y .AppImage): se puede instalar en Ubuntu 22.04 o posterior, Debian 12, UOS y Kylin / NeoKylin en equipos x86; desde v0.4.2 también hay versión ARM64, que funciona con Kylin y UOS en equipos Phytium y Kunpeng. Loongson y HarmonyOS aún no son compatibles, pero en dispositivos HarmonyOS puedes participar en la anotación colaborativa desde el navegador.</p>
+      </details>
+      <details>
+        <summary>¿Es compatible con macOS?</summary>
+        <p>Sí. Desde v0.2.0 hay versión para Mac (macOS 11 o posterior, universal para chips Apple e Intel), y en chips Apple el entrenamiento se acelera automáticamente con MPS. Si la primera vez que lo abres te dice que «no se puede verificar el desarrollador», haz clic derecho en Wulabel en «Aplicaciones» → Abrir; si te dice que «está dañada», ejecuta en la terminal <code>xattr -cr /Applications/Wulabel.app</code> y vuelve a abrirla.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Contacto</div>
+        <h2>Contacta con 小物学长</h2>
+        <p>Wulabel lo desarrolla y mantiene 小物学长. Si tienes problemas, quieres alguna función nueva o quieres hablar de llevar a la práctica proyectos de reconocimiento con IA o de modelos a medida, escríbeme.</p>
+        <p>Correo: <a href="mailto:177183719@qq.com" style="color:var(--brand);font-weight:600">177183719@qq.com</a> (puedes escribir por dudas de uso, sugerencias o colaboraciones)</p>
+      </div>
+      <div class="grid contact-grid">
+        <div class="card">
+          <img class="qr" src="../images/contact/group.png" alt="Código QR del grupo de IA e IoT de 小物学长" loading="lazy">
+          <h3>Únete al grupo</h3>
+          <p>Grupo de IA e IoT de 小物学长: se habla de Wulabel, Xuntong AI y más.<br>Este código QR es válido hasta el 24 de noviembre; si ha caducado, agrega el WeChat de la derecha con la nota «进群» y te añadiré al grupo</p>
+        </div>
+        <div class="card">
+          <img class="qr" src="../images/contact/wechat.jpg" alt="Código QR del WeChat de 小物学长" loading="lazy">
+          <h3>Agregar en WeChat</h3>
+          <p>Escanea el código con WeChat para agregarme y escribe la nota «进群» para que te añada al grupo.<br>También puedes escribirme directamente para dudas de uso, sugerencias o colaboraciones</p>
+        </div>
+        <div class="card">
+          <img class="qr" src="../images/contact/mp.jpg" alt="Código QR de la cuenta oficial «小物学长»" loading="lazy">
+          <h3>Cuenta oficial de WeChat «小物学长»</h3>
+          <p>Novedades de versiones, tutoriales y casos prácticos de IA e IoT.<br>También la encuentras buscando «小物学长» en WeChat</p>
+        </div>
+        <div class="card">
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg>Knowledge Planet</div></div>
+          <h3>Campamento práctico de IoT de 小物学长</h3>
+          <p>Knowledge Planet: aprendizaje sistemático y respuestas sobre conexión de dispositivos, integración de protocolos y puesta en práctica del reconocimiento con IA</p>
+          <a class="btn btn-ghost" href="https://t.zsxq.com/hldoY" target="_blank" rel="noopener">Más información y unirse</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+      <div class="muted" style="margin-top:8px">Software de anotación y entrenamiento con IA sin conexión · Código abierto y gratis</div>
+    </div>
+    <div class="foot-links">
+      <a href="guide.html">Tutorial</a>
+      <a href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Código fuente</a>
+      <a href="#download">Descargar</a>
+      <a href="#faq">Preguntas frecuentes</a>
+      <a href="#contact">Contacto</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · Autor: 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Código abierto con licencia Apache-2.0</div>
+  </div>
+</footer>
+
+</body>
+</html>

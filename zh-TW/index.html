@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wulabel — 離線 AI 標註訓練軟體</title>
+<meta name="description" content="一個軟體走完 匯入、標註、訓練、評估、預標註、匯出部署。完全離線，資料不離開本機，開源免費。Windows 優先。">
+<!--
+  开源仓库：GitHub github.com/xiaowu-iot/wulabel（主）、Gitee gitee.com/xiaowu-iot/wulabel（镜像，自动同步）。
+  下载按钮指向各自仓库的 Release 页；安装包发布在 Release，不经自己服务器。
+  软件内反馈服务见 server/feedback/。
+-->
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f5f7fa;
+    --bg-card:#ffffff;
+    --text:#1a2230;
+    --text-soft:#5a6678;
+    --text-faint:#8b96a6;
+    --border:#e6eaf0;
+    --brand:#1e8e7e;
+    --brand-2:#2563c9;
+    --brand-ink:#0f6b5f;
+    --accent:#0ea5a0;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;
+      --bg-soft:#141922;
+      --bg-card:#161c26;
+      --text:#e7ecf3;
+      --text-soft:#a4b0c0;
+      --text-faint:#6f7d8f;
+      --border:#232c38;
+      --brand:#2fb3a0;
+      --brand-2:#4d8bf0;
+      --brand-ink:#5ad0bd;
+      --accent:#2fb3a0;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(30,142,126,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,142,126,.36)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{background:var(--bg-soft)}
+  .muted{color:var(--text-soft)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a.muted:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:84px 0 72px;background:
+    radial-gradient(900px 420px at 80% -10%,rgba(37,99,201,.12),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(30,142,126,.14),transparent 55%)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:5px 12px;border-radius:999px;font-weight:600}
+  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-1px;margin:22px 0 0;font-weight:800;max-width:14ch}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--text-soft);margin:20px 0 0;max-width:52ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-sub{margin-top:18px;font-size:14px;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:16px}
+  .hero-sub span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+  /* flow strip */
+  .flow{margin-top:56px}
+  .flow-track{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .flow-step{flex:1;min-width:150px;padding:18px 16px;position:relative;border-right:1px solid var(--border)}
+  .flow-step:last-child{border-right:none}
+  .flow-step .n{font-size:12px;color:var(--text-faint);font-weight:700}
+  .flow-step .t{font-weight:700;margin-top:4px}
+  .flow-step .d{font-size:13px;color:var(--text-soft);margin-top:3px}
+  @media(max-width:720px){.flow-step{flex-basis:50%;border-bottom:1px solid var(--border)}}
+
+  section{padding:76px 0}
+  .sec-head{max-width:640px}
+  .sec-head .kicker{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.3px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 0;letter-spacing:-.5px;font-weight:800}
+  .sec-head p{color:var(--text-soft);margin:14px 0 0;font-size:17px}
+
+  .grid{display:grid;gap:18px;margin-top:40px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);margin-bottom:16px}
+  .card h3{margin:0;font-size:19px;font-weight:700}
+  .card p{margin:9px 0 0;color:var(--text-soft);font-size:15px}
+  .card svg{width:22px;height:22px}
+
+  .feat{background:var(--bg-soft)}
+  .feat .grid-2 .card{display:flex;gap:16px;align-items:flex-start}
+  .feat .card .ic{flex:0 0 auto;margin:0}
+  .feat .card .bd h3{font-size:17px}
+  .feat .card .bd p{font-size:14px}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+
+  /* download */
+  .dl{background:
+    radial-gradient(700px 300px at 50% 0%,rgba(30,142,126,.14),transparent 60%)}
+  .dl-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:42px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .dl-box .left{flex:1;min-width:260px}
+  .dl-box h2{font-size:30px;margin:0;letter-spacing:-.5px}
+  .dl-box p{color:var(--text-soft);margin:12px 0 0}
+  .dl-cta{display:flex;flex-direction:column;gap:12px;min-width:240px}
+  .dl-cta .btn{justify-content:center;font-size:16px;padding:15px 24px}
+  .req{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:13px;color:var(--text-faint)}
+  .req b{color:var(--text-soft);font-weight:600}
+  @media(max-width:520px){
+    .dl-box{padding:24px;gap:24px}
+    .dl-box .left,.dl-cta{min-width:0;width:100%}
+    .dl-cta .btn{white-space:normal}
+    .nav-cta .btn-ghost{display:none}
+  }
+  .pill{font-size:12px;font-weight:700;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 10px;border-radius:999px}
+  .sys{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  .sys th{text-align:left;font-weight:600;color:var(--text-faint);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .sys td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-soft)}
+  .sys td b{color:var(--text)}
+  .sys tr.no td{color:var(--text-faint)}
+  .dl-alt{text-align:center;font-size:13px;color:var(--brand);margin-top:-4px}
+  .history{margin-top:14px;font-size:14px;color:var(--text-soft)}
+  .history summary{cursor:pointer;color:var(--text-soft);font-weight:600}
+  .history ul{margin:8px 0 6px;padding-left:20px}
+  .history li{margin:4px 0}
+  .history a{color:var(--brand)}
+  .history p{margin:6px 0 0;font-size:13px}
+
+  /* faq */
+  .faq details{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);padding:4px 20px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--text-faint);font-size:22px;font-weight:400}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:0 0 18px;color:var(--text-soft);font-size:15px}
+
+  /* contact */
+  .contact{background:var(--bg-soft)}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.contact-grid{grid-template-columns:1fr}}
+  .contact .card{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .contact .qr{width:168px;height:168px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--border);margin-bottom:16px}
+  .contact .card p{font-size:14px}
+  .contact .card .btn{margin-top:16px}
+  .contact .star{width:168px;height:168px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:15px;font-weight:700}
+  .contact .star svg{width:54px;height:54px;display:block;margin:0 auto 8px}
+
+  footer{border-top:1px solid var(--border);padding:44px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot .muted{font-size:14px}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a:hover{color:var(--brand)}
+/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--lang-auto--><script>(function(){try{var a=["zh-TW", "en", "ja", "ko", "es", "pt", "ru", "de", "fr", "vi", "id"],s=localStorage.getItem('wulabel-lang'),l=s;if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0];if(l!=='zh'&&a.indexOf(l)<0)l='en'}if(l!=='zh'&&a.indexOf(l)>=0){var p=location.pathname.split('/').pop()||'index.html';location.replace(l+'/'+p+location.hash)}}catch(e){}})();</script><!--/lang-auto--><!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a class="muted" href="#why">為什麼用它</a>
+      <a class="muted" href="#features">功能</a>
+      <a class="muted" href="guide.html">使用教學</a>
+      <a class="muted" href="#faq">常見問題</a>
+      <a class="muted" href="#contact">聯絡作者</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../index.html">简体中文</option><option value="zh-TW" data-href="index.html" selected>繁體中文</option><option value="en" data-href="../en/index.html">English</option><option value="ja" data-href="../ja/index.html">日本語</option><option value="ko" data-href="../ko/index.html">한국어</option><option value="es" data-href="../es/index.html">Español</option><option value="pt" data-href="../pt/index.html">Português</option><option value="ru" data-href="../ru/index.html">Русский</option><option value="de" data-href="../de/index.html">Deutsch</option><option value="fr" data-href="../fr/index.html">Français</option><option value="vi" data-href="../vi/index.html">Tiếng Việt</option><option value="id" data-href="../id/index.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">原始碼</a>
+      <a class="btn btn-primary" href="#download">下載</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="dot"></span>完全離線 · 開源免費 · 資料不離開本機</span>
+      <h1>標註、訓練、部署，<br><span class="grad">一個軟體走完。</span></h1>
+      <p class="lead">匯入圖片就能標，標一小批就能訓練，再用自己訓練出的模型去預標註剩下的。評估、匯出、到現場即時驗證，全在一個離線軟體裡完成。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Windows 版</a>
+        <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">在 GitHub 查看原始碼</a>
+      </div>
+      <div class="hero-sub">
+        <span><span class="dot"></span>不需連網，資料全程留在本機</span>
+        <span><span class="dot"></span>一鍵安裝訓練環境，自動辨識顯示卡</span>
+        <span><span class="dot"></span>Apache-2.0 授權</span>
+      </div>
+
+      <!-- flow strip -->
+      <div class="flow">
+        <div class="flow-track">
+          <div class="flow-step"><div class="n">01</div><div class="t">匯入</div><div class="d">圖片 / 資料夾 / 現有資料集</div></div>
+          <div class="flow-step"><div class="n">02</div><div class="t">標註</div><div class="d">框、輪廓、分類、關鍵點</div></div>
+          <div class="flow-step"><div class="n">03</div><div class="t">訓練</div><div class="d">即時 loss / mAP 曲線</div></div>
+          <div class="flow-step"><div class="n">04</div><div class="t">評估</div><div class="d">指標、混淆矩陣、錯誤案例</div></div>
+          <div class="flow-step"><div class="n">05</div><div class="t">預標註</div><div class="d">用模型標註剩下的圖</div></div>
+          <div class="flow-step"><div class="n">06</div><div class="t">部署</div><div class="d">匯出模型 / 即時驗證</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">為什麼用它</div>
+        <h2>把一整套工具鏈收進一個視窗</h2>
+        <p>不用在標註工具、訓練腳本、評估程式、匯出轉換之間來回搬資料。裝好就能用，越標越省事。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>完全離線，資料不離開本機</h3>
+          <p>圖片、標註、模型全程存在你自己的資料夾裡，不上傳、不開連接埠、不依賴任何雲端服務。機密和內部網路場景也能放心使用。需要連網的輔助功能（例如巡瞳 AI）都是選用的，不開啟就不會用到。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div>
+          <h3>越標越快</h3>
+          <p>標一小批就能開始訓練，訓練出的模型反過來幫你預標註剩下的圖，你只需要修正錯誤。資料越多，省下的手工越多。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>零設定環境</h3>
+          <p>一鍵安裝訓練環境，自動辨識顯示卡、選對 PyTorch 版本，內建中國大陸鏡像加速。不用自己折騰 CUDA 和相依套件。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/><path d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.5-6.5-2 2m-7 7-2 2m0-11 2 2m7 7 2 2"/></svg></div>
+          <h3>一路走到現場部署</h3>
+          <p>匯出 ONNX / OpenVINO，接上 RTSP 攝影機即時驗證，產生能直接拉流發出警報的推論服務包。不只標註，一路管到落地。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/><path d="m16 17 2 2 4-4"/></svg></div>
+          <h3>資料健檢</h3>
+          <p>自動找出極小框、重複框、近似重複的圖、類別不平衡，還能用模型挑出疑似漏標和標錯，一鍵修好再訓練。</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+          <h3>開源免費</h3>
+          <p>Apache-2.0 授權，個人和商業使用都免費。訓練用的是 Apache-2.0 的 YOLOX 和 BSD 授權的 torchvision 模型，輔助標註用的 SAM、OWL 也是 Apache-2.0，訓練出來的模型可以放心商用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="feat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">功能</div>
+        <h2>從一張圖到一個能執行的模型</h2>
+        <p>v0.2.0 起，偵測、分割、分類、關鍵點四種任務，AI 輔助標註、團隊協作、巡瞳 AI 串接全部包含在安裝檔中。Windows、macOS、Linux 都能用。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><path d="M14 4h7l-2 6h-5z"/><circle cx="6.5" cy="17.5" r="3.5"/><path d="m15 15 2 2 4-4"/></svg></div><div class="bd"><h3>四種任務</h3><p>物件偵測之外，新增實例分割（多邊形輪廓）、影像分類（一鍵一張）、關鍵點（可編輯範本，人體姿態等）。每種任務都能標註、訓練、評估、預標註。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/></svg></div><div class="bd"><h3>資料管理</h3><p>圖片 / 資料夾 / 拖放匯入，依內容去除重複、自動轉正方向；匯入含標註的 YOLO / COCO / VOC 並自動辨識格式；劃分訓練/驗證/測試，一鍵匯出；影片擷取影格、RTSP / 直播 / 回放影像串流擷取影格（邊採集邊存入）；圖片品質篩查；用模型挑出最值得先標註的圖。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="7" height="6" rx="1"/></svg></div><div class="bd"><h3>標註工作台</h3><p>畫框、選取、拖曳、調整大小；1–9 快速鍵切換類別，復原與取消復原，複製上一張，自動儲存；審核 / 略過，模型預標註（單張或批次）；多邊形、分類、關鍵點標註；影片影格的關鍵影格插值、向後自動追蹤。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>AI 輔助標註</h3><p>SAM 智慧選取：點一下就產生輪廓或貼齊邊緣的框；文字提示：依類別名稱自動尋找目標；巡瞳 AI 依你的類別辨識，只認你要的東西。還能直接和 AI 聊「戴了帽子沒繫帶也算未戴」，它會整理成辨識規則、當場試給你看。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>資料健檢</h3><p>規則檢查極小框、重複框、近似重複圖片、類別不平衡；模型檢查疑似漏標、類別錯誤、框不準、多餘框。一鍵加為標註、忽略，或跳到標註頁反白顯示問題。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>即時多人協作</h3><p>你的電腦當主機，成員用瀏覽器登入就能一起標，不用安裝軟體；區域網路或線上都可以。分配任務、逐張加鎖即時同步、審核退回、線上狀態、工作量統計（匯出計件）、浮水印防外流。沒有網路時也能離線分包、再合併回來；資料集還能存版本快照。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>訓練</h3><p>YOLO 系列 YOLOX（Nano / Tiny / S / M / L，官方 Mosaic、MixUp 擴增和 COCO 預訓練權重）<span class="new">v0.3.0</span>；Faster R-CNN（MobileNetV3 / ResNet50），即時 loss 和 mAP 曲線、訓練日誌、中途停止、歷史訓練紀錄；單階段 RetinaNet / FCOS / SSDLite，Mask / Keypoint R-CNN，分類模型；資料擴增（預設組合 + 預覽）；接續現有模型訓練；匯入外部 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）；訓練比較。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>評估</h3><p>mAP50、mAP50-95、精確率、召回率、各類別指標、混淆矩陣；瀏覽錯誤案例，點一下直接跳回去修改標註；閾值建議；誤報測試（用沒有目標的影片跑，計算每小時誤報次數，誤報影格一鍵加為負樣本）；用目前資料重新評估；匯出交付報告。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>部署</h3><p>接上 RTSP 攝影機 / 本機影片即時驗證，截圖加回資料集；匯出 ONNX / OpenVINO、TensorRT / RKNN 轉換包；產生推論服務包（多路拉流、警報規則、Webhook / MQTT 推播、HTTP API、現場回流）；一鍵上傳到巡瞳 AI 平台，平台警報圖片再拉回來標註。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>隱私去識別化</h3><p>匯出資料集或分包時，替人臉、車牌等區域打馬賽克 / 模糊 / 塗黑：可以依你標的類別，也可以自動尋找。只修改匯出的副本，原圖不動。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="dl">
+    <div class="wrap">
+      <div class="dl-box">
+        <div class="left">
+          <span class="pill">最新版 v0.4.2</span>
+          <h2 style="margin-top:14px">下載開始使用</h2>
+          <p>下載安裝就能用，第一次會引導你一鍵安裝訓練環境。已安裝 v0.2.1 以後版本的，軟體中會提示升級，v0.4.1 起點「立即更新」後會自動下載、安裝、重新啟動，全程不用手動操作。</p>
+          <table class="sys">
+            <thead><tr><th>系統</th><th>支援的版本</th><th>安裝檔</th></tr></thead>
+            <tbody>
+              <tr><td><b>Windows</b></td><td>Windows 10 / 11（64 位元）</td><td>.exe 安裝程式</td></tr>
+              <tr><td><b>macOS</b></td><td>macOS 11 以上，Apple 晶片和 Intel 通用</td><td>.dmg</td></tr>
+              <tr><td><b>Linux</b></td><td>x86_64：Ubuntu 22.04 以上、Debian 12、統信 UOS、銀河麒麟 / 中標麒麟（x86 電腦）等</td><td>.deb、.AppImage</td></tr>
+              <tr><td><b>Linux ARM64</b></td><td>飛騰、鯤鵬等 ARM 電腦上的銀河麒麟、統信 UOS 等（v0.4.2 起）</td><td>.deb、.AppImage</td></tr>
+              <tr class="no"><td><b>暫不支援</b></td><td>龍芯、鴻蒙。鴻蒙裝置可以用瀏覽器參與團隊協作標註</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="req">
+            <span><b>訓練</b> 建議使用 NVIDIA 顯示卡或 Apple 晶片，純 CPU 也能執行</span>
+            <span><b>授權</b>　Apache-2.0</span>
+          </div>
+          <p style="font-size:13px;margin-top:12px;color:var(--text-faint)">第一次開啟：Windows 提示「Windows 已保護您的電腦」時點「其他資訊 → 仍要執行」；Mac 在「應用程式」中按右鍵 Wulabel → 打開；Linux 的 .deb 用 <code>sudo apt install ./檔名.deb</code> 安裝，.AppImage 加上執行權限（<code>chmod +x</code>）後直接執行。</p>
+          <p style="font-size:14px;margin-top:16px">使用上有問題、想要新功能，可以 <a href="#contact" style="color:var(--brand);font-weight:600">加作者微信</a> 直接聊。</p>
+          <details class="history">
+            <summary>歷史版本</summary>
+            <ul>
+              <li><b>v0.4.1</b>　<a href="/download/Wulabel_0.4.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.1_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.1_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.1_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.4.0</b>　<a href="/download/Wulabel_0.4.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.4.0_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.4.0_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.4.0_amd64.AppImage">.AppImage</a></li>
+              <li><b>v0.3.0</b>　<a href="/download/Wulabel_0.3.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.3.0_universal.dmg">Mac</a></li>
+              <li><b>v0.2.1</b>　<a href="/download/Wulabel_0.2.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.1_universal.dmg">Mac</a></li>
+              <li><b>v0.2.0</b>　<a href="/download/Wulabel_0.2.0_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.2.0_universal.dmg">Mac</a></li>
+              <li><b>v0.1.0</b>　<a href="/download/Wulabel_0.1.0_x64-setup.exe">Windows</a></li>
+            </ul>
+            <p>每個版本的更新內容請見 <a href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener">GitHub 發行版本</a>。</p>
+          </details>
+        </div>
+        <div class="dl-cta">
+          <a class="btn btn-primary" href="/download/Wulabel_0.4.2_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Windows 版 v0.4.2</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.4.2_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Mac 版 v0.4.2</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.4.2_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Linux 版 v0.4.2（.deb）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.4.2_amd64.AppImage">Linux 免安裝版（.AppImage）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.4.2_arm64.deb">ARM64 Linux 版（飛騰、鯤鵬 .deb）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.4.2_aarch64.AppImage">ARM64 免安裝版（.AppImage）</a>
+          <a class="btn btn-ghost" href="https://gitee.com/xiaowu-iot/wulabel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg> Gitee 原始碼鏡像</a>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> GitHub 下載</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head" style="margin-bottom:34px">
+        <div class="kicker">常見問題</div>
+        <h2>你可能想問</h2>
+      </div>
+      <details open>
+        <summary>真的完全免費嗎？</summary>
+        <p>是的。軟體採用 Apache-2.0 開源授權，個人使用、商業使用都免費，沒有功能限制、不需要帳號、不需要連網驗證。</p>
+      </details>
+      <details>
+        <summary>我的圖片和資料會被上傳嗎？</summary>
+        <p>不會。所有圖片、標註、訓練出的模型都存在你本機的專案資料夾中，軟體執行不需要連網、不開網路連接埠。只有在你主動安裝訓練環境、下載預訓練權重和輔助標註模型時才會連網下載；只有你主動選用「巡瞳 AI」輔助標註時，才會把要辨識的圖片傳給巡瞳 AI 平台。另外，軟體啟動時會檢查一次更新，只傳送版本號、系統類型和一個隨機的匿名編號（用來統計大概有多少人在使用），不含圖片和個人資訊，可以在設定中關閉。</p>
+      </details>
+      <details>
+        <summary>能標註影片嗎？</summary>
+        <p>可以。匯入本機影片依間隔擷取影格，或直接接上 RTSP 攝影機、直播 / 回放位址邊採集邊存入。標註時可以在兩個關鍵影格之間自動插值，或從某個影格向後自動追蹤，不用一個影格一個影格地畫。</p>
+      </details>
+      <details>
+        <summary>多人一起標註怎麼辦？</summary>
+        <p>支援即時協作：你的電腦當主機，成員用瀏覽器開啟位址、登入就能標，不用安裝軟體。同一個區域網路直接連線；外部網路的外包人員可以透過你們自己的中繼伺服器，或巡瞳官方中繼。可以分配任務、審核退回、統計每個人的工作量。沒有網路時也能離線分包、標完再合併回來。</p>
+      </details>
+      <details>
+        <summary>訓練用的是 YOLO 嗎？是哪一版 YOLO？</summary>
+        <p>v0.3.0 起可以訓練 YOLO 系列的 YOLOX，有 Nano、Tiny、S、M、L 五種規格：Nano、Tiny 適合 CPU 和 NPU 邊緣運算盒，S 速度和精度最平衡，M、L 適合有顯示卡、要求精度的場景。採用 YOLOX 官方的 Mosaic、MixUp 等資料擴增和 COCO 預訓練權重，訓練好後能評估、預標註、匯出 ONNX / OpenVINO / TensorRT / RKNN，也能直接上傳到巡瞳 AI 平台。</p>
+        <p>沒有採用 YOLOv5 / v8 / v11，是因為它們是 AGPL-3.0 授權，用在商業產品中有限制；YOLOX 是 Apache-2.0，訓練出來的模型可以放心商用。在其他地方訓練好的 YOLOv5 / v8 / v11 模型匯出 ONNX 後，也能匯入 Wulabel 做預標註和評估。另外也可以訓練 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。</p>
+      </details>
+      <details>
+        <summary>沒有顯示卡能用嗎？</summary>
+        <p>可以。標註、健檢、匯出這些都不需要顯示卡。訓練在純 CPU 上也能執行，只是慢一些；有 NVIDIA 顯示卡會自動使用。</p>
+      </details>
+      <details>
+        <summary>支援哪些資料集格式？</summary>
+        <p>匯入和匯出都支援 YOLO、COCO、VOC 三種主流格式，匯入時會自動辨識是哪一種，也支援 YOLO-seg / pose、COCO 分割 / 關鍵點和分類資料夾。模型可匯出 ONNX，並提供 OpenVINO、TensorRT、RKNN 的轉換；也能匯入在其他地方訓練好的 ONNX 偵測模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）來預標註和評估。</p>
+      </details>
+      <details>
+        <summary>和線上標註平台相比有什麼不同？</summary>
+        <p>它把標註、訓練、評估、預標註、部署整合在一個離線軟體中，不用把資料傳到雲端，也不用自己架設訓練環境。用你自己的資料訓練出的模型能直接回頭幫你預標註，越用越快。</p>
+      </details>
+      <details>
+        <summary>Windows 提示「Windows 已保護您的電腦」或瀏覽器提示不安全，怎麼辦？</summary>
+        <p>這是因為安裝檔還沒有做程式碼簽章，下載的人也不多，Windows 和瀏覽器認不出發行者，所有新發布的小軟體都會這樣，不是病毒。安裝檔就在本站和 GitHub 下載，原始碼全部公開可查。</p>
+        <p>安裝時跳出藍色的「Windows 已保護您的電腦」：點<b>其他資訊</b>，再點<b>仍要執行</b>。瀏覽器下載時提示「不常下載」或「可能有害」：在下載清單中點 <b>⋯ → 保留</b>（Edge 還要再點「仍要保留」）。360、電腦管家等安全軟體攔截的話，選擇<b>允許執行</b>或加入信任清單。</p>
+      </details>
+      <details>
+        <summary>支援哪些系統？Linux、麒麟、統信、鴻蒙能用嗎？</summary>
+        <p>Windows 10 / 11（64 位元）、macOS 11 以上（Apple 晶片和 Intel 通用），v0.4.0 起還有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 以上、Debian 12、統信 UOS、x86 電腦上的銀河麒麟 / 中標麒麟都可以安裝；v0.4.2 起還有 ARM64 版，飛騰、鯤鵬電腦上的銀河麒麟、統信 UOS 也能使用。龍芯和鴻蒙暫不支援，鴻蒙裝置可以用瀏覽器參與團隊協作標註。</p>
+      </details>
+      <details>
+        <summary>支援 macOS 嗎？</summary>
+        <p>支援。v0.2.0 起有 Mac 版（macOS 11 以上，Apple 晶片和 Intel 通用），Apple 晶片訓練時會自動使用 MPS 加速。第一次開啟如果提示「無法驗證開發者」，在「應用程式」中按右鍵 Wulabel → 打開；提示「已損毀」的話，在終端機執行 <code>xattr -cr /Applications/Wulabel.app</code> 再開啟。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">聯絡作者</div>
+        <h2>找小物学长</h2>
+        <p>Wulabel 由小物学长開發和維護。使用上有問題、想要新功能，或想聊 AI 辨識專案落地、模型客製化，都可以找我。</p>
+        <p>電子郵件：<a href="mailto:177183719@qq.com" style="color:var(--brand);font-weight:600">177183719@qq.com</a>（使用問題、功能建議、專案合作都可以來信）</p>
+      </div>
+      <div class="grid contact-grid">
+        <div class="card">
+          <img class="qr" src="../images/contact/group.png" alt="小物学长 · AI 與物聯網交流群 QR Code" loading="lazy">
+          <h3>加入交流群</h3>
+          <p>小物学长 · AI 與物聯網交流群，Wulabel、巡瞳 AI 等都能聊。<br>這個 QR Code 11 月 24 日前有效；過期的話請加右邊的微信，備註「進群」，我會拉你進群</p>
+        </div>
+        <div class="card">
+          <img class="qr" src="../images/contact/wechat.jpg" alt="小物学长微信 QR Code" loading="lazy">
+          <h3>加微信</h3>
+          <p>用微信掃描 QR Code 加好友，備註「進群」，我會拉你進交流群。<br>使用疑問、功能建議、專案合作也可以直接聊</p>
+        </div>
+        <div class="card">
+          <img class="qr" src="../images/contact/mp.jpg" alt="微信公眾號「小物学长」QR Code" loading="lazy">
+          <h3>微信公眾號「小物学长」</h3>
+          <p>版本更新、使用教學、AI 和物聯網落地實戰，<br>在微信搜尋「小物学长」也能找到</p>
+        </div>
+        <div class="card">
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg>知識星球</div></div>
+          <h3>小物学长的物聯網實戰營</h3>
+          <p>知識星球：裝置接入、通訊協定對接、AI 辨識落地的系統化學習和答疑</p>
+          <a class="btn btn-ghost" href="https://t.zsxq.com/hldoY" target="_blank" rel="noopener">了解並加入星球</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+      <div class="muted" style="margin-top:8px">離線 AI 標註訓練軟體 · 開源免費</div>
+    </div>
+    <div class="foot-links">
+      <a href="guide.html">使用教學</a>
+      <a href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">原始碼</a>
+      <a href="#download">下載</a>
+      <a href="#faq">常見問題</a>
+      <a href="#contact">聯絡作者</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · 作者 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · 以 Apache-2.0 授權開源</div>
+  </div>
+</footer>
+
+</body>
+</html>

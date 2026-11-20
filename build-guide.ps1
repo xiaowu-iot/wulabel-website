@@ -23,7 +23,7 @@ $figures = @{
     "12.1" = '<figure class="fig"><img src="images/guide/prelabel.jpg" alt="模型预标注示意"><figcaption>预标注示意：模型自动把目标框出来，你只需审核、改掉少数错的。图为「违停车辆」检测结果。</figcaption></figure>'
 }
 $badge = '<span class="new">下一版</span>'
-$kbdRe = '^(Ctrl\+[A-Z]|Shift|[A-Z]|1–9|Enter|Esc|Del|退格|空格)$'
+$kbdRe = '^(Ctrl\+[A-Z]|Shift|[A-Z]|1–9|Enter|Esc|Del|退格|空格|退格鍵|空白鍵|Backspace|Rücktaste|Retroceso|Retour arrière|Space|スペース|Spasi)$'
 
 function Inline([string]$s) {
     $s = $s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;")

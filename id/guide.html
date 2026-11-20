@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial — Wulabel</title>
+<meta name="description" content="Tutorial Wulabel: dari unduh dan instal, membuat proyek, mengimpor data, anotasi (deteksi, segmentasi, klasifikasi, keypoint), bantuan AI, pelatihan, evaluasi, hingga pra-anotasi dengan model serta ekspor dan deploy, langkah demi langkah.">
+<style>
+  :root{
+    --bg:#ffffff;--bg-soft:#f5f7fa;--bg-card:#ffffff;
+    --text:#1a2230;--text-soft:#5a6678;--text-faint:#8b96a6;
+    --border:#e6eaf0;--brand:#1e8e7e;--brand-2:#2563c9;--brand-ink:#0f6b5f;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;--maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;--bg-soft:#141922;--bg-card:#161c26;
+      --text:#e7ecf3;--text-soft:#a4b0c0;--text-faint:#6f7d8f;
+      --border:#232c38;--brand:#2fb3a0;--brand-2:#4d8bf0;--brand-ink:#5ad0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--text)}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a{color:var(--text-soft)}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .page{display:grid;grid-template-columns:230px 1fr;gap:48px;padding:48px 0 80px}
+  @media(max-width:860px){.page{grid-template-columns:1fr;gap:20px}}
+  .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+  .toc .t{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--text-faint);text-transform:uppercase;margin-bottom:10px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  .toc li{counter-increment:s;margin:2px 0}
+  .toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft)}
+  .toc a::before{content:counter(s) ". ";color:var(--text-faint)}
+  .toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  @media(max-width:860px){.toc{display:none}}
+
+  .doc h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;margin:0 0 6px;font-weight:800}
+  .doc .lead{color:var(--text-soft);font-size:18px;margin:0 0 10px}
+  .doc h2{font-size:24px;margin:52px 0 0;padding-top:14px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:84px}
+  .doc h2 .num{color:var(--brand);font-variant-numeric:tabular-nums}
+  .doc h3{font-size:17px;margin:26px 0 0;font-weight:700}
+  .doc p{margin:12px 0 0;color:var(--text-soft)}
+  .doc ul,.doc ol{margin:12px 0 0;padding-left:22px;color:var(--text-soft)}
+  .doc li{margin:6px 0}
+  .doc strong{color:var(--text)}
+  .doc code{background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:var(--brand-ink)}
+  .kbd{display:inline-block;min-width:20px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px;font-family:inherit;color:var(--text);font-weight:600}
+  .note{margin:18px 0 0;border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;background:var(--bg-soft);padding:14px 18px}
+  .note p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .note b{color:var(--text)}
+  .fig{margin:22px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:13px;color:var(--text-faint);padding:10px 15px;border-top:1px solid var(--border)}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+  hr{border:none;border-top:1px solid var(--border);margin:8px 0 0}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a{color:var(--text-soft)}
+  .foot-links a:hover{color:var(--brand)}
+  .doc ol ol,.doc ul ul,.doc ol ul,.doc ul ol{margin-top:6px}
+  .tbl{margin:14px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  .doc table{border-collapse:collapse;width:100%;font-size:14px}
+  .doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-soft)}
+  .doc th{background:var(--bg-soft);color:var(--text);font-weight:700;white-space:nowrap}
+  .doc tr:last-child td{border-bottom:none}/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/guide.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/guide.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/guide.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/guide.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/guide.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/guide.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/guide.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/guide.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/guide.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/guide.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/guide.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/guide.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/guide.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a href="index.html#why">Mengapa Wulabel</a>
+      <a href="index.html#features">Fitur</a>
+      <a class="active" href="guide.html">Tutorial</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../guide.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/guide.html">繁體中文</option><option value="en" data-href="../en/guide.html">English</option><option value="ja" data-href="../ja/guide.html">日本語</option><option value="ko" data-href="../ko/guide.html">한국어</option><option value="es" data-href="../es/guide.html">Español</option><option value="pt" data-href="../pt/guide.html">Português</option><option value="ru" data-href="../ru/guide.html">Русский</option><option value="de" data-href="../de/guide.html">Deutsch</option><option value="fr" data-href="../fr/guide.html">Français</option><option value="vi" data-href="../vi/guide.html">Tiếng Việt</option><option value="id" data-href="guide.html" selected>Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-primary" href="index.html#download">Unduh</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <aside class="toc">
+    <div class="t">Daftar isi</div>
+    <ol>
+      <li><a href="#s1">Instalasi dan pembukaan pertama</a></li>
+      <li><a href="#s2">Pengaturan: lingkungan pelatihan, sumber unduhan, Xuntong AI</a></li>
+      <li><a href="#s3">Membuat dan membuka proyek</a></li>
+      <li><a href="#s4">Impor data</a></li>
+      <li><a href="#s5">Anotasi</a></li>
+      <li><a href="#s6">Anotasi dengan bantuan AI</a></li>
+      <li><a href="#s7">Pemeriksaan kesehatan data</a></li>
+      <li><a href="#s8">Versi dataset</a></li>
+      <li><a href="#s9">Kolaborasi tim</a></li>
+      <li><a href="#s10">Pelatihan</a></li>
+      <li><a href="#s11">Evaluasi</a></li>
+      <li><a href="#s12">Pra-anotasi dengan model dan memilih gambar</a></li>
+      <li><a href="#s13">Ekspor dataset (termasuk anonimisasi)</a></li>
+      <li><a href="#s14">Deploy</a></li>
+      <li><a href="#s15">Mengirim masukan</a></li>
+      <li><a href="#s16">Panduan Xuntong AI</a></li>
+      <li><a href="#keys">Pintasan keyboard</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+    <h1>Tutorial</h1>
+    <p class="lead">Ditulis langkah demi langkah: "di halaman mana → klik apa → isi apa → apa yang terlihat". Ikuti saja, dan Anda bisa berangkat dari nol sampai deploy. Seluruh alur berjalan offline di komputer Anda, dan gambar serta data tidak keluar dari komputer (gambar hanya dikirim ke platform Xuntong AI jika Anda sendiri memakai anotasi berbantuan "Xuntong AI").</p>
+
+<h2 id="s1"><span class="num">01</span> Instalasi dan pembukaan pertama</h2>
+<h3 id="s1-1">1.1 Unduh dan instal</h3>
+<ol><li>
+Buka situs resmi <a href="https://wulabel.xiaowuiot.com" target="_blank" rel="noopener">https://wulabel.xiaowuiot.com</a>, klik <strong>Unduh</strong> di kanan atas, atau unduh dari halaman Release di GitHub.
+</li><li>
+Windows: unduh <code>Wulabel_&lt;versi&gt;_x64-setup.exe</code>, klik dua kali dan ikuti petunjuk instalasi. Setelah selesai, buka <strong>Wulabel</strong> dari menu Start atau desktop.
+</li><li>
+Mac: unduh <code>Wulabel_&lt;versi&gt;_universal.dmg</code>, klik dua kali untuk membukanya, lalu seret Wulabel ke folder "Applications".
+</li><li>
+Linux (mulai v0.4.0): unduh <code>Wulabel_&lt;versi&gt;_amd64.deb</code>, lalu jalankan <code>sudo apt install ./Wulabel_&lt;versi&gt;_amd64.deb</code> di terminal. Setelah terpasang, buka <strong>Wulabel</strong> dari menu aplikasi. Anda juga bisa mengunduh <code>.AppImage</code>, menjalankan <code>chmod +x Wulabel_&lt;versi&gt;_amd64.AppImage</code>, lalu klik dua kali untuk menjalankannya tanpa instalasi. Untuk komputer ARM (Phytium, Kunpeng), unduh <code>Wulabel_&lt;versi&gt;_arm64.deb</code> atau <code>Wulabel_&lt;versi&gt;_aarch64.AppImage</code> (mulai v0.4.2); cara pakainya sama.
+</li></ol>
+<ul><li>
+Persyaratan sistem: Windows 10 / 11 (64-bit); macOS 11 ke atas (Apple Silicon maupun Intel); Linux x86_64 (Ubuntu 22.04 ke atas, Debian 12, UOS, Kylin di komputer x86, dan lainnya); Linux ARM64 (mulai v0.4.2, misalnya Kylin dan UOS di komputer Phytium atau Kunpeng; unduh file yang namanya mengandung <code>arm64</code> atau <code>aarch64</code>).
+</li><li>
+Belum didukung: Loongson, HarmonyOS. Perangkat HarmonyOS bisa ikut anotasi kolaborasi tim lewat browser.
+</li><li>
+Jika saat pertama dibuka di Windows muncul pesan WebView2 tidak ada, instal saja sesuai petunjuk (sebagian besar Windows 10 / 11 sudah memilikinya).
+</li><li>
+Saat pertama dibuka di Mac akan muncul pesan "pengembang tidak dapat diverifikasi" (aplikasi belum ditandatangani dengan sertifikat pengembang Apple): di "Applications", <strong>klik kanan</strong> Wulabel → Open → klik "Open" lagi. Di macOS 15 ke atas, klik dua kali sekali dulu, lalu buka "System Settings → Privacy &amp; Security" dan klik "Open Anyway" di bagian paling bawah. Jika muncul pesan "rusak" (damaged), jalankan <code>xattr -cr /Applications/Wulabel.app</code> di terminal lalu buka lagi. Langkah ini hanya perlu sekali.
+</li></ul>
+<h3 id="s1-2">1.2 Mengenal tampilan utama</h3>
+<p>Setelah dibuka, Anda akan melihat halaman <strong>Proyek</strong>. Setelah membuka proyek, di kiri ada bilah navigasi, dari atas ke bawah:</p>
+<div class="tbl"><table><thead><tr>
+<th>Halaman</th><th>Fungsinya</th>
+</tr></thead><tbody>
+<tr><td>Proyek</td><td>Membuat, membuka, dan berganti proyek</td></tr>
+<tr><td>Data</td><td>Mengimpor gambar / video / dataset, mengelola gambar, mengekspor dataset</td></tr>
+<tr><td>Anotasi</td><td>Menggambar kotak dan kontur, memilih kelas, menandai keypoint, bantuan AI dan pra-anotasi</td></tr>
+<tr><td>Pemeriksaan kesehatan</td><td>Menemukan masalah seperti objek terlewat, label salah, gambar duplikat</td></tr>
+<tr><td>Pelatihan</td><td>Memilih model, mengatur parameter, memulai pelatihan, melihat riwayat pelatihan</td></tr>
+<tr><td>Evaluasi</td><td>Melihat metrik, matriks konfusi, contoh kesalahan, ambang yang disarankan, uji positif palsu, ekspor laporan</td></tr>
+<tr><td>Deploy</td><td>Uji langsung, ekspor model, membuat paket layanan inferensi, mengimpor data balik dari lapangan</td></tr>
+<tr><td>Kolaborasi</td><td>Kolaborasi tim langsung: mulai berbagi (LAN / online), anggota, menugaskan pekerjaan, statistik progres</td></tr>
+<tr><td>Pengaturan</td><td>Instal lingkungan pelatihan, sumber unduhan, Xuntong AI</td></tr>
+</tbody></table></div>
+<p>Di kanan atas ada tombol <strong>Masukan</strong> dan <strong>Tutup proyek</strong>.</p>
+<h2 id="s2"><span class="num">02</span> Pengaturan: lingkungan pelatihan, sumber unduhan, Xuntong AI</h2>
+<p>Kalau Anda hanya menganotasi dan mengimpor/mengekspor tanpa melatih model, bab ini bisa dilewati dulu.</p>
+<h3 id="s2-1">2.1 Instal lingkungan pelatihan sekali klik</h3>
+<ol><li>
+Klik <strong>Pengaturan</strong> di kiri.
+</li><li>
+Lihat bagian "Lingkungan pelatihan":
+<ul><li>
+Baris <strong>GPU</strong> menampilkan GPU yang terdeteksi, memori GPU, driver, dan versi CUDA yang didukung. Tanpa GPU NVIDIA akan muncul pesan bahwa pelatihan hanya dapat memakai CPU (jauh lebih lambat).
+</li><li>
+Daftar pilihan <strong>Versi PyTorch</strong> otomatis memilih versi yang disarankan (bertanda "Disarankan"); biasanya tidak perlu diubah:
+<ul><li>
+CUDA 12.8: GPU baru seperti seri RTX 50;
+</li><li>
+CUDA 13.0: membutuhkan driver yang cukup baru;
+</li><li>
+CUDA 11.8: GPU dan driver yang lebih lama;
+</li><li>
+Versi CPU: tanpa GPU NVIDIA.
+</li></ul>
+</li></ul>
+</li><li>
+(Opsional) <strong>Lokasi instalasi</strong>: secara bawaan dipasang di folder data lokal di drive C. Jika ruang drive C terbatas, klik pilih, ganti ke drive yang lebih lega, lalu klik <strong>Simpan</strong>.
+</li><li>
+Klik <strong>Instal sekali klik</strong>. Versi GPU sekitar 3 GB; uv, Python 3.11, dan PyTorch diunduh otomatis, dan sisa waktu tampil di bawah bilah progres. Cukup dipasang sekali.
+</li><li>
+Setelah selesai, status berubah menjadi <strong>Siap</strong>, dan di bawahnya muncul "GPU tersedia (cuda)".
+</li></ol>
+<div class="note">
+<p>Lingkungan pelatihan berdiri sendiri dan tidak memengaruhi Python lain di sistem.</p>
+</div>
+<h3 id="s2-2">2.2 Sumber unduhan</h3>
+<ol><li>
+Di bagian "Sumber unduhan", klik <strong>Uji kecepatan dan sarankan</strong>. Aplikasi mengunduh beberapa MB dari sumber resmi dan mirror Tiongkok untuk mengukur kecepatan, lalu otomatis memilih yang lebih cepat.
+</li><li>
+Jika memilih "Mirror Tiongkok", model bantuan seperti SAM dan Prompt teks juga diunduh dari mirror Tiongkok (hf-mirror.com).
+</li></ol>
+<h3 id="s2-3">2.3 Xuntong AI (opsional)</h3>
+<p>Bagian ini hanya diperlukan jika Anda ingin menganotasi otomatis dengan model di platform Xuntong AI, mengunggah model, mengambil gambar alarm, atau berkolaborasi online lewat "Relay resmi Xuntong":</p>
+<ol><li>
+Di bagian "Xuntong AI", klik <strong>Masuk ke akun Xuntong AI</strong>.
+</li><li>
+Browser akan membuka halaman Xuntong AI: jika belum masuk, masuk dulu (sama seperti biasa masuk ke Xuntong), lalu pastikan kode konfirmasi di halaman web sama dengan yang tampil di Wulabel, dan klik <strong>Izinkan</strong>.
+</li><li>
+Kembali ke Wulabel. Beberapa detik kemudian otomatis muncul <strong>Masuk sebagai</strong> beserta nama akun, paket dan sisa kuota, serta metode pengenalan yang tersedia (kenali berdasarkan kelas proyek, model khusus yang diaktifkan di platform, pengenalan umum LLM). Tidak perlu menyalin-tempel Key.
+</li><li>
+Jika browser tidak terbuka otomatis, klik <strong>Buka kembali</strong>, atau salin alamat di jendela pop-up dan buka sendiri.
+</li><li>
+<strong>Keluar</strong>: Key di komputer ini dihapus, dan Key yang dibuat otomatis saat masuk juga dicabut di platform.
+</li></ol>
+<p>Jika sudah punya API Key, atau Xuntong dipasang secara privat (on-premise), klik <strong>Lanjutan: isi API Key secara manual, alamat platform untuk deployment privat</strong>, isi datanya, lalu klik <strong>Simpan dan uji koneksi</strong>. Status koneksi selalu tampil di bagian ini.</p>
+<h3 id="s2-4">2.4 Memakai lingkungan Python yang sudah ada (lanjutan)</h3>
+<p>Jika sudah punya lingkungan Python dengan PyTorch terinstal, Anda tidak perlu mengunduh lagi:</p>
+<ol><li>
+Buka "Gunakan lingkungan Python yang sudah ada (lanjutan)".
+</li><li>
+Klik <strong>Pilih python.exe</strong>, lalu pilih <code>python.exe</code> di lingkungan tersebut (misalnya <code>D:\envs\torch\Scripts\python.exe</code>).
+</li><li>
+Klik <strong>Simpan</strong>. Lingkungan ini harus punya torch, torchvision, numpy, pillow; untuk ekspor ONNX juga perlu onnx.
+</li><li>
+Untuk kembali ke lingkungan milik aplikasi: kosongkan path lalu simpan.
+</li></ol>
+<h3 id="s2-5">2.5 Periksa pembaruan</h3>
+<p>Saat dibuka, aplikasi otomatis memeriksa sekali apakah ada versi baru; jika ada, muncul notifikasi di kanan bawah. Klik <strong>Perbarui sekarang</strong>: aplikasi mengunduh versi baru di latar belakang, memverifikasinya, lalu memasangnya otomatis dan membuka dirinya kembali. Anda tidak perlu mengklik tombol apa pun selama proses (Windows hanya menampilkan satu bilah progres instalasi; di Linux yang dipasang dengan .deb, pembaruan otomatis juga berfungsi mulai v0.4.2, dan mungkin perlu memasukkan kata sandi sistem sekali). Proyek dan data tetap aman (mulai v0.4.1). Anda juga bisa klik "Unduh" untuk membuka halaman unduhan. Jika tidak ingin diingatkan lagi tentang versi tertentu, klik "Jangan ingatkan lagi untuk versi ini". Di bagian "Tentang &amp; pembaruan" paling bawah halaman Pengaturan, Anda juga bisa mengklik <strong>Periksa pembaruan</strong> secara manual.</p>
+<p>Saat memeriksa pembaruan, aplikasi hanya mengirim versi aplikasi, jenis sistem operasi, dan sebuah ID anonim acak untuk memperkirakan jumlah pengguna, tanpa gambar, proyek, atau informasi pribadi apa pun. Jika tidak ingin aplikasi terhubung ke internet untuk memeriksa, matikan <strong>Periksa pembaruan saat aplikasi dibuka</strong> di "Tentang &amp; pembaruan".</p>
+<h2 id="s3"><span class="num">03</span> Membuat dan membuka proyek</h2>
+<p><strong>Satu proyek adalah satu folder</strong>: gambar (yang disalin), anotasi, model, dan riwayat pelatihan semuanya ada di dalamnya. Seluruh folder bisa disalin ke komputer lain dan langsung dibuka.</p>
+<p>Saat pertama kali memakai aplikasi, di bagian atas halaman "Proyek" ada <strong>panduan pemula</strong> yang memandu Anda lewat enam langkah: instal lingkungan pelatihan, buat proyek, impor gambar, anotasi sebagian kecil, latih, serta pra-anotasi dan deploy. Langkah yang sudah selesai otomatis dicentang. Klik × di kanan atas untuk menutupnya; nanti bisa dibuka lagi lewat "Tampilkan panduan pemula".</p>
+<p>Kartu di "Proyek terbaru" menampilkan sampul proyek, jumlah gambar, jumlah yang sudah dianotasi (bilah progres), dan berapa kali sudah dilatih, sehingga Anda bisa melihat sekilas sejauh mana tiap proyek.</p>
+<h3 id="s3-1">3.1 Membuat proyek</h3>
+<ol><li>
+Di halaman <strong>Proyek</strong>, klik <strong>Proyek baru</strong>.
+</li><li>
+<strong>Nama proyek</strong>: misalnya "Deteksi helm di proyek konstruksi".
+</li><li>
+<strong>Lokasi penyimpanan</strong>: klik <strong>Telusuri</strong> dan pilih folder; proyek dibuat di dalam folder tersebut.
+</li><li>
+<strong>Jenis tugas</strong> (tidak bisa diubah setelah dibuat):
+<div class="tbl"><table><thead><tr>
+<th>Tugas</th><th>Cara anotasi</th><th>Cocok untuk</th>
+</tr></thead><tbody>
+<tr><td>Deteksi objek</td><td>Kotak persegi</td><td>Menemukan posisi helm, kendaraan, asap dan api</td></tr>
+<tr><td>Segmentasi instans</td><td>Kontur poligon</td><td>Butuh bentuk yang presisi: genangan air, tumpukan sampah, area cacat</td></tr>
+<tr><td>Klasifikasi gambar</td><td>Satu kelas per gambar</td><td>Gambar "normal / abnormal", pengelompokan adegan</td></tr>
+<tr><td>Keypoint</td><td>Kotak objek + klik titik satu per satu sesuai templat</td><td>Postur tubuh (jatuh, memanjat), bagian penting suatu objek</td></tr>
+</tbody></table></div>
+</li><li>
+Klik <strong>Buat</strong>. Muncul pesan bahwa proyek "…" sudah dibuat, dan proyek langsung terbuka.
+</li></ol>
+<h3 id="s3-2">3.2 Membuka proyek</h3>
+<ul><li>
+Klik proyek di daftar <strong>Proyek terbaru</strong> untuk membukanya; daftar ini menampilkan kapan tiap proyek terakhir dibuka.
+</li><li>
+Jika tidak ada di daftar, klik <strong>Buka proyek…</strong> dan pilih folder proyek.
+</li><li>
+Jika folder proyek dipindahkan atau dihapus, daftar akan menampilkan "Folder tidak ditemukan"; Anda bisa mengklik "Hapus dari daftar" (file tidak dihapus).
+</li></ul>
+<h2 id="s4"><span class="num">04</span> Impor data</h2>
+<p>Klik <strong>Data</strong> di kiri.</p>
+<h3 id="s4-1">4.1 Impor gambar atau folder</h3>
+<ol><li>
+Pertama, pilih cara impor di bagian atas halaman:
+<ul><li>
+<strong>Salin ke proyek</strong>: gambar disalin ke folder proyek, sehingga proyek bisa dipindahkan utuh (disarankan);
+</li><li>
+<strong>Hanya rujuk path asli</strong>: hanya mencatat lokasi asli gambar, tidak memakan ruang tambahan, tetapi gambar asli tidak boleh dipindahkan.
+</li></ul>
+</li><li>
+Impor:
+<ul><li>
+Klik <strong>Impor folder</strong> dan pilih folder (gambar di subfolder juga dicari otomatis);
+</li><li>
+Atau klik <strong>Opsi impor lainnya → Impor file gambar</strong> dan pilih beberapa gambar;
+</li><li>
+Atau <strong>seret</strong> gambar atau folder langsung <strong>ke jendela</strong>, lalu lepaskan saat muncul "Lepaskan mouse untuk mengimpor gambar".
+</li></ul>
+</li><li>
+Selama impor tampil progres "Diproses N / M gambar (menghitung sidik jari, membuat thumbnail)". Setelah selesai, muncul berapa gambar baru dan berapa duplikat yang dilewati.
+</li></ol>
+<p>Saat impor, gambar otomatis <strong>dideduplikasi berdasarkan isi</strong> (gambar yang sama tidak diimpor dua kali), dan <strong>orientasinya diluruskan</strong> berdasarkan informasi EXIF foto.</p>
+<figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Contoh gambar adegan inspeksi"><figcaption>Contoh: gambar adegan inspeksi yang diimpor — parkir liar di jalur pemadam kebakaran, sepeda listrik masuk lift, tidak memakai helm, hewan peliharaan masuk, merokok, asap dan api, dan lainnya.</figcaption></figure>
+<h3 id="s4-2">4.2 Impor video (ekstrak frame)</h3>
+<ol><li>
+Klik <strong>Opsi impor lainnya → Impor video (ekstrak frame)</strong>, lalu pilih satu atau beberapa file video.
+</li><li>
+Atur di dialog "Ekstrak frame dari video":
+<ul><li>
+<strong>Setiap N dtk, ekstrak 1 frame</strong>: jika objek berubah lambat, buat jaraknya lebih lama agar tidak muncul banyak gambar yang hampir sama;
+</li><li>
+<strong>Maksimal per video</strong>: N frame (0 = tanpa batas).
+</li></ul>
+</li><li>
+Klik <strong>Mulai ekstraksi</strong>. Pada pemakaian pertama ffmpeg diunduh otomatis (sekitar 90 MB); setelah itu tidak perlu lagi.
+</li><li>
+Frame hasil ekstraksi disalin ke proyek dan otomatis dideduplikasi berdasarkan isi. Setelah selesai muncul pesan "M frame diekstrak dari N video: K gambar baru".
+</li></ol>
+<h3 id="s4-3">4.3 Ekstrak frame dari stream video (RTSP / siaran langsung / rekaman)</h3>
+<ol><li>
+Klik <strong>Opsi impor lainnya → Ekstrak frame dari stream video (RTSP / siaran langsung / rekaman)</strong>.
+</li><li>
+Isi alamat: kamera RTSP (<code>rtsp://…</code>), atau alamat siaran langsung, rekaman, atau on-demand http(s) (mp4, m3u8, flv).
+<ul><li>
+Hikvision: <code>rtsp://&lt;pengguna&gt;:&lt;sandi&gt;@IP:554/Streaming/Channels/101</code> (stream utama) atau <code>102</code> (substream)
+</li><li>
+Dahua: <code>rtsp://&lt;pengguna&gt;:&lt;sandi&gt;@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code>
+</li></ul>
+</li><li>
+Klik <strong>Uji koneksi</strong>. Resolusi akan tampil, beserta jenis stream: "Siaran langsung (tanpa akhir, atur batas)" atau "Stream rekaman · Durasi …".
+</li><li>
+Pengaturan:
+<ul><li>
+<strong>Setiap N dtk, ekstrak 1 frame</strong>;
+</li><li>
+<strong>Ekstrak maksimal</strong> N frame, <strong>Rekam maksimal</strong> N menit (0 = tanpa batas, hanya siaran langsung). <strong>Siaran langsung tidak pernah berakhir, jadi minimal salah satunya harus diatur</strong>;
+</li><li>
+Centang <strong>Lewati frame yang hampir identik</strong>: lebih sedikit gambar duplikat saat gambar diam.
+</li></ul>
+</li><li>
+Klik <strong>Mulai perekaman</strong>. Gambar langsung disimpan sambil direkam, dan muncul satu per satu di halaman Data.
+</li><li>
+Selama perekaman Anda bisa klik <strong>Perkecil</strong> untuk mengerjakan hal lain; di kanan bawah tampil "Merekam · N frame diekstrak", klik <strong>Bentangkan</strong> untuk kembali. Klik <strong>Hentikan perekaman</strong> kapan saja untuk berhenti; gambar yang sudah direkam tetap disimpan.
+</li><li>
+Gambar hasil rekaman disimpan di folder <code>images/stream_&lt;alamat&gt;_&lt;waktu&gt;/</code> dalam proyek. Setelah selesai, klik <strong>Buka folder</strong> untuk melihatnya.
+</li></ol>
+<div class="note">
+<p>Nama pengguna dan kata sandi hanya dipakai saat perekaman; aplikasi tidak menulis alamat yang berisi kata sandi ke nama folder proyek.</p>
+</div>
+<h3 id="s4-4">4.4 Impor dataset beranotasi</h3>
+<p>Jika sudah punya data yang dianotasi di tempat lain, Anda bisa mengimpornya bersama anotasinya:</p>
+<ol><li>
+Klik <strong>Opsi impor lainnya</strong>, lalu pilih sesuai jenis proyek:
+<ul><li>
+Proyek deteksi / segmentasi: <strong>Impor dataset beranotasi (YOLO / COCO / VOC)</strong>, mendukung YOLO (termasuk seg), COCO (termasuk segmentasi), VOC;
+</li><li>
+Proyek keypoint: <strong>Impor dataset beranotasi (YOLO-pose / keypoint COCO)</strong>;
+</li><li>
+Proyek klasifikasi: <strong>Impor dataset klasifikasi (satu folder per kelas)</strong>. Setiap subfolder di dalam folder yang dipilih adalah satu kelas (boleh juga ada satu tingkat train / val di atasnya).
+</li></ul>
+</li><li>
+Pilih folder akar dataset; aplikasi otomatis mengenali formatnya.
+</li><li>
+Setelah selesai muncul pesan seperti "Dataset YOLO diimpor", beserta kelas baru yang ditambahkan.
+</li></ol>
+<h3 id="s4-5">4.5 Urungkan, hapus, kosongkan</h3>
+<p>Semuanya ada di menu <strong>Kelola</strong>:</p>
+<ul><li>
+<strong>Urungkan impor terakhir (N gambar)</strong>: kalau baru saja salah impor, hapus gambar dari impor terakhir sekali klik (satu kali perekaman stream video dihitung satu kali impor).
+</li><li>
+<strong>Pilih gambar untuk dihapus</strong>: masuk mode pilih, klik gambar untuk mencentangnya (bisa "Pilih semua di halaman ini"), klik hapus, lalu klik <strong>Selesai</strong> untuk keluar.
+</li><li>
+<strong>Hapus semua gambar</strong>: menghapus semua gambar di proyek.
+</li></ul>
+<p>Saat gambar dihapus, anotasinya ikut terhapus dan tidak bisa dipulihkan. Salinan gambar di proyek dihapus, tetapi gambar asli di komputer Anda tidak terpengaruh.</p>
+<h3 id="s4-6">4.6 Penyaringan kualitas gambar</h3>
+<p>Gambar yang buram, terlalu gelap, atau terlalu terang sulit dianotasi dan bisa menyesatkan model saat pelatihan. Saring dulu:</p>
+<ol><li>
+Klik <strong>Kelola → Penyaringan kualitas gambar (buram, terlalu gelap, terlalu terang)</strong>.
+</li><li>
+Secara bawaan <strong>Hanya tampilkan gambar yang belum dianotasi</strong> dicentang; hapus centang jika ingin memeriksa semuanya.
+</li><li>
+Klik <strong>Mulai penyaringan</strong>.
+</li><li>
+Hasil dikelompokkan per masalah: <strong>Buram</strong>, <strong>Terlalu gelap</strong>, <strong>Terlalu terang</strong>, <strong>Kontras rendah</strong>; klik label di atas untuk menyaring. Di bawah tiap gambar tampil nilai ketajaman, kecerahan, proporsi area terlalu terang, dan kontras.
+</li><li>
+Tindakan:
+<ul><li>
+<strong>Periksa satu per satu</strong>: pindah ke halaman Anotasi untuk melihat satu per satu dan memutuskan sendiri;
+</li><li>
+<strong>Tandai dilewati</strong>: ditandai "Dilewati" dan tidak ikut pelatihan (gambar tetap ada, bisa dibatalkan nanti);
+</li><li>
+<strong>Hapus</strong>: langsung dihapus.
+</li></ul>
+</li></ol>
+<h3 id="s4-7">4.7 Mengambil gambar alarm dari Xuntong AI</h3>
+<p>Setelah model di-deploy ke platform Xuntong AI, tangkapan alarm dari lapangan (terutama positif palsu dan objek yang terlewat) adalah data yang paling layak ditambahkan:</p>
+<ol><li>
+Atur Xuntong AI dulu di <strong>Pengaturan</strong> (lihat 2.3).
+</li><li>
+Di halaman <strong>Data</strong>, klik <strong>Opsi impor lainnya → Ambil gambar alarm dari Xuntong AI</strong>.
+</li><li>
+Pilih rentang waktu (1 / 3 / 7 hari terakhir; platform menyimpan gambar alarm selama 7 hari, jadi ambil secara rutin), model (semua atau salah satu), dan jumlah <strong>maksimal</strong> N gambar. Hanya akun Xuntong yang sudah mengatur saluran pengiriman yang menghasilkan catatan alarm.
+</li><li>
+Secara bawaan dicentang <strong>Gunakan kotak hasil deteksi platform sebagai pra-anotasi</strong>: dicocokkan ke kelas proyek berdasarkan nama kelas; kelas yang belum ada akan dibuat.
+</li><li>
+Klik <strong>Mulai ambil</strong>. Gambar disimpan di folder <code>images/xuntong_&lt;waktu&gt;/</code> dalam proyek, dan kotak hasil pengenalan tampil dengan garis putus-putus (sumber "Xuntong").
+</li><li>
+Periksa di halaman Anotasi: hapus kotak positif palsu (gambar tanpa objek langsung <strong>Setujui</strong> sebagai sampel negatif), tambahkan yang terlewat, lalu latih ulang.
+</li></ol>
+<h2 id="s5"><span class="num">05</span> Anotasi</h2>
+<p>Klik <strong>Anotasi</strong> di kiri.</p>
+<h3 id="s5-1">5.1 Mengenal halaman Anotasi</h3>
+<ul><li>
+<strong>Bagian atas</strong>: panah kiri/kanan untuk berpindah gambar, nama dan nomor gambar saat ini (gambar ke berapa / dari total), resolusi, label status (Belum dianotasi / Sudah dianotasi / Sudah ditinjau / Dilewati); tombol filter <strong>Semua / Belum dianotasi / Sudah dianotasi / Sudah ditinjau</strong>; paling kanan ada skala zoom dan status penyimpanan (Tersimpan / Belum disimpan / Menyimpan… / Gagal menyimpan).
+</li><li>
+<strong>Bilah alat kiri</strong>: pilih, gambar kotak (atau gambar kontur), pilih cerdas SAM, urungkan, ulangi, salin anotasi gambar sebelumnya, interpolasi keyframe, lacak ke depan, sesuaikan dengan jendela. Arahkan mouse ke alat untuk melihat keterangan dan pintasannya.
+</li><li>
+<strong>Tengah</strong>: kanvas gambar. Gulir roda mouse untuk zoom; tahan Spasi atau seret dengan klik kanan untuk menggeser gambar.
+</li><li>
+<strong>Kanan</strong>: panel "Bantuan AI", "Kelas", "Objek di gambar ini" (proyek klasifikasi: "Kelas gambar ini"), dan "Tinjau".
+</li><li>
+<strong>Di bawah kanvas</strong>: petunjuk pintasan yang tersedia untuk proyek ini; tekan <strong>?</strong> untuk membuka panel semua pintasan.
+</li><li>
+<strong>Paling bawah</strong>: strip thumbnail beberapa gambar sebelum dan sesudahnya; klik untuk langsung melompat.
+</li></ul>
+<p>Perubahan <strong>disimpan otomatis</strong>, tidak perlu menyimpan manual.</p>
+<h3 id="s5-2">5.2 Menambah dan mengelola kelas</h3>
+<ol><li>
+Di panel "Kelas" sebelah kanan, ketik di kotak "Nama kelas baru, tekan Enter untuk menambahkan", misalnya "helm", lalu tekan Enter.
+</li><li>
+Sembilan kelas pertama bisa diganti cepat dengan tombol angka <span class="kbd">1–9</span>; kelas aktif disorot.
+</li><li>
+Klik tombol edit di samping kelas untuk:
+<ul><li>
+mengubah nama dan warna;
+</li><li>
+mengisi <strong>Prompt bahasa Inggris</strong> (dipakai anotasi otomatis "Prompt teks"; boleh beberapa, pisahkan dengan koma, misalnya <code>helmet, hard hat</code>);
+</li><li>
+mengisi <strong>Catatan pengenalan</strong> (dipakai Xuntong AI "Kenali berdasarkan kelas proyek": apa yang dimaksud kelas ini, apa yang termasuk / tidak termasuk, misalnya "orang tanpa helm di kepala; memakai helm tetapi tali tidak dikaitkan juga termasuk");
+</li><li>
+menghapus kelas (anotasi kelas ini ikut terhapus).
+</li></ul>
+</li></ol>
+<h3 id="s5-3">5.3 Deteksi objek: menggambar kotak</h3>
+<ol><li>
+Tekan <span class="kbd">1–9</span> untuk memilih kelas.
+</li><li>
+Tekan <span class="kbd">R</span> (atau klik alat gambar kotak di kiri), lalu <strong>tahan dan seret mouse untuk membuat kotak</strong> di atas objek.
+</li><li>
+Menyesuaikan: tekan <span class="kbd">V</span> untuk beralih ke alat pilih, klik kotak, lalu seret untuk memindahkan atau tarik sudut/tepi untuk mengubah ukuran.
+</li><li>
+Menghapus: pilih kotak lalu tekan <span class="kbd">Del</span> atau <span class="kbd">Backspace</span>; tekan <span class="kbd">Esc</span> untuk membatalkan pilihan.
+</li><li>
+Mengganti kelas: pilih kotak lalu tekan tombol angka, atau ubah di "Objek di gambar ini" sebelah kanan.
+</li><li>
+Tekan <span class="kbd">H</span> untuk menyembunyikan / menampilkan nama kelas di kotak; berguna saat kotak sangat rapat.
+</li></ol>
+<figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Ilustrasi anotasi: menggambar kotak dan memilih kelas untuk kotak"><figcaption>Ilustrasi anotasi: gambar kotak di gambar dan pilih kelas untuk tiap kotak. Foto proyek konstruksi ini dianotasi dengan dua kelas sekaligus: "tidak memakai helm" (merah) dan "helm" (hijau).</figcaption></figure>
+<h3 id="s5-4">5.4 Segmentasi instans: menggambar kontur</h3>
+<ol><li>
+Pilih kelas, tekan <span class="kbd">R</span>.
+</li><li>
+<strong>Klik titik demi titik</strong> di sepanjang tepi objek.
+</li><li>
+<strong>Klik ganda</strong> atau tekan <span class="kbd">Enter</span> untuk menutup kontur; jika salah klik, tekan <span class="kbd">Backspace</span> untuk membatalkan titik terakhir.
+</li><li>
+Setelah kontur dipilih, seret titik sudutnya untuk menyesuaikan.
+</li><li>
+Cara yang lebih cepat: tekan <span class="kbd">S</span> untuk pilih cerdas SAM; sekali klik langsung menghasilkan kontur (lihat Bab 6).
+</li></ol>
+<h3 id="s5-5">5.5 Klasifikasi gambar: satu tombol satu gambar</h3>
+<ol><li>
+Lihat gambar, tekan tombol angka <span class="kbd">1–9</span> untuk memilih kelas. Kelas saat ini tampil di kiri atas gambar.
+</li><li>
+Setelah sakelar <strong>Otomatis lanjut</strong> di kanan dinyalakan, setiap kali menekan angka aplikasi langsung pindah ke gambar berikutnya: satu tombol, satu gambar.
+</li><li>
+Tekan <span class="kbd">Del</span> untuk menghapus kelas gambar ini; tekan <span class="kbd">Ctrl+D</span> untuk memakai kelas gambar sebelumnya.
+</li></ol>
+<h3 id="s5-6">5.6 Keypoint</h3>
+<ol><li>
+Lihat dulu <strong>Templat keypoint</strong> di kanan. Bawaannya "COCO tubuh manusia 17 titik" (hidung, mata kiri, mata kanan … pergelangan kaki kiri, pergelangan kaki kanan). Untuk mengubahnya, klik <strong>Edit</strong>:
+<ul><li>
+<strong>Nama templat</strong>;
+</li><li>
+<strong>Nama titik</strong> (satu per baris; urutan titik adalah urutan klik saat anotasi);
+</li><li>
+<strong>Sambungan</strong> (satu pasang nomor per baris, misalnya <code>1-2</code>, untuk menggambar kerangka);
+</li><li>
+Anda juga bisa klik <strong>Gunakan COCO tubuh manusia 17 titik</strong> untuk kembali ke bawaan.
+</li><li>
+Setelah ada anotasi keypoint, hanya nama dan sambungan yang bisa diubah; jumlah titik tidak bisa ditambah atau dikurangi.
+</li></ul>
+</li><li>
+Pilih kelas, tekan <span class="kbd">R</span> untuk menggambar kotak objek.
+</li><li>
+Setelah kotak jadi, ikuti petunjuk untuk <strong>mengklik tiap keypoint secara berurutan</strong> (di bawah gambar tampil titik mana yang harus diklik, misalnya "Klik bahu kiri (6/17)"):
+<ul><li>
+Klik biasa: titik yang terlihat;
+</li><li>
+<strong>Shift + klik</strong>: titik yang terhalang;
+</li><li>
+<span class="kbd">N</span>: lewati titik yang tidak terlihat;
+</li><li>
+<span class="kbd">Backspace</span>: kembali ke titik sebelumnya;
+</li><li>
+<span class="kbd">Esc</span>: selesaikan objek ini.
+</li></ul>
+</li><li>
+Menyesuaikan: setelah objek dipilih, seret keypoint secara langsung. Di kanan tercantum status tiap titik; klik nama untuk menempatkan ulang titik tersebut; klik status untuk beralih "terlihat / terhalang".
+</li><li>
+Setelah objek dipilih, klik <strong>Tempatkan ulang keypoint</strong> untuk menandai ulang mulai dari titik pertama.
+</li></ol>
+<h3 id="s5-7">5.7 Salin gambar sebelumnya, urungkan dan ulangi</h3>
+<ul><li>
+<span class="kbd">Ctrl+D</span> (atau tombol salin di kiri): menyalin seluruh anotasi gambar sebelumnya. Sangat menghemat waktu untuk adegan yang mirip atau frame berurutan. Di proyek klasifikasi, kelas gambar sebelumnya yang dipakai.
+</li><li>
+<span class="kbd">Ctrl+Z</span> untuk urungkan, <span class="kbd">Ctrl+Y</span> untuk ulangi.
+</li></ul>
+<h3 id="s5-8">5.8 Tinjau, lewati</h3>
+<p>Panel "Tinjau" di kanan:</p>
+<ul><li>
+<strong>Setujui &amp; berikutnya</strong> (pintasan <span class="kbd">Enter</span>): ditandai "Sudah ditinjau", lalu pindah ke gambar berikutnya.
+</li><li>
+<strong>Lewati</strong>: ditandai "Dilewati", gambar ini tidak ikut pelatihan. Cocok untuk gambar buram atau tidak relevan.
+</li><li>
+<strong>Batalkan status</strong>: dikembalikan ke "Sudah dianotasi" atau "Belum dianotasi".
+</li></ul>
+<p>Tombol filter di atas bisa menampilkan hanya gambar "Belum dianotasi", sehingga daftarnya berkurang setiap kali satu gambar selesai.</p>
+<h3 id="s5-9">5.9 Frame video: interpolasi keyframe, lacak ke depan</h3>
+<p>Berlaku untuk proyek deteksi dan keypoint. Frame hasil ekstraksi video (dalam satu folder, berurutan sesuai nama file) tidak perlu digambar satu per satu.</p>
+<p><strong>Interpolasi keyframe</strong> (untuk potongan di mana objek bergerak dengan kecepatan tetap):</p>
+<ol><li>
+Buka frame di awal potongan dan anotasi semua objeknya (inilah sebuah "keyframe").
+</li><li>
+Buka frame di akhir potongan dan anotasi objek yang sama.
+</li><li>
+Di frame akhir ini, klik tombol <strong>Interpolasi keyframe</strong> di kiri.
+</li><li>
+Aplikasi mencocokkan objek di kedua ujung berdasarkan kelas dan posisi, lalu otomatis mengisi frame di antaranya. Muncul pesan "M objek diinterpolasi pada N frame di antaranya"; objek yang tidak cocok di kedua ujung dijelaskan terpisah.
+</li></ol>
+<p><strong>Lacak ke depan</strong> (untuk objek yang bergerak tidak teratur):</p>
+<ol><li>
+Anotasi objek di frame saat ini.
+</li><li>
+Klik tombol <strong>Lacak ke depan</strong> di kiri, isi <strong>Jumlah frame</strong> di jendela kecil yang muncul (bawaan 30, maksimal 500), lalu klik <strong>Lacak</strong>.
+</li><li>
+Aplikasi mengikuti kotak dari frame ini, frame demi frame. Pelacakan berhenti jika objek terhalang atau hilang, dan juga berhenti di frame yang sudah dianotasi manual, sehingga anotasi manual tidak ditimpa.
+</li><li>
+Setelah selesai, aplikasi otomatis melompat ke frame terakhir yang terlacak. Jika kotak bergeser, seret hingga pas (kotak yang diseret menjadi anotasi manual, dan frame ini menjadi keyframe baru), lalu klik <strong>Lacak ke depan</strong> lagi untuk melanjutkan.
+</li></ol>
+<p>Kotak hasil interpolasi dan pelacakan tampil dengan sumber "Interpolasi" dan "Lacak" di "Objek di gambar ini" sebelah kanan. Interpolasi atau pelacakan ulang akan menggantinya, tetapi kotak yang dianotasi manual tidak diubah.</p>
+<div class="note">
+<p>Cara hemat tenaga: anotasi manual sebagian kecil dulu (puluhan hingga satu-dua ratus gambar), latih model versi awal, lalu gunakan model itu untuk pra-anotasi sisanya (Bab 12). Anda cukup memperbaiki kesalahannya.</p>
+</div>
+<h2 id="s6"><span class="num">06</span> Anotasi dengan bantuan AI</h2>
+<p>Saat belum punya model sendiri, Anda tetap bisa meminta AI membantu menganotasi.</p>
+<h3 id="s6-1">6.1 Pilih cerdas SAM</h3>
+<ol><li>
+Pilih kelas, tekan <span class="kbd">S</span> (atau klik tombol SAM di kiri).
+</li><li>
+Pemakaian pertama akan menginstal komponen dan mengunduh model, mungkin butuh beberapa menit; di layar tampil "Menyiapkan SAM…". Dengan GPU NVIDIA dipakai SAM ViT-B; jika tidak, dipakai SlimSAM yang ringan.
+</li><li>
+<strong>Klik sekali</strong> pada objek, dan kontur objek terpilih otomatis (pratinjau).
+<ul><li>
+Terpilih terlalu banyak: <strong>Shift + klik</strong> bagian yang berlebih untuk mengecualikannya;
+</li><li>
+Terpilih terlalu sedikit: klik lagi bagian yang belum terpilih;
+</li><li>
+Salah klik: tekan <span class="kbd">Backspace</span> untuk membatalkan titik terakhir;
+</li><li>
+Anda juga bisa <strong>menyeret kotak</strong> untuk membingkai objek.
+</li></ul>
+</li><li>
+Jika sudah pas, tekan <span class="kbd">Enter</span> untuk menerimanya sebagai kelas saat ini; tekan <span class="kbd">Esc</span> untuk membatalkan.
+</li><li>
+Hasil: proyek segmentasi mendapat poligon, proyek deteksi mendapat kotak yang pas di tepi objek, dan proyek keypoint mendapat objek baru (lalu klik "Tempatkan ulang keypoint" untuk menandai titiknya).
+</li></ol>
+<h3 id="s6-2">6.2 Prompt teks</h3>
+<p>Mencari objek di gambar secara otomatis berdasarkan nama kelas:</p>
+<ol><li>
+Di "Bantuan AI" sebelah kanan, pilih <strong>Prompt teks</strong>.
+</li><li>
+Model hanya memahami bahasa Inggris. Nama kelas umum dalam bahasa Mandarin (lebih dari seratus, seperti 安全帽, 人员, 电动车, 渣土车, 锥桶) otomatis dipetakan ke bahasa Inggris dan ditampilkan di belakang nama kelas, misalnya "安全帽 · helmet" (helm); nama kelas yang mengandung kata-kata tersebut juga bisa, misalnya "红色安全帽" (helm merah). Jika tidak cocok (misalnya nama kelas dalam bahasa Indonesia) atau ingin diubah, isi <strong>Prompt bahasa Inggris</strong> saat mengedit kelas.
+</li><li>
+Atur <strong>Keyakinan</strong>: naikkan jika yang ditemukan terlalu banyak, turunkan jika tidak menemukan apa-apa.
+</li><li>
+Klik <strong>Anotasi gambar ini (P)</strong> untuk gambar saat ini, atau klik <strong>Pra-anotasi massal</strong> untuk satu kumpulan sekaligus.
+</li><li>
+Pemakaian pertama perlu mengunduh model, butuh beberapa menit. Di proyek segmentasi, SAM juga dipakai untuk membuat kontur.
+</li></ol>
+<h3 id="s6-3">6.3 Xuntong AI</h3>
+<p>(Cara pakai Xuntong AI selengkapnya ada di Bab 16.)</p>
+<ol><li>
+Atur Xuntong AI dulu di <strong>Pengaturan</strong> (lihat 2.3).
+</li><li>
+Di "Bantuan AI", pilih <strong>Xuntong AI</strong>, lalu di "Pilih model pengenalan" pilih:
+<ul><li>
+<strong>Kenali berdasarkan kelas proyek (disarankan)</strong>: hanya mencari kelas di proyek, nama kelas dipakai apa adanya, mengikuti catatan pengenalan tiap kelas dan aturan umum, dan tidak mengenali hal lain yang tidak Anda perlukan;
+</li><li>
+<strong>Model khusus</strong> yang diaktifkan di platform;
+</li><li>
+<strong>Pengenalan umum LLM</strong>: mencari berdasarkan kategori bahaya keselamatan (kebakaran, kelistrikan, sanitasi lingkungan, dll.).
+</li></ul>
+</li><li>
+Klik <strong>Anotasi gambar ini (P)</strong> atau <strong>Pra-anotasi massal</strong>. Pra-anotasi massal dengan model khusus (misalnya pemilahan sampah) sangat cepat: 8 gambar per kumpulan, dua kumpulan dikirim bersamaan; LLM dan pengenalan berdasarkan kelas proyek memproses satu per satu, jadi lebih lambat.
+</li><li>
+Xuntong AI menghitung 1 panggilan per gambar dan memakai kuota paket akun Anda; sebelum proses massal akan ada pemberitahuan.
+</li></ol>
+<h3 id="s6-4">6.4 Aturan pengenalan: jelaskan kepada AI cara mengenali</h3>
+<p>Dengan nama kelas saja, AI belum tentu tahu persis apa yang Anda maksud. Tuliskan aturannya dengan jelas, atau langsung mengobrol dengan AI:</p>
+<ol><li>
+Di samping judul "Bantuan AI", klik <strong>Aturan pengenalan</strong>; panel aturan pengenalan terbuka di kanan.
+</li><li>
+<strong>Mengobrol dengan AI</strong>: jelaskan dengan bahasa sehari-hari cara mengenalinya, misalnya "memakai helm tetapi tali tidak dikaitkan tetap dihitung tidak memakai helm", "rompi reflektif tidak termasuk", "hanya lihat lorong di bagian bawah gambar"; Anda juga bisa bertanya "kenapa orang di sebelah kiri gambar ini tidak dikenali?".
+<ul><li>
+Secara bawaan <strong>Lampirkan gambar saat ini</strong> dicentang; AI akan mencoba mengenali gambar ini sesuai aturan baru.
+</li><li>
+Setelah AI menjawab, jika AI menyarankan perubahan aturan, akan tampil "AI menyarankan pembaruan aturan" beserta isinya; aturan baru disimpan hanya setelah Anda klik <strong>Terapkan aturan ini</strong>.
+</li><li>
+Jika uji pengenalan memberi hasil, klik <strong>Tambahkan N kotak hasil uji pengenalan ke gambar ini</strong> untuk langsung memakainya sebagai pra-anotasi.
+</li><li>
+<code>Ctrl+Enter</code> untuk mengirim. Setiap percakapan memakai kuota Xuntong AI.
+</li></ul>
+</li><li>
+<strong>Aturan saat ini</strong>: Anda bisa langsung mengubah <strong>Aturan umum</strong> (berlaku untuk semua kelas) dan <strong>Catatan pengenalan per kelas</strong>, lalu klik <strong>Simpan aturan</strong>.
+</li><li>
+Setelah itu, pra-anotasi dengan "Kenali berdasarkan kelas proyek" di Xuntong AI akan mengikuti aturan ini.
+</li><li>
+(Opsional) Di bagian paling bawah "Aturan saat ini", klik <strong>Sinkronkan ke platform Xuntong</strong>: kelas dan aturan disimpan ke platform Xuntong. Secara bawaan <strong>tidak aktif</strong>, jadi tidak memengaruhi pengenalan platform saat ini. Setelah terikat, setiap kali aturan disimpan atau diterapkan, isinya otomatis disinkronkan (status aktif/nonaktif dan skenario yang berlaku yang Anda atur di konsol Xuntong tidak diubah).
+</li><li>
+Jika ingin pengenalan milik platform Xuntong sendiri (asisten tangkapan, pengiriman alarm) juga hanya melaporkan kelas yang Anda perlukan, nyalakan <strong>Pakai aturan ini juga untuk pengenalan di platform</strong>. Perhatian: setelah dinyalakan, semua pengenalan di akun Xuntong mengikuti kelas proyek ini; skenario yang berlaku bisa diatur di "Aturan pengenalan" pada konsol Xuntong. Jika tidak ingin sinkron lagi, klik <strong>Lepas ikatan</strong> (aturan di platform tidak dihapus). Setiap akun Xuntong maksimal punya 20 set aturan pengenalan.
+</li></ol>
+<p>Batasan: pengenalan berdasarkan kelas proyek maksimal 30 kelas, nama kelas maksimal 30 karakter; aturan umum maksimal 1000 karakter, dan catatan pengenalan tiap kelas maksimal 500 karakter.</p>
+<p>Saat berkolaborasi, anggota juga bisa membuka aturan pengenalan dan mengobrol dengan AI (jika host mengizinkan bantuan AI, yang dipakai adalah kuota host); boleh tidaknya mengubah aturan mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".</p>
+<h3 id="s6-5">6.5 Memeriksa hasil bantuan AI</h3>
+<p>Kotak dan kontur hasil AI tampil dengan <strong>garis putus-putus</strong>. Periksa sekali: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <span class="kbd">Enter</span> untuk menyetujui.</p>
+<h2 id="s7"><span class="num">07</span> Pemeriksaan kesehatan data</h2>
+<p>Klik <strong>Pemeriksaan kesehatan</strong> di kiri untuk menemukan masalah dalam data sekali klik.</p>
+<ol><li>
+Pilih cara pemeriksaan:
+<ul><li>
+Jika sudah punya model terlatih: pilih "Periksa dengan model: nama model · mAP50 …"; aturan dan model diperiksa bersama;
+</li><li>
+Jika belum punya model: pilih "Hanya pemeriksaan aturan (tanpa model)".
+</li></ul>
+</li><li>
+Klik <strong>Mulai pemeriksaan kesehatan</strong>.
+</li><li>
+Hasil ditampilkan per jenis masalah:
+<div class="tbl"><table><thead><tr>
+<th>Masalah</th><th>Artinya</th><th>Perlu model</th>
+</tr></thead><tbody>
+<tr><td>Kemungkinan terlewat</td><td>Model sangat yakin ada objek di sini, tetapi tidak ada anotasinya</td><td>Ya</td></tr>
+<tr><td>Kemungkinan salah kelas</td><td>Posisi kotak cocok, tetapi kelasnya berbeda dari penilaian model</td><td>Ya</td></tr>
+<tr><td>Kotak tidak akurat</td><td>Kelas sama, tetapi tumpang tindih kotak dengan prediksi model rendah</td><td>Ya</td></tr>
+<tr><td>Kemungkinan kotak berlebih</td><td>Ada kotak, tetapi model tidak melihat apa pun di posisi itu</td><td>Ya</td></tr>
+<tr><td>Kotak sangat kecil</td><td>Sisi pendek kurang dari 8 piksel; model hampir tidak bisa mempelajarinya</td><td>Tidak</td></tr>
+<tr><td>Kotak duplikat</td><td>Dua kotak kelas yang sama di satu gambar hampir sepenuhnya bertumpuk</td><td>Tidak</td></tr>
+<tr><td>Gambar duplikat</td><td>Gambar yang isinya hampir sama; membuat hasil evaluasi terlalu tinggi</td><td>Tidak</td></tr>
+<tr><td>Tanpa kelas</td><td>Kotak tidak punya kelas dan tidak ikut pelatihan</td><td>Tidak</td></tr>
+</tbody></table></div>
+</li><li>
+Untuk setiap masalah, Anda bisa:
+<ul><li>
+<strong>Perbaiki</strong>: pindah ke halaman Anotasi dengan kotak tersebut disorot;
+</li><li>
+<strong>Tambahkan sebagai anotasi</strong>: untuk kemungkinan terlewat, langsung tambahkan kotak sesuai penilaian model;
+</li><li>
+<strong>Bukan masalah</strong>: abaikan, dan pemeriksaan berikutnya tidak akan menandainya lagi.
+</li></ul>
+</li><li>
+Gambar duplikat ditampilkan per grup; Anda bisa <strong>Pertahankan</strong> satu gambar per grup dan menghapus sisanya.
+</li><li>
+Di bagian bawah halaman juga ada <strong>Distribusi kelas</strong> (jumlah kotak · jumlah gambar) dan <strong>Distribusi ukuran kotak</strong>; jika kelas terlalu sedikit atau kotak terlalu kecil, akan diberikan saran.
+</li></ol>
+<h2 id="s8"><span class="num">08</span> Versi dataset</h2>
+<p>Simpan data pada satu titik waktu sebagai snapshot, agar mudah dibandingkan dan dikembalikan.</p>
+<ol><li>
+Di halaman <strong>Data</strong>, klik <strong>Kelola → Versi dataset (simpan snapshot, bandingkan, pulihkan)</strong>.
+</li><li>
+Isi <strong>Nama versi</strong> (misalnya v1, tambah gambar malam) dan <strong>Catatan</strong> (opsional), lalu klik <strong>Simpan data saat ini sebagai versi baru</strong>.
+<ul><li>
+Versi menyimpan gambar yang sudah dianotasi dan sudah ditinjau beserta anotasinya, serta pembagian latih / validasi / uji.
+</li></ul>
+</li><li>
+Setiap baris di daftar versi bisa:
+<ul><li>
+<strong>Bandingkan dengan data saat ini</strong>: melihat gambar yang ditambahkan, dikeluarkan, dan yang anotasinya berubah, serta perubahan jumlah anotasi per kelas;
+</li><li>
+<strong>Ekspor versi ini</strong>;
+</li><li>
+<strong>Pulihkan ke versi ini</strong>: sebelum dipulihkan, data saat ini otomatis disimpan sebagai versi "Cadangan otomatis sebelum pemulihan", jadi Anda selalu bisa kembali;
+</li><li>
+<strong>Ganti nama, catatan</strong>, <strong>Hapus versi ini</strong> (hanya snapshot yang dihapus; data saat ini dan model yang sudah dilatih tidak terpengaruh).
+</li></ul>
+</li><li>
+Di "Data pelatihan" pada halaman <strong>Pelatihan</strong>, Anda bisa memilih versi tertentu untuk pelatihan (lihat 10.1).
+</li></ol>
+<h2 id="s9"><span class="num">09</span> Kolaborasi tim</h2>
+<p>Jika gambarnya banyak dan satu orang tidak sanggup menyelesaikannya, ada dua cara:</p>
+<ul><li>
+<strong>Kolaborasi langsung</strong>: beberapa orang menganotasi proyek yang sama secara bersamaan. Komputer Anda menjadi host; anggota membuka alamat di browser, masuk, lalu bisa langsung menganotasi, dan perubahan tersinkron secara langsung. Bisa lewat LAN maupun internet.
+</li><li>
+<strong>Paket offline</strong>: jika tidak ada jaringan, atau data tidak boleh keluar dari kantor, bagi gambar menjadi paket anotasi, salin ke orang lain, lalu gabungkan kembali setelah selesai (lihat 9.10).
+</li></ul>
+<h3 id="s9-1">9.1 Memulai kolaborasi langsung</h3>
+<ol><li>
+Klik <strong>Kolaborasi</strong> di kiri.
+</li><li>
+Tambahkan anggota dulu di "Anggota": isi <strong>Nama</strong> (untuk masuk), pilih <strong>Peran</strong>; kata sandi dibuat acak secara bawaan (bisa diubah), lalu klik <strong>Tambah</strong>. Salin akun dan kata sandi yang muncul lalu kirimkan kepadanya (hanya ditampilkan sekali; jika lupa, gunakan <strong>Atur ulang kata sandi</strong>).
+<ul><li>
+<strong>Anotator</strong>: hanya bisa melihat dan mengubah gambar yang ditugaskan kepadanya;
+</li><li>
+<strong>Peninjau</strong>: bisa melihat semua gambar, bertugas menyetujui atau mengembalikan;
+</li><li>
+Anda sendiri adalah <strong>Admin</strong>.
+</li></ul>
+</li><li>
+Di "Berbagi", pilih cara berbagi:
+<ul><li>
+<strong>LAN</strong>: anggota berada di jaringan kantor atau Wi-Fi yang sama dengan Anda. Paling cepat, dan data tidak keluar dari kantor.
+</li><li>
+<strong>Online · Relay sendiri</strong>: anggota berada di internet luar (outsourcing, kerja dari rumah). Diperlukan server cloud milik Anda sendiri yang dipasangi layanan relay Wulabel (panduan deploy ada di folder <code>relay/</code> di repositori); isi <strong>Alamat relay</strong> dan <strong>Kunci rahasia</strong>. Data hanya melewati server Anda sendiri.
+</li><li>
+<strong>Online · Relay resmi Xuntong</strong>: untuk anggota di internet luar ketika Anda tidak punya server sendiri. Menggunakan API Key Xuntong Anda untuk terhubung ke server relay Xuntong. Gambar dan anotasi diteruskan melalui server Xuntong (hanya diteruskan, tidak disimpan); untuk proyek dengan data sensitif, gunakan salah satu dari dua cara sebelumnya.
+</li></ul>
+</li><li>
+Isi <strong>Nama Anda</strong> (nama host yang dilihat anggota). <strong>Port</strong> biasanya tidak perlu diubah (bawaan 8765).
+</li><li>
+Opsi:
+<ul><li>
+<strong>Anggota dapat memakai bantuan AI</strong>: pilih cerdas SAM, pra-anotasi model, dan prompt teks semuanya dihitung di komputer Anda; mengobrol dengan AI tentang aturan pengenalan memakai kuota Xuntong Anda.
+</li><li>
+<strong>Anggota dapat menambah dan mengedit kelas serta catatan pengenalan</strong>: menghapus kelas akan menghapus semua anotasinya, jadi hanya Anda yang bisa melakukannya.
+</li><li>
+<strong>Tampilkan watermark berisi nama anggota di layarnya</strong>: mencegah tangkapan layar disebarkan; cocok untuk outsourcing.
+</li></ul>
+</li><li>
+Klik <strong>Mulai kolaborasi</strong>. Halaman akan menampilkan <strong>Alamat LAN</strong> (misalnya <code>http://192.168.1.20:8765/</code>); mode online juga menampilkan <strong>Alamat internet</strong> (misalnya <code>https://relay.example.com/s/xxxxxxxxxxxx/</code>). Kirimkan alamat serta akun dan kata sandi masing-masing kepada anggota.
+<ul><li>
+Saat pertama kali dimulai, Windows mungkin menampilkan peringatan firewall; klik <strong>Izinkan</strong>.
+</li><li>
+Selama kolaborasi berjalan, ketiga opsi bisa diubah kapan saja dan langsung berlaku.
+</li><li>
+Klik <strong>Hentikan kolaborasi</strong>: anggota langsung terputus, anotasi yang sudah disimpan tidak terpengaruh. Berganti proyek atau menutup Wulabel juga menghentikan kolaborasi.
+</li></ul>
+</li></ol>
+<h3 id="s9-2">9.2 Menugaskan pekerjaan</h3>
+<ol><li>
+Di "Tugaskan pekerjaan", pilih anotator (bisa klik <strong>Pilih semua anotator</strong>).
+</li><li>
+Pilih cakupan:
+<ul><li>
+<strong>Gambar belum dianotasi yang belum ditugaskan</strong> (paling sering dipakai);
+</li><li>
+<strong>Semua gambar belum dianotasi</strong> (yang sudah ditugaskan juga dibagi ulang);
+</li><li>
+<strong>Gambar belum ditinjau</strong> (belum dianotasi + sudah dianotasi).
+</li></ul>
+</li><li>
+<strong>Per orang</strong> N gambar: jika dikosongkan, semua gambar dalam cakupan dibagi rata. Gambar ditugaskan berurutan sesuai urutan, sehingga frame video yang berurutan diberikan ke orang yang sama.
+</li><li>
+Klik <strong>Tugaskan</strong>. Tugas baru otomatis muncul di sisi anggota.
+</li><li>
+Di daftar anggota terlihat berapa gambar yang ditugaskan, dikirim, dan dikembalikan untuk tiap orang. Klik <strong>Tarik kembali tugas</strong> untuk menarik gambar yang belum ia kirim, lalu tugaskan ke orang lain.
+</li></ol>
+<h3 id="s9-3">9.3 Cara anggota menganotasi (browser)</h3>
+<ol><li>
+Buka alamat dari host dengan Chrome atau Edge, isi <strong>Nama</strong> dan <strong>Kata sandi</strong> untuk masuk. Di komputer sendiri bisa mencentang <strong>Ingat saya</strong>. Tidak perlu memasang aplikasi.
+</li><li>
+Setelah masuk, langsung tampil halaman anotasi yang hanya berisi gambar yang ditugaskan kepadanya. Cara pakainya sama dengan di Wulabel: menggambar kotak, pintasan, bantuan AI (jika diizinkan host). Di kanan atas tampil jumlah gambar yang dikirim hari ini.
+</li><li>
+Setelah selesai, klik <strong>Kirim &amp; berikutnya</strong> (<code>Enter</code>) dan tunggu peninjauan.
+</li><li>
+Gambar yang dikembalikan ada di filter <strong>Dikembalikan</strong>, dengan alasan pengembalian tampil di atas gambar. Perbaiki lalu kirim lagi.
+</li><li>
+Gambar yang sedang dianotasi orang lain akan menampilkan pesan seperti: "Budi" sedang menganotasi gambar ini. Anda hanya bisa melihat, dan perubahannya tampil secara langsung; setelah ia pergi, gambar otomatis bisa diedit.
+</li><li>
+Jika jaringan putus, di kanan atas muncul "Koneksi langsung terputus, menyambung ulang…". Setelah pulih, pekerjaan otomatis berlanjut, dan yang sudah tersimpan tidak hilang.
+</li></ol>
+<h3 id="s9-4">9.4 Peninjauan</h3>
+<ol><li>
+Peninjau (atau Anda sendiri) memfilter <strong>Sudah dianotasi</strong> di halaman Anotasi dan melihatnya satu per satu.
+</li><li>
+Jika tidak ada masalah: klik <strong>Setujui &amp; berikutnya</strong> (<code>Enter</code>).
+</li><li>
+Jika ada masalah: klik <strong>Kembalikan</strong>, centang alasan umum (objek terlewat, kotak tidak akurat, salah kelas, anotasi berlebih, keypoint salah), atau tulis dengan jelas apa yang harus diperbaiki, lalu klik <strong>Kembalikan</strong>.
+</li><li>
+Gambar yang dikembalikan masuk ke "Dikembalikan" milik anotator aslinya; ia memperbaikinya lalu mengirim lagi.
+</li></ol>
+<h3 id="s9-5">9.5 Progres, beban kerja, dan log</h3>
+<ul><li>
+<strong>Online</strong>: daftar anggota menampilkan siapa yang online dan gambar mana yang sedang dilihat; klik untuk melompat ke sana. Titik hijau pada "Kolaborasi" di navigasi kiri menandakan kolaborasi sedang berjalan.
+</li><li>
+<strong>Progres dan beban kerja</strong>: berdasarkan hari ini / 7 hari terakhir / 30 hari terakhir / semua, menghitung per orang jumlah gambar yang dikirim, jumlah objek yang dianotasi, berapa kali disetujui dan dikembalikan, tingkat persetujuan, jumlah peninjauan, dan durasi kerja (jeda antara dua tindakan yang tidak lebih dari 5 menit dijumlahkan). Klik <strong>Ekspor CSV</strong> dan buka di Excel, praktis untuk membayar outsourcing per gambar.
+</li><li>
+<strong>Log aktivitas</strong>: siapa yang masuk, mengirim, meninjau, mengembalikan, mengubah kelas, atau menugaskan pekerjaan, dan kapan. Klik nomor gambar untuk melompat ke sana. Centang <strong>Sertakan setiap simpan otomatis</strong> untuk melihat lebih rinci.
+</li></ul>
+<h3 id="s9-6">9.6 Memilih di antara tiga cara berbagi</h3>
+<div class="tbl"><table><thead><tr>
+<th></th><th>LAN</th><th>Online · Relay sendiri</th><th>Online · Relay resmi Xuntong</th>
+</tr></thead><tbody>
+<tr><td>Cocok untuk</td><td>Jaringan kantor yang sama, Wi-Fi yang sama</td><td>Outsourcing, kerja dari rumah, punya server cloud sendiri</td><td>Outsourcing, kerja dari rumah, tanpa server</td></tr>
+<tr><td>Alamat yang dibuka anggota</td><td><code>http://&lt;IP-komputer-Anda&gt;:8765/</code></td><td><code>https://&lt;relay-Anda&gt;/s/&lt;ID&gt;/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/&lt;ID&gt;/</code></td></tr>
+<tr><td>Kecepatan</td><td>Paling cepat</td><td>Tergantung bandwidth server</td><td>Tergantung bandwidth server Xuntong</td></tr>
+<tr><td>Data melewati</td><td>Hanya jaringan internal kantor</td><td>Server Anda sendiri (hanya diteruskan, tidak disimpan)</td><td>Server Xuntong (hanya diteruskan, tidak disimpan)</td></tr>
+<tr><td>Yang perlu disiapkan</td><td>Tidak ada</td><td>Satu server cloud, pasang layanan relay sesuai <code>relay/README.md</code></td><td>Akun Xuntong AI (masuk di Pengaturan)</td></tr>
+</tbody></table></div>
+<ul><li>
+Dengan ketiga cara ini, gambar dan anotasi hanya tersimpan di komputer Anda; server relay hanya meneruskan.
+</li><li>
+ID berbagi untuk mode online selalu tetap: saat dimulai lagi, alamatnya tetap sama, jadi anggota cukup menyimpannya sekali.
+</li><li>
+Komputer Anda harus tetap menyala dan Wulabel harus tetap menjalankan kolaborasi agar anggota bisa terhubung; jika komputer tidur, anggota akan melihat "Host sedang offline". Sebaiknya matikan mode tidur otomatis di pengaturan daya.
+</li></ul>
+<h3 id="s9-7">9.7 Siapa bisa melakukan apa</h3>
+<div class="tbl"><table><thead><tr>
+<th>Tindakan</th><th>Admin (Anda)</th><th>Peninjau</th><th>Anotator</th>
+</tr></thead><tbody>
+<tr><td>Gambar yang terlihat</td><td>Semua</td><td>Semua</td><td>Hanya yang ditugaskan kepadanya</td></tr>
+<tr><td>Menggambar kotak, mengubah anotasi</td><td>✓</td><td>✓</td><td>✓ (hanya gambarnya sendiri)</td></tr>
+<tr><td>Mengirim</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Menyetujui, mengembalikan</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Menambah dan mengedit kelas serta catatan pengenalan</td><td>✓</td><td>Tergantung sakelar "Anggota dapat menambah dan mengedit kelas"</td><td>Tergantung sakelar</td></tr>
+<tr><td>Menghapus kelas</td><td>✓</td><td></td><td></td></tr>
+<tr><td>SAM, pra-anotasi model, prompt teks</td><td>✓</td><td>Tergantung sakelar "Anggota dapat memakai bantuan AI" (dihitung di komputer Anda)</td><td>Tergantung sakelar</td></tr>
+<tr><td>Pra-anotasi Xuntong AI</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Mengobrol dengan AI tentang aturan pengenalan</td><td>✓</td><td>Tergantung sakelar "Bantuan AI" (memakai kuota Xuntong Anda)</td><td>Tergantung sakelar</td></tr>
+<tr><td>Menugaskan pekerjaan, mengelola anggota, statistik</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Impor, ekspor, pelatihan, deploy, pemeriksaan kesehatan</td><td>✓</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Satu gambar hanya bisa diubah oleh satu orang pada satu waktu: siapa yang membukanya lebih dulu mendapat "kunci", dan orang lain yang membukanya hanya bisa melihat, sambil melihat perubahannya secara langsung. Setelah ia pindah ke gambar berikutnya, menutup halaman, atau terputus dari jaringan selama 90 detik, kunci otomatis dilepas.</p>
+<h3 id="s9-8">9.8 Contoh lengkap</h3>
+<p>Contoh: "tim outsourcing menganotasi 2000 gambar pemilahan sampah, dan tim Anda sendiri meninjaunya":</p>
+<ol><li>
+<strong>Persiapan</strong>: di Wulabel, buat proyek deteksi, impor 2000 gambar, lalu tambahkan kelas di kanan (sampah daur ulang, sampah organik, sampah B3, sampah lainnya). Anda bisa melakukan pra-anotasi massal dulu dengan model khusus Xuntong AI (lihat 16.4), sehingga anotator cukup memperbaiki kesalahan, jauh lebih cepat.
+</li><li>
+<strong>Tambah anggota</strong>: di halaman "Kolaborasi", tambahkan 3 anotator (Budi, Siti, Andi dari tim outsourcing) dan 1 peninjau (Rina dari tim Anda), lalu kirimkan akun dan kata sandi kepada masing-masing.
+</li><li>
+<strong>Mulai kolaborasi</strong>: pilih "Online · Relay resmi Xuntong" (atau relay sendiri), centang "Watermark", mulai, lalu kirim alamat internet kepada 4 orang tersebut.
+</li><li>
+<strong>Tugaskan</strong>: pilih semua anotator, cakupan "Gambar belum dianotasi yang belum ditugaskan", kosongkan jumlah per orang, klik Tugaskan; tiap orang mendapat sekitar 666 gambar.
+</li><li>
+<strong>Anotasi</strong>: anotator membuka alamat di browser dan masuk, hanya melihat gambarnya sendiri, dan menekan <code>Enter</code> untuk mengirim setiap gambar yang selesai.
+</li><li>
+<strong>Tinjau</strong>: Rina memfilter "Sudah dianotasi" dan memeriksa satu per satu. Jika tidak ada masalah, tekan <code>Enter</code> untuk menyetujui; jika ada masalah, klik "Kembalikan", centang "Objek terlewat" dan tulis "masih ada satu botol di kanan bawah". Gambar yang dikembalikan masuk ke "Dikembalikan" milik anotator aslinya, yang memperbaikinya lalu mengirim lagi.
+</li><li>
+<strong>Pantau progres</strong>: di halaman "Kolaborasi", lihat siapa yang online, siapa yang cepat, dan siapa yang sering dikembalikan; jika seseorang tertinggal, gunakan "Tarik kembali tugas" untuk menarik gambar yang belum ia kerjakan, lalu tugaskan ke orang lain.
+</li><li>
+<strong>Pembayaran</strong>: di "Progres dan beban kerja", pilih rentang waktu, klik "Ekspor CSV", lalu hitung biaya outsourcing berdasarkan jumlah gambar yang dikirim dan tingkat persetujuan.
+</li><li>
+<strong>Penutup</strong>: setelah semuanya disetujui, hentikan kolaborasi, lalu kembali ke Wulabel untuk melatih, mengevaluasi, dan deploy seperti biasa.
+</li></ol>
+<h3 id="s9-9">9.9 Pertanyaan umum</h3>
+<ul><li>
+<strong>Anggota tidak bisa membuka alamat LAN</strong>:
+<ul><li>
+Pastikan ia berada di jaringan yang sama dengan Anda (tersambung ke jaringan kantor atau Wi-Fi yang sama; jaringan tamu biasanya tidak bisa);
+</li><li>
+Saat pertama kali dimulai, klik "Izinkan" pada peringatan firewall Windows. Jika terlanjur mengklik "Batal", buka "Windows Security → Firewall &amp; network protection → Allow an app through firewall" dan centang Wulabel;
+</li><li>
+Jika port sudah dipakai, ganti port lain, misalnya 8766.
+</li></ul>
+</li><li>
+<strong>Anggota melihat "Host sedang offline"</strong>: Wulabel Anda tidak menjalankan kolaborasi, komputer sedang tidur, atau jaringan terputus. Setelah dimulai lagi, minta ia memuat ulang halaman.
+</li><li>
+<strong>Alamat internet terus menampilkan "Menghubungkan ke server relay…"</strong>:
+<ul><li>
+Relay sendiri: periksa apakah alamat dan kunci rahasia sama dengan saat deploy;
+</li><li>
+Relay resmi: pastikan Anda sudah masuk ke akun Xuntong AI.
+</li></ul>
+</li><li>
+<strong>Anggota mendapat pesan "gambar ini tidak ditugaskan kepada Anda"</strong>: anotator hanya bisa membuka gambar yang ditugaskan kepadanya. Minta admin menugaskan gambar itu kepadanya, atau biarkan orang lain yang menganotasinya.
+</li><li>
+<strong>Dua orang ingin mengubah gambar yang sama bersamaan</strong>: tidak bisa; orang yang membuka belakangan hanya bisa melihat. Tunggu orang pertama pindah ke gambar berikutnya, baru bisa diubah.
+</li><li>
+<strong>Jika anggota terputus dari jaringan, apakah anotasinya hilang?</strong>: yang sudah tersimpan tidak hilang (setiap perubahan otomatis disimpan ke komputer Anda). Setelah jaringan pulih, halaman otomatis tersambung lagi.
+</li><li>
+<strong>Bisakah menganotasi di ponsel?</strong>: bisa dibuka dan dilihat, tetapi untuk menggambar kotak sebaiknya tetap memakai komputer.
+</li><li>
+<strong>Maksimal berapa orang?</strong>: tidak ada batas pasti; belasan orang menganotasi bersamaan tidak masalah. Jika orangnya banyak, komputer Anda harus tetap menyala dan jaringannya stabil.
+</li><li>
+<strong>Apa yang terjadi jika kolaborasi dihentikan atau Wulabel ditutup?</strong>: anggota langsung terputus dan melihat "Host telah menghentikan kolaborasi"; anotasi yang sudah tersimpan tetap ada. Setelah dimulai lagi, mereka cukup memuat ulang halaman untuk melanjutkan.
+</li><li>
+<strong>Berganti proyek</strong>: kolaborasi otomatis berhenti. Kolaborasi berlaku untuk proyek yang sedang dibuka.
+</li></ul>
+<h3 id="s9-10">9.10 Paket offline</h3>
+<p>Dipakai jika tidak ada jaringan, atau data tidak boleh keluar dari kantor. Setiap paket adalah proyek Wulabel yang berdiri sendiri; salin ke orang lain untuk dianotasi, lalu gabungkan kembali setelah selesai.</p>
+<p><strong>Bagi paket:</strong></p>
+<ol><li>
+Di halaman <strong>Data</strong>, klik <strong>Kelola → Kolaborasi tim (bagi paket, gabungkan kembali)</strong>, lalu beralih ke <strong>Bagi paket</strong>.
+</li><li>
+<strong>Simpan di</strong>: pilih folder tempat paket anotasi dibuat.
+</li><li>
+Isi <strong>Anotator</strong>, satu per baris (atau pisahkan dengan koma), misalnya "Budi" dan "Siti". Jumlah orang menentukan jumlah paket.
+</li><li>
+Pilih cakupan: <strong>Hanya gambar yang belum dianotasi</strong> / <strong>Belum ditinjau</strong> (belum dianotasi + sudah dianotasi menunggu tinjauan) / <strong>Semua</strong> (kecuali yang dilewati).
+</li><li>
+Centang <strong>Sertakan anotasi yang sudah ada</strong>: gambar yang sudah dipra-anotasi model bisa langsung diperbaiki anotator, lebih cepat.
+</li><li>
+(Opsional) Centang <strong>Anonimkan gambar</strong>, untuk menyamarkan area privat seperti wajah dan pelat nomor sebelum dikirim (lihat 13.2).
+</li><li>
+Klik <strong>Bagi menjadi N paket</strong>. Setelah selesai, folder penyimpanan otomatis terbuka. Salin folder paket ke orang yang bersangkutan; ia cukup memakai <strong>Buka proyek…</strong> di Wulabel untuk mulai menganotasi.
+</li></ol>
+<p><strong>Gabungkan kembali:</strong></p>
+<ol><li>
+Salin kembali folder paket yang sudah selesai dianotasi.
+</li><li>
+Buka <strong>Kolaborasi tim</strong>, beralih ke <strong>Gabungkan kembali</strong> (atau langsung klik <strong>Gabungkan</strong> pada paket tersebut di daftar "Paket yang dibagikan").
+</li><li>
+Pilih folder paket. Opsi: <strong>Saat konflik, timpa dengan versi paket</strong> (gambar yang juga diubah di proyek asli setelah dibagi; secara bawaan tidak ditimpa), <strong>Impor juga gambar yang ditambahkan anotator ke paket</strong>.
+</li><li>
+Klik <strong>Gabungkan</strong>. Hasilnya menampilkan berapa gambar yang digabung, tidak berubah, baru ditambahkan, dan berkonflik. Jika ada konflik, klik <strong>Periksa satu per satu</strong>.
+</li></ol>
+<h2 id="s10"><span class="num">10</span> Pelatihan</h2>
+<p>Klik <strong>Pelatihan</strong> di kiri. Sebelum pelatihan pertama, lingkungan pelatihan harus sudah terpasang (lihat Bab 2); jika belum, halaman akan menampilkan tombol <strong>Instal</strong>.</p>
+<h3 id="s10-1">10.1 Mengatur parameter pelatihan</h3>
+<p>Di bagian atas halaman tampil jumlah "Gambar yang dapat dilatih". Gambar yang belum dibagi akan otomatis dibagi 8:2 ke set latih dan set validasi saat pelatihan dimulai.</p>
+<div class="tbl"><table><thead><tr>
+<th>Opsi</th><th>Keterangan</th>
+</tr></thead><tbody>
+<tr><td>Titik awal</td><td>Bawaannya "Mulai dari bobot pralatih (latih dari awal)". Setelah menambah data baru, Anda bisa memilih "Lanjutkan pelatihan dari …" (salah satu pelatihan sebelumnya), lebih cepat dan lebih stabil daripada melatih dari awal; jika kelas berubah, bagian klasifikasi dipelajari ulang.</td></tr>
+<tr><td>Model</td><td>Didaftar sesuai tugas proyek; yang bertanda "Disarankan" dipilih berdasarkan komputer ini: untuk proyek deteksi, tanpa GPU terpisah disarankan YOLOX-Tiny, memori GPU 4 GB ke atas disarankan YOLOX-S, 8 GB ke atas disarankan YOLOX-M, dan Mac disarankan YOLOX-S. Proyek deteksi baru memakai YOLOX-S secara bawaan. Saat melanjutkan pelatihan, model dari pelatihan tersebut dipakai.</td></tr>
+<tr><td>Jumlah epoch</td><td>Makin sedikit data, makin banyak epoch yang dibutuhkan; biasanya 20~50.</td></tr>
+<tr><td>Ukuran input</td><td>Untuk objek kecil (orang di kejauhan, helm), gunakan ukuran besar; kecepatan akan turun. Klasifikasi biasanya memakai 224.</td></tr>
+<tr><td>Ukuran batch</td><td>Turunkan jika muncul error memori tidak cukup.</td></tr>
+<tr><td>Data pelatihan</td><td>"Data saat ini" atau salah satu versi dataset.</td></tr>
+<tr><td>Perangkat</td><td>"Otomatis (pakai GPU jika ada)" atau "Hanya CPU".</td></tr>
+<tr><td>Pakai hanya gambar yang sudah ditinjau</td><td>Jika dicentang, hanya gambar yang sudah ditinjau yang dipakai untuk pelatihan.</td></tr>
+</tbody></table></div>
+<p>Ukuran input, ukuran batch, augmentasi data, perangkat, dan pakai hanya gambar yang sudah ditinjau ada di "Pengaturan lanjutan", yang secara bawaan tersembunyi; klik "Pengaturan lanjutan" untuk membukanya. Aplikasi mengingat apakah terakhir kali bagian ini dibuka atau disembunyikan.</p>
+<p>Jika memori GPU tidak cukup saat pelatihan (mulai v0.4.2): aplikasi otomatis membagi dua ukuran batch dan memulai pelatihan dari awal lagi, terus sampai ukuran batch 1. Antarmuka menampilkan pemberitahuan sekali, dan riwayat pelatihan mencatat "Ukuran batch 2 (otomatis diturunkan dari 8 karena memori GPU tidak cukup)". Makin kecil ukuran batch, makin lambat pelatihan; jika memori GPU benar-benar tidak cukup, Anda juga bisa memilih model satu tingkat lebih kecil atau menurunkan ukuran input.</p>
+<p>Model yang tersedia:</p>
+<div class="tbl"><table><thead><tr>
+<th>Tugas</th><th>Model</th><th>Karakteristik</th>
+</tr></thead><tbody>
+<tr><td>Deteksi</td><td>YOLOX-Nano</td><td>Tingkat paling ringan di seri YOLO, cocok untuk CPU, ponsel, dan perangkat edge yang sangat lemah; input bawaan 416</td></tr>
+<tr><td>Deteksi</td><td>YOLOX-Tiny</td><td>Sangat ringan, cocok untuk inferensi real-time di CPU dan kotak edge NPU; input bawaan 416</td></tr>
+<tr><td>Deteksi</td><td>YOLOX-S</td><td>Keseimbangan terbaik antara kecepatan dan akurasi; mulailah dengan ini untuk sebagian besar proyek</td></tr>
+<tr><td>Deteksi</td><td>YOLOX-M</td><td>Akurasi lebih tinggi; disarankan memori GPU 6 GB ke atas</td></tr>
+<tr><td>Deteksi</td><td>YOLOX-L</td><td>Akurasi tertinggi, paling lambat; disarankan memori GPU 8 GB ke atas</td></tr>
+<tr><td>Deteksi</td><td>Faster R-CNN MobileNetV3</td><td>Cepat, hemat memori GPU, cocok untuk pemula dan komputer tanpa GPU terpisah</td></tr>
+<tr><td>Deteksi</td><td>Faster R-CNN ResNet50</td><td>Akurasi lebih tinggi, lebih lambat; disarankan memori GPU 6 GB ke atas</td></tr>
+<tr><td>Deteksi</td><td>RetinaNet</td><td>Satu tahap, akurasi mendekati Faster R-CNN, lebih mudah dikonversi ke TensorRT</td></tr>
+<tr><td>Deteksi</td><td>FCOS</td><td>Satu tahap, tanpa anchor, strukturnya sederhana, cocok untuk deploy</td></tr>
+<tr><td>Deteksi</td><td>SSDLite</td><td>Satu tahap, sangat ringan, cocok untuk CPU dan perangkat edge NPU; input tetap 320, kurang baik untuk objek kecil</td></tr>
+<tr><td>Segmentasi</td><td>Mask R-CNN</td><td>Segmentasi instans; disarankan memori GPU 6 GB ke atas</td></tr>
+<tr><td>Keypoint</td><td>Keypoint R-CNN</td><td>Untuk tubuh manusia 17 titik bisa memakai bobot pralatih COCO</td></tr>
+<tr><td>Klasifikasi</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>Dari ringan dan cepat hingga lebih akurat</td></tr>
+</tbody></table></div>
+<h3 id="s10-2">10.2 Model YOLOX</h3>
+<p>YOLOX adalah model deteksi seri YOLO yang dirilis open source oleh Megvii (Apache-2.0, aman untuk penggunaan komersial), satu seri dengan model khusus di platform Xuntong AI.</p>
+<ul><li>
+<strong>Bobot pralatih</strong>: pada pelatihan pertama, bobot pralatih COCO resmi diunduh otomatis (Nano sekitar 8 MB, S sekitar 70 MB, L sekitar 430 MB), pertama dari situs resmi, dan jika gagal dari GitHub. Setelah sekali diunduh, tidak perlu mengunduh lagi.
+</li><li>
+<strong>Augmentasi data</strong>: mengikuti cara resmi YOLOX. Mosaic, MixUp, skala dan rotasi acak, perubahan warna, flip horizontal, dan pelatihan multiskala semuanya aktif otomatis, dan sekitar 10% epoch terakhir mematikan augmentasi kuat untuk penyelesaian. Karena itu, saat memilih YOLOX, pengaturan "Augmentasi data" di bawah tidak ditampilkan.
+</li><li>
+<strong>Jumlah epoch</strong>: YOLOX membutuhkan lebih banyak epoch daripada Faster R-CNN; disarankan 50 epoch ke atas, dan sekitar 100 epoch jika datanya sedikit (beberapa ratus gambar).
+</li><li>
+<strong>Learning rate</strong>: otomatis disesuaikan dengan ukuran batch (learning rate di antarmuka dianggap sebagai nilai untuk ukuran batch 64); biasanya tidak perlu diubah.
+</li><li>
+<strong>Ukuran input</strong>: Nano dan Tiny bawaannya 416, S, M, L bawaannya 640. Bisa diubah, dan akan dibulatkan ke kelipatan 32.
+</li><li>
+<strong>Mengapa bukan YOLOv5 / v8 / v11</strong>: model tersebut berlisensi AGPL-3.0, yang membatasi pemakaian di produk komersial; YOLOX berlisensi Apache-2.0, sama seperti Wulabel. Model YOLOv5 / v8 / v11 yang dilatih di tempat lain tetap bisa dimasukkan lewat "Impor model eksternal" untuk pra-anotasi dan evaluasi.
+</li></ul>
+<p>Model YOLOX yang sudah dilatih dipakai sama seperti model lain: evaluasi, pra-anotasi model, uji positif palsu, uji langsung, ekspor untuk deploy, dan unggah ke Xuntong semuanya didukung.</p>
+<h3 id="s10-3">10.3 Augmentasi data</h3>
+<p>Mengubah gambar secara acak selama pelatihan agar model melihat lebih banyak variasi; efeknya terasa saat data sedikit.</p>
+<ol><li>
+Di "Augmentasi data", pilih preset: <strong>Mati</strong>, <strong>Bawaan</strong>, <strong>Ringan</strong>, <strong>Standar</strong>, <strong>Kuat (untuk data sedikit)</strong>.
+</li><li>
+Untuk penyesuaian detail, buka bagian ini dan ubah <strong>Flip horizontal</strong>, <strong>Flip vertikal</strong>, <strong>Kecerahan</strong>, <strong>Kontras</strong>, <strong>Saturasi</strong>, <strong>Hue</strong>, <strong>Buram</strong> (mensimulasikan fokus meleset dan blur gerak), <strong>Noise</strong> (mensimulasikan cahaya rendah di malam hari), <strong>Multiskala</strong> (membantu untuk objek yang ukurannya sangat bervariasi karena jarak), <strong>Rotasi</strong>, <strong>Potong acak</strong>. Setelah diubah, preset tampil sebagai "Kustom".
+</li><li>
+Klik <strong>Pratinjau efek</strong> untuk melihat beberapa gambar setelah augmentasi acak (tiap gambar diubah acak dua kali; kotak merah menunjukkan posisi anotasi setelah transformasi), dan pastikan hasilnya tidak berlebihan.
+</li></ol>
+<h3 id="s10-4">10.4 Memulai pelatihan, memantau proses</h3>
+<ol><li>
+Klik <strong>Mulai pelatihan</strong>. Pertama kali, bobot pralatih akan diunduh dan tampil "Menyiapkan…".
+</li><li>
+Selama pelatihan tampil "Epoch N / M · progres epoch ini · loss · perkiraan sisa waktu", dan di bawahnya ada kurva <strong>Loss</strong>, kurva metrik <strong>Set validasi</strong>, dan <strong>Log</strong>.
+</li><li>
+Untuk berhenti lebih awal, klik <strong>Hentikan</strong> (berhenti setelah batch saat ini selesai).
+</li><li>
+Saat pelatihan selesai, muncul notifikasi sistem dan ikon di taskbar berkedip (Anda tetap tahu meski aplikasi di latar belakang); di dalam aplikasi, kanan bawah menampilkan "Pelatihan selesai", dan Anda bisa langsung klik <strong>Evaluasi</strong> atau <strong>Pra-anotasi</strong>.
+</li></ol>
+<h3 id="s10-5">10.5 Riwayat pelatihan dan perbandingan pelatihan</h3>
+<p>Setiap pelatihan otomatis disimpan sebagai satu entri <strong>Riwayat pelatihan</strong>, berisi waktu, model, data, jumlah epoch, metrik, dan status (Sedang dilatih / Selesai / Dihentikan / Gagal). Setiap entri bisa:</p>
+<ul><li>
+<strong>Lihat evaluasi</strong>, <strong>Ekspor ONNX</strong>, <strong>Buka folder pelatihan</strong>, hapus.
+</li></ul>
+<p><strong>Bandingkan pelatihan</strong>:</p>
+<ol><li>
+Di riwayat pelatihan, <strong>centang dua pelatihan atau lebih</strong>.
+</li><li>
+Klik <strong>Bandingkan yang dipilih (N)</strong>.
+</li><li>
+Di jendela perbandingan: parameter dan data berdampingan (yang berbeda dicetak tebal), setiap metrik, dan kurva loss yang ditumpuk; hasil per kelas menandai pelatihan terbaik.
+</li></ol>
+<h3 id="s10-6">10.6 Impor model eksternal</h3>
+<p>Model deteksi yang dilatih di tempat lain (misalnya Ultralytics YOLO) bisa diekspor ke ONNX lalu diimpor, untuk pra-anotasi, pemeriksaan kesehatan, evaluasi, dan uji positif palsu (tidak bisa dilanjutkan pelatihannya atau di-deploy). Saat ini hanya untuk proyek deteksi.</p>
+<ol><li>
+Di atas riwayat pelatihan, klik <strong>Impor model eksternal</strong>.
+</li><li>
+Klik <strong>Pilih file .onnx</strong>.
+</li><li>
+Aplikasi otomatis mengenali:
+<ul><li>
+<strong>Format</strong>: YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, model end-to-end seperti YOLOv10, YOLOX, RT-DETR, DETR / RF-DETR, dan model yang diekspor Wulabel. Jika salah dikenali, bisa diubah manual;
+</li><li>
+<strong>Ukuran input</strong>;
+</li><li>
+<strong>Nama kelas</strong> (satu per baris, urutannya harus sama dengan model). Ganti nama kelas bahasa Inggris menjadi nama kelas di proyek agar cocok, misalnya ubah person menjadi "orang".
+</li></ul>
+</li><li>
+<strong>Kelas yang dipakai</strong>: kelas yang tidak dicentang tidak akan ditambahkan saat pra-anotasi; kelas yang namanya sama dengan kelas proyek dicentang secara bawaan.
+</li><li>
+Klik <strong>Impor</strong>. Riwayat pelatihan akan bertambah satu entri "… (eksternal)".
+</li></ol>
+<h2 id="s11"><span class="num">11</span> Evaluasi</h2>
+<p>Klik <strong>Evaluasi</strong> di kiri, lalu pilih satu entri riwayat pelatihan.</p>
+<h3 id="s11-1">11.1 Melihat metrik</h3>
+<ul><li>
+Bagian atas menjelaskan model terbaik dari epoch mana yang dipakai untuk evaluasi ini; Anda bisa beralih antara <strong>Set validasi</strong> dan <strong>Set uji</strong>.
+</li><li>
+Proyek deteksi, segmentasi, dan keypoint: <strong>mAP50</strong> (metrik deteksi yang paling umum), <strong>mAP50-95</strong> (menuntut kotak yang lebih akurat), <strong>Presisi</strong> (proporsi kotak yang dilaporkan yang benar; jika rendah, berarti banyak positif palsu), <strong>Recall</strong> (proporsi objek sebenarnya yang ditemukan; jika rendah, berarti banyak deteksi terlewat). Segmentasi dan keypoint dihitung berdasarkan kotak objek.
+</li><li>
+Proyek klasifikasi: <strong>Akurasi</strong>, <strong>F1 makro</strong>, presisi rata-rata, recall rata-rata.
+</li><li>
+Arahkan mouse ke metrik untuk melihat penjelasannya.
+</li><li>
+Tabel <strong>Per kelas</strong>: jumlah gambar, jumlah kotak sebenarnya, dan setiap metrik untuk tiap kelas.
+</li></ul>
+<h3 id="s11-2">11.2 Matriks konfusi</h3>
+<p>Baris adalah kelas sebenarnya, kolom adalah prediksi model. Diagonal adalah yang benar; sel lain berarti satu kelas salah diprediksi sebagai kelas lain. Kolom terakhir "Latar belakang" adalah deteksi terlewat, baris terakhir "Latar belakang" adalah positif palsu. Arahkan mouse untuk melihat angka pastinya.</p>
+<h3 id="s11-3">11.3 Contoh kesalahan</h3>
+<ul><li>
+Menampilkan gambar yang bermasalah; bisa difilter berdasarkan <strong>Terlewat</strong>, <strong>Positif palsu</strong>, <strong>Salah kelas</strong>.
+</li><li>
+<strong>Klik satu contoh kesalahan</strong> untuk langsung pindah ke halaman Anotasi dan memeriksa serta memperbaikinya. Setelah diperbaiki, latih lagi; begitulah siklusnya tertutup.
+</li></ul>
+<h3 id="s11-4">11.4 Ambang keyakinan</h3>
+<p>Ambang berapa yang dipakai untuk alarm saat deploy? Lihat di sini:</p>
+<ol><li>
+Aplikasi menyarankan ambang dengan F1 tertinggi, dan menampilkan presisi serta recall pada ambang tersebut.
+</li><li>
+Kurva menampilkan perubahan presisi, recall, dan F1 terhadap ambang. <strong>Seret slider</strong> untuk melihat efek ambang yang berbeda: berapa yang benar, berapa positif palsu, berapa yang terlewat.
+</li><li>
+Cara memilih: jika banyak positif palsu, naikkan ambang; jika banyak yang terlewat, turunkan.
+</li><li>
+Tabel di bawah adalah <strong>ambang yang disarankan per kelas</strong>.
+</li></ol>
+<h3 id="s11-5">11.5 Evaluasi dengan data saat ini</h3>
+<p>Setelah menambah data atau memperbaiki anotasi, Anda tidak perlu melatih ulang: klik <strong>Evaluasi dengan data saat ini</strong> untuk menghitung ulang metrik dengan data beranotasi saat ini (set validasi / set uji). Model eksternal yang diimpor juga dievaluasi dengan cara ini.</p>
+<h3 id="s11-6">11.6 Uji positif palsu</h3>
+<p>Gunakan video yang <strong>seharusnya tidak memicu alarm</strong> (tanpa objek, atau hanya berisi hal yang mudah salah dikenali, misalnya lorong kosong atau area pabrik di malam hari) untuk menguji berapa kali model memberi positif palsu:</p>
+<ol><li>
+Di "Uji positif palsu", klik <strong>Pilih file video</strong>, atau isi alamat <code>rtsp://</code> / <code>http(s)://</code>.
+</li><li>
+Pengaturan: <strong>Deteksi</strong> N frame per detik, N deteksi <strong>berturut-turut</strong> dihitung sebagai satu alarm, <strong>durasi uji</strong> N menit (untuk stream video).
+</li><li>
+Klik <strong>Mulai uji</strong>; Anda bisa klik <strong>Akhiri lebih awal</strong> kapan saja.
+</li><li>
+Hasil: berapa lama diuji, berapa kali alarm, berapa kali <strong>Setara per jam</strong>, dengan statistik per kelas; di bawahnya ada <strong>frame positif palsu</strong> (kotak merah adalah yang dilaporkan model).
+</li><li>
+Klik <strong>Tambahkan frame ini ke dataset sebagai sampel negatif</strong>: frame ditambahkan sebagai gambar "sudah ditinjau, tanpa objek", sehingga pada pelatihan berikutnya model belajar untuk tidak memicu alarm pada adegan seperti ini. Jika ternyata ada objek sungguhan di antaranya, lengkapi anotasinya di halaman Anotasi setelah ditambahkan.
+</li></ol>
+<h3 id="s11-7">11.7 Ekspor laporan serah terima</h3>
+<ol><li>
+Klik <strong>Ekspor laporan</strong> dan pilih lokasi penyimpanan (nama file bawaan <code>&lt;nama proyek&gt;_&lt;nama pelatihan&gt;_laporan_model.html</code>).
+</li><li>
+Laporan berupa satu file HTML yang berisi kondisi data, parameter pelatihan, metrik, kurva, matriks konfusi, contoh kesalahan, ambang yang disarankan, dan hasil uji positif palsu. Langsung dibuka di browser, dan bisa dikirim ke klien untuk penerimaan proyek.
+</li></ol>
+<h2 id="s12"><span class="num">12</span> Pra-anotasi dengan model dan memilih gambar</h2>
+<h3 id="s12-1">12.1 Pra-anotasi dengan model sendiri</h3>
+<ol><li>
+Buka halaman <strong>Anotasi</strong>, di "Bantuan AI" sebelah kanan pilih <strong>Model saya</strong>, lalu pilih model terlatih di daftar pilihan (menampilkan nama dan mAP50 / akurasi).
+</li><li>
+Atur <strong>Keyakinan</strong>.
+</li><li>
+Satu gambar: tekan <span class="kbd">P</span> atau klik <strong>Prediksi gambar ini (P)</strong>.
+</li><li>
+Massal: klik <strong>Pra-anotasi massal</strong> untuk menganotasi satu kumpulan gambar yang belum dianotasi.
+</li><li>
+Kotak pra-anotasi bergaris putus-putus; periksa, perbaiki, lalu tekan <span class="kbd">Enter</span> untuk menyetujui. Proyek klasifikasi menampilkan "Kandidat dari model"; klik salah satu dari 3 kelas teratas untuk memakainya.
+</li></ol>
+<p>Makin banyak anotasi → model makin akurat → pra-anotasi makin hemat tenaga.</p>
+<figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Ilustrasi pra-anotasi model"><figcaption>Ilustrasi pra-anotasi: model otomatis membingkai objek, Anda cukup meninjau dan memperbaiki sedikit yang salah. Gambar menunjukkan hasil deteksi "kendaraan parkir liar".</figcaption></figure>
+<h3 id="s12-2">12.2 Memilih gambar yang paling layak dianotasi</h3>
+<p>Setelah punya model versi awal, daripada menganotasi secara acak, lebih baik dahulukan gambar yang paling membuat model ragu:</p>
+<ol><li>
+Di halaman <strong>Data</strong>, klik <strong>Kelola → Pilih gambar yang paling layak dianotasi (dengan model)</strong>.
+</li><li>
+Pilih model, isi jumlah N gambar yang dipilih, lalu klik <strong>Mulai memilih</strong>.
+</li><li>
+Hasil diurutkan dari yang paling meragukan.
+</li><li>
+Klik <strong>Anotasi sesuai urutan ini</strong>; halaman Anotasi hanya akan menampilkan kumpulan gambar ini (filter di atas bertambah satu, "Pilihan model"). Setelah selesai, klik × di sebelahnya untuk kembali ke semua gambar.
+</li></ol>
+<h2 id="s13"><span class="num">13</span> Ekspor dataset (termasuk anonimisasi)</h2>
+<h3 id="s13-1">13.1 Ekspor</h3>
+<ol><li>
+Di halaman <strong>Data</strong>, klik <strong>Ekspor dataset</strong>.
+</li><li>
+<strong>Format</strong> (sesuai tugas proyek):
+<ul><li>
+Deteksi: YOLO, COCO, VOC;
+</li><li>
+Segmentasi: YOLO-seg, COCO, VOC (hanya kotak pembatas);
+</li><li>
+Keypoint: YOLO-pose, keypoint COCO, VOC (hanya kotak objek);
+</li><li>
+Klasifikasi: folder klasifikasi (<code>train/&lt;kelas&gt;/&lt;gambar&gt;.jpg</code>).
+</li></ul>
+</li><li>
+<strong>Cakupan</strong>: gambar yang belum dianotasi dan yang dilewati tidak diekspor; jika <strong>Ekspor hanya gambar yang sudah ditinjau</strong> dicentang, hanya gambar yang sudah ditinjau yang diekspor. Gambar yang sudah ditinjau tetapi tanpa anotasi diekspor sebagai sampel negatif.
+</li><li>
+<strong>Rasio latih / validasi / uji (%)</strong>: gambar yang belum dibagi akan dibagi dengan rasio ini. Untuk membagi ulang semuanya, klik <strong>Bagi ulang semua</strong> (hasil pelatihan sebelumnya tidak bisa langsung dibandingkan dengan pembagian baru).
+</li><li>
+<strong>Ekspor ke</strong>: klik <strong>Telusuri</strong> untuk memilih lokasi; <strong>Nama folder</strong> dibuat otomatis dan bisa diubah.
+</li><li>
+Klik <strong>Ekspor</strong>. Setelah selesai, tampil berapa gambar dan anotasi yang diekspor, serta jumlah gambar di tiap pembagian.
+</li></ol>
+<p>Untuk mengekspor salah satu versi dataset: di daftar versi dataset, klik <strong>Ekspor versi ini</strong>; pembagiannya tetap mengikuti pembagian di versi tersebut.</p>
+<h3 id="s13-2">13.2 Anonimisasi</h3>
+<p>Saat mengekspor dataset, mengekspor versi, atau membagi paket, Anda bisa mencentang <strong>Anonimkan gambar</strong>:</p>
+<ol><li>
+<strong>Per kelas</strong>: pilih kelas yang akan dianonimkan di daftar pilihan, misalnya kelas "wajah" atau "pelat nomor" yang Anda anotasi. Kelas yang namanya mengandung "wajah" atau "pelat nomor" dipilih secara bawaan.
+</li><li>
+<strong>Deteksi otomatis</strong>: centang <strong>Deteksi wajah otomatis</strong> dan <strong>Deteksi pelat nomor otomatis</strong>; aplikasi menemukannya dengan model deteksi kosakata terbuka (pertama kali perlu mengunduh model; dengan GPU jauh lebih cepat).
+</li><li>
+<strong>Cara</strong>: <strong>Mosaik</strong>, <strong>Buram</strong>, <strong>Hitamkan</strong>.
+</li><li>
+Saat ekspor, progres akan bertambah satu tahap "Anonimkan".
+</li></ol>
+<p>Anonimisasi hanya mengubah salinan yang diekspor; gambar asli di proyek tidak diubah. Deteksi otomatis bisa melewatkan objek yang sangat kecil, wajah dari samping, atau yang jauh; untuk data penting, periksa beberapa sampel.</p>
+<h2 id="s14"><span class="num">14</span> Deploy</h2>
+<p>Klik <strong>Deploy</strong> di kiri dan pilih model yang sudah dilatih. Halaman ini punya empat tab: <strong>Uji langsung</strong>, <strong>Ekspor model</strong>, <strong>Paket layanan inferensi</strong>, <strong>Data balik dari lapangan</strong>.</p>
+<h3 id="s14-1">14.1 Uji langsung</h3>
+<p>Hubungkan kamera atau video untuk melihat hasil model secara nyata:</p>
+<ol><li>
+Pilih <strong>Kamera RTSP</strong> atau <strong>Video lokal</strong>.
+</li><li>
+Isi alamat RTSP (misalnya <code>rtsp://admin:&lt;sandi&gt;@192.168.1.64:554/Streaming/Channels/101</code>), atau klik <strong>Pilih file video</strong>.
+</li><li>
+Klik <strong>Mulai</strong>. Kotak deteksi digambar secara real-time di atas video, dan bagian atas menampilkan resolusi serta apakah inferensi berjalan di GPU atau CPU.
+</li><li>
+Seret slider <strong>Keyakinan</strong> untuk mengatur ambang.
+</li><li>
+Jika melihat frame dengan deteksi terlewat atau positif palsu, klik <strong>Tambahkan tangkapan ke dataset</strong>. Gambar ditambahkan sebagai "Belum dianotasi"; anotasi lalu latih ulang.
+</li><li>
+Klik <strong>Hentikan</strong> untuk selesai.
+</li></ol>
+<h3 id="s14-2">14.2 Ekspor model</h3>
+<ol><li>
+Pilih format:
+<ul><li>
+<strong>ONNX (ukuran dinamis)</strong>: format serbaguna; berjalan dengan onnxruntime di Windows / Linux / ARM;
+</li><li>
+<strong>ONNX (ukuran tetap)</strong>: input tetap [1,3,N,N], untuk framework inferensi yang membutuhkan bentuk tetap;
+</li><li>
+<strong>OpenVINO</strong>: akselerasi untuk CPU Intel, GPU terintegrasi, dan PC industri; dikonversi dan diverifikasi langsung di aplikasi (pemakaian pertama otomatis menginstal OpenVINO);
+</li><li>
+<strong>Paket konversi TensorRT</strong>: GPU NVIDIA, Jetson; skrip harus dijalankan di perangkat target untuk membuat engine;
+</li><li>
+<strong>Paket konversi RKNN</strong>: Rockchip RK3588 / 3568, dll.; skrip harus dijalankan di Ubuntu untuk konversi.
+</li></ul>
+</li><li>
+Jika butuh ukuran tetap, atur ukurannya.
+</li><li>
+Pilih lokasi <strong>Ekspor ke</strong> dan <strong>Nama folder</strong>, lalu klik <strong>Ekspor</strong>. Setiap format menampilkan berhasil atau gagal; klik <strong>Buka</strong> untuk melihat.
+</li></ol>
+<p>Faster R-CNN bawaan adalah model dua tahap; dukungan NPU (RKNN) dan TensorRT versi lama terhadapnya terbatas, sehingga konversi bisa gagal atau kecepatannya kurang memuaskan. Untuk perangkat seperti ini, sebaiknya latih YOLOX atau model satu tahap lain (RetinaNet, FCOS, SSDLite). ONNX dan OpenVINO aman digunakan.</p>
+<p>Saat mengekspor model YOLOX: ONNX (ukuran dinamis) dan OpenVINO sama seperti model lain; scaling, decoding, dan penghapusan kotak duplikat (NMS) sudah ada di dalam model, jadi hasilnya langsung keluar. ONNX (ukuran tetap), paket konversi TensorRT, dan RKNN memakai format resmi YOLOX (input BGR 0~255, padding 114 di kiri atas, output tanpa NMS). Semua operatornya konvolusi biasa, sehingga NPU dan TensorRT bisa menjalankannya sepenuhnya; pascapemrosesan dijelaskan di README dalam paket konversi.</p>
+<p>Model segmentasi dan keypoint (Mask R-CNN, Keypoint R-CNN) juga bisa diekspor ke ONNX, OpenVINO, dan format lain: model segmentasi punya output tambahan <code>masks</code> (probabilitas mask tiap objek; nilai di atas 0.5 adalah objek), model keypoint punya tambahan <code>keypoints</code> (x, y, dan visibilitas tiap titik) serta <code>keypoints_scores</code>. Paket layanan inferensi dan uji langsung saat ini hanya mendukung model deteksi.</p>
+<h3 id="s14-3">14.3 Paket layanan inferensi</h3>
+<p>Membuat layanan deteksi yang langsung berjalan begitu disalin ke komputer di lapangan (saat ini mendukung model deteksi):</p>
+<ol><li>
+<strong>Stream video</strong>: isi nama dan alamat (<code>rtsp://…</code> atau path file video); klik <strong>Tambah stream</strong> untuk menambah beberapa stream.
+</li><li>
+<strong>Interval deteksi (dtk)</strong>: seberapa sering satu frame dideteksi dari tiap stream video.
+</li><li>
+<strong>Aturan alarm</strong>:
+<ul><li>
+<strong>Kelas alarm</strong> (jika tidak dipilih, semua kelas memicu alarm);
+</li><li>
+<strong>Ambang keyakinan</strong> (bisa mengacu pada ambang yang disarankan di halaman Evaluasi);
+</li><li>
+<strong>Interval deduplikasi (dtk)</strong>: untuk stream dan kelas yang sama, alarm hanya dipicu sekali dalam rentang waktu ini;
+</li><li>
+<strong>Jam aktif</strong>: sepanjang hari, atau misalnya <code>07:00-19:00</code>;
+</li><li>
+<strong>Simpan tangkapan alarm (dengan kotak)</strong>.
+</li></ul>
+</li><li>
+<strong>Pengiriman alarm</strong>:
+<ul><li>
+Webhook: saat alarm, JSON dikirim dengan POST ke alamat ini; opsional <strong>Sertakan tangkapan (base64)</strong>;
+</li><li>
+MQTT: alamat server, topik, nama pengguna, kata sandi (jika tidak diisi, tidak dikirim).
+</li></ul>
+</li><li>
+<strong>Layanan</strong>: <strong>Port API HTTP</strong>; <strong>Inferensi dengan GPU</strong> (komputer di lapangan harus memasang onnxruntime-gpu; jika tidak, otomatis memakai CPU).
+</li><li>
+<strong>Data balik dari lapangan</strong>: frame yang membuat model ragu (keyakinan dalam rentang yang diatur) disimpan ke folder <code>reflux/</code> di paket layanan.
+</li><li>
+Pilih lokasi <strong>Hasilkan ke</strong>, lalu klik <strong>Buat paket layanan inferensi</strong>.
+</li><li>
+Salin seluruh folder ke komputer di lapangan: di Windows klik dua kali <code>run.bat</code>, di Linux jalankan <code>sh run.sh</code>. Konfigurasi ada di <code>config.json</code>, penjelasan di <code>README.md</code>. Komputer di lapangan tidak memerlukan PyTorch maupun GPU; hanya bergantung pada onnxruntime, OpenCV, dan numpy.
+</li></ol>
+<h3 id="s14-4">14.4 Data balik dari lapangan</h3>
+<ol><li>
+Saat paket layanan berjalan di lapangan, frame yang membuat model ragu disimpan ke folder <code>reflux/</code>.
+</li><li>
+Salin <code>reflux/</code> kembali secara berkala, lalu di tab <strong>Data balik dari lapangan</strong> klik <strong>Impor gambar dari lapangan</strong> dan pilih folder tersebut.
+</li><li>
+Klik <strong>Ke anotasi</strong>, filter "Belum dianotasi", lakukan pra-anotasi dengan model, lalu perbaiki.
+</li><li>
+Latih ulang, buat paket layanan baru, dan ganti <code>model.onnx</code> di lapangan. Model akan makin akurat seiring pemakaian.
+</li></ol>
+<h3 id="s14-5">14.5 Unggah ke platform Xuntong AI</h3>
+<p>Jika tidak ingin men-deploy layanan sendiri, unggah model ke platform Xuntong AI, lalu hubungkan kamera dan atur alarm di platform (saat ini mendukung model deteksi objek):</p>
+<ol><li>
+Atur Xuntong AI dulu di <strong>Pengaturan</strong> (lihat 2.3).
+</li><li>
+Di bagian paling bawah <strong>Deploy → Ekspor model</strong>, pada "Unggah ke platform Xuntong AI", sesuaikan <strong>Nama model</strong>, lalu klik <strong>Unggah</strong>. Jika ONNX belum diekspor, akan diekspor otomatis lebih dulu.
+</li><li>
+Setelah diunggah, platform memvalidasi selama beberapa detik hingga satu menit dan menampilkan bahwa platform sedang memvalidasi; setelah lolos, status menjadi "Lolos validasi" (jika gagal, alasannya ditampilkan). Ambang yang disarankan dari halaman Evaluasi ikut diunggah sebagai ambang bawaan di platform.
+</li><li>
+Klik <strong>Buka konsol</strong>, lalu di "Model kustom" klik <strong>Aktifkan</strong>; setelah itu Anda bisa menghubungkan kamera dan mengatur alarm.
+</li><li>
+Di bawahnya, "Model kustom di platform" menampilkan model yang sudah diunggah, status validasi, dan apakah sudah diaktifkan. Akun tanpa layanan hosting hanya bisa menyimpan 1 model; untuk mengunggah versi baru, <strong>hapus</strong> dulu versi lama.
+</li><li>
+Gambar alarm yang dihasilkan platform bisa diambil kembali untuk dianotasi (lihat 4.7).
+</li></ol>
+<h2 id="s15"><span class="num">15</span> Mengirim masukan</h2>
+<ol><li>
+Klik <strong>Masukan</strong> di kanan atas.
+</li><li>
+Tulis deskripsi masalah atau saran.
+</li><li>
+(Opsional) <strong>Email</strong>: setelah masalahnya ditangani, penulis akan memberi tahu hasilnya lewat email. Setelah diisi sekali, aplikasi mengingatnya, jadi lain kali tidak perlu diisi lagi.
+</li><li>
+Secara bawaan <strong>Lampirkan tangkapan layar tampilan saat ini</strong> dicentang, dan pratinjaunya bisa dilihat; hapus centang jika tidak ingin menyertakannya.
+</li><li>
+Secara bawaan <strong>Lampirkan log aplikasi</strong> dicentang (mulai v0.4.2): lingkungan pelatihan, serta log dan pesan error dari dua pelatihan terakhir proyek saat ini. Klik "Lihat isinya" untuk melihat apa saja yang dikirim; nama pengguna di dalam path diganti dengan ~. Hapus centang jika tidak ingin menyertakannya.
+</li><li>
+Klik <strong>Kirim</strong>. Deskripsi, tangkapan layar, log, versi aplikasi, dan sistem operasi dikirim ke pengembang; gambar dan anotasi proyek Anda tidak diunggah.
+</li></ol>
+<p>Anda juga bisa membuat Issue di repositori open source di GitHub.</p>
+<h2 id="s16"><span class="num">16</span> Panduan Xuntong AI</h2>
+<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) adalah platform pengenalan AI: tersedia model pengenalan khusus siap pakai (pemilahan sampah, helm, asap dan api, dll.) dan pengenalan dengan LLM, serta bisa meng-hosting model Anda sendiri, menghubungkan kamera, dan mengirim alarm. Dengan Wulabel yang terhubung ke platform ini, <strong>anotasi, pelatihan, peluncuran, dan data balik dari lapangan</strong> bisa menjadi satu siklus tertutup. Cara pakainya sudah dibahas terpisah di bab-bab sebelumnya; bab ini merangkumnya dengan jelas.</p>
+<p>Tempat Xuntong AI dipakai di Wulabel:</p>
+<div class="tbl"><table><thead><tr>
+<th>Di mana</th><th>Fungsinya</th><th>Lihat</th>
+</tr></thead><tbody>
+<tr><td>Pengaturan → Xuntong AI</td><td>Masuk ke akun, melihat kuota</td><td>16.1, 16.2</td></tr>
+<tr><td>Halaman Anotasi → Bantuan AI → Xuntong AI</td><td>Anotasi otomatis dengan model khusus / LLM / berdasarkan kelas proyek</td><td>16.3–16.5</td></tr>
+<tr><td>Halaman Anotasi → Bantuan AI → Aturan pengenalan</td><td>Menulis catatan pengenalan, mengobrol dengan AI tentang cara mengenali, sinkron ke platform</td><td>16.5</td></tr>
+<tr><td>Deploy → Ekspor model → Unggah ke platform Xuntong AI</td><td>Memakai model yang sudah dilatih di platform</td><td>16.6</td></tr>
+<tr><td>Data → Opsi impor lainnya → Ambil gambar alarm dari Xuntong AI</td><td>Mengambil positif palsu dan objek terlewat dari lapangan untuk dianotasi ulang</td><td>16.7</td></tr>
+<tr><td>Kolaborasi → Online · Relay resmi Xuntong</td><td>Anggota dari internet luar terhubung dan menganotasi bersama</td><td>16.8</td></tr>
+</tbody></table></div>
+<h3 id="s16-1">16.1 Masuk ke akun</h3>
+<ol><li>
+Buka <strong>Pengaturan</strong>, lalu di bagian "Xuntong AI" klik <strong>Masuk ke akun Xuntong AI</strong>.
+</li><li>
+Browser akan membuka halaman Xuntong AI:
+<ul><li>
+Jika belum masuk, masuk dulu (sama seperti biasa masuk ke Xuntong; bisa dengan kode verifikasi maupun SMS);
+</li><li>
+Pastikan kode konfirmasi di halaman web sama dengan yang ada di jendela pop-up Wulabel, lalu klik <strong>Izinkan</strong>.
+</li></ul>
+</li><li>
+Kembali ke Wulabel. Beberapa detik kemudian tampil <strong>Masuk sebagai</strong> beserta nama akun dan paket, sisa kuota, serta metode pengenalan yang tersedia.
+</li></ol>
+<p>Catatan:</p>
+<ul><li>
+Tidak perlu membuat atau menyalin API Key di konsol: saat masuk, platform memberikan Key khusus untuk komputer ini dengan nama "Wulabel · nama komputer". Key ini terlihat di halaman "API Key" pada konsol Xuntong dan bisa dinonaktifkan di sana.
+</li><li>
+Jika masuk lagi di komputer yang sama, Key lama otomatis diganti. Akun pribadi maksimal punya 2 Key; jika sudah penuh, tombol "Izinkan" di halaman web tidak bisa diklik. Nonaktifkan Key yang tidak dipakai di konsol, lalu coba lagi.
+</li><li>
+Jika browser tidak terbuka otomatis: klik <strong>Buka kembali</strong> di jendela pop-up, atau salin alamatnya dan buka sendiri. Kode masuk berlaku 10 menit.
+</li><li>
+<strong>Keluar</strong>: Key di komputer ini dihapus, dan Key yang diberikan saat masuk dinonaktifkan di platform.
+</li><li>
+Jika sudah punya API Key, atau Xuntong dipasang secara privat: klik <strong>Lanjutan: isi API Key secara manual, alamat platform untuk deployment privat</strong>.
+</li></ul>
+<h3 id="s16-2">16.2 Kuota dan biaya</h3>
+<ul><li>
+Halaman Pengaturan menampilkan sisa tiap jenis kuota dan kapan berakhirnya: pengenalan LLM, pengenalan model khusus, pengenalan model sendiri, paket tambahan, dan lainnya, sesuai paket Anda.
+</li><li>
+Cara penghitungan: mengenali satu gambar dihitung 1 gambar. Sebelum pra-anotasi massal, total gambar ditampilkan; setiap putaran obrolan dengan AI tentang aturan pengenalan dihitung 1 gambar kuota LLM.
+</li><li>
+Hanya kuota akun Anda sendiri yang dipakai; saat anggota kolaborasi mengobrol dengan AI, yang dipakai adalah kuota host (host bisa mematikan "Anggota dapat memakai bantuan AI" di halaman Kolaborasi).
+</li><li>
+Jika kuota habis, akan muncul pesan bahwa kuota tidak cukup; pra-anotasi massal berhenti, dan gambar yang sudah dianotasi tetap tersimpan.
+</li></ul>
+<h3 id="s16-3">16.3 Memilih di antara empat metode pengenalan</h3>
+<p>Di "Bantuan AI" sebelah kanan halaman Anotasi, pilih <strong>Xuntong AI</strong>; daftar "Pilih model pengenalan" berisi:</p>
+<div class="tbl"><table><thead><tr>
+<th>Metode pengenalan</th><th>Cocok untuk</th><th>Kecepatan</th><th>Kuota</th>
+</tr></thead><tbody>
+<tr><td>Model khusus (misalnya pemilahan sampah, helm)</td><td>Kelas proyek sesuai dengan model siap pakai di platform</td><td><strong>Paling cepat</strong>; saat massal 8 gambar per kumpulan, dua kumpulan dikirim bersamaan</td><td>Pengenalan model khusus</td></tr>
+<tr><td>Model sendiri yang Anda unggah dan aktifkan</td><td>Model yang Anda latih sendiri dan unggah ke platform</td><td>Sama seperti di atas</td><td>Pengenalan model sendiri</td></tr>
+<tr><td>Kenali berdasarkan kelas proyek (disarankan)</td><td>Platform tidak punya model yang sesuai; Anda hanya ingin mencari beberapa kelas di proyek</td><td>Satu per satu, lebih lambat</td><td>Pengenalan LLM</td></tr>
+<tr><td>Pengenalan umum LLM</td><td>Mencari berdasarkan kategori besar bahaya keselamatan (kebakaran, kelistrikan, sanitasi lingkungan, dll.)</td><td>Satu per satu</td><td>Pengenalan LLM</td></tr>
+</tbody></table></div>
+<p>Cara memilihnya sederhana: <strong>jika ada model khusus yang sesuai, pakai model khusus</strong> (cepat dan akurat); jika tidak ada, pakai <strong>Kenali berdasarkan kelas proyek</strong>, dan tulis catatan pengenalan tiap kelas dengan jelas (16.5).</p>
+<h3 id="s16-4">16.4 Anotasi otomatis massal dengan model khusus</h3>
+<p>Contoh dengan pemilahan sampah:</p>
+<ol><li>
+Buat proyek deteksi dan impor gambar. Kelas boleh belum dibuat: nama kelas yang dikenali model (misalnya "sampah daur ulang") yang belum ada di proyek akan dibuat otomatis.
+</li><li>
+Buka halaman Anotasi, di "Bantuan AI" sebelah kanan pilih <strong>Xuntong AI</strong>, dan pilih model <strong>pemilahan sampah</strong>.
+</li><li>
+Atur <strong>Keyakinan</strong>: pakai nilai bawaan dulu; naikkan jika kotaknya terlalu banyak, turunkan jika banyak yang terlewat.
+</li><li>
+Tekan <code>P</code> dulu untuk menganotasi gambar saat ini dan melihat hasilnya; jika sudah puas, klik <strong>Pra-anotasi massal</strong>. Semua gambar "Belum dianotasi" yang belum punya anotasi akan dikenali per kumpulan, dan bilah progres menampilkan progresnya.
+</li><li>
+Kotak hasil pengenalan bergaris putus-putus (sumber "Xuntong"). Periksa satu per satu: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <code>Enter</code> untuk menyetujui.
+</li><li>
+Ingin lebih cepat: setelah menganotasi beberapa ratus gambar, latih model sendiri dengan data tersebut (Bab 10); setelah itu pra-anotasi berjalan di komputer Anda tanpa memakai kuota.
+</li></ol>
+<p>Saat proses massal, jika muncul pesan permintaan terlalu sering, aplikasi otomatis memperlambat dan mencoba lagi tanpa memotong kuota dua kali; untuk error seperti kuota tidak cukup atau model belum diaktifkan, proses berhenti dan memberi tahu berapa gambar yang sudah dianotasi.</p>
+<h3 id="s16-5">16.5 Pengenalan berdasarkan kelas proyek dan aturan pengenalan</h3>
+<p>Jika platform tidak punya model yang sesuai, gunakan "Kenali berdasarkan kelas proyek": platform hanya mencari kelas di proyek Anda, nama kelas dipakai apa adanya, dan <strong>apa pun di luar daftar tidak dilaporkan</strong>. Bagus tidaknya hasil sangat bergantung pada seberapa jelas aturan Anda.</p>
+<p><strong>Menulis catatan pengenalan:</strong></p>
+<ol><li>
+Di tombol edit samping kelas, isi <strong>Catatan pengenalan</strong>: apa yang dimaksud kelas ini, apa yang termasuk / tidak termasuk. Misalnya:
+<ul><li>
+Tidak memakai helm: orang tanpa helm di kepala; memakai helm tetapi tali tidak dikaitkan juga termasuk; bingkai hanya kepala dan tubuh bagian atas.
+</li><li>
+Sepeda listrik: sepeda motor listrik roda dua, sepeda listrik; sepeda biasa dan sepeda motor tidak termasuk.
+</li></ul>
+</li><li>
+Atau di samping judul "Bantuan AI" klik <strong>Aturan pengenalan</strong>, lalu di <strong>Aturan saat ini</strong> ubah sekaligus <strong>Aturan umum</strong> (berlaku untuk semua kelas, misalnya "hanya lihat lorong di bagian bawah gambar, abaikan isi poster dan layar") dan catatan tiap kelas, lalu klik <strong>Simpan aturan</strong>.
+</li></ol>
+<p><strong>Mengobrol dengan AI:</strong> jika tidak tahu cara menulis aturan, jelaskan dengan bahasa sehari-hari di <strong>Aturan pengenalan → Mengobrol dengan AI</strong>:</p>
+<ul><li>
+"Memakai helm tetapi tali tidak dikaitkan juga dihitung tidak memakai helm"
+</li><li>
+"Rompi reflektif bukan helm"
+</li><li>
+"Kenapa orang di sebelah kiri gambar ini tidak dikenali?"
+</li></ul>
+<p>Secara bawaan gambar saat ini dilampirkan; setelah AI menjawab, AI mencoba mengenali gambar ini sesuai aturan baru. Jika AI menyarankan perubahan aturan, isinya ditampilkan, dan aturan baru disimpan hanya setelah Anda klik <strong>Terapkan aturan ini</strong>; jika uji pengenalan memberi hasil, klik <strong>Tambahkan kotak hasil uji pengenalan ke gambar ini</strong> untuk langsung memakainya.</p>
+<p><strong>Sinkronkan ke platform Xuntong (opsional):</strong> di bagian paling bawah "Aturan saat ini", klik <strong>Sinkronkan ke platform Xuntong</strong>, dan aturan disimpan ke platform. Secara bawaan tidak aktif, jadi tidak memengaruhi pengenalan platform saat ini.</p>
+<p>Jika ingin pengenalan milik platform Xuntong sendiri (tangkapan, pengiriman alarm) juga hanya melaporkan kelas di proyek Anda, nyalakan <strong>Pakai aturan ini juga untuk pengenalan di platform</strong>. Perhatian: setelah dinyalakan, semua pengenalan di akun Xuntong mengikuti aturan ini; skenario yang berlaku bisa diatur di halaman "Aturan pengenalan" pada konsol Xuntong.</p>
+<p>Setelah terikat, setiap kali aturan disimpan atau diterapkan, isinya otomatis disinkronkan, tetapi status aktif/nonaktif dan skenario yang Anda atur di konsol tidak diubah. Jika tidak ingin sinkron lagi, klik <strong>Lepas ikatan</strong>; aturan di platform tidak dihapus.</p>
+<p><strong>Batasan:</strong> maksimal 30 kelas, nama kelas maksimal 30 karakter; aturan umum maksimal 1000 karakter, catatan pengenalan tiap kelas maksimal 500 karakter; setiap akun Xuntong maksimal 20 set aturan.</p>
+<h3 id="s16-6">16.6 Mengunggah model terlatih ke Xuntong</h3>
+<ol><li>
+Latih model <strong>Deteksi objek</strong> di Wulabel (saat ini Xuntong hanya menerima model deteksi).
+</li><li>
+Buka <strong>Deploy → Ekspor model</strong>, di bagian paling bawah "Unggah ke platform Xuntong AI" ubah nama model, lalu klik <strong>Unggah</strong>. Jika ONNX belum diekspor, akan diekspor otomatis lebih dulu; ambang yang disarankan dari halaman Evaluasi ikut diunggah.
+</li><li>
+Platform memvalidasi selama beberapa detik hingga satu menit: tampil "Memvalidasi" → "Lolos validasi" (atau "Validasi gagal" beserta alasannya).
+</li><li>
+Klik <strong>Buka konsol</strong>, lalu di "Model kustom" klik <strong>Aktifkan</strong>. Setelah diaktifkan, Anda bisa menghubungkan kamera dan mengatur alarm di platform, dan model ini juga bisa dipilih di daftar model halaman Anotasi.
+</li><li>
+Di bawahnya, "Model kustom di platform" menampilkan model yang sudah diunggah, status validasi, dan apakah sudah diaktifkan. Akun tanpa layanan hosting hanya bisa menyimpan 1 model; sebelum mengunggah versi baru, <strong>hapus</strong> dulu versi lama. Ukuran file model maksimal 200 MB.
+</li></ol>
+<h3 id="s16-7">16.7 Mengambil gambar alarm dari lapangan untuk perbaikan berkelanjutan</h3>
+<p>Setelah model berjalan, tangkapan alarm dari lapangan berisi positif palsu dan objek terlewat, dan itulah data yang paling layak ditambahkan:</p>
+<ol><li>
+<strong>Data → Opsi impor lainnya → Ambil gambar alarm dari Xuntong AI</strong>.
+</li><li>
+Pilih rentang waktu (1 / 3 / 7 hari terakhir), alarm dari model mana, dan jumlah gambar maksimal. Secara bawaan dicentang <strong>Gunakan kotak hasil deteksi platform sebagai pra-anotasi</strong>.
+</li><li>
+Gambar yang diambil disimpan di folder <code>images/xuntong_&lt;waktu&gt;/</code> dalam proyek, dan kotaknya bergaris putus-putus (sumber "Xuntong").
+</li><li>
+Perbaiki satu per satu: hapus kotak positif palsu (gambar yang memang tidak berisi objek langsung <strong>Setujui</strong> sebagai sampel negatif), tambahkan yang terlewat.
+</li><li>
+Latih ulang, evaluasi, lalu unggah versi baru untuk menggantikan model lama di platform.
+</li></ol>
+<p>Perhatian: platform menyimpan gambar alarm selama 7 hari, jadi ambil secara rutin; hanya akun yang sudah mengatur saluran pengiriman yang menghasilkan catatan alarm.</p>
+<p>Inilah siklus tertutupnya: <strong>anotasi → pelatihan → unggah ke Xuntong → alarm di lapangan → ambil dan perbaiki → latih lagi</strong>, dan model makin akurat seiring pemakaian.</p>
+<h3 id="s16-8">16.8 Xuntong AI dalam kolaborasi</h3>
+<ul><li>
+<strong>Relay resmi</strong>: di halaman Kolaborasi, pilih cara berbagi <strong>Online · Relay resmi Xuntong</strong>; anggota dari internet luar terhubung melalui server Xuntong tanpa memerlukan server Anda sendiri. Anda harus masuk ke akun Xuntong dulu. Setiap akun maksimal menjalankan 3 sesi berbagi sekaligus; gambar dan anotasi diteruskan melalui server Xuntong dan tidak disimpan. Untuk proyek dengan data sensitif, gunakan LAN atau relay sendiri.
+</li><li>
+<strong>Apa yang bisa dipakai anggota</strong>: anggota tidak bisa langsung melakukan pra-anotasi dengan Xuntong AI (karena akan memakai kuota Anda); jika "Anggota dapat memakai bantuan AI" dinyalakan, anggota bisa membuka aturan pengenalan dan mengobrol dengan AI (memakai kuota Anda). Boleh tidaknya mengubah aturan mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".
+</li></ul>
+<h3 id="s16-9">16.9 Pertanyaan umum</h3>
+<ul><li>
+<strong>Browser tidak merespons setelah klik masuk</strong>: klik <strong>Buka kembali</strong> di jendela pop-up, atau salin alamatnya dan buka di browser. Lakukan hal yang sama jika komputer kantor melarang browser terbuka otomatis.
+</li><li>
+<strong>Tombol "Izinkan" di halaman web tidak bisa diklik</strong>: jumlah Key akun sudah penuh; nonaktifkan Key yang tidak dipakai di halaman "API Key" pada konsol Xuntong.
+</li><li>
+<strong>Muncul pesan koneksi gagal</strong>:
+<ul><li>
+Lihat alasan di pesan tersebut;
+</li><li>
+Untuk Key yang diisi manual, periksa apakah disalin lengkap (diawali <code>sk-live-</code>), apakah diaktifkan di konsol, dan apakah ada daftar IP yang diizinkan (Key yang diberikan saat masuk tidak punya daftar IP);
+</li><li>
+Anda juga bisa keluar lalu masuk lagi.
+</li></ul>
+</li><li>
+<strong>Muncul pesan "kuota habis atau permintaan terlalu sering"</strong>: lihat sisa kuota di halaman Pengaturan; jika kuota habis, perpanjang atau beli paket tambahan di Xuntong. Kecepatan anotasi massal sudah diatur oleh aplikasi.
+</li><li>
+<strong>Model khusus tertentu tidak ada di daftar model</strong>: berarti akun belum mengaktifkannya; aktifkan paket yang sesuai di Xuntong AI.
+</li><li>
+<strong>Nama kelas hasil pengenalan berbeda dengan nama di proyek</strong>: model khusus memakai nama kelasnya sendiri, dan kelas yang belum ada di proyek dibuat otomatis. Untuk menyeragamkan nama, gunakan "Kenali berdasarkan kelas proyek", atau ganti nama kelas saat mengedit kelas setelah pengenalan.
+</li><li>
+<strong>Xuntong yang dipasang secara privat</strong>: di bagian "Lanjutan" pada Pengaturan, isi alamat platform dan API Key milik Anda sendiri.
+</li></ul>
+<h2 id="keys">Pintasan keyboard</h2>
+<p><strong>Umum (halaman Anotasi)</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Tombol</th><th>Fungsi</th>
+</tr></thead><tbody>
+<tr><td>1–9</td><td>Ganti kelas (proyek klasifikasi: langsung memilih kelas)</td></tr>
+<tr><td>A / D atau ← / →</td><td>Gambar sebelumnya / berikutnya</td></tr>
+<tr><td>Enter</td><td>Setujui dan lanjut ke gambar berikutnya</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>Urungkan / ulangi</td></tr>
+<tr><td>?</td><td>Buka panel pintasan keyboard</td></tr>
+<tr><td>Ctrl+D</td><td>Salin anotasi gambar sebelumnya (klasifikasi: pakai kelas gambar sebelumnya)</td></tr>
+<tr><td>P</td><td>Prediksi / anotasi gambar ini dengan bantuan AI</td></tr>
+<tr><td>F</td><td>Sesuaikan dengan jendela</td></tr>
+<tr><td>Roda mouse</td><td>Zoom</td></tr>
+<tr><td>Seret dengan Spasi / seret klik kanan</td><td>Menggeser gambar</td></tr>
+</tbody></table></div>
+<p><strong>Deteksi, segmentasi, keypoint</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Tombol</th><th>Fungsi</th>
+</tr></thead><tbody>
+<tr><td>R</td><td>Gambar kotak / gambar kontur / gambar kotak objek</td></tr>
+<tr><td>V</td><td>Pilih, sesuaikan</td></tr>
+<tr><td>S</td><td>Pilih cerdas SAM</td></tr>
+<tr><td>Del / Backspace</td><td>Hapus objek yang dipilih</td></tr>
+<tr><td>H</td><td>Sembunyikan / tampilkan nama kelas</td></tr>
+<tr><td>Esc</td><td>Batalkan pilihan</td></tr>
+</tbody></table></div>
+<p><strong>Saat menggambar poligon</strong>: klik untuk menambah titik, klik ganda atau Enter untuk menutup, Backspace untuk membatalkan titik terakhir.</p>
+<p><strong>Saat menandai keypoint</strong>: klik = terlihat, Shift+klik = terhalang, N lewati, Backspace kembali ke titik sebelumnya, Esc atau Enter selesai.</p>
+<p><strong>Saat memilih dengan SAM</strong>: klik untuk memilih, Shift+klik untuk mengecualikan, Backspace membatalkan titik terakhir, Enter menerima, Esc membatalkan.</p>
+<p><strong>Proyek klasifikasi</strong>: Del menghapus kelas.</p>
+
+    <hr>
+    <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
+  </article>
+</div>
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+    <div class="foot-links">
+      <a href="index.html">Beranda</a>
+      <a href="guide.html">Tutorial</a>
+      <a href="index.html#download">Unduh</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · Penulis: 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Open source dengan lisensi Apache-2.0</div>
+  </div>
+</footer>
+
+</body>
+</html>
