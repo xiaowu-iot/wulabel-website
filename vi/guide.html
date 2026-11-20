@@ -230,6 +230,15 @@ Muốn quay lại môi trường của phần mềm: xóa trống đường dẫ
 <h3 id="s2-5">2.5 Kiểm tra cập nhật</h3>
 <p>Mỗi lần khởi động, phần mềm tự kiểm tra một lần xem có phiên bản mới không; nếu có, góc dưới bên phải sẽ hiện thông báo. Nhấn <strong>Cập nhật ngay</strong>, phần mềm sẽ tải bản mới ở chế độ nền, kiểm tra xong thì tự cài, cài xong tự mở lại, bạn không phải nhấn nút nào (Windows chỉ hiện một thanh tiến trình cài đặt; trên Linux, nếu cài bằng .deb thì từ v0.4.2 cũng tự cập nhật được, khi cài có thể cần nhập mật khẩu hệ thống một lần). Dự án và dữ liệu đều được giữ nguyên (từ v0.4.1). Bạn cũng có thể nhấn “Tải xuống” để mở trang tải. Không muốn thấy thông báo của một phiên bản nào đó nữa thì nhấn “Không nhắc lại phiên bản này”. Trong mục “Giới thiệu &amp; cập nhật” ở cuối trang Cài đặt, bạn cũng có thể nhấn <strong>Kiểm tra cập nhật</strong> thủ công.</p>
 <p>Khi kiểm tra cập nhật, phần mềm chỉ gửi phiên bản phần mềm, loại hệ điều hành và một mã ẩn danh ngẫu nhiên, dùng để ước tính khoảng bao nhiêu người đang dùng; không có ảnh, dự án hay bất kỳ thông tin cá nhân nào. Không muốn kết nối mạng để kiểm tra thì tắt <strong>Tự động kiểm tra cập nhật khi khởi động</strong> trong “Giới thiệu &amp; cập nhật”.</p>
+<h3 id="s2-6">2.6 Ngôn ngữ, giao diện và công tắc Xuntong AI</h3>
+<p>Ở đầu trang Cài đặt, bạn có thể đổi các mục sau:</p>
+<ul><li>
+<strong>语言 / Language</strong> (từ v0.5.0): giao diện hỗ trợ 简体中文, 繁體中文, English, 日本語, 한국어, Español, Português, Русский, Deutsch, Français, Tiếng Việt, Bahasa Indonesia. Mặc định là <strong>Theo hệ thống</strong> (hệ thống tiếng Trung thì hiện tiếng Trung, ngôn ngữ chưa hỗ trợ thì hiện tiếng Anh); đổi xong giao diện sẽ tải lại. Nhật ký huấn luyện, thông báo lỗi, báo cáo bàn giao và hướng dẫn của gói dịch vụ suy luận cũng dùng ngôn ngữ này.
+</li><li>
+<strong>Giao diện</strong> (từ v0.5.1): <strong>Theo hệ thống</strong>, <strong>Sáng</strong> hoặc <strong>Tối</strong>. Mặc định theo chế độ sáng hoặc tối của hệ thống. Các vùng xem ảnh như khung gán nhãn và xem trước ảnh luôn giữ màu tối để nhìn ảnh rõ hơn.
+</li><li>
+<strong>Công tắc Xuntong AI</strong> (từ v0.5.2): công tắc ở góc trên bên phải thẻ “Xuntong AI”. Giao diện tiếng Trung giản thể mặc định bật, các ngôn ngữ khác mặc định tắt. Khi tắt, Xuntong AI và quy tắc nhận dạng ở trang Gán nhãn, lấy ảnh cảnh báo ở trang Dữ liệu, tải lên Xuntong ở trang Triển khai và máy chủ trung chuyển chính thức của Xuntong ở trang Cộng tác đều bị ẩn; bật lên nếu bạn cần.
+</li></ul>
 <h2 id="s3"><span class="num">03</span> Tạo và mở dự án</h2>
 <p><strong>Mỗi dự án là một thư mục</strong>: ảnh (bản sao chép vào), nhãn, mô hình, lịch sử huấn luyện đều nằm trong đó. Chép cả thư mục sang máy khác là mở được ngay.</p>
 <p>Nếu là lần đầu dùng, phía trên trang “Dự án” có <strong>hướng dẫn cho người mới</strong>, dẫn bạn đi qua sáu bước: cài môi trường huấn luyện, tạo dự án, nhập ảnh, gán nhãn một ít, huấn luyện, gán nhãn trước và triển khai; bước nào làm xong sẽ tự được đánh dấu. Nhấn × ở góc trên bên phải để đóng, sau này nhấn “Hiện hướng dẫn cho người mới” để mở lại.</p>
