@@ -160,7 +160,7 @@ Der Mac meldet beim ersten Öffnen, dass der Entwickler nicht verifiziert werden
 <tr><td>Datencheck</td><td>Probleme finden: fehlende und falsche Annotationen, doppelte Bilder usw.</td></tr>
 <tr><td>Trainieren</td><td>Modell wählen, Parameter einstellen, Training starten, Trainingsläufe ansehen</td></tr>
 <tr><td>Evaluieren</td><td>Metriken, Konfusionsmatrix, Fehlerbeispiele, empfohlener Schwellenwert, Fehlalarmtest, Bericht exportieren</td></tr>
-<tr><td>Bereitstellen</td><td>Live-Test, Modell exportieren, Inferenz-Servicepaket erstellen, Rückfluss aus dem Feld importieren</td></tr>
+<tr><td>Bereitstellen</td><td>Live-Test, Modell exportieren, Inferenz-Servicepaket erstellen, Felddaten-Rückfluss importieren</td></tr>
 <tr><td>Zusammenarbeit</td><td>Echtzeit-Zusammenarbeit im Team: Freigabe starten (LAN / online), Mitglieder, Aufgaben zuweisen, Fortschritt</td></tr>
 <tr><td>Einstellungen</td><td>Trainingsumgebung installieren, Downloadquelle, Xuntong AI</td></tr>
 </tbody></table></div>
@@ -1121,7 +1121,7 @@ Beim Export gibt es dann eine zusätzliche Fortschrittsphase „Anonymisieren“
 </li></ol>
 <p>Anonymisiert werden nur die exportierten Kopien, die Originale im Projekt bleiben unverändert. Die automatische Suche kann sehr kleine, seitliche oder weit entfernte Objekte übersehen. Prüf wichtige Daten stichprobenartig.</p>
 <h2 id="s14"><span class="num">14</span> Bereitstellung</h2>
-<p>Klicke links auf <strong>Bereitstellen</strong> und wähle ein trainiertes Modell. Die Seite hat vier Tabs: <strong>Live-Test</strong>, <strong>Modell exportieren</strong>, <strong>Inferenz-Servicepaket</strong>, <strong>Rückfluss aus dem Feld</strong>.</p>
+<p>Klicke links auf <strong>Bereitstellen</strong> und wähle ein trainiertes Modell. Die Seite hat vier Tabs: <strong>Live-Test</strong>, <strong>Modell exportieren</strong>, <strong>Inferenz-Servicepaket</strong>, <strong>Felddaten-Rückfluss</strong>.</p>
 <h3 id="s14-1">14.1 Live-Test</h3>
 <p>Schließ eine Kamera oder ein Video an und sieh dir das Modell im Einsatz an:</p>
 <ol><li>
@@ -1188,17 +1188,17 @@ MQTT: Serveradresse, Topic, Benutzername, Passwort (leer = keine Weiterleitung).
 </li><li>
 <strong>Dienst</strong>: <strong>Port der HTTP-Schnittstelle</strong>; <strong>GPU-Inferenz</strong> (auf dem Rechner vor Ort muss onnxruntime-gpu installiert sein, sonst wird automatisch die CPU genutzt).
 </li><li>
-<strong>Rückfluss aus dem Feld</strong>: Bilder, bei denen das Modell unsicher ist (Konfidenz im eingestellten Bereich), werden im Ordner <code>reflux/</code> des Servicepakets gespeichert.
+<strong>Felddaten-Rückfluss</strong>: Bilder, bei denen das Modell unsicher ist (Konfidenz im eingestellten Bereich), werden im Ordner <code>reflux/</code> des Servicepakets gespeichert.
 </li><li>
 Wähle unter <strong>Ausgabe nach</strong> den Ort und klicke auf <strong>Inferenz-Servicepaket erstellen</strong>.
 </li><li>
 Kopiere den ganzen Ordner auf den Rechner vor Ort: Unter Windows doppelklickst du <code>run.bat</code>, unter Linux führst du <code>sh run.sh</code> aus. Die Konfiguration steht in <code>config.json</code>, die Erklärung in <code>README.md</code>. Der Rechner vor Ort braucht weder PyTorch noch Grafikkarte, nur onnxruntime, OpenCV und numpy.
 </li></ol>
-<h3 id="s14-4">14.4 Rückfluss aus dem Feld</h3>
+<h3 id="s14-4">14.4 Felddaten-Rückfluss</h3>
 <ol><li>
 Läuft das Servicepaket vor Ort, speichert es Bilder, bei denen das Modell unsicher ist, im Ordner <code>reflux/</code>.
 </li><li>
-Kopiere <code>reflux/</code> regelmäßig zurück, klicke im Tab <strong>Rückfluss aus dem Feld</strong> auf <strong>Bilder aus dem Feldeinsatz importieren</strong> und wähle diesen Ordner.
+Kopiere <code>reflux/</code> regelmäßig zurück, klicke im Tab <strong>Felddaten-Rückfluss</strong> auf <strong>Felddaten-Bilder importieren</strong> und wähle diesen Ordner.
 </li><li>
 Klicke auf <strong>Zum Annotieren</strong>, filtere nach „Nicht annotiert“, lass das Modell vorannotieren und korrigiere.
 </li><li>
@@ -1235,7 +1235,7 @@ Klicke auf <strong>Senden</strong>. Beschreibung, Screenshot, Protokolle, Softwa
 </li></ol>
 <p>Du kannst auch im Open-Source-Repository auf GitHub ein Issue anlegen.</p>
 <h2 id="s16"><span class="num">16</span> Xuntong AI im Überblick</h2>
-<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) ist eine KI-Erkennungsplattform: mit fertigen spezialisierten Erkennungsmodellen (Mülltrennung, Schutzhelme, Rauch und Feuer usw.) und Erkennung per großem Sprachmodell (LLM). Außerdem hostet sie deine eigenen Modelle, bindet Kameras an und leitet Alarme weiter. Mit Wulabel verbunden, werden <strong>Annotieren, Trainieren, Einsatz und Rückfluss aus dem Feld</strong> zu einem geschlossenen Kreislauf. Die vorherigen Kapitel erklären die Funktionen verstreut, dieses Kapitel fasst sie zusammen.</p>
+<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) ist eine KI-Erkennungsplattform: mit fertigen spezialisierten Erkennungsmodellen (Mülltrennung, Schutzhelme, Rauch und Feuer usw.) und Erkennung per großem Sprachmodell (LLM). Außerdem hostet sie deine eigenen Modelle, bindet Kameras an und leitet Alarme weiter. Mit Wulabel verbunden, werden <strong>Annotieren, Trainieren, Einsatz und Felddaten-Rückfluss</strong> zu einem geschlossenen Kreislauf. Die vorherigen Kapitel erklären die Funktionen verstreut, dieses Kapitel fasst sie zusammen.</p>
 <p>Wo Wulabel Xuntong AI nutzt:</p>
 <div class="tbl"><table><thead><tr>
 <th>Wo</th><th>Was</th><th>Siehe</th>

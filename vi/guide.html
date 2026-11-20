@@ -111,7 +111,7 @@
       <li><a href="#s4">Nhập dữ liệu</a></li>
       <li><a href="#s5">Gán nhãn</a></li>
       <li><a href="#s6">Gán nhãn có hỗ trợ AI</a></li>
-      <li><a href="#s7">Kiểm tra sức khỏe dữ liệu</a></li>
+      <li><a href="#s7">Kiểm tra dữ liệu</a></li>
       <li><a href="#s8">Phiên bản tập dữ liệu</a></li>
       <li><a href="#s9">Cộng tác nhiều người</a></li>
       <li><a href="#s10">Huấn luyện</a></li>
@@ -157,7 +157,7 @@ Lần đầu mở trên Mac sẽ báo “không thể xác minh nhà phát tri�
 <tr><td>Dự án</td><td>Tạo, mở, chuyển đổi dự án</td></tr>
 <tr><td>Dữ liệu</td><td>Nhập ảnh / video / tập dữ liệu, quản lý ảnh, xuất tập dữ liệu</td></tr>
 <tr><td>Gán nhãn</td><td>Vẽ khung, vẽ đa giác, chọn lớp, chấm điểm khóa, hỗ trợ AI và gán nhãn trước</td></tr>
-<tr><td>Kiểm tra sức khỏe</td><td>Tìm ra các vấn đề như gán thiếu, gán sai, ảnh trùng lặp</td></tr>
+<tr><td>Kiểm tra dữ liệu</td><td>Tìm ra các vấn đề như gán thiếu, gán sai, ảnh trùng lặp</td></tr>
 <tr><td>Huấn luyện</td><td>Chọn mô hình, chỉnh tham số, bắt đầu huấn luyện, xem lịch sử huấn luyện</td></tr>
 <tr><td>Đánh giá</td><td>Xem chỉ số, ma trận nhầm lẫn, ca sai, ngưỡng đề xuất, kiểm thử báo nhầm, xuất báo cáo</td></tr>
 <tr><td>Triển khai</td><td>Kiểm thử trực tiếp, xuất mô hình, tạo gói dịch vụ suy luận, nhập dữ liệu hồi lưu từ hiện trường</td></tr>
@@ -189,7 +189,7 @@ Bản CPU: không có GPU NVIDIA.
 </li><li>
 (Không bắt buộc) <strong>Vị trí cài đặt</strong>: mặc định cài vào thư mục dữ liệu cục bộ trên ổ C. Nếu ổ C sắp đầy, nhấn chọn để chuyển sang ổ còn nhiều dung lượng, rồi nhấn <strong>Lưu</strong>.
 </li><li>
-Nhấn <strong>Cài đặt</strong>. Bản GPU khoảng 3 GB, sẽ tự tải uv, Python 3.11, PyTorch, dưới thanh tiến trình có hiện thời gian còn lại. Chỉ cần cài một lần.
+Nhấn <strong>Cài đặt một chạm</strong>. Bản GPU khoảng 3 GB, sẽ tự tải uv, Python 3.11, PyTorch, dưới thanh tiến trình có hiện thời gian còn lại. Chỉ cần cài một lần.
 </li><li>
 Cài xong, trạng thái chuyển thành <strong>Sẵn sàng</strong>, bên dưới hiện “GPU khả dụng (cuda)”.
 </li></ol>
@@ -620,8 +620,8 @@ Muốn nhận diện của chính nền tảng Xuntong (trợ lý chụp ảnh, 
 <p>Khi cộng tác, thành viên cũng có thể mở quy tắc nhận diện và trò chuyện với AI (nếu người chủ trì cho phép hỗ trợ AI, sẽ dùng hạn mức của người chủ trì); có được sửa quy tắc hay không thì theo công tắc “Thành viên có thể thêm, sửa lớp”.</p>
 <h3 id="s6-5">6.5 Kiểm tra kết quả hỗ trợ</h3>
 <p>Khung và đa giác do AI gán hiện bằng <strong>nét đứt</strong>. Hãy kiểm tra một lượt: xóa cái sai, kéo lại cái lệch, bổ sung chỗ thiếu, rồi nhấn <span class="kbd">Enter</span> để duyệt.</p>
-<h2 id="s7"><span class="num">07</span> Kiểm tra sức khỏe dữ liệu</h2>
-<p>Nhấn <strong>Kiểm tra sức khỏe</strong> ở bên trái, một nhấn là tìm ra các vấn đề trong dữ liệu.</p>
+<h2 id="s7"><span class="num">07</span> Kiểm tra dữ liệu</h2>
+<p>Nhấn <strong>Kiểm tra dữ liệu</strong> ở bên trái, một nhấn là tìm ra các vấn đề trong dữ liệu.</p>
 <ol><li>
 Chọn cách kiểm tra:
 <ul><li>
@@ -630,7 +630,7 @@ Chọn cách kiểm tra:
 Chưa có mô hình: chọn “Chỉ kiểm tra theo quy tắc (không dùng mô hình)”.
 </li></ul>
 </li><li>
-Nhấn <strong>Bắt đầu kiểm tra sức khỏe</strong>.
+Nhấn <strong>Bắt đầu kiểm tra dữ liệu</strong>.
 </li><li>
 Kết quả được hiển thị theo loại vấn đề:
 <div class="tbl"><table><thead><tr>
@@ -813,7 +813,7 @@ Máy tính của bạn phải luôn bật, Wulabel phải luôn bật cộng tá
 <tr><td>Gán nhãn trước bằng Xuntong AI</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Trò chuyện với AI về quy tắc nhận diện</td><td>✓</td><td>Theo công tắc “Hỗ trợ AI” (dùng hạn mức Xuntong của bạn)</td><td>Theo công tắc</td></tr>
 <tr><td>Giao nhiệm vụ, quản lý thành viên, thống kê</td><td>✓</td><td></td><td></td></tr>
-<tr><td>Nhập, xuất, huấn luyện, triển khai, kiểm tra sức khỏe</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Nhập, xuất, huấn luyện, triển khai, kiểm tra dữ liệu</td><td>✓</td><td></td><td></td></tr>
 </tbody></table></div>
 <p>Mỗi ảnh tại một thời điểm chỉ một người được sửa: ai mở trước thì giữ “khóa”, người khác mở ra chỉ xem được và thấy trực tiếp thay đổi của người đó. Khi người đó chuyển sang ảnh sau, đóng trang hoặc mất mạng 90 giây, khóa sẽ tự được nhả.</p>
 <h3 id="s9-8">9.8 Một ví dụ hoàn chỉnh</h3>
@@ -900,7 +900,7 @@ Chọn thư mục gói. Tùy chọn: <strong>Khi xung đột thì ghi đè bằn
 Nhấn <strong>Gộp</strong>. Kết quả hiện số ảnh đã gộp, số ảnh không thay đổi, số ảnh thêm mới, số ảnh xung đột. Khi có xung đột, nhấn <strong>Xem từng ảnh</strong>.
 </li></ol>
 <h2 id="s10"><span class="num">10</span> Huấn luyện</h2>
-<p>Nhấn <strong>Huấn luyện</strong> ở bên trái. Trước lần huấn luyện đầu tiên cần cài môi trường huấn luyện (xem chương 2); nếu chưa cài, trang sẽ nhắc bạn <strong>Cài đặt</strong>.</p>
+<p>Nhấn <strong>Huấn luyện</strong> ở bên trái. Trước lần huấn luyện đầu tiên cần cài môi trường huấn luyện (xem chương 2); nếu chưa cài, trang sẽ nhắc bạn <strong>Cài đặt ngay</strong>.</p>
 <h3 id="s10-1">10.1 Thiết lập tham số huấn luyện</h3>
 <p>Phía trên trang hiện số “Ảnh dùng được để huấn luyện”. Ảnh chưa chia sẽ được tự động phân vào tập huấn luyện và tập kiểm định theo tỉ lệ 8:2 khi bắt đầu huấn luyện.</p>
 <div class="tbl"><table><thead><tr>
@@ -984,7 +984,7 @@ Nhấn <strong>So sánh mục đã chọn (N)</strong>.
 Trong cửa sổ so sánh: tham số và dữ liệu đặt cạnh nhau (chỗ khác nhau được in đậm), các chỉ số, đường cong mất mát chồng lên nhau; kết quả theo từng lớp đánh dấu lần tốt nhất.
 </li></ol>
 <h3 id="s10-6">10.6 Nhập mô hình bên ngoài</h3>
-<p>Mô hình phát hiện đã huấn luyện ở nơi khác (ví dụ Ultralytics YOLO), sau khi xuất ra ONNX có thể nhập vào để gán nhãn trước, kiểm tra sức khỏe, đánh giá và kiểm thử báo nhầm (không huấn luyện tiếp hay triển khai được). Hiện chỉ hỗ trợ dự án phát hiện.</p>
+<p>Mô hình phát hiện đã huấn luyện ở nơi khác (ví dụ Ultralytics YOLO), sau khi xuất ra ONNX có thể nhập vào để gán nhãn trước, kiểm tra dữ liệu, đánh giá và kiểm thử báo nhầm (không huấn luyện tiếp hay triển khai được). Hiện chỉ hỗ trợ dự án phát hiện.</p>
 <ol><li>
 Nhấn <strong>Nhập mô hình bên ngoài</strong> phía trên lịch sử huấn luyện.
 </li><li>

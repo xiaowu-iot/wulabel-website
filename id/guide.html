@@ -111,7 +111,7 @@
       <li><a href="#s4">Impor data</a></li>
       <li><a href="#s5">Anotasi</a></li>
       <li><a href="#s6">Anotasi dengan bantuan AI</a></li>
-      <li><a href="#s7">Pemeriksaan kesehatan data</a></li>
+      <li><a href="#s7">Cek data</a></li>
       <li><a href="#s8">Versi dataset</a></li>
       <li><a href="#s9">Kolaborasi tim</a></li>
       <li><a href="#s10">Pelatihan</a></li>
@@ -157,7 +157,7 @@ Saat pertama dibuka di Mac akan muncul pesan "pengembang tidak dapat diverifikas
 <tr><td>Proyek</td><td>Membuat, membuka, dan berganti proyek</td></tr>
 <tr><td>Data</td><td>Mengimpor gambar / video / dataset, mengelola gambar, mengekspor dataset</td></tr>
 <tr><td>Anotasi</td><td>Menggambar kotak dan kontur, memilih kelas, menandai keypoint, bantuan AI dan pra-anotasi</td></tr>
-<tr><td>Pemeriksaan kesehatan</td><td>Menemukan masalah seperti objek terlewat, label salah, gambar duplikat</td></tr>
+<tr><td>Cek data</td><td>Menemukan masalah seperti objek terlewat, label salah, gambar duplikat</td></tr>
 <tr><td>Pelatihan</td><td>Memilih model, mengatur parameter, memulai pelatihan, melihat riwayat pelatihan</td></tr>
 <tr><td>Evaluasi</td><td>Melihat metrik, matriks konfusi, contoh kesalahan, ambang yang disarankan, uji positif palsu, ekspor laporan</td></tr>
 <tr><td>Deploy</td><td>Uji langsung, ekspor model, membuat paket layanan inferensi, mengimpor data balik dari lapangan</td></tr>
@@ -325,7 +325,7 @@ Centang <strong>Lewati frame yang hampir identik</strong>: lebih sedikit gambar 
 </li><li>
 Klik <strong>Mulai perekaman</strong>. Gambar langsung disimpan sambil direkam, dan muncul satu per satu di halaman Data.
 </li><li>
-Selama perekaman Anda bisa klik <strong>Perkecil</strong> untuk mengerjakan hal lain; di kanan bawah tampil "Merekam · N frame diekstrak", klik <strong>Bentangkan</strong> untuk kembali. Klik <strong>Hentikan perekaman</strong> kapan saja untuk berhenti; gambar yang sudah direkam tetap disimpan.
+Selama perekaman Anda bisa klik <strong>Perkecil</strong> untuk mengerjakan hal lain; di kanan bawah tampil "Merekam · N frame diekstrak", klik <strong>Perluas</strong> untuk kembali. Klik <strong>Hentikan perekaman</strong> kapan saja untuk berhenti; gambar yang sudah direkam tetap disimpan.
 </li><li>
 Gambar hasil rekaman disimpan di folder <code>images/stream_&lt;alamat&gt;_&lt;waktu&gt;/</code> dalam proyek. Setelah selesai, klik <strong>Buka folder</strong> untuk melihatnya.
 </li></ol>
@@ -620,8 +620,8 @@ Jika ingin pengenalan milik platform Xuntong sendiri (asisten tangkapan, pengiri
 <p>Saat berkolaborasi, anggota juga bisa membuka aturan pengenalan dan mengobrol dengan AI (jika host mengizinkan bantuan AI, yang dipakai adalah kuota host); boleh tidaknya mengubah aturan mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".</p>
 <h3 id="s6-5">6.5 Memeriksa hasil bantuan AI</h3>
 <p>Kotak dan kontur hasil AI tampil dengan <strong>garis putus-putus</strong>. Periksa sekali: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <span class="kbd">Enter</span> untuk menyetujui.</p>
-<h2 id="s7"><span class="num">07</span> Pemeriksaan kesehatan data</h2>
-<p>Klik <strong>Pemeriksaan kesehatan</strong> di kiri untuk menemukan masalah dalam data sekali klik.</p>
+<h2 id="s7"><span class="num">07</span> Cek data</h2>
+<p>Klik <strong>Cek data</strong> di kiri untuk menemukan masalah dalam data sekali klik.</p>
 <ol><li>
 Pilih cara pemeriksaan:
 <ul><li>
@@ -630,7 +630,7 @@ Jika sudah punya model terlatih: pilih "Periksa dengan model: nama model · mAP5
 Jika belum punya model: pilih "Hanya pemeriksaan aturan (tanpa model)".
 </li></ul>
 </li><li>
-Klik <strong>Mulai pemeriksaan kesehatan</strong>.
+Klik <strong>Mulai cek data</strong>.
 </li><li>
 Hasil ditampilkan per jenis masalah:
 <div class="tbl"><table><thead><tr>
@@ -813,7 +813,7 @@ Komputer Anda harus tetap menyala dan Wulabel harus tetap menjalankan kolaborasi
 <tr><td>Pra-anotasi Xuntong AI</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Mengobrol dengan AI tentang aturan pengenalan</td><td>✓</td><td>Tergantung sakelar "Bantuan AI" (memakai kuota Xuntong Anda)</td><td>Tergantung sakelar</td></tr>
 <tr><td>Menugaskan pekerjaan, mengelola anggota, statistik</td><td>✓</td><td></td><td></td></tr>
-<tr><td>Impor, ekspor, pelatihan, deploy, pemeriksaan kesehatan</td><td>✓</td><td></td><td></td></tr>
+<tr><td>Impor, ekspor, pelatihan, deploy, cek data</td><td>✓</td><td></td><td></td></tr>
 </tbody></table></div>
 <p>Satu gambar hanya bisa diubah oleh satu orang pada satu waktu: siapa yang membukanya lebih dulu mendapat "kunci", dan orang lain yang membukanya hanya bisa melihat, sambil melihat perubahannya secara langsung. Setelah ia pindah ke gambar berikutnya, menutup halaman, atau terputus dari jaringan selama 90 detik, kunci otomatis dilepas.</p>
 <h3 id="s9-8">9.8 Contoh lengkap</h3>
@@ -984,7 +984,7 @@ Klik <strong>Bandingkan yang dipilih (N)</strong>.
 Di jendela perbandingan: parameter dan data berdampingan (yang berbeda dicetak tebal), setiap metrik, dan kurva loss yang ditumpuk; hasil per kelas menandai pelatihan terbaik.
 </li></ol>
 <h3 id="s10-6">10.6 Impor model eksternal</h3>
-<p>Model deteksi yang dilatih di tempat lain (misalnya Ultralytics YOLO) bisa diekspor ke ONNX lalu diimpor, untuk pra-anotasi, pemeriksaan kesehatan, evaluasi, dan uji positif palsu (tidak bisa dilanjutkan pelatihannya atau di-deploy). Saat ini hanya untuk proyek deteksi.</p>
+<p>Model deteksi yang dilatih di tempat lain (misalnya Ultralytics YOLO) bisa diekspor ke ONNX lalu diimpor, untuk pra-anotasi, cek data, evaluasi, dan uji positif palsu (tidak bisa dilanjutkan pelatihannya atau di-deploy). Saat ini hanya untuk proyek deteksi.</p>
 <ol><li>
 Di atas riwayat pelatihan, klik <strong>Impor model eksternal</strong>.
 </li><li>

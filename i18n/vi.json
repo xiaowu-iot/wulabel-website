@@ -38,7 +38,7 @@
   "一键安装训练环境，自动识别显卡、选对 PyTorch 版本，内置国内镜像加速。不用自己折腾 CUDA 和依赖。": "Cài môi trường huấn luyện một chạm, tự nhận GPU và chọn đúng phiên bản PyTorch, có sẵn mirror Trung Quốc để tải nhanh. Không phải tự loay hoay với CUDA và các thư viện phụ thuộc.",
   "一直走到现场部署": "Đi đến tận triển khai ở hiện trường",
   "导出 ONNX / OpenVINO，接 RTSP 摄像头实时验证，生成能直接拉流告警的推理服务包。不止标注，管到落地。": "Xuất ONNX / OpenVINO, kết nối camera RTSP để kiểm thử trực tiếp, tạo gói dịch vụ suy luận kéo luồng video và cảnh báo ngay được. Không chỉ gán nhãn mà lo đến tận khi đưa vào vận hành.",
-  "数据体检": "Kiểm tra sức khỏe dữ liệu",
+  "数据体检": "Kiểm tra dữ liệu",
   "自动找出极小框、重复框、近似重复的图、类别不均衡，还能用模型挑出疑似漏标和标错，一键修好再训练。": "Tự tìm ra khung quá nhỏ, khung trùng lặp, ảnh gần như trùng lặp, lớp mất cân bằng; còn có thể dùng mô hình tìm ra chỗ nghi gán thiếu và gán sai, một nhấn là sửa xong rồi huấn luyện lại.",
   "开源免费": "Mã nguồn mở, miễn phí",
   "Apache-2.0 协议，个人和商用都免费。训练用的是 Apache-2.0 的 YOLOX 和 BSD 许可的 torchvision 模型，辅助标注用的 SAM、OWL 也是 Apache-2.0，训出来的模型可以放心商用。": "Giấy phép Apache-2.0, miễn phí cho cả cá nhân và thương mại. Huấn luyện dùng YOLOX (Apache-2.0) và các mô hình torchvision (giấy phép BSD), SAM và OWL dùng cho gán nhãn hỗ trợ cũng là Apache-2.0, mô hình huấn luyện ra có thể yên tâm dùng cho mục đích thương mại.",
@@ -97,7 +97,7 @@
   "v0.3.0 起可以训练 YOLO 系列的 YOLOX，有 Nano、Tiny、S、M、L 五种规格：Nano、Tiny 适合 CPU 和 NPU 边缘盒子，S 速度和精度最均衡，M、L 适合有显卡、要精度的场景。用 YOLOX 官方的 Mosaic、MixUp 等数据增强和 COCO 预训练权重，训好后能评估、预标注、导出 ONNX / OpenVINO / TensorRT / RKNN，也能直接上传巡瞳 AI 平台。": "Từ v0.3.0 có thể huấn luyện YOLOX thuộc dòng YOLO, có năm cỡ Nano, Tiny, S, M, L: Nano, Tiny hợp với CPU và hộp biên NPU, S cân bằng nhất giữa tốc độ và độ chính xác, M, L hợp với máy có GPU và cần độ chính xác cao. Dùng các phép tăng cường dữ liệu chính thức của YOLOX như Mosaic, MixUp cùng trọng số tiền huấn luyện COCO; huấn luyện xong có thể đánh giá, gán nhãn trước, xuất ONNX / OpenVINO / TensorRT / RKNN, và cũng tải thẳng lên nền tảng Xuntong AI được.",
   "没有用 YOLOv5 / v8 / v11，是因为它们是 AGPL-3.0 协议，用在商业产品里有限制；YOLOX 是 Apache-2.0，训出来的模型可以放心商用。别处训好的 YOLOv5 / v8 / v11 模型导出 ONNX 后，也能导进 Wulabel 做预标注和评估。另外也可以训 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。": "Không dùng YOLOv5 / v8 / v11 vì chúng dùng giấy phép AGPL-3.0, có hạn chế khi dùng trong sản phẩm thương mại; YOLOX dùng Apache-2.0, mô hình huấn luyện ra có thể yên tâm dùng cho mục đích thương mại. Mô hình YOLOv5 / v8 / v11 đã huấn luyện ở nơi khác, sau khi xuất ONNX vẫn nhập được vào Wulabel để gán nhãn trước và đánh giá. Ngoài ra còn huấn luyện được các mô hình Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN…",
   "没有显卡能用吗？": "Không có GPU có dùng được không?",
-  "能。标注、体检、导出这些都不需要显卡。训练在纯 CPU 上也能跑，只是慢一些；有 NVIDIA 显卡会自动用上。": "Được. Gán nhãn, kiểm tra sức khỏe dữ liệu, xuất dữ liệu đều không cần GPU. Huấn luyện chỉ bằng CPU vẫn chạy được, chỉ chậm hơn; có GPU NVIDIA thì phần mềm sẽ tự dùng.",
+  "能。标注、体检、导出这些都不需要显卡。训练在纯 CPU 上也能跑，只是慢一些；有 NVIDIA 显卡会自动用上。": "Được. Gán nhãn, kiểm tra dữ liệu dữ liệu, xuất dữ liệu đều không cần GPU. Huấn luyện chỉ bằng CPU vẫn chạy được, chỉ chậm hơn; có GPU NVIDIA thì phần mềm sẽ tự dùng.",
   "支持哪些数据集格式？": "Hỗ trợ những định dạng tập dữ liệu nào?",
   "导入和导出都支持 YOLO、COCO、VOC 三种主流格式，导入时会自动识别是哪种，也支持 YOLO-seg / pose、COCO 分割 / 关键点和分类文件夹。模型可导出 ONNX，并提供 OpenVINO、TensorRT、RKNN 的转换；也能导入别处训好的 ONNX 检测模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）来预标注和评估。": "Cả nhập và xuất đều hỗ trợ ba định dạng phổ biến YOLO, COCO, VOC, khi nhập sẽ tự nhận dạng là định dạng nào; cũng hỗ trợ YOLO-seg / pose, COCO phân đoạn / điểm khóa và thư mục phân loại. Mô hình xuất được ONNX, kèm chuyển đổi sang OpenVINO, TensorRT, RKNN; cũng nhập được mô hình phát hiện ONNX huấn luyện ở nơi khác (YOLOv5/v8/v11, YOLOX, RT-DETR…) để gán nhãn trước và đánh giá.",
   "和在线标注平台比有什么不同？": "Khác gì so với các nền tảng gán nhãn trực tuyến?",
@@ -169,5 +169,9 @@
   "最新版 v0.5.1": "Bản mới nhất v0.5.1",
   "{svg1} 下载 Windows 版 v0.5.1": "{svg1} Tải bản Windows v0.5.1",
   "{svg1} 下载 Mac 版 v0.5.1": "{svg1} Tải bản Mac v0.5.1",
-  "{svg1} 下载 Linux 版 v0.5.1（.deb）": "{svg1} Tải bản Linux v0.5.1 (.deb)"
+  "{svg1} 下载 Linux 版 v0.5.1（.deb）": "{svg1} Tải bản Linux v0.5.1 (.deb)",
+  "最新版 v0.5.2": "Bản mới nhất v0.5.2",
+  "{svg1} 下载 Windows 版 v0.5.2": "{svg1} Tải bản Windows v0.5.2",
+  "{svg1} 下载 Mac 版 v0.5.2": "{svg1} Tải bản Mac v0.5.2",
+  "{svg1} 下载 Linux 版 v0.5.2（.deb）": "{svg1} Tải bản Linux v0.5.2 (.deb)"
 }

@@ -38,7 +38,7 @@
   "一键安装训练环境，自动识别显卡、选对 PyTorch 版本，内置国内镜像加速。不用自己折腾 CUDA 和依赖。": "Instal lingkungan pelatihan sekali klik: GPU terdeteksi otomatis, versi PyTorch yang tepat dipilih, dan mirror Tiongkok bawaan mempercepat unduhan. Tidak perlu repot mengurus CUDA dan dependensi sendiri.",
   "一直走到现场部署": "Sampai deploy di lapangan",
   "导出 ONNX / OpenVINO，接 RTSP 摄像头实时验证，生成能直接拉流告警的推理服务包。不止标注，管到落地。": "Ekspor ONNX / OpenVINO, uji langsung dengan kamera RTSP, dan buat paket layanan inferensi yang langsung bisa menarik stream dan mengirim alarm. Bukan hanya anotasi, tetapi sampai benar-benar dipakai.",
-  "数据体检": "Pemeriksaan kesehatan data",
+  "数据体检": "Cek data",
   "自动找出极小框、重复框、近似重复的图、类别不均衡，还能用模型挑出疑似漏标和标错，一键修好再训练。": "Otomatis menemukan kotak sangat kecil, kotak duplikat, gambar yang hampir duplikat, dan ketidakseimbangan kelas; model juga bisa menemukan kemungkinan objek terlewat dan salah label. Perbaiki sekali klik, lalu latih lagi.",
   "开源免费": "Open source dan gratis",
   "Apache-2.0 协议，个人和商用都免费。训练用的是 Apache-2.0 的 YOLOX 和 BSD 许可的 torchvision 模型，辅助标注用的 SAM、OWL 也是 Apache-2.0，训出来的模型可以放心商用。": "Lisensi Apache-2.0, gratis untuk pribadi maupun komersial. Pelatihan memakai YOLOX (Apache-2.0) dan model torchvision (lisensi BSD); SAM dan OWL untuk anotasi berbantuan juga Apache-2.0, sehingga model hasil pelatihan aman dipakai secara komersial.",
@@ -97,7 +97,7 @@
   "v0.3.0 起可以训练 YOLO 系列的 YOLOX，有 Nano、Tiny、S、M、L 五种规格：Nano、Tiny 适合 CPU 和 NPU 边缘盒子，S 速度和精度最均衡，M、L 适合有显卡、要精度的场景。用 YOLOX 官方的 Mosaic、MixUp 等数据增强和 COCO 预训练权重，训好后能评估、预标注、导出 ONNX / OpenVINO / TensorRT / RKNN，也能直接上传巡瞳 AI 平台。": "Mulai v0.3.0 Anda bisa melatih YOLOX dari seri YOLO, dengan lima ukuran: Nano, Tiny, S, M, L. Nano dan Tiny cocok untuk CPU dan kotak edge NPU, S paling seimbang antara kecepatan dan akurasi, M dan L cocok jika ada GPU dan butuh akurasi. Memakai augmentasi data resmi YOLOX seperti Mosaic dan MixUp serta bobot pralatih COCO; setelah dilatih, model bisa dievaluasi, dipakai untuk pra-anotasi, diekspor ke ONNX / OpenVINO / TensorRT / RKNN, dan juga langsung diunggah ke platform Xuntong AI.",
   "没有用 YOLOv5 / v8 / v11，是因为它们是 AGPL-3.0 协议，用在商业产品里有限制；YOLOX 是 Apache-2.0，训出来的模型可以放心商用。别处训好的 YOLOv5 / v8 / v11 模型导出 ONNX 后，也能导进 Wulabel 做预标注和评估。另外也可以训 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。": "YOLOv5 / v8 / v11 tidak dipakai karena berlisensi AGPL-3.0, yang membatasi pemakaian di produk komersial; YOLOX berlisensi Apache-2.0, sehingga model hasil pelatihan aman dipakai secara komersial. Model YOLOv5 / v8 / v11 yang dilatih di tempat lain juga bisa diekspor ke ONNX lalu diimpor ke Wulabel untuk pra-anotasi dan evaluasi. Selain itu, Anda juga bisa melatih Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN, dan model lainnya.",
   "没有显卡能用吗？": "Bisakah dipakai tanpa GPU?",
-  "能。标注、体检、导出这些都不需要显卡。训练在纯 CPU 上也能跑，只是慢一些；有 NVIDIA 显卡会自动用上。": "Bisa. Anotasi, pemeriksaan kesehatan, dan ekspor tidak membutuhkan GPU. Pelatihan juga bisa berjalan di CPU saja, hanya lebih lambat; jika ada GPU NVIDIA, otomatis dipakai.",
+  "能。标注、体检、导出这些都不需要显卡。训练在纯 CPU 上也能跑，只是慢一些；有 NVIDIA 显卡会自动用上。": "Bisa. Anotasi, cek data, dan ekspor tidak membutuhkan GPU. Pelatihan juga bisa berjalan di CPU saja, hanya lebih lambat; jika ada GPU NVIDIA, otomatis dipakai.",
   "支持哪些数据集格式？": "Format dataset apa saja yang didukung?",
   "导入和导出都支持 YOLO、COCO、VOC 三种主流格式，导入时会自动识别是哪种，也支持 YOLO-seg / pose、COCO 分割 / 关键点和分类文件夹。模型可导出 ONNX，并提供 OpenVINO、TensorRT、RKNN 的转换；也能导入别处训好的 ONNX 检测模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）来预标注和评估。": "Impor dan ekspor mendukung tiga format utama: YOLO, COCO, VOC, dan formatnya dikenali otomatis saat impor; juga mendukung YOLO-seg / pose, segmentasi / keypoint COCO, dan folder klasifikasi. Model bisa diekspor ke ONNX, dengan konversi untuk OpenVINO, TensorRT, RKNN; model deteksi ONNX yang dilatih di tempat lain (YOLOv5/v8/v11, YOLOX, RT-DETR, dll.) juga bisa diimpor untuk pra-anotasi dan evaluasi.",
   "和在线标注平台比有什么不同？": "Apa bedanya dengan platform anotasi online?",
@@ -169,5 +169,9 @@
   "最新版 v0.5.1": "Versi terbaru v0.5.1",
   "{svg1} 下载 Windows 版 v0.5.1": "{svg1} Unduh untuk Windows v0.5.1",
   "{svg1} 下载 Mac 版 v0.5.1": "{svg1} Unduh untuk Mac v0.5.1",
-  "{svg1} 下载 Linux 版 v0.5.1（.deb）": "{svg1} Unduh untuk Linux v0.5.1 (.deb)"
+  "{svg1} 下载 Linux 版 v0.5.1（.deb）": "{svg1} Unduh untuk Linux v0.5.1 (.deb)",
+  "最新版 v0.5.2": "Versi terbaru v0.5.2",
+  "{svg1} 下载 Windows 版 v0.5.2": "{svg1} Unduh untuk Windows v0.5.2",
+  "{svg1} 下载 Mac 版 v0.5.2": "{svg1} Unduh untuk Mac v0.5.2",
+  "{svg1} 下载 Linux 版 v0.5.2（.deb）": "{svg1} Unduh untuk Linux v0.5.2 (.deb)"
 }
