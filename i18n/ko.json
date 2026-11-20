@@ -156,5 +156,10 @@
   "{svg1} 下载 Linux 版 v0.4.2（.deb）": "{svg1} Linux 버전 v0.4.2(.deb) 다운로드",
   "ARM64 Linux 版（飞腾、鲲鹏 .deb）": "ARM64 Linux 버전(Phytium, Kunpeng용 .deb)",
   "ARM64 免安装版（.AppImage）": "ARM64 설치 불필요 버전(.AppImage)",
-  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11(64비트), macOS 11 이상(Apple Silicon과 Intel 공용)을 지원하며, v0.4.0부터 Linux 버전(x86_64, .deb와 .AppImage)도 있습니다. Ubuntu 22.04 이상, Debian 12, UnionTech UOS, x86 컴퓨터의 Kylin / NeoKylin에 설치할 수 있습니다. v0.4.2부터는 ARM64 버전도 있어 Phytium, Kunpeng 컴퓨터의 Kylin, UnionTech UOS에서도 쓸 수 있습니다. Loongson과 HarmonyOS는 아직 지원하지 않으며, HarmonyOS 기기에서는 브라우저로 팀 협업 라벨링에 참여할 수 있습니다."
+  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11(64비트), macOS 11 이상(Apple Silicon과 Intel 공용)을 지원하며, v0.4.0부터 Linux 버전(x86_64, .deb와 .AppImage)도 있습니다. Ubuntu 22.04 이상, Debian 12, UnionTech UOS, x86 컴퓨터의 Kylin / NeoKylin에 설치할 수 있습니다. v0.4.2부터는 ARM64 버전도 있어 Phytium, Kunpeng 컴퓨터의 Kylin, UnionTech UOS에서도 쓸 수 있습니다. Loongson과 HarmonyOS는 아직 지원하지 않으며, HarmonyOS 기기에서는 브라우저로 팀 협업 라벨링에 참여할 수 있습니다.",
+  "用着有问题、想要新功能，可以 <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">发邮件给作者</a>。": "사용 중 문제나 기능 요청이 있으면 <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">작성자에게 이메일</a>을 보내 주세요.",
+  "发邮件": "이메일",
+  "使用问题、功能建议、项目合作都可以发邮件，一般一两天内回复。": "사용 문의, 기능 제안, 프로젝트 협업 모두 이메일로 보내 주세요. 보통 1~2일 안에 답장합니다.",
+  "报告问题、提功能建议，也可以在 GitHub 上提 Issue，进度大家都能看到。": "문제 신고와 기능 제안은 GitHub Issue로도 할 수 있으며, 진행 상황을 누구나 볼 수 있습니다.",
+  "去 GitHub 提 Issue": "GitHub에 Issue 등록"
 }

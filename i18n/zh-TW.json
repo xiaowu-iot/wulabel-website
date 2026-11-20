@@ -156,5 +156,10 @@
   "{svg1} 下载 Linux 版 v0.4.2（.deb）": "{svg1} 下載 Linux 版 v0.4.2（.deb）",
   "ARM64 Linux 版（飞腾、鲲鹏 .deb）": "ARM64 Linux 版（飛騰、鯤鵬 .deb）",
   "ARM64 免安装版（.AppImage）": "ARM64 免安裝版（.AppImage）",
-  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11（64 位元）、macOS 11 以上（Apple 晶片和 Intel 通用），v0.4.0 起還有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 以上、Debian 12、統信 UOS、x86 電腦上的銀河麒麟 / 中標麒麟都可以安裝；v0.4.2 起還有 ARM64 版，飛騰、鯤鵬電腦上的銀河麒麟、統信 UOS 也能使用。龍芯和鴻蒙暫不支援，鴻蒙裝置可以用瀏覽器參與團隊協作標註。"
+  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11（64 位元）、macOS 11 以上（Apple 晶片和 Intel 通用），v0.4.0 起還有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 以上、Debian 12、統信 UOS、x86 電腦上的銀河麒麟 / 中標麒麟都可以安裝；v0.4.2 起還有 ARM64 版，飛騰、鯤鵬電腦上的銀河麒麟、統信 UOS 也能使用。龍芯和鴻蒙暫不支援，鴻蒙裝置可以用瀏覽器參與團隊協作標註。",
+  "用着有问题、想要新功能，可以 <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">发邮件给作者</a>。": "使用上有問題、想要新功能，可以<a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">寫信給作者</a>。",
+  "发邮件": "寫信",
+  "使用问题、功能建议、项目合作都可以发邮件，一般一两天内回复。": "使用問題、功能建議、專案合作都可以寫信，通常一兩天內回覆。",
+  "报告问题、提功能建议，也可以在 GitHub 上提 Issue，进度大家都能看到。": "回報問題、提出功能建議，也可以在 GitHub 上開 Issue，進度大家都看得到。",
+  "去 GitHub 提 Issue": "到 GitHub 開 Issue"
 }

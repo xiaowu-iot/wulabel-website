@@ -156,5 +156,10 @@
   "{svg1} 下载 Linux 版 v0.4.2（.deb）": "{svg1} Скачать для Linux v0.4.2 (.deb)",
   "ARM64 Linux 版（飞腾、鲲鹏 .deb）": "Linux для ARM64 (Phytium, Kunpeng, .deb)",
   "ARM64 免安装版（.AppImage）": "ARM64 без установки (.AppImage)",
-  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11 (64-бит), macOS 11 и новее (Apple Silicon и Intel), а с v0.4.0 есть и версия для Linux (x86_64, .deb и .AppImage): её можно установить на Ubuntu 22.04 и новее, Debian 12, UOS, Kylin / NeoKylin на компьютерах x86. С v0.4.2 есть также версия для ARM64 — она работает на Kylin и UOS на компьютерах Phytium и Kunpeng. Loongson и HarmonyOS пока не поддерживаются, с устройств на HarmonyOS можно участвовать в совместной разметке через браузер."
+  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11 (64-бит), macOS 11 и новее (Apple Silicon и Intel), а с v0.4.0 есть и версия для Linux (x86_64, .deb и .AppImage): её можно установить на Ubuntu 22.04 и новее, Debian 12, UOS, Kylin / NeoKylin на компьютерах x86. С v0.4.2 есть также версия для ARM64 — она работает на Kylin и UOS на компьютерах Phytium и Kunpeng. Loongson и HarmonyOS пока не поддерживаются, с устройств на HarmonyOS можно участвовать в совместной разметке через браузер.",
+  "用着有问题、想要新功能，可以 <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">发邮件给作者</a>。": "Есть вопросы или идеи новых функций? <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">Напишите автору</a>.",
+  "发邮件": "Почта",
+  "使用问题、功能建议、项目合作都可以发邮件，一般一两天内回复。": "Вопросы по работе, предложения и сотрудничество — пишите на почту. Обычно отвечаем в течение одного-двух дней.",
+  "报告问题、提功能建议，也可以在 GitHub 上提 Issue，进度大家都能看到。": "Сообщить о проблеме или предложить функцию можно и через issue на GitHub — там ход работы видят все.",
+  "去 GitHub 提 Issue": "Создать issue на GitHub"
 }

@@ -180,7 +180,7 @@
   .foot-links{display:flex;gap:22px;font-size:14px}
   .foot-links a:hover{color:var(--brand)}
 /*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
-<!--lang-auto--><script>(function(){try{var a=["zh-TW", "en", "ja", "ko", "es", "pt", "ru", "de", "fr", "vi", "id"],s=localStorage.getItem('wulabel-lang'),l=s;if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0];if(l!=='zh'&&a.indexOf(l)<0)l='en'}if(l!=='zh'&&a.indexOf(l)>=0){var p=location.pathname.split('/').pop()||'index.html';location.replace(l+'/'+p+location.hash)}}catch(e){}})();</script><!--/lang-auto--><!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
 <body>
 
 <header class="nav">
@@ -311,8 +311,8 @@
             <tbody>
               <tr><td><b>Windows</b></td><td>Windows 10 / 11 (64-бит)</td><td>Установщик .exe</td></tr>
               <tr><td><b>macOS</b></td><td>macOS 11 и новее, для Apple Silicon и Intel</td><td>.dmg</td></tr>
-              <tr><td><b>Linux</b></td><td>x86_64: Ubuntu 22.04 и новее, Debian 12, UOS, Kylin / NeoKylin (компьютеры x86) и др.</td><td>.deb、.AppImage</td></tr>
-              <tr><td><b>Linux ARM64</b></td><td>Kylin, UOS и др. на ARM-компьютерах Phytium, Kunpeng и т. п. (с v0.4.2)</td><td>.deb、.AppImage</td></tr>
+              <tr><td><b>Linux</b></td><td>x86_64: Ubuntu 22.04 и новее, Debian 12, UOS, Kylin / NeoKylin (компьютеры x86) и др.</td><td>.deb, .AppImage</td></tr>
+              <tr><td><b>Linux ARM64</b></td><td>Kylin, UOS и др. на ARM-компьютерах Phytium, Kunpeng и т. п. (с v0.4.2)</td><td>.deb, .AppImage</td></tr>
               <tr class="no"><td><b>Пока не поддерживаются</b></td><td>Loongson, HarmonyOS. С устройств на HarmonyOS можно участвовать в совместной разметке через браузер</td><td>—</td></tr>
             </tbody>
           </table>
@@ -321,7 +321,7 @@
             <span><b>Лицензия</b>　Apache-2.0</span>
           </div>
           <p style="font-size:13px;margin-top:12px;color:var(--text-faint)">Первый запуск: если Windows показывает «Система Windows защитила ваш компьютер», нажмите «Подробнее → Выполнить в любом случае»; на Mac в папке «Программы» щёлкните Wulabel правой кнопкой → Открыть; в Linux установите .deb командой <code>sudo apt install ./имя_файла.deb</code>, а .AppImage сделайте исполняемым (<code>chmod +x</code>) и запустите.</p>
-          <p style="font-size:14px;margin-top:16px">Если что-то не работает или нужна новая функция, <a href="#contact" style="color:var(--brand);font-weight:600">добавьте автора в WeChat</a> и напишите напрямую.</p>
+          <p style="font-size:14px;margin-top:16px">Есть вопросы или идеи новых функций? <a href="#contact" style="color:var(--brand);font-weight:600">Напишите автору</a>.</p>
           <details class="history">
             <summary>Предыдущие версии</summary>
             <ul>
@@ -414,27 +414,18 @@
         <p>Wulabel разрабатывает и поддерживает 小物学长. Если что-то не работает, нужна новая функция или хотите обсудить внедрение ИИ-распознавания и доработку моделей под ваш проект — пишите.</p>
         <p>Email: <a href="mailto:177183719@qq.com" style="color:var(--brand);font-weight:600">177183719@qq.com</a> (вопросы по работе, предложения по функциям, сотрудничество)</p>
       </div>
-      <div class="grid contact-grid">
+      <div class="grid contact-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px">
         <div class="card">
-          <img class="qr" src="../images/contact/group.png" alt="QR-код группы 小物学长 · ИИ и интернет вещей" loading="lazy">
-          <h3>Вступить в группу</h3>
-          <p>Группа 小物学长 · ИИ и интернет вещей: обсуждаем Wulabel, Xuntong AI и не только.<br>QR-код действителен до 24 ноября; если он устарел, добавьте WeChat справа с пометкой «进群» — и вас добавят в группу</p>
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</div></div>
+          <h3>Почта</h3>
+          <p>Вопросы по работе, предложения и сотрудничество — пишите на почту. Обычно отвечаем в течение одного-двух дней.</p>
+          <a class="btn btn-ghost" href="mailto:177183719@qq.com">177183719@qq.com</a>
         </div>
         <div class="card">
-          <img class="qr" src="../images/contact/wechat.jpg" alt="QR-код WeChat 小物学长" loading="lazy">
-          <h3>Добавить в WeChat</h3>
-          <p>Отсканируйте код в WeChat и добавьте в друзья с пометкой «进群» — и вас добавят в группу.<br>Можно также напрямую спросить о работе с программой, предложить функцию или обсудить сотрудничество</p>
-        </div>
-        <div class="card">
-          <img class="qr" src="../images/contact/mp.jpg" alt="QR-код официального аккаунта «小物学长»" loading="lazy">
-          <h3>Официальный аккаунт WeChat «小物学长»</h3>
-          <p>Обновления версий, руководства, практика внедрения ИИ и интернета вещей.<br>Также можно найти поиском «小物学长» в WeChat</p>
-        </div>
-        <div class="card">
-          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg>Knowledge Planet</div></div>
-          <h3>Практикум 小物学长 по интернету вещей</h3>
-          <p>Knowledge Planet: системное обучение и ответы на вопросы по подключению устройств, интеграции протоколов и внедрению ИИ-распознавания</p>
-          <a class="btn btn-ghost" href="https://t.zsxq.com/hldoY" target="_blank" rel="noopener">Подробнее и вступить</a>
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</div></div>
+          <h3>GitHub Issues</h3>
+          <p>Сообщить о проблеме или предложить функцию можно и через issue на GitHub — там ход работы видят все.</p>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/issues" target="_blank" rel="noopener">Создать issue на GitHub</a>
         </div>
       </div>
     </div>

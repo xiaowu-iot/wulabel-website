@@ -180,7 +180,7 @@
   .foot-links{display:flex;gap:22px;font-size:14px}
   .foot-links a:hover{color:var(--brand)}
 /*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer}/*/lang-css*/</style>
-<!--lang-auto--><script>(function(){try{var a=["zh-TW", "en", "ja", "ko", "es", "pt", "ru", "de", "fr", "vi", "id"],s=localStorage.getItem('wulabel-lang'),l=s;if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0];if(l!=='zh'&&a.indexOf(l)<0)l='en'}if(l!=='zh'&&a.indexOf(l)>=0){var p=location.pathname.split('/').pop()||'index.html';location.replace(l+'/'+p+location.hash)}}catch(e){}})();</script><!--/lang-auto--><!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/index.html"><link rel="alternate" hreflang="zh-TW" href="https://wulabel.xiaowuiot.com/zh-TW/index.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://wulabel.xiaowuiot.com/ja/index.html"><link rel="alternate" hreflang="ko" href="https://wulabel.xiaowuiot.com/ko/index.html"><link rel="alternate" hreflang="es" href="https://wulabel.xiaowuiot.com/es/index.html"><link rel="alternate" hreflang="pt" href="https://wulabel.xiaowuiot.com/pt/index.html"><link rel="alternate" hreflang="ru" href="https://wulabel.xiaowuiot.com/ru/index.html"><link rel="alternate" hreflang="de" href="https://wulabel.xiaowuiot.com/de/index.html"><link rel="alternate" hreflang="fr" href="https://wulabel.xiaowuiot.com/fr/index.html"><link rel="alternate" hreflang="vi" href="https://wulabel.xiaowuiot.com/vi/index.html"><link rel="alternate" hreflang="id" href="https://wulabel.xiaowuiot.com/id/index.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/index.html"><!--/hreflang--></head>
 <body>
 
 <header class="nav">
@@ -311,8 +311,8 @@
             <tbody>
               <tr><td><b>Windows</b></td><td>Windows 10 / 11(64비트)</td><td>.exe 설치 프로그램</td></tr>
               <tr><td><b>macOS</b></td><td>macOS 11 이상, Apple Silicon과 Intel 공용</td><td>.dmg</td></tr>
-              <tr><td><b>Linux</b></td><td>x86_64: Ubuntu 22.04 이상, Debian 12, UnionTech UOS, Kylin / NeoKylin(x86 컴퓨터) 등</td><td>.deb、.AppImage</td></tr>
-              <tr><td><b>Linux ARM64</b></td><td>Phytium, Kunpeng 등 ARM 컴퓨터의 Kylin, UnionTech UOS 등(v0.4.2부터)</td><td>.deb、.AppImage</td></tr>
+              <tr><td><b>Linux</b></td><td>x86_64: Ubuntu 22.04 이상, Debian 12, UnionTech UOS, Kylin / NeoKylin(x86 컴퓨터) 등</td><td>.deb, .AppImage</td></tr>
+              <tr><td><b>Linux ARM64</b></td><td>Phytium, Kunpeng 등 ARM 컴퓨터의 Kylin, UnionTech UOS 등(v0.4.2부터)</td><td>.deb, .AppImage</td></tr>
               <tr class="no"><td><b>아직 지원하지 않음</b></td><td>Loongson, HarmonyOS. HarmonyOS 기기에서는 브라우저로 팀 협업 라벨링에 참여할 수 있습니다</td><td>—</td></tr>
             </tbody>
           </table>
@@ -321,7 +321,7 @@
             <span><b>라이선스</b>　Apache-2.0</span>
           </div>
           <p style="font-size:13px;margin-top:12px;color:var(--text-faint)">처음 열 때: Windows에서 'Windows의 PC 보호'가 표시되면 '추가 정보 → 실행'을 클릭합니다. Mac은 '응용 프로그램'에서 Wulabel을 우클릭 → 열기를 클릭합니다. Linux의 .deb는 <code>sudo apt install ./파일이름.deb</code>로 설치하고, .AppImage는 실행 권한을 준 뒤(<code>chmod +x</code>) 바로 실행합니다.</p>
-          <p style="font-size:14px;margin-top:16px">사용 중 문제가 있거나 새 기능이 필요하면 <a href="#contact" style="color:var(--brand);font-weight:600">개발자 WeChat 추가</a>로 바로 이야기하세요.</p>
+          <p style="font-size:14px;margin-top:16px">사용 중 문제나 기능 요청이 있으면 <a href="#contact" style="color:var(--brand);font-weight:600">작성자에게 이메일</a>을 보내 주세요.</p>
           <details class="history">
             <summary>이전 버전</summary>
             <ul>
@@ -414,27 +414,18 @@
         <p>Wulabel은 小物学长이 개발하고 관리합니다. 사용 중 문제가 있거나 새 기능이 필요할 때, 또는 AI 인식 프로젝트 적용이나 모델 맞춤 제작에 대해 이야기하고 싶을 때 언제든 연락 주세요.</p>
         <p>이메일: <a href="mailto:177183719@qq.com" style="color:var(--brand);font-weight:600">177183719@qq.com</a>(사용 문의, 기능 제안, 프로젝트 협업 모두 이메일로 보내 주세요)</p>
       </div>
-      <div class="grid contact-grid">
+      <div class="grid contact-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px">
         <div class="card">
-          <img class="qr" src="../images/contact/group.png" alt="小物学长 · AI·IoT 교류 그룹 QR 코드" loading="lazy">
-          <h3>교류 그룹 참여</h3>
-          <p>小物学长 · AI·IoT 교류 그룹에서 Wulabel, Xuntong AI 등 무엇이든 이야기할 수 있습니다.<br>이 QR 코드는 11월 24일까지 유효합니다. 만료되면 오른쪽의 WeChat을 추가하고 메모에 '进群'(그룹 참여)이라고 적어 주시면 그룹에 초대해 드립니다</p>
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</div></div>
+          <h3>이메일</h3>
+          <p>사용 문의, 기능 제안, 프로젝트 협업 모두 이메일로 보내 주세요. 보통 1~2일 안에 답장합니다.</p>
+          <a class="btn btn-ghost" href="mailto:177183719@qq.com">177183719@qq.com</a>
         </div>
         <div class="card">
-          <img class="qr" src="../images/contact/wechat.jpg" alt="小物学长 WeChat QR 코드" loading="lazy">
-          <h3>WeChat 추가</h3>
-          <p>WeChat으로 QR 코드를 스캔해 친구로 추가하고 메모에 '进群'(그룹 참여)이라고 적어 주시면 교류 그룹에 초대해 드립니다.<br>사용 문의, 기능 제안, 프로젝트 협업도 바로 이야기할 수 있습니다</p>
-        </div>
-        <div class="card">
-          <img class="qr" src="../images/contact/mp.jpg" alt="WeChat 공식 계정 '小物学长' QR 코드" loading="lazy">
-          <h3>WeChat 공식 계정 '小物学长'</h3>
-          <p>버전 업데이트, 사용 가이드, AI와 IoT 적용 실전 사례를 전합니다.<br>WeChat에서 '小物学长'을 검색해도 찾을 수 있습니다</p>
-        </div>
-        <div class="card">
-          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg>Knowledge Planet(知识星球)</div></div>
-          <h3>小物学长의 IoT 실전 캠프</h3>
-          <p>Knowledge Planet(知识星球): 장치 연결, 프로토콜 연동, AI 인식 적용을 체계적으로 배우고 질문할 수 있는 커뮤니티</p>
-          <a class="btn btn-ghost" href="https://t.zsxq.com/hldoY" target="_blank" rel="noopener">자세히 보고 참여하기</a>
+          <div class="star"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</div></div>
+          <h3>GitHub Issues</h3>
+          <p>문제 신고와 기능 제안은 GitHub Issue로도 할 수 있으며, 진행 상황을 누구나 볼 수 있습니다.</p>
+          <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/issues" target="_blank" rel="noopener">GitHub에 Issue 등록</a>
         </div>
       </div>
     </div>

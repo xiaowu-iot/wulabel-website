@@ -156,5 +156,10 @@
   "{svg1} 下载 Linux 版 v0.4.2（.deb）": "{svg1} Unduh untuk Linux v0.4.2 (.deb)",
   "ARM64 Linux 版（飞腾、鲲鹏 .deb）": "Linux ARM64 (Phytium, Kunpeng .deb)",
   "ARM64 免安装版（.AppImage）": "ARM64 versi portabel (.AppImage)",
-  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11 (64-bit), macOS 11 ke atas (universal untuk Apple Silicon dan Intel), dan mulai v0.4.0 juga ada versi Linux (x86_64, .deb dan .AppImage) yang bisa dipasang di Ubuntu 22.04 ke atas, Debian 12, UOS, serta Kylin / NeoKylin di komputer x86; mulai v0.4.2 juga ada versi ARM64 untuk Kylin dan UOS di komputer Phytium dan Kunpeng. Loongson dan HarmonyOS belum didukung, tetapi perangkat HarmonyOS bisa ikut anotasi kolaborasi tim lewat browser."
+  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11 (64-bit), macOS 11 ke atas (universal untuk Apple Silicon dan Intel), dan mulai v0.4.0 juga ada versi Linux (x86_64, .deb dan .AppImage) yang bisa dipasang di Ubuntu 22.04 ke atas, Debian 12, UOS, serta Kylin / NeoKylin di komputer x86; mulai v0.4.2 juga ada versi ARM64 untuk Kylin dan UOS di komputer Phytium dan Kunpeng. Loongson dan HarmonyOS belum didukung, tetapi perangkat HarmonyOS bisa ikut anotasi kolaborasi tim lewat browser.",
+  "用着有问题、想要新功能，可以 <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">发邮件给作者</a>。": "Ada pertanyaan atau ingin fitur baru? <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">Kirim email ke penulis</a>.",
+  "发邮件": "Email",
+  "使用问题、功能建议、项目合作都可以发邮件，一般一两天内回复。": "Pertanyaan penggunaan, usulan fitur, atau kerja sama proyek—kirim saja email. Biasanya kami membalas dalam satu atau dua hari.",
+  "报告问题、提功能建议，也可以在 GitHub 上提 Issue，进度大家都能看到。": "Anda juga bisa melaporkan masalah dan mengusulkan fitur lewat issue di GitHub, dan semua orang bisa melihat perkembangannya.",
+  "去 GitHub 提 Issue": "Buat issue di GitHub"
 }

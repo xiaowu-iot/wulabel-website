@@ -156,5 +156,10 @@
   "{svg1} 下载 Linux 版 v0.4.2（.deb）": "{svg1} Download for Linux v0.4.2 (.deb)",
   "ARM64 Linux 版（飞腾、鲲鹏 .deb）": "ARM64 Linux version (Phytium, Kunpeng .deb)",
   "ARM64 免安装版（.AppImage）": "ARM64 portable version (.AppImage)",
-  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11 (64-bit) and macOS 11 or later (universal for Apple silicon and Intel). From v0.4.0 there's also a Linux version (x86_64, .deb and .AppImage) that installs on Ubuntu 22.04 or later, Debian 12, UOS, and Kylin / NeoKylin on x86 computers; from v0.4.2 there's also an ARM64 version for Kylin and UOS on Phytium and Kunpeng computers. Loongson and HarmonyOS aren't supported yet, but HarmonyOS devices can join team collaboration in a browser."
+  "Windows 10 / 11（64 位）、macOS 11 及以上（Apple 芯片和 Intel 通用），v0.4.0 起还有 Linux 版（x86_64，.deb 和 .AppImage），Ubuntu 22.04 及以上、Debian 12、统信 UOS、x86 电脑上的银河麒麟 / 中标麒麟都可以装；v0.4.2 起还有 ARM64 版，飞腾、鲲鹏电脑上的银河麒麟、统信 UOS 也能用。龙芯和鸿蒙暂不支持，鸿蒙设备可以用浏览器参加团队协作标注。": "Windows 10 / 11 (64-bit) and macOS 11 or later (universal for Apple silicon and Intel). From v0.4.0 there's also a Linux version (x86_64, .deb and .AppImage) that installs on Ubuntu 22.04 or later, Debian 12, UOS, and Kylin / NeoKylin on x86 computers; from v0.4.2 there's also an ARM64 version for Kylin and UOS on Phytium and Kunpeng computers. Loongson and HarmonyOS aren't supported yet, but HarmonyOS devices can join team collaboration in a browser.",
+  "用着有问题、想要新功能，可以 <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">发邮件给作者</a>。": "Questions or feature requests? <a href=\"#contact\" style=\"color:var(--brand);font-weight:600\">Email the author</a>.",
+  "发邮件": "Email",
+  "使用问题、功能建议、项目合作都可以发邮件，一般一两天内回复。": "Questions, feature ideas or collaboration — just send an email. We usually reply within a day or two.",
+  "报告问题、提功能建议，也可以在 GitHub 上提 Issue，进度大家都能看到。": "You can also report problems and suggest features as a GitHub issue, where everyone can follow the progress.",
+  "去 GitHub 提 Issue": "Open an issue on GitHub"
 }
