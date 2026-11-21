@@ -249,7 +249,7 @@ Di halaman <strong>Proyek</strong>, klik <strong>Proyek baru</strong>.
 </li><li>
 <strong>Nama proyek</strong>: misalnya "Deteksi helm di proyek konstruksi".
 </li><li>
-<strong>Lokasi penyimpanan</strong>: klik <strong>Telusuri</strong> dan pilih folder; proyek dibuat di dalam folder tersebut.
+<strong>Lokasi penyimpanan</strong>: bawaannya "Documents/Wulabel"; Anda juga bisa klik <strong>Telusuri</strong> untuk memilih folder lain. Proyek dibuat di dalam folder tersebut.
 </li><li>
 <strong>Jenis tugas</strong> (tidak bisa diubah setelah dibuat):
 <div class="tbl"><table><thead><tr>
@@ -261,6 +261,8 @@ Di halaman <strong>Proyek</strong>, klik <strong>Proyek baru</strong>.
 <tr><td>Keypoint</td><td>Kotak objek + klik titik satu per satu sesuai templat</td><td>Postur tubuh (jatuh, memanjat), bagian penting suatu objek</td></tr>
 </tbody></table></div>
 </li><li>
+<strong>Kelas</strong> (boleh dikosongkan): tulis dulu kelas yang akan dianotasi, pisahkan dengan koma atau baris baru, misalnya "helm, orang, rompi reflektif". Jika dikosongkan, kelas bisa ditambahkan kapan saja di halaman Anotasi.
+</li><li>
 Klik <strong>Buat</strong>. Muncul pesan bahwa proyek "…" sudah dibuat, dan proyek langsung terbuka.
 </li></ol>
 <h3 id="s3-2">3.2 Membuka proyek</h3>
@@ -269,7 +271,7 @@ Klik proyek di daftar <strong>Proyek terbaru</strong> untuk membukanya; daftar i
 </li><li>
 Jika tidak ada di daftar, klik <strong>Buka proyek…</strong> dan pilih folder proyek.
 </li><li>
-Jika folder proyek dipindahkan atau dihapus, daftar akan menampilkan "Folder tidak ditemukan"; Anda bisa mengklik "Hapus dari daftar" (file tidak dihapus).
+Jika folder proyek dipindahkan, daftar akan menampilkan "Folder tidak ditemukan": klik <strong>Cari lokasi…</strong> dan pilih lokasi barunya untuk melanjutkan. Jika foldernya sudah dihapus, klik "Hapus dari daftar" (file tidak dihapus).
 </li></ul>
 <h2 id="s4"><span class="num">04</span> Impor data</h2>
 <p>Klik <strong>Data</strong> di kiri.</p>
@@ -288,10 +290,10 @@ Klik <strong>Impor folder</strong> dan pilih folder (gambar di subfolder juga di
 </li><li>
 Atau klik <strong>Opsi impor lainnya → Impor file gambar</strong> dan pilih beberapa gambar;
 </li><li>
-Atau <strong>seret</strong> gambar atau folder langsung <strong>ke jendela</strong>, lalu lepaskan saat muncul "Lepaskan mouse untuk mengimpor gambar".
+Atau <strong>seret</strong> gambar atau folder langsung <strong>ke jendela</strong>, lalu lepaskan saat muncul "Lepaskan untuk mengimpor gambar atau video". Jika yang diseret adalah file video, dialog "Ekstrak frame dari video" langsung terbuka (lihat 4.2).
 </li></ul>
 </li><li>
-Selama impor tampil progres "Diproses N / M gambar (menghitung sidik jari, membuat thumbnail)". Setelah selesai, muncul berapa gambar baru dan berapa duplikat yang dilewati.
+Selama impor tampil progres "Diproses N / M gambar (menghitung sidik jari, membuat thumbnail)". Jika salah pilih, klik <strong>Hentikan</strong>; gambar yang sudah diproses tetap masuk. Setelah selesai, muncul berapa gambar baru dan berapa duplikat yang dilewati; klik <strong>Mulai anotasi</strong> di pesan tersebut untuk langsung ke halaman Anotasi.
 </li></ol>
 <p>Saat impor, gambar otomatis <strong>dideduplikasi berdasarkan isi</strong> (gambar yang sama tidak diimpor dua kali), dan <strong>orientasinya diluruskan</strong> berdasarkan informasi EXIF foto.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Contoh gambar adegan inspeksi"><figcaption>Contoh: gambar adegan inspeksi yang diimpor — parkir liar di jalur pemadam kebakaran, sepeda listrik masuk lift, tidak memakai helm, hewan peliharaan masuk, merokok, asap dan api, dan lainnya.</figcaption></figure>
@@ -306,7 +308,7 @@ Atur di dialog "Ekstrak frame dari video":
 <strong>Maksimal per video</strong>: N frame (0 = tanpa batas).
 </li></ul>
 </li><li>
-Klik <strong>Mulai ekstraksi</strong>. Pada pemakaian pertama ffmpeg diunduh otomatis (sekitar 90 MB); setelah itu tidak perlu lagi.
+Klik <strong>Mulai ekstraksi</strong>. Pada pemakaian pertama ffmpeg diunduh otomatis (sekitar 90 MB); setelah itu tidak perlu lagi. Jika parameternya salah, klik <strong>Hentikan</strong>; frame yang sudah diekstrak tetap diimpor.
 </li><li>
 Frame hasil ekstraksi disalin ke proyek dan otomatis dideduplikasi berdasarkan isi. Setelah selesai muncul pesan "M frame diekstrak dari N video: K gambar baru".
 </li></ol>
@@ -357,12 +359,25 @@ Pilih folder akar dataset; aplikasi otomatis mengenali formatnya.
 </li><li>
 Setelah selesai muncul pesan seperti "Dataset YOLO diimpor", beserta kelas baru yang ditambahkan.
 </li></ol>
-<h3 id="s4-5">4.5 Urungkan, hapus, kosongkan</h3>
+<h3 id="s4-5">4.5 Operasi massal, urungkan, hapus, kosongkan</h3>
+<p>Kartu statistik di bagian atas halaman Data (Belum dianotasi, Sudah dianotasi, Dilewati) bisa diklik: klik sekali untuk hanya menampilkan jenis gambar itu, klik lagi untuk kembali ke semua. Tombol filter di bawahnya juga sama.</p>
 <p>Semuanya ada di menu <strong>Kelola</strong>:</p>
 <ul><li>
-<strong>Urungkan impor terakhir (N gambar)</strong>: kalau baru saja salah impor, hapus gambar dari impor terakhir sekali klik (satu kali perekaman stream video dihitung satu kali impor).
+<strong>Pilih banyak</strong>: masuk mode pilih, klik gambar untuk mencentangnya; tahan <span class="kbd">Shift</span> dan klik gambar lain untuk memilih semua gambar di antaranya. "Pilih semua di halaman ini" memilih halaman ini, "Pilih semua N gambar" memilih semua gambar di filter saat ini. Setelah dipilih, Anda bisa:
+<ul><li>
+<strong>Tandai dilewati</strong>: gambar-gambar ini tidak ikut pelatihan;
 </li><li>
-<strong>Pilih gambar untuk dihapus</strong>: masuk mode pilih, klik gambar untuk mencentangnya (bisa "Pilih semua di halaman ini"), klik hapus, lalu klik <strong>Selesai</strong> untuk keluar.
+<strong>Pulihkan ke belum dianotasi</strong>: gambar yang sudah punya anotasi akan kembali menjadi Sudah dianotasi;
+</li><li>
+<strong>Ke anotasi</strong>: hanya gambar yang dipilih yang dikirim ke halaman Anotasi untuk dianotasi satu per satu;
+</li><li>
+<strong>Bagi</strong>: pindahkan ke set pelatihan, set validasi, atau set uji (hanya berlaku untuk gambar yang sudah dianotasi; lihat 10.1);
+</li><li>
+<strong>Hapus</strong>.
+<p>Saat filter atau halaman diganti, pilihan dikosongkan agar gambar yang tidak terlihat tidak ikut terhapus. Terakhir klik <strong>Selesai</strong> untuk keluar.</p>
+</li></ul>
+</li><li>
+<strong>Urungkan impor terakhir (N gambar)</strong>: kalau baru saja salah impor, hapus gambar dari impor terakhir sekali klik (satu kali perekaman stream video dihitung satu kali impor).
 </li><li>
 <strong>Hapus semua gambar</strong>: menghapus semua gambar di proyek.
 </li></ul>
@@ -400,23 +415,23 @@ Secara bawaan dicentang <strong>Gunakan kotak hasil deteksi platform sebagai pra
 </li><li>
 Klik <strong>Mulai ambil</strong>. Gambar disimpan di folder <code>images/xuntong_&lt;waktu&gt;/</code> dalam proyek, dan kotak hasil pengenalan tampil dengan garis putus-putus (sumber "Xuntong").
 </li><li>
-Periksa di halaman Anotasi: hapus kotak positif palsu (gambar tanpa objek langsung <strong>Setujui</strong> sebagai sampel negatif), tambahkan yang terlewat, lalu latih ulang.
+Periksa di halaman Anotasi: hapus kotak positif palsu (gambar tanpa objek cukup tekan <span class="kbd">Enter</span> (Selesai) agar disimpan sebagai sampel negatif), tambahkan yang terlewat, lalu latih ulang.
 </li></ol>
 <h2 id="s5"><span class="num">05</span> Anotasi</h2>
 <p>Klik <strong>Anotasi</strong> di kiri.</p>
 <h3 id="s5-1">5.1 Mengenal halaman Anotasi</h3>
 <ul><li>
-<strong>Bagian atas</strong>: panah kiri/kanan untuk berpindah gambar, nama dan nomor gambar saat ini (gambar ke berapa / dari total), resolusi, label status (Belum dianotasi / Sudah dianotasi / Sudah ditinjau / Dilewati); tombol filter <strong>Semua / Belum dianotasi / Sudah dianotasi / Sudah ditinjau</strong>; paling kanan ada skala zoom dan status penyimpanan (Tersimpan / Belum disimpan / Menyimpan… / Gagal menyimpan).
+<strong>Bagian atas</strong>: panah kiri/kanan untuk berpindah gambar, nama dan nomor gambar saat ini (gambar ke berapa / dari total; klik nomornya untuk mengetik angka dan langsung melompat), resolusi, label status (Belum dianotasi / Sudah dianotasi / Dilewati; gambar tanpa objek menampilkan "Tanpa objek"); tombol filter <strong>Semua / Belum dianotasi / Sudah dianotasi / Dilewati</strong> (saat kolaborasi tim juga ada "Sudah ditinjau" dan "Dikembalikan"); paling kanan ada skala zoom dan status penyimpanan (Tersimpan / Belum disimpan / Menyimpan… / Gagal menyimpan).
 </li><li>
 <strong>Bilah alat kiri</strong>: pilih, gambar kotak (atau gambar kontur), pilih cerdas SAM, urungkan, ulangi, salin anotasi gambar sebelumnya, interpolasi keyframe, lacak ke depan, sesuaikan dengan jendela. Arahkan mouse ke alat untuk melihat keterangan dan pintasannya.
 </li><li>
 <strong>Tengah</strong>: kanvas gambar. Gulir roda mouse untuk zoom; tahan Spasi atau seret dengan klik kanan untuk menggeser gambar.
 </li><li>
-<strong>Kanan</strong>: panel "Bantuan AI", "Kelas", "Objek di gambar ini" (proyek klasifikasi: "Kelas gambar ini"), dan "Tinjau".
+<strong>Kanan</strong>: panel "Bantuan AI", "Kelas", "Objek di gambar ini" (proyek klasifikasi: "Kelas gambar ini"), dan "Selesai" (saat kolaborasi tim, panel ini bernama "Tinjau").
 </li><li>
 <strong>Di bawah kanvas</strong>: petunjuk pintasan yang tersedia untuk proyek ini; tekan <strong>?</strong> untuk membuka panel semua pintasan.
 </li><li>
-<strong>Paling bawah</strong>: strip thumbnail beberapa gambar sebelum dan sesudahnya; klik untuk langsung melompat.
+<strong>Paling bawah</strong>: strip thumbnail beberapa gambar sebelum dan sesudahnya; klik untuk langsung melompat. Titik kecil di pojok kanan atas thumbnail menunjukkan status: biru berarti sudah dianotasi, abu-abu berarti dilewati, tanpa titik berarti belum dianotasi.
 </li></ul>
 <p>Perubahan <strong>disimpan otomatis</strong>, tidak perlu menyimpan manual.</p>
 <h3 id="s5-2">5.2 Menambah dan mengelola kelas</h3>
@@ -433,7 +448,7 @@ mengisi <strong>Prompt bahasa Inggris</strong> (dipakai anotasi otomatis "Prompt
 </li><li>
 mengisi <strong>Catatan pengenalan</strong> (dipakai Xuntong AI "Kenali berdasarkan kelas proyek": apa yang dimaksud kelas ini, apa yang termasuk / tidak termasuk, misalnya "orang tanpa helm di kepala; memakai helm tetapi tali tidak dikaitkan juga termasuk");
 </li><li>
-menghapus kelas (anotasi kelas ini ikut terhapus).
+menghapus kelas. Jika kelas ini sudah punya anotasi, Anda bisa memilih kelas lain di "Gabungkan ke…", dan anotasinya diubah ke kelas tersebut sehingga tidak hilang (berguna saat salah kelas atau ingin menggabungkan dua kelas menjadi satu); jika tidak dipilih, kelas langsung dihapus dan anotasinya ikut terhapus.
 </li></ul>
 </li></ol>
 <h3 id="s5-3">5.3 Deteksi objek: menggambar kotak</h3>
@@ -511,16 +526,25 @@ Setelah objek dipilih, klik <strong>Tempatkan ulang keypoint</strong> untuk mena
 </li><li>
 <span class="kbd">Ctrl+Z</span> untuk urungkan, <span class="kbd">Ctrl+Y</span> untuk ulangi.
 </li></ul>
-<h3 id="s5-8">5.8 Tinjau, lewati</h3>
-<p>Panel "Tinjau" di kanan:</p>
+<h3 id="s5-8">5.8 Selesai, lewati</h3>
+<p>Saat menganotasi sendiri, tidak perlu peninjauan: gambar yang objeknya sudah dianotasi otomatis dihitung "Sudah dianotasi" dan langsung ikut pelatihan. Panel "Selesai" di kanan:</p>
 <ul><li>
-<strong>Setujui &amp; berikutnya</strong> (pintasan <span class="kbd">Enter</span>): ditandai "Sudah ditinjau", lalu pindah ke gambar berikutnya.
+<strong>Selesai &amp; berikutnya</strong> (pintasan <span class="kbd">Enter</span>): melompat ke gambar belum dianotasi berikutnya.
+<ul><li>
+Jika gambar ini memang tidak berisi objek, menekan Enter akan mencatatnya sebagai "Tanpa objek", dan gambar ikut pelatihan sebagai <strong>sampel negatif</strong> (mengajari model agar tidak salah deteksi pada adegan seperti ini). Jika tidak sengaja menekan, klik <strong>Batalkan status</strong> di pesan yang muncul.
 </li><li>
-<strong>Lewati</strong>: ditandai "Dilewati", gambar ini tidak ikut pelatihan. Cocok untuk gambar buram atau tidak relevan.
-</li><li>
-<strong>Batalkan status</strong>: dikembalikan ke "Sudah dianotasi" atau "Belum dianotasi".
+Gambar hasil pra-anotasi massal (kotak putus-putus) yang sudah diperiksa dan diperbaiki dihitung sudah dianotasi setelah menekan Enter.
 </li></ul>
-<p>Tombol filter di atas bisa menampilkan hanya gambar "Belum dianotasi", sehingga daftarnya berkurang setiap kali satu gambar selesai.</p>
+</li><li>
+<strong>Lewati</strong> (pintasan <span class="kbd">X</span>): ditandai "Dilewati", gambar ini tidak ikut pelatihan. Cocok untuk gambar buram atau tidak relevan.
+</li><li>
+<strong>Batalkan status</strong>: mengembalikan "Tanpa objek" atau "Dilewati" ke status semula.
+</li><li>
+<strong>Shift+D</strong>: langsung melompat ke gambar belum dianotasi berikutnya.
+</li></ul>
+<p>Setelah gambar terakhir selesai, muncul "Batch ini selesai" beserta jumlah gambar yang sudah dan belum dianotasi; Anda bisa klik <strong>Ke pelatihan</strong> atau <strong>Lanjut ke yang belum dianotasi</strong>.</p>
+<p>Pilih "Dilewati" di filter atas untuk menemukan gambar yang dilewati dan memeriksanya kembali.</p>
+<p>Alur peninjauan hanya ada saat kolaborasi tim (sudah menambahkan anggota atau mengaktifkan kolaborasi langsung). Saat itu panel ini menjadi "Tinjau", dengan tombol <strong>Setujui &amp; berikutnya</strong> dan <strong>Kembalikan</strong>; lihat Bab 9.</p>
 <h3 id="s5-9">5.9 Frame video: interpolasi keyframe, lacak ke depan</h3>
 <p>Berlaku untuk proyek deteksi dan keypoint. Frame hasil ekstraksi video (dalam satu folder, berurutan sesuai nama file) tidak perlu digambar satu per satu.</p>
 <p><strong>Interpolasi keyframe</strong> (untuk potongan di mana objek bergerak dengan kecepatan tetap):</p>
@@ -628,7 +652,7 @@ Jika ingin pengenalan milik platform Xuntong sendiri (asisten tangkapan, pengiri
 <p>Batasan: pengenalan berdasarkan kelas proyek maksimal 30 kelas, nama kelas maksimal 30 karakter; aturan umum maksimal 1000 karakter, dan catatan pengenalan tiap kelas maksimal 500 karakter.</p>
 <p>Saat berkolaborasi, anggota juga bisa membuka aturan pengenalan dan mengobrol dengan AI (jika host mengizinkan bantuan AI, yang dipakai adalah kuota host); boleh tidaknya mengubah aturan mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".</p>
 <h3 id="s6-5">6.5 Memeriksa hasil bantuan AI</h3>
-<p>Kotak dan kontur hasil AI tampil dengan <strong>garis putus-putus</strong>. Periksa sekali: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <span class="kbd">Enter</span> untuk menyetujui.</p>
+<p>Kotak dan kontur hasil AI tampil dengan <strong>garis putus-putus</strong>. Periksa sekali: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <span class="kbd">Enter</span> (Selesai &amp; berikutnya).</p>
 <h2 id="s7"><span class="num">07</span> Cek data</h2>
 <p>Klik <strong>Cek data</strong> di kiri untuk menemukan masalah dalam data sekali klik.</p>
 <ol><li>
@@ -662,11 +686,14 @@ Untuk setiap masalah, Anda bisa:
 <strong>Tambahkan sebagai anotasi</strong>: untuk kemungkinan terlewat, langsung tambahkan kotak sesuai penilaian model;
 </li><li>
 <strong>Bukan masalah</strong>: abaikan, dan pemeriksaan berikutnya tidak akan menandainya lagi.
+<p>Jika satu jenis masalah jumlahnya banyak, gunakan <strong>Tambahkan semua sebagai anotasi</strong> (kemungkinan terlewat) atau <strong>Abaikan semua</strong> untuk menyelesaikannya sekaligus. Masalah yang sudah diabaikan bisa dikembalikan dengan mengklik "N item diabaikan · Pulihkan".</p>
 </li></ul>
 </li><li>
-Gambar duplikat ditampilkan per grup; Anda bisa <strong>Pertahankan</strong> satu gambar per grup dan menghapus sisanya.
+Gambar yang sudah diperbaiki di halaman Anotasi akan ditandai "Sudah diubah" dan diciutkan secara bawaan saat kembali ke halaman cek data, jadi tidak perlu menjalankan cek ulang.
 </li><li>
-Di bagian bawah halaman juga ada <strong>Distribusi kelas</strong> (jumlah kotak · jumlah gambar) dan <strong>Distribusi ukuran kotak</strong>; jika kelas terlalu sedikit atau kotak terlalu kecil, akan diberikan saran.
+Gambar duplikat ditampilkan per grup, dan setiap gambar menampilkan status serta jumlah anotasinya. Gambar berbingkai hijau adalah yang dipertahankan; secara bawaan dipilih yang anotasinya paling lengkap (Sudah ditinjau &gt; Sudah dianotasi &gt; anotasi lebih banyak). Klik gambar lain untuk menggantinya, klik dua kali untuk melihatnya di halaman Anotasi. Klik <strong>Sisakan satu per grup</strong> untuk menghapus sisanya; gambar yang punya anotasi tidak akan terhapus tanpa sengaja.
+</li><li>
+Di bagian bawah halaman juga ada <strong>Distribusi kelas</strong> (jumlah kotak · jumlah gambar) dan <strong>Distribusi ukuran kotak</strong>; jika kelas terlalu sedikit atau kotak terlalu kecil, akan diberikan saran. Untuk proyek klasifikasi, hanya diperiksa kemungkinan salah kelas dan gambar duplikat.
 </li></ol>
 <h2 id="s8"><span class="num">08</span> Versi dataset</h2>
 <p>Simpan data pada satu titik waktu sebagai snapshot, agar mudah dibandingkan dan dikembalikan.</p>
@@ -911,7 +938,16 @@ Klik <strong>Gabungkan</strong>. Hasilnya menampilkan berapa gambar yang digabun
 <h2 id="s10"><span class="num">10</span> Pelatihan</h2>
 <p>Klik <strong>Pelatihan</strong> di kiri. Sebelum pelatihan pertama, lingkungan pelatihan harus sudah terpasang (lihat Bab 2); jika belum, halaman akan menampilkan tombol <strong>Instal</strong>.</p>
 <h3 id="s10-1">10.1 Mengatur parameter pelatihan</h3>
-<p>Di bagian atas halaman tampil jumlah "Gambar yang dapat dilatih". Gambar yang belum dibagi akan otomatis dibagi 8:2 ke set latih dan set validasi saat pelatihan dimulai.</p>
+<p>Di bagian atas halaman tampil jumlah "Gambar yang dapat dilatih" (gambar yang sudah dianotasi; saat kolaborasi tim, termasuk juga yang sudah ditinjau). Gambar yang belum dibagi akan otomatis dibagi 8:2 ke set latih dan set validasi saat pelatihan dimulai; gambar yang sudah dibagi tidak berubah sendiri, sehingga beberapa kali pelatihan bisa langsung dibandingkan.</p>
+<p>Klik <strong>Lihat dan atur</strong> di samping "Gambar yang dapat dilatih" untuk melihat setiap gambar masuk ke set mana:</p>
+<ul><li>
+<strong>Set pelatihan</strong>: model belajar dari gambar-gambar ini;
+</li><li>
+<strong>Set validasi</strong>: tidak dipakai untuk belajar; setiap selesai satu epoch, model dievaluasi dengan set ini, dan epoch dengan hasil terbaik yang disimpan;
+</li><li>
+<strong>Set uji</strong>: sama sekali tidak dipakai saat pelatihan; setelah pelatihan selesai, dinilai terpisah di halaman "Evaluasi", dan paling mendekati performa nyata model setelah di-deploy.
+</li></ul>
+<p>Di dialog, klik gambar untuk memilihnya (klik dua kali untuk membukanya di anotasi), lalu klik <strong>Pindahkan ke set pelatihan / Pindahkan ke set validasi / Pindahkan ke set uji</strong> untuk mengatur secara manual. Di bawahnya Anda bisa mengubah rasio pelatihan / validasi / uji, lalu klik <strong>Bagi sekarang N gambar yang belum dibagi</strong>, atau <strong>Bagi ulang semua</strong> (pembagian sebelumnya diacak ulang, sehingga pelatihan sebelum dan sesudahnya tidak bisa langsung dibandingkan). Jika set pelatihan menjadi kosong, akan muncul peringatan dan pelatihan tidak bisa dimulai.</p>
 <div class="tbl"><table><thead><tr>
 <th>Opsi</th><th>Keterangan</th>
 </tr></thead><tbody>
@@ -922,9 +958,9 @@ Klik <strong>Gabungkan</strong>. Hasilnya menampilkan berapa gambar yang digabun
 <tr><td>Ukuran batch</td><td>Turunkan jika muncul error memori tidak cukup.</td></tr>
 <tr><td>Data pelatihan</td><td>"Data saat ini" atau salah satu versi dataset.</td></tr>
 <tr><td>Perangkat</td><td>"Otomatis (pakai GPU jika ada)" atau "Hanya CPU".</td></tr>
-<tr><td>Pakai hanya gambar yang sudah ditinjau</td><td>Jika dicentang, hanya gambar yang sudah ditinjau yang dipakai untuk pelatihan.</td></tr>
+<tr><td>Pakai hanya gambar yang sudah ditinjau</td><td>Hanya ada saat kolaborasi tim: jika dicentang, hanya gambar yang sudah ditinjau yang dipakai untuk pelatihan.</td></tr>
 </tbody></table></div>
-<p>Ukuran input, ukuran batch, augmentasi data, perangkat, dan pakai hanya gambar yang sudah ditinjau ada di "Pengaturan lanjutan", yang secara bawaan tersembunyi; klik "Pengaturan lanjutan" untuk membukanya. Aplikasi mengingat apakah terakhir kali bagian ini dibuka atau disembunyikan.</p>
+<p>Ukuran input, ukuran batch, augmentasi data, perangkat, dan pakai hanya gambar yang sudah ditinjau (hanya ada saat kolaborasi tim) ada di "Pengaturan lanjutan", yang secara bawaan tersembunyi; klik "Pengaturan lanjutan" untuk membukanya. Aplikasi mengingat apakah terakhir kali bagian ini dibuka atau disembunyikan.</p>
 <p>Jika memori GPU tidak cukup saat pelatihan (mulai v0.4.2): aplikasi otomatis membagi dua ukuran batch dan memulai pelatihan dari awal lagi, terus sampai ukuran batch 1. Antarmuka menampilkan pemberitahuan sekali, dan riwayat pelatihan mencatat "Ukuran batch 2 (otomatis diturunkan dari 8 karena memori GPU tidak cukup)". Makin kecil ukuran batch, makin lambat pelatihan; jika memori GPU benar-benar tidak cukup, Anda juga bisa memilih model satu tingkat lebih kecil atau menurunkan ukuran input.</p>
 <p>Model yang tersedia:</p>
 <div class="tbl"><table><thead><tr>
@@ -953,7 +989,7 @@ Klik <strong>Gabungkan</strong>. Hasilnya menampilkan berapa gambar yang digabun
 </li><li>
 <strong>Jumlah epoch</strong>: YOLOX membutuhkan lebih banyak epoch daripada Faster R-CNN; disarankan 50 epoch ke atas, dan sekitar 100 epoch jika datanya sedikit (beberapa ratus gambar).
 </li><li>
-<strong>Learning rate</strong>: otomatis disesuaikan dengan ukuran batch (learning rate di antarmuka dianggap sebagai nilai untuk ukuran batch 64); biasanya tidak perlu diubah.
+<strong>Learning rate</strong>: otomatis disesuaikan dengan ukuran batch; tidak perlu diatur.
 </li><li>
 <strong>Ukuran input</strong>: Nano dan Tiny bawaannya 416, S, M, L bawaannya 640. Bisa diubah, dan akan dibulatkan ke kelipatan 32.
 </li><li>
@@ -971,18 +1007,36 @@ Klik <strong>Pratinjau efek</strong> untuk melihat beberapa gambar setelah augme
 </li></ol>
 <h3 id="s10-4">10.4 Memulai pelatihan, memantau proses</h3>
 <ol><li>
+Sebelum mulai, lihat "~N langkah per epoch · total ~M" di atas tombol. Jika gambarnya terlalu sedikit (set pelatihan kurang dari 20 gambar) atau total langkahnya terlalu sedikit (kurang dari sekitar 300), mengklik <strong>Mulai pelatihan</strong> akan memunculkan peringatan lebih dulu: pelatihan seperti ini kemungkinan besar tidak mempelajari apa-apa, dan metriknya bisa tetap 0. Sebaiknya anotasi lebih banyak gambar, atau naikkan jumlah epoch sesuai saran; jika datanya sangat sedikit, Anda juga bisa mulai dengan Faster R-CNN MobileNetV3. Jika memang hanya ingin mencoba, klik <strong>Tetap mulai</strong>. Peringatan juga muncul jika set validasi hanya berisi satu atau dua gambar: metrik akan sangat fluktuatif dan tidak bisa dipercaya.
+</li><li>
 Klik <strong>Mulai pelatihan</strong>. Pertama kali, bobot pralatih akan diunduh dan tampil "Menyiapkan…".
 </li><li>
 Selama pelatihan tampil "Epoch N / M · progres epoch ini · loss · perkiraan sisa waktu", dan di bawahnya ada kurva <strong>Loss</strong>, kurva metrik <strong>Set validasi</strong>, dan <strong>Log</strong>.
+<ul><li>
+"Info penting" di atas log selalu menampilkan beberapa baris pertama log: perangkat yang dipakai, jumlah gambar set pelatihan dan set validasi, serta apakah bobot pralatih berhasil dimuat. Baris kesalahan dan peringatan ditandai kuning.
 </li><li>
-Untuk berhenti lebih awal, klik <strong>Hentikan</strong> (berhenti setelah batch saat ini selesai).
+Saat menggulir log ke atas, tampilan tidak akan ditarik kembali ke bawah; saat berada di paling bawah, log ikut bergulir.
 </li><li>
-Saat pelatihan selesai, muncul notifikasi sistem dan ikon di taskbar berkedip (Anda tetap tahu meski aplikasi di latar belakang); di dalam aplikasi, kanan bawah menampilkan "Pelatihan selesai", dan Anda bisa langsung klik <strong>Evaluasi</strong> atau <strong>Pra-anotasi</strong>.
+Jika bobot pralatih gagal diunduh (biasanya masalah jaringan), atau metrik bernilai 0 selama 10 epoch berturut-turut, bilah peringatan kuning muncul di bagian atas halaman, berisi kemungkinan penyebab dan langkah yang harus diambil.
+</li></ul>
+</li><li>
+Untuk berhenti lebih awal, klik <strong>Hentikan</strong> lalu konfirmasi; pelatihan berhenti setelah batch saat ini selesai. Model terbaik sejauh ini tetap disimpan, dan nanti bisa dipilih untuk "melanjutkan pelatihan".
+</li><li>
+Saat pelatihan selesai, muncul notifikasi sistem dan ikon di taskbar berkedip (Anda tetap tahu meski aplikasi di latar belakang); di dalam aplikasi, kanan bawah menampilkan "Pelatihan selesai" beserta metrik terbaik dan penilaiannya (kurang / cukup / layak):
+<ul><li>
+jika hasilnya bagus, Anda bisa langsung klik <strong>Evaluasi</strong> atau <strong>Pra-anotasi</strong>;
+</li><li>
+jika hasilnya sangat buruk, Anda akan diarahkan untuk klik <strong>Lihat penyebab</strong> dan kembali ke halaman Pelatihan untuk memeriksanya;
+</li><li>
+jika pelatihan gagal, pesan tetap muncul meski Anda tidak sedang di halaman Pelatihan; klik <strong>Lihat kesalahan</strong> untuk melihatnya.
+</li></ul>
+</li><li>
+Saat pelatihan error, kesalahan umum dijelaskan dengan bahasa sederhana dan disertai tombol perbaikan: driver GPU tidak cocok dengan PyTorch (<strong>Ganti versi PyTorch di Pengaturan</strong>), memori GPU atau RAM tidak cukup (<strong>Pakai CPU</strong>), disk penuh, unduhan jaringan gagal, atau file gambar tidak ditemukan (<strong>Ke halaman Data</strong>). Klik <strong>Detail</strong> untuk membuka pesan kesalahan lengkap.
 </li></ol>
 <h3 id="s10-5">10.5 Riwayat pelatihan dan perbandingan pelatihan</h3>
 <p>Setiap pelatihan otomatis disimpan sebagai satu entri <strong>Riwayat pelatihan</strong>, berisi waktu, model, data, jumlah epoch, metrik, dan status (Sedang dilatih / Selesai / Dihentikan / Gagal). Setiap entri bisa:</p>
 <ul><li>
-<strong>Lihat evaluasi</strong>, <strong>Ekspor ONNX</strong>, <strong>Buka folder pelatihan</strong>, hapus.
+<strong>Lihat evaluasi</strong> (membuka evaluasi untuk pelatihan yang satu ini), <strong>Ekspor ONNX</strong>, <strong>Buka folder pelatihan</strong>, hapus. Entri yang masih dalam pelatihan baru bisa dievaluasi dan di-deploy setelah selesai.
 </li></ul>
 <p><strong>Bandingkan pelatihan</strong>:</p>
 <ol><li>
@@ -1013,10 +1067,12 @@ Aplikasi otomatis mengenali:
 Klik <strong>Impor</strong>. Riwayat pelatihan akan bertambah satu entri "… (eksternal)".
 </li></ol>
 <h2 id="s11"><span class="num">11</span> Evaluasi</h2>
-<p>Klik <strong>Evaluasi</strong> di kiri, lalu pilih satu entri riwayat pelatihan.</p>
+<p>Klik <strong>Evaluasi</strong> di kiri, lalu pilih satu entri riwayat pelatihan (jika masuk dari "Lihat evaluasi" di halaman Pelatihan, entri itu sudah terpilih). Entri yang masih dalam pelatihan menampilkan "Sedang dilatih" dan baru bisa dipilih setelah selesai.</p>
 <h3 id="s11-1">11.1 Melihat metrik</h3>
 <ul><li>
 Bagian atas menjelaskan model terbaik dari epoch mana yang dipakai untuk evaluasi ini; Anda bisa beralih antara <strong>Set validasi</strong> dan <strong>Set uji</strong>.
+</li><li>
+Baris paling atas adalah <strong>Kesimpulan</strong>: penilaian "kurang / cukup / layak" berdasarkan metrik utama (jenis deteksi memakai mAP50: di bawah 0.3 kurang, 0.3~0.6 cukup, di atas 0.6 layak; klasifikasi memakai akurasi: di bawah 0.6 kurang, 0.6~0.85 cukup, di atas 0.85 layak), sekaligus menunjukkan <strong>kelas terlemah</strong>. Di sampingnya ada tombol langkah berikutnya: lihat contoh deteksi terlewat, kirim contoh kesalahan ke anotasi, tambah data lalu latih ulang / ganti ke model yang lebih besar; jika hasilnya layak, ada <strong>Ke deploy</strong>. Jika gambar yang dievaluasi kurang dari 10, akan muncul peringatan bahwa metrik sangat fluktuatif.
 </li><li>
 Proyek deteksi, segmentasi, dan keypoint: <strong>mAP50</strong> (metrik deteksi yang paling umum), <strong>mAP50-95</strong> (menuntut kotak yang lebih akurat), <strong>Presisi</strong> (proporsi kotak yang dilaporkan yang benar; jika rendah, berarti banyak positif palsu), <strong>Recall</strong> (proporsi objek sebenarnya yang ditemukan; jika rendah, berarti banyak deteksi terlewat). Segmentasi dan keypoint dihitung berdasarkan kotak objek.
 </li><li>
@@ -1044,6 +1100,8 @@ Kurva menampilkan perubahan presisi, recall, dan F1 terhadap ambang. <strong>Ser
 Cara memilih: jika banyak positif palsu, naikkan ambang; jika banyak yang terlewat, turunkan.
 </li><li>
 Tabel di bawah adalah <strong>ambang yang disarankan per kelas</strong>.
+</li><li>
+Ambang yang disarankan otomatis dibawa ke uji langsung dan paket layanan inferensi di halaman "Deploy" sebagai ambang keyakinan bawaan.
 </li></ol>
 <h3 id="s11-5">11.5 Evaluasi dengan data saat ini</h3>
 <p>Setelah menambah data atau memperbaiki anotasi, Anda tidak perlu melatih ulang: klik <strong>Evaluasi dengan data saat ini</strong> untuk menghitung ulang metrik dengan data beranotasi saat ini (set validasi / set uji). Model eksternal yang diimpor juga dievaluasi dengan cara ini.</p>
@@ -1056,9 +1114,9 @@ Pengaturan: <strong>Deteksi</strong> N frame per detik, N deteksi <strong>bertur
 </li><li>
 Klik <strong>Mulai uji</strong>; Anda bisa klik <strong>Akhiri lebih awal</strong> kapan saja.
 </li><li>
-Hasil: berapa lama diuji, berapa kali alarm, berapa kali <strong>Setara per jam</strong>, dengan statistik per kelas; di bawahnya ada <strong>frame positif palsu</strong> (kotak merah adalah yang dilaporkan model).
+Hasil: berapa lama diuji, berapa kali alarm, berapa kali <strong>Setara per jam</strong>, dengan statistik per kelas; di bawahnya ada <strong>frame positif palsu</strong> (kotak merah adalah yang dilaporkan model; hanya 60 terbaru yang disimpan).
 </li><li>
-Klik <strong>Tambahkan frame ini ke dataset sebagai sampel negatif</strong>: frame ditambahkan sebagai gambar "sudah ditinjau, tanpa objek", sehingga pada pelatihan berikutnya model belajar untuk tidak memicu alarm pada adegan seperti ini. Jika ternyata ada objek sungguhan di antaranya, lengkapi anotasinya di halaman Anotasi setelah ditambahkan.
+Klik <strong>Tambahkan frame ini ke dataset sebagai sampel negatif</strong>: frame ditambahkan sebagai gambar "Tanpa objek", sehingga pada pelatihan berikutnya model belajar untuk tidak memicu alarm pada adegan seperti ini. Jika ternyata ada objek sungguhan di antaranya, lengkapi anotasinya di halaman Anotasi setelah ditambahkan.
 </li></ol>
 <h3 id="s11-7">11.7 Ekspor laporan serah terima</h3>
 <ol><li>
@@ -1075,9 +1133,9 @@ Atur <strong>Keyakinan</strong>.
 </li><li>
 Satu gambar: tekan <span class="kbd">P</span> atau klik <strong>Prediksi gambar ini (P)</strong>.
 </li><li>
-Massal: klik <strong>Pra-anotasi massal</strong> untuk menganotasi satu kumpulan gambar yang belum dianotasi.
+Massal: klik <strong>Pra-anotasi massal</strong> untuk menganotasi satu kumpulan gambar yang belum dianotasi. Dialog langsung tertutup dan bilah progres ada di kanan, jadi Anda bisa terus menganotasi selagi berjalan; untuk berhenti di tengah jalan, klik <strong>Hentikan</strong> di samping bilah progres, dan yang sudah dianotasi tetap disimpan.
 </li><li>
-Kotak pra-anotasi bergaris putus-putus; periksa, perbaiki, lalu tekan <span class="kbd">Enter</span> untuk menyetujui. Proyek klasifikasi menampilkan "Kandidat dari model"; klik salah satu dari 3 kelas teratas untuk memakainya.
+Kotak pra-anotasi bergaris putus-putus; periksa, perbaiki, lalu tekan <span class="kbd">Enter</span> (Selesai &amp; berikutnya), dan gambar ini dihitung sudah dianotasi. Proyek klasifikasi menampilkan "Kandidat dari model"; klik salah satu dari 3 kelas teratas untuk memakainya.
 </li></ol>
 <p>Makin banyak anotasi → model makin akurat → pra-anotasi makin hemat tenaga.</p>
 <figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Ilustrasi pra-anotasi model"><figcaption>Ilustrasi pra-anotasi: model otomatis membingkai objek, Anda cukup meninjau dan memperbaiki sedikit yang salah. Gambar menunjukkan hasil deteksi "kendaraan parkir liar".</figcaption></figure>
@@ -1108,13 +1166,13 @@ Keypoint: YOLO-pose, keypoint COCO, VOC (hanya kotak objek);
 Klasifikasi: folder klasifikasi (<code>train/&lt;kelas&gt;/&lt;gambar&gt;.jpg</code>).
 </li></ul>
 </li><li>
-<strong>Cakupan</strong>: gambar yang belum dianotasi dan yang dilewati tidak diekspor; jika <strong>Ekspor hanya gambar yang sudah ditinjau</strong> dicentang, hanya gambar yang sudah ditinjau yang diekspor. Gambar yang sudah ditinjau tetapi tanpa anotasi diekspor sebagai sampel negatif.
+<strong>Cakupan</strong>: gambar yang belum dianotasi dan yang dilewati tidak diekspor; gambar yang ditandai "Tanpa objek" diekspor sebagai sampel negatif. Saat kolaborasi tim, Anda juga bisa mencentang <strong>Ekspor hanya gambar yang sudah ditinjau</strong>.
 </li><li>
 <strong>Rasio latih / validasi / uji (%)</strong>: gambar yang belum dibagi akan dibagi dengan rasio ini. Untuk membagi ulang semuanya, klik <strong>Bagi ulang semua</strong> (hasil pelatihan sebelumnya tidak bisa langsung dibandingkan dengan pembagian baru).
 </li><li>
-<strong>Ekspor ke</strong>: klik <strong>Telusuri</strong> untuk memilih lokasi; <strong>Nama folder</strong> dibuat otomatis dan bisa diubah.
+<strong>Ekspor ke</strong>: klik <strong>Telusuri</strong> untuk memilih lokasi; <strong>Nama folder</strong> dibuat otomatis dan bisa diubah (setelah diubah, tidak akan tertimpa saat format diganti).
 </li><li>
-Klik <strong>Ekspor</strong>. Setelah selesai, tampil berapa gambar dan anotasi yang diekspor, serta jumlah gambar di tiap pembagian.
+Klik <strong>Ekspor</strong>. Setelah selesai, tampil berapa gambar dan anotasi yang diekspor, serta jumlah gambar di tiap pembagian; klik <strong>Buka folder</strong> untuk langsung melihatnya.
 </li></ol>
 <p>Untuk mengekspor salah satu versi dataset: di daftar versi dataset, klik <strong>Ekspor versi ini</strong>; pembagiannya tetap mengikuti pembagian di versi tersebut.</p>
 <h3 id="s13-2">13.2 Anonimisasi</h3>
@@ -1140,7 +1198,7 @@ Isi alamat stream: kamera RTSP (misalnya <code>rtsp://admin:&lt;sandi&gt;@192.16
 </li><li>
 Klik <strong>Mulai</strong>. Hasil digambar secara real-time di atas video: kotak untuk model deteksi, kontur untuk model segmentasi, titik dan kerangka untuk model keypoint, dan kelas dengan probabilitas tertinggi di pojok kiri atas untuk model klasifikasi. Bagian atas menampilkan resolusi serta apakah inferensi berjalan di GPU atau CPU.
 </li><li>
-Seret slider <strong>Keyakinan</strong> untuk mengatur ambang.
+Seret slider <strong>Keyakinan</strong> untuk mengatur ambang. Bawaannya memakai ambang yang disarankan dari halaman Evaluasi; setelah diubah, klik "Pakai nilai disarankan 0.xx" untuk mengembalikannya.
 </li><li>
 Jika melihat frame dengan deteksi terlewat atau positif palsu, klik <strong>Tambahkan tangkapan ke dataset</strong>. Gambar ditambahkan sebagai "Belum dianotasi"; anotasi lalu latih ulang.
 </li><li>
@@ -1179,7 +1237,7 @@ Pilih lokasi <strong>Ekspor ke</strong> dan <strong>Nama folder</strong>, lalu k
 <ul><li>
 <strong>Kelas alarm</strong> (jika tidak dipilih, semua kelas memicu alarm);
 </li><li>
-<strong>Ambang keyakinan</strong> (bisa mengacu pada ambang yang disarankan di halaman Evaluasi);
+<strong>Ambang keyakinan</strong> (bawaannya memakai ambang yang disarankan di halaman Evaluasi);
 </li><li>
 <strong>Interval deduplikasi (dtk)</strong>: untuk stream dan kelas yang sama, alarm hanya dipicu sekali dalam rentang waktu ini;
 </li><li>
@@ -1313,7 +1371,7 @@ Atur <strong>Keyakinan</strong>: pakai nilai bawaan dulu; naikkan jika kotaknya 
 </li><li>
 Tekan <code>P</code> dulu untuk menganotasi gambar saat ini dan melihat hasilnya; jika sudah puas, klik <strong>Pra-anotasi massal</strong>. Semua gambar "Belum dianotasi" yang belum punya anotasi akan dikenali per kumpulan, dan bilah progres menampilkan progresnya.
 </li><li>
-Kotak hasil pengenalan bergaris putus-putus (sumber "Xuntong"). Periksa satu per satu: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <code>Enter</code> untuk menyetujui.
+Kotak hasil pengenalan bergaris putus-putus (sumber "Xuntong"). Periksa satu per satu: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <code>Enter</code> (Selesai &amp; berikutnya).
 </li><li>
 Ingin lebih cepat: setelah menganotasi beberapa ratus gambar, latih model sendiri dengan data tersebut (Bab 10); setelah itu pra-anotasi berjalan di komputer Anda tanpa memakai kuota.
 </li></ol>
@@ -1365,7 +1423,7 @@ Pilih rentang waktu (1 / 3 / 7 hari terakhir), alarm dari model mana, dan jumlah
 </li><li>
 Gambar yang diambil disimpan di folder <code>images/xuntong_&lt;waktu&gt;/</code> dalam proyek, dan kotaknya bergaris putus-putus (sumber "Xuntong").
 </li><li>
-Perbaiki satu per satu: hapus kotak positif palsu (gambar yang memang tidak berisi objek langsung <strong>Setujui</strong> sebagai sampel negatif), tambahkan yang terlewat.
+Perbaiki satu per satu: hapus kotak positif palsu (gambar yang memang tidak berisi objek cukup tekan <span class="kbd">Enter</span> (Selesai) agar disimpan sebagai sampel negatif), tambahkan yang terlewat.
 </li><li>
 Latih ulang, evaluasi, lalu unggah versi baru untuk menggantikan model lama di platform.
 </li></ol>
@@ -1407,7 +1465,9 @@ Anda juga bisa keluar lalu masuk lagi.
 </tr></thead><tbody>
 <tr><td>1–9</td><td>Ganti kelas (proyek klasifikasi: langsung memilih kelas)</td></tr>
 <tr><td>A / D atau ← / →</td><td>Gambar sebelumnya / berikutnya</td></tr>
-<tr><td>Enter</td><td>Setujui dan lanjut ke gambar berikutnya</td></tr>
+<tr><td>Enter</td><td>Selesai &amp; berikutnya (gambar tanpa objek dicatat sebagai sampel negatif); saat kolaborasi tim, setujui dan lanjut ke gambar berikutnya</td></tr>
+<tr><td>X</td><td>Lewati (tidak ikut pelatihan)</td></tr>
+<tr><td>Shift+D atau Shift+→</td><td>Gambar belum dianotasi berikutnya</td></tr>
 <tr><td>Ctrl+Z / Ctrl+Y</td><td>Urungkan / ulangi</td></tr>
 <tr><td>?</td><td>Buka panel pintasan keyboard</td></tr>
 <tr><td>Ctrl+D</td><td>Salin anotasi gambar sebelumnya (klasifikasi: pakai kelas gambar sebelumnya)</td></tr>

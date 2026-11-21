@@ -249,7 +249,7 @@ On the <strong>Projects</strong> page, click <strong>New project</strong>.
 </li><li>
 <strong>Project name</strong>: e.g. "Construction site helmet detection".
 </li><li>
-<strong>Location</strong>: click <strong>Browse</strong> and choose a folder. The project will be created inside it.
+<strong>Location</strong>: the default is "Documents/Wulabel"; you can also click <strong>Browse</strong> to choose another folder. The project will be created inside it.
 </li><li>
 <strong>Task type</strong> (can't be changed after creation):
 <div class="tbl"><table><thead><tr>
@@ -261,6 +261,8 @@ On the <strong>Projects</strong> page, click <strong>New project</strong>.
 <tr><td>Keypoints</td><td>Object box + points placed by template</td><td>Human pose (falls, climbing), key parts of objects</td></tr>
 </tbody></table></div>
 </li><li>
+<strong>Classes</strong> (optional): write down the classes you want to label in advance, separated with commas or new lines, e.g. "Helmet, Person, Reflective vest". If you leave it empty, you can add them on the Annotate page at any time.
+</li><li>
 Click <strong>Create</strong>. You'll see "Project "…" created" and it opens automatically.
 </li></ol>
 <h3 id="s3-2">3.2 Open a project</h3>
@@ -269,7 +271,7 @@ Click a project in the <strong>Recent projects</strong> list to open it. The lis
 </li><li>
 If it isn't in the list, click <strong>Open project…</strong> and choose the project folder.
 </li><li>
-If a project folder has been moved or deleted, the list shows "Folder not found". You can click "Remove from list" (files are not deleted).
+If a project folder has been moved, the list shows "Folder not found": click <strong>Locate…</strong> and choose its new location to keep using it. If the folder has been deleted, click "Remove from list" (files are not deleted).
 </li></ul>
 <h2 id="s4"><span class="num">04</span> Import data</h2>
 <p>Click <strong>Data</strong> on the left.</p>
@@ -288,10 +290,10 @@ Click <strong>Import folder</strong> and choose a folder (images in subfolders a
 </li><li>
 Or click <strong>More import options → Import image files</strong> and select some images;
 </li><li>
-Or just <strong>drag</strong> images and folders <strong>into the window</strong> and let go when you see "Release to import images".
+Or just <strong>drag</strong> images and folders <strong>into the window</strong> and let go when you see "Release to import images or videos". If you drag in a video file, the "Extract frames from video" dialog opens directly (see 4.2).
 </li></ul>
 </li><li>
-Progress is shown during import: "Processed N / M images (computing fingerprints, generating thumbnails)". When it's done, it tells you how many were added and how many duplicates were skipped.
+Progress is shown during import: "Processed N / M images (computing fingerprints, generating thumbnails)". If you picked the wrong thing, click <strong>Stop</strong>; images already processed are still added. When it's done, it tells you how many were added and how many duplicates were skipped; click <strong>Start annotating</strong> in the message to go straight to the Annotate page.
 </li></ol>
 <p>Imports are automatically <strong>deduplicated by content</strong> (the same image is never imported twice), and photos are <strong>rotated upright</strong> based on their EXIF data.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Sample inspection scene images"><figcaption>Example: imported inspection scene images, including illegal parking in fire lanes, e-bikes in elevators, no hard hat, pets indoors, smoking, and smoke and fire.</figcaption></figure>
@@ -306,7 +308,7 @@ In the "Extract frames from video" dialog, set:
 <strong>Max N frames per video</strong> (0 = unlimited).
 </li></ul>
 </li><li>
-Click <strong>Start extracting</strong>. The first time, ffmpeg (about 90 MB) is downloaded automatically. You won't need to download it again.
+Click <strong>Start extracting</strong>. The first time, ffmpeg (about 90 MB) is downloaded automatically. You won't need to download it again. If you set the wrong parameters, click <strong>Stop</strong>; frames already extracted are still imported.
 </li><li>
 Extracted frames are copied into the project and deduplicated by content automatically. When it's done, you'll see "Extracted M frames from N videos: added K images".
 </li></ol>
@@ -357,12 +359,25 @@ Select the dataset's root folder. The format is detected automatically.
 </li><li>
 When it's done, you'll see "Imported YOLO dataset" or similar, plus which classes were added.
 </li></ol>
-<h3 id="s4-5">4.5 Undo, delete, clear</h3>
+<h3 id="s4-5">4.5 Bulk actions, undo, delete, clear</h3>
+<p>The stat cards at the top of the Data page (Unlabeled, Labeled, Skipped) are clickable: click one to show only that kind of image, and click it again to go back to all images. The filter buttons below work the same way.</p>
 <p>These are all in the <strong>Manage</strong> menu:</p>
 <ul><li>
-<strong>Undo last import (N images)</strong>: if you just imported the wrong thing, delete the last import's images in one click (one video stream capture counts as one import).
+<strong>Select multiple</strong>: enters selection mode. Click images to select them; hold <span class="kbd">Shift</span> and click another image to select everything in between. "Select all on page" selects this page, and "Select all N images" selects every image under the current filter. Then you can:
+<ul><li>
+<strong>Mark as skipped</strong>: these images are left out of training;
 </li><li>
-<strong>Select images to delete</strong>: enters selection mode. Click images to select them (you can "Select all on page"), then click Delete, and finally click <strong>Done</strong> to exit.
+<strong>Restore to unlabeled</strong>: images that already have annotations go back to Labeled;
+</li><li>
+<strong>Go to annotation</strong>: sends only the selected images to the Annotate page to label one by one;
+</li><li>
+<strong>Split</strong>: move them to the training, validation or test set (only works on labeled images; see 10.1);
+</li><li>
+<strong>Delete</strong>.
+<p>Changing the filter or the page clears the selection, so you never delete images you can't see. Finally, click <strong>Done</strong> to exit.</p>
+</li></ul>
+</li><li>
+<strong>Undo last import (N images)</strong>: if you just imported the wrong thing, delete the last import's images in one click (one video stream capture counts as one import).
 </li><li>
 <strong>Clear all images</strong>: deletes every image in the project.
 </li></ul>
@@ -400,23 +415,23 @@ Choose the time range (last 1 / 3 / 7 days; the platform keeps alert images for 
 </li><li>
 Click <strong>Start fetching</strong>. Images are saved in the project's <code>images/xuntong_&lt;time&gt;/</code> folder, and the detected boxes appear as dashed lines (source "Xuntong").
 </li><li>
-Review them on the Annotate page: delete false-positive boxes (for an image with no objects, just <strong>Approve</strong> it as a negative sample), add what was missed, then retrain.
+Review them on the Annotate page: delete false-positive boxes (for an image with no objects, just press <span class="kbd">Enter</span> (Done) to keep it as a negative sample), add what was missed, then retrain.
 </li></ol>
 <h2 id="s5"><span class="num">05</span> Annotate</h2>
 <p>Click <strong>Annotate</strong> on the left.</p>
 <h3 id="s5-1">5.1 The Annotate page</h3>
 <ul><li>
-<strong>Top</strong>: left/right arrows to browse images, the current image name and position (image N of M), resolution, and a status tag (Unlabeled / Labeled / Reviewed / Skipped); the filter buttons <strong>All / Unlabeled / Labeled / Reviewed</strong>; on the far right, the zoom level and save status (Saved / Unsaved / Saving… / Save failed).
+<strong>Top</strong>: left/right arrows to browse images, the current image name and position (image N of M; click the number to type an image number and jump straight to it), resolution, and a status tag (Unlabeled / Labeled / Skipped; images with no objects show "No objects"); the filter buttons <strong>All / Unlabeled / Labeled / Skipped</strong> (with team collaboration, also "Reviewed" and "Rejected"); on the far right, the zoom level and save status (Saved / Unsaved / Saving… / Save failed).
 </li><li>
 <strong>Left toolbar</strong>: Select, Draw box (or Draw polygon), SAM smart select, Undo, Redo, Copy previous image, Keyframe interpolation, Track forward, Fit to window. Hover over a tool to see what it does and its shortcut.
 </li><li>
 <strong>Center</strong>: the image canvas. Scroll to zoom; hold Space or right-drag to pan.
 </li><li>
-<strong>Right</strong>: the "AI assist", "Class", "Objects in this image" ("Image class" in classification projects) and "Review" panels.
+<strong>Right</strong>: the "AI assist", "Class", "Objects in this image" ("Image class" in classification projects) and "Done" panels (with team collaboration, the last one is called "Review").
 </li><li>
 <strong>Below the canvas</strong>: hints for the shortcuts available in the current project; press <strong>?</strong> to open the panel with all shortcuts.
 </li><li>
-<strong>Very bottom</strong>: a thumbnail strip of the nearby images. Click one to jump straight to it.
+<strong>Very bottom</strong>: a thumbnail strip of the nearby images. Click one to jump straight to it. The small dot in the top-right corner of a thumbnail shows its status: blue is Labeled, gray is Skipped, no dot is Unlabeled.
 </li></ul>
 <p>Changes are <strong>saved automatically</strong>. There's no need to save manually.</p>
 <h3 id="s5-2">5.2 Add and manage classes</h3>
@@ -433,7 +448,7 @@ Fill in an <strong>English prompt</strong> (used by "Text prompt" auto-annotatio
 </li><li>
 Fill in <strong>Recognition notes</strong> (used by Xuntong AI "Recognize by project classes": what exactly this class means, and what does / doesn't count, e.g. "A person without a helmet on; wearing a helmet without fastening the strap also counts");
 </li><li>
-Delete the class (its annotations are deleted too).
+Delete the class. If the class already has annotations, you can choose another class under "Merge into…", and its annotations are changed to that class instead of being lost (handy when you used the wrong class or want to combine two classes into one). If you don't choose one, the class is simply deleted along with its annotations.
 </li></ul>
 </li></ol>
 <h3 id="s5-3">5.3 Object detection: draw boxes</h3>
@@ -511,16 +526,25 @@ Select an object and click <strong>Re-place keypoints</strong> to redo it from t
 </li><li>
 <span class="kbd">Ctrl+Z</span> to undo, <span class="kbd">Ctrl+Y</span> to redo.
 </li></ul>
-<h3 id="s5-8">5.8 Review and skip</h3>
-<p>In the "Review" panel on the right:</p>
+<h3 id="s5-8">5.8 Done and skip</h3>
+<p>When you annotate on your own, there's no review step: an image with objects labeled automatically counts as "Labeled" and is used in training directly. In the "Done" panel on the right:</p>
 <ul><li>
-<strong>Approve &amp; next</strong> (shortcut <span class="kbd">Enter</span>): marks the image as "Reviewed" and goes to the next one.
+<strong>Done &amp; next</strong> (shortcut <span class="kbd">Enter</span>): jumps to the next unlabeled image.
+<ul><li>
+If this image really has no objects, pressing Enter records it as "No objects", and it's used in training as a <strong>negative sample</strong> (teaching the model not to raise false positives on scenes like this). If you pressed it by mistake, click <strong>Undo status</strong> in the message.
 </li><li>
-<strong>Skip</strong>: marks it as "Skipped", so this image is left out of training. Good for blurry or irrelevant images.
-</li><li>
-<strong>Undo status</strong>: changes it back to "Labeled" or "Unlabeled".
+For images from batch pre-labeling (dashed boxes), once you've checked and fixed them, press Enter and they count as Labeled.
 </li></ul>
-<p>Use the filter buttons at the top to show only "Unlabeled" images, so the list shrinks as you go.</p>
+</li><li>
+<strong>Skip</strong> (shortcut <span class="kbd">X</span>): marks it as "Skipped", so this image is left out of training. Good for blurry or irrelevant images.
+</li><li>
+<strong>Undo status</strong>: changes "No objects" or "Skipped" back to the previous status.
+</li><li>
+<strong>Shift+D</strong>: jumps straight to the next unlabeled image.
+</li></ul>
+<p>When you finish the last image, you'll see "This batch is done" with the number of labeled images and the number still to label. You can click <strong>Go to training</strong> or <strong>Keep labeling unlabeled</strong>.</p>
+<p>Choose "Skipped" in the filter at the top to find skipped images and check them again.</p>
+<p>The review workflow only exists with team collaboration (when you've added members or started live collaboration). Then this panel becomes "Review", and the buttons are <strong>Approve &amp; next</strong> and <strong>Reject</strong>; see Chapter 9.</p>
 <h3 id="s5-9">5.9 Video frames: keyframe interpolation and track forward</h3>
 <p>This works in detection and keypoint projects. Frames extracted from a video (in the same folder, ordered by file name) don't have to be labeled one by one.</p>
 <p><strong>Keyframe interpolation</strong> (for segments where objects move at a steady pace):</p>
@@ -628,7 +652,7 @@ To make the Xuntong platform's own recognition (snapshot assistant, alert push) 
 <p>Limits: recognize by project classes supports up to 30 classes, with class names of at most 30 characters; overall rules can be up to 1000 characters, and each class's recognition notes up to 500 characters.</p>
 <p>During collaboration, members can also open recognition rules and chat with the AI (using the host's quota, if the host has enabled AI assist); whether they can edit the rules follows the "Members can add and edit classes" switch.</p>
 <h3 id="s6-5">6.5 Check the AI results</h3>
-<p>Boxes and polygons added by AI are shown as <strong>dashed lines</strong>. Go through them: delete the wrong ones, drag the off ones into place, add what was missed, then press <span class="kbd">Enter</span> to approve.</p>
+<p>Boxes and polygons added by AI are shown as <strong>dashed lines</strong>. Go through them: delete the wrong ones, drag the off ones into place, add what was missed, then press <span class="kbd">Enter</span> (Done &amp; next).</p>
 <h2 id="s7"><span class="num">07</span> Health check</h2>
 <p>Click <strong>Health check</strong> on the left to find problems in your data in one go.</p>
 <ol><li>
@@ -662,11 +686,14 @@ For each issue you can:
 <strong>Add as annotation</strong>: for a possibly unlabeled object, add a box based on the model's prediction directly;
 </li><li>
 <strong>Not an issue</strong>: ignore it, and future health checks won't flag it again.
+<p>When one kind of issue has many entries, use <strong>Add all as annotations</strong> (possibly unlabeled) or <strong>Ignore all</strong> to handle them in one go. Ignored issues can be brought back by clicking "Ignored N items · Restore".</p>
 </li></ul>
 </li><li>
-Duplicate images are shown in groups. You can <strong>Keep</strong> one image per group and delete the rest.
+Images you fixed on the Annotate page are marked "Edited" and collapsed by default when you come back to the health check page, so you don't need to run the health check again.
 </li><li>
-Further down the page are the <strong>Class distribution</strong> (boxes · images) and the <strong>Box size distribution</strong>. If a class has too few annotations or boxes are too small, you'll get suggestions.
+Duplicate images are shown in groups, and each image shows its status and number of annotations. The one with the green border is kept; by default it's the one with the most complete annotations (Reviewed &gt; Labeled &gt; more annotations). Click another image to switch, or double-click to view it on the Annotate page. Click <strong>Keep one per group</strong> to delete the rest; images with annotations won't be deleted by mistake.
+</li><li>
+Further down the page are the <strong>Class distribution</strong> (boxes · images) and the <strong>Box size distribution</strong>. If a class has too few annotations or boxes are too small, you'll get suggestions. Classification projects are only checked for possibly wrong class and duplicate images.
 </li></ol>
 <h2 id="s8"><span class="num">08</span> Dataset versions</h2>
 <p>Save your data at a point in time as a snapshot, so you can compare and roll back.</p>
@@ -911,7 +938,16 @@ Click <strong>Merge</strong>. The result shows how many images were merged, how 
 <h2 id="s10"><span class="num">10</span> Train</h2>
 <p>Click <strong>Train</strong> on the left. Before your first training run, install the training environment (see Chapter 2). If it isn't installed, the page shows <strong>Install</strong>.</p>
 <h3 id="s10-1">10.1 Set training parameters</h3>
-<p>The top of the page shows the number of "Trainable images". Images that haven't been split yet are split 8:2 into the training and validation sets automatically when training starts.</p>
+<p>The top of the page shows the number of "Trainable images" (labeled images; with team collaboration, reviewed images are included too). Images that haven't been split yet are split 8:2 into the training and validation sets automatically when training starts. Images that have already been split stay where they are, so you can compare training runs directly.</p>
+<p>Click <strong>View and adjust</strong> next to "Trainable images" to see which set each image is in:</p>
+<ul><li>
+<strong>Training set</strong>: the model learns from these images;
+</li><li>
+<strong>Val set</strong>: not used for learning; after each epoch the model is evaluated on it, and the best epoch is saved;
+</li><li>
+<strong>Test set</strong>: not used at all during training. After training, it's scored separately on the "Evaluate" page, which is the closest to how the model will perform once deployed.
+</li></ul>
+<p>In the dialog, click images to select them (double-click to open them for annotation), then click <strong>Move to training set / Move to val set / Move to test set</strong> to adjust by hand. Below, you can change the training / validation / test ratios, then click <strong>Assign the N unassigned images now</strong> or <strong>Re-split all</strong> (the previous split is reshuffled, so earlier and later training runs can't be compared directly). If the training set ends up empty, you'll be warned and training can't start.</p>
 <div class="tbl"><table><thead><tr>
 <th>Option</th><th>Description</th>
 </tr></thead><tbody>
@@ -922,9 +958,9 @@ Click <strong>Merge</strong>. The result shows how many images were merged, how 
 <tr><td>Batch size</td><td>Lower it if you get out-of-memory errors.</td></tr>
 <tr><td>Training data</td><td>"Current data" or a dataset version.</td></tr>
 <tr><td>Device</td><td>"Auto (use GPU if available)" or "CPU only".</td></tr>
-<tr><td>Use reviewed images only</td><td>When checked, only reviewed images are used for training.</td></tr>
+<tr><td>Use reviewed images only</td><td>Only with team collaboration: when checked, only reviewed images are used for training.</td></tr>
 </tbody></table></div>
-<p>Input size, batch size, augmentation, device and "Use reviewed images only" are under "Advanced settings", collapsed by default. Click "Advanced settings" to expand it; the app remembers whether you last left it expanded or collapsed.</p>
+<p>Input size, batch size, augmentation, device and "Use reviewed images only" (only with team collaboration) are under "Advanced settings", collapsed by default. Click "Advanced settings" to expand it; the app remembers whether you last left it expanded or collapsed.</p>
 <p>If GPU memory runs out during training (from v0.4.2), the app automatically halves the batch size and restarts training from the beginning, down to a minimum of 1. You'll see a one-time notice, and the training run also records "Batch size 2 (reduced from 8 automatically due to low GPU memory)". Smaller batch sizes train more slowly; if memory is really tight, you can also switch to a smaller model or reduce the input size.</p>
 <p>Available models:</p>
 <div class="tbl"><table><thead><tr>
@@ -953,7 +989,7 @@ Click <strong>Merge</strong>. The result shows how many images were merged, how 
 </li><li>
 <strong>Epochs</strong>: YOLOX needs somewhat more epochs than Faster R-CNN; 50+ is recommended, or around 100 with little data (a few hundred images).
 </li><li>
-<strong>Learning rate</strong>: scaled automatically by batch size (the learning rate shown in the app is the value for a batch size of 64). You usually don't need to change it.
+<strong>Learning rate</strong>: scaled automatically by batch size. There's nothing to set.
 </li><li>
 <strong>Input size</strong>: Nano and Tiny default to 416; S, M and L default to 640. You can change it; it's rounded to a multiple of 32.
 </li><li>
@@ -971,18 +1007,36 @@ Click <strong>Preview</strong> to see a few images after random augmentation (ea
 </li></ol>
 <h3 id="s10-4">10.4 Start training and watch progress</h3>
 <ol><li>
+Before you start, check "~N steps per epoch · ~M total" above the button. If there are too few images (fewer than 20 in the training set) or too few total steps (fewer than about 300), clicking <strong>Start training</strong> first shows a warning: training like this will most likely learn nothing, and the metrics may stay at 0. Label more images, or increase the epochs as suggested; with very little data you can also start with Faster R-CNN MobileNetV3. If you really just want to try it, click <strong>Start anyway</strong>. You'll also be warned when the val set has only one or two images: the metrics will swing a lot and can't be trusted.
+</li><li>
 Click <strong>Start training</strong>. The first time, pretrained weights are downloaded, and it shows "Preparing…".
 </li><li>
 During training it shows "Epoch N / M · progress in this epoch · loss · ETA", with the <strong>Loss</strong> curve, the <strong>Val set</strong> metric curves and the <strong>Log</strong> below.
+<ul><li>
+"Key info" above the log always shows the first few lines of the log: the device used, the number of images in the training and val sets, and whether the pretrained weights were loaded. Error and warning lines are highlighted in yellow.
 </li><li>
-To finish early, click <strong>Stop</strong> (it stops after the current batch finishes).
+Scrolling up in the log won't pull you back to the bottom; when you're at the bottom, it follows new lines.
 </li><li>
-When training ends, a system notification pops up and the taskbar icon flashes (so you'll know even if the app is in the background). Inside the app, the bottom-right corner shows "Training finished", and you can click <strong>Evaluate</strong> or <strong>Pre-label</strong> directly.
+If the pretrained weights couldn't be downloaded (usually a network problem), or the metrics stay at 0 for 10 epochs in a row, a yellow banner appears at the top of the page with the likely cause and what to do.
+</li></ul>
+</li><li>
+To finish early, click <strong>Stop</strong> and confirm; it stops after the current batch finishes. The best model so far is kept, and you can pick it later to "continue training".
+</li><li>
+When training ends, a system notification pops up and the taskbar icon flashes (so you'll know even if the app is in the background). Inside the app, the bottom-right corner shows "Training finished" with the best metric and a rating (poor / fair / good enough):
+<ul><li>
+If the results are fine, you can click <strong>Evaluate</strong> or <strong>Pre-label</strong> directly;
+</li><li>
+If the results are poor, you'll be prompted to click <strong>See why</strong> to go back to the Train page and take a look;
+</li><li>
+If training fails, you'll get a notice even when you're not on the Train page; click <strong>View error</strong> to see it.
+</li></ul>
+</li><li>
+When training fails, common errors are explained in plain words with a button to fix them: the GPU driver and PyTorch don't match (<strong>Change PyTorch version in Settings</strong>), not enough GPU memory or RAM (<strong>Use CPU</strong>), the disk is full, a network download failed, or image files can't be found (<strong>Go to Data</strong>). Click <strong>Details</strong> to expand the full error message.
 </li></ol>
 <h3 id="s10-5">10.5 Training runs and comparison</h3>
 <p>Each training run is saved automatically as an entry under <strong>Training runs</strong>, listing the time, model, data, epochs, metrics and status (Training / Done / Stopped / Failed). For each entry you can:</p>
 <ul><li>
-<strong>View evaluation</strong>, <strong>Export ONNX</strong>, <strong>Open training folder</strong>, or delete it.
+<strong>View evaluation</strong> (opens the evaluation of this particular run), <strong>Export ONNX</strong>, <strong>Open training folder</strong>, or delete it. Runs still in training can't be evaluated or deployed until they finish.
 </li></ul>
 <p><strong>Compare training runs</strong>:</p>
 <ol><li>
@@ -1013,10 +1067,12 @@ The app detects automatically:
 Click <strong>Import</strong>. A new "… (external)" entry appears in Training runs.
 </li></ol>
 <h2 id="s11"><span class="num">11</span> Evaluate</h2>
-<p>Click <strong>Evaluate</strong> on the left and choose a training run.</p>
+<p>Click <strong>Evaluate</strong> on the left and choose a training run (if you came from "View evaluation" on the Train page, that run is already selected). Runs still in training show "Training" and can only be chosen once they finish.</p>
 <h3 id="s11-1">11.1 Metrics</h3>
 <ul><li>
 The top says which epoch's best model this evaluation uses. You can switch between the <strong>Val set</strong> and the <strong>Test set</strong>.
+</li><li>
+The very first line is the <strong>Verdict</strong>: a rating of "poor / fair / good enough" based on the main metric (detection-type projects use mAP50: below 0.3 is poor, 0.3–0.6 fair, above 0.6 good enough; classification uses accuracy: below 0.6 is poor, 0.6–0.85 fair, above 0.85 good enough), and it points out the <strong>worst class</strong>. Next to it are buttons for the next step: view the missed-detection errors, send the errors to annotation, add data and retrain / switch to a bigger model; when the results are good enough, there's <strong>Go to deployment</strong>. If fewer than 10 images were evaluated, you'll be warned that the metrics fluctuate a lot.
 </li><li>
 Detection, segmentation and keypoint projects: <strong>mAP50</strong> (the most common detection metric), <strong>mAP50-95</strong> (demands more accurate boxes), <strong>Precision</strong> (the share of predicted boxes that are correct; low means many false positives), <strong>Recall</strong> (the share of real objects that are found; low means many missed detections). Segmentation and keypoints are computed on bounding boxes.
 </li><li>
@@ -1044,6 +1100,8 @@ The curves show how precision, recall and F1 change with the threshold. <strong>
 How to choose: too many false positives, raise the threshold; too many missed detections, lower it.
 </li><li>
 The table below shows the <strong>recommended threshold per class</strong>.
+</li><li>
+The recommended threshold is carried over automatically to the live test and the inference service package on the "Deploy" page as the default confidence threshold.
 </li></ol>
 <h3 id="s11-5">11.5 Evaluate with current data</h3>
 <p>After adding data or fixing annotations, you don't need to retrain. Click <strong>Evaluate with current data</strong> to recompute the metrics with the current annotated data (val set / test set). Imported external models are evaluated this way too.</p>
@@ -1056,9 +1114,9 @@ Settings: <strong>Detect N frames/s</strong>, <strong>Alert after N consecutive 
 </li><li>
 Click <strong>Start test</strong>. You can click <strong>Stop early</strong> at any time.
 </li><li>
-Results: how long it ran, how many alerts, and the <strong>Per hour</strong> rate, broken down by class; below are the <strong>False-positive frames</strong> (red boxes are what the model reported).
+Results: how long it ran, how many alerts, and the <strong>Per hour</strong> rate, broken down by class; below are the <strong>False-positive frames</strong> (red boxes are what the model reported; only the latest 60 are kept).
 </li><li>
-Click <strong>Add these frames to the dataset as negative samples</strong>: they're added as "reviewed, no objects" images, so the next training run learns not to alert on scenes like these. If any of them contain real objects, annotate them on the Annotate page after adding.
+Click <strong>Add these frames to the dataset as negative samples</strong>: they're added as "No objects" images, so the next training run learns not to alert on scenes like these. If any of them contain real objects, annotate them on the Annotate page after adding.
 </li></ol>
 <h3 id="s11-7">11.7 Export a delivery report</h3>
 <ol><li>
@@ -1075,9 +1133,9 @@ Adjust <strong>Confidence</strong>.
 </li><li>
 Single image: press <span class="kbd">P</span> or click <strong>Predict this image (P)</strong>.
 </li><li>
-In bulk: click <strong>Batch pre-label</strong> to label a whole batch of unlabeled images.
+In bulk: click <strong>Batch pre-label</strong> to label a whole batch of unlabeled images. The dialog closes right away and the progress bar is on the right, so you can keep annotating while it runs. To stop halfway, click <strong>Stop</strong> next to the progress bar; images already labeled are kept.
 </li><li>
-Pre-labeled boxes are dashed. Check and fix them, then press <span class="kbd">Enter</span> to approve. Classification projects show "Model suggestions"; click one of the top 3 classes to apply it.
+Pre-labeled boxes are dashed. Check and fix them, then press <span class="kbd">Enter</span> (Done &amp; next), and the image counts as Labeled. Classification projects show "Model suggestions"; click one of the top 3 classes to apply it.
 </li></ol>
 <p>The more you label → the more accurate the model → the less work pre-labeling leaves you.</p>
 <figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Model pre-labeling example"><figcaption>Pre-labeling example: the model draws boxes around the objects automatically, and you just review them and fix the few mistakes. Shown here: "Illegally parked vehicle" detection results.</figcaption></figure>
@@ -1108,13 +1166,13 @@ Keypoints: YOLO-pose, COCO keypoints, VOC (object boxes only);
 Classification: class folders (<code>train/&lt;class&gt;/&lt;image&gt;.jpg</code>).
 </li></ul>
 </li><li>
-<strong>Scope</strong>: unlabeled and skipped images are not exported; check <strong>Export reviewed images only</strong> to export only reviewed ones. Reviewed images with no annotations are exported as negative samples.
+<strong>Scope</strong>: unlabeled and skipped images are not exported; images marked "No objects" are exported as negative samples. With team collaboration, you can also check <strong>Export reviewed images only</strong>.
 </li><li>
 <strong>Train / Val / Test ratio (%)</strong>: images not yet split are assigned by these ratios. To redo the whole split, click <strong>Re-split all</strong> (previous training results won't be directly comparable with the new split).
 </li><li>
-<strong>Export to</strong>: click <strong>Browse</strong> to choose a location. The <strong>Folder name</strong> is generated automatically and can be changed.
+<strong>Export to</strong>: click <strong>Browse</strong> to choose a location. The <strong>Folder name</strong> is generated automatically and can be changed (once you change it, switching formats won't overwrite it).
 </li><li>
-Click <strong>Export</strong>. When it's done, it shows how many images and annotations were exported and how many went into each split.
+Click <strong>Export</strong>. When it's done, it shows how many images and annotations were exported and how many went into each split; click <strong>Open folder</strong> to view them.
 </li></ol>
 <p>To export a dataset version: click <strong>Export this version</strong> in the dataset version list. The split is fixed to the one stored in the version.</p>
 <h3 id="s13-2">13.2 Anonymization</h3>
@@ -1140,7 +1198,7 @@ Enter the stream address: an RTSP camera (e.g. <code>rtsp://admin:password@192.1
 </li><li>
 Click <strong>Start</strong>. Results are drawn on the video in real time: boxes for detection models, outlines for segmentation models, points and skeletons for keypoint models, and the top classes in the upper-left corner for classification models. The top shows the resolution and whether inference is on the GPU or the CPU.
 </li><li>
-Drag the <strong>Confidence</strong> slider to adjust the threshold.
+Drag the <strong>Confidence</strong> slider to adjust the threshold. It defaults to the recommended threshold from the Evaluate page; after changing it, click "Use recommended 0.xx" to change it back.
 </li><li>
 When you see missed detections or false positives, click <strong>Add snapshot to dataset</strong>. The image is added as "Unlabeled"; annotate it and retrain.
 </li><li>
@@ -1179,7 +1237,7 @@ Choose the <strong>Export to</strong> location and the <strong>Folder name</stro
 <ul><li>
 <strong>Alert classes</strong> (leave empty to alert on all classes);
 </li><li>
-<strong>Confidence threshold</strong> (you can use the recommended threshold from the Evaluate page);
+<strong>Confidence threshold</strong> (defaults to the recommended threshold from the Evaluate page);
 </li><li>
 <strong>Dedup interval (s)</strong>: alert at most once in this period for the same class on the same stream;
 </li><li>
@@ -1313,7 +1371,7 @@ Adjust <strong>Confidence</strong>: start with the default; raise it if there ar
 </li><li>
 Press <code>P</code> first to label the current image and see how it does. If you're happy, click <strong>Batch pre-label</strong>. It recognizes all "Unlabeled" images that have no annotations yet, batch by batch, with a progress bar.
 </li><li>
-Recognized boxes are dashed (source "Xuntong"). Check each image: delete the wrong boxes, drag the off ones into place, add what was missed, and press <code>Enter</code> to approve.
+Recognized boxes are dashed (source "Xuntong"). Check each image: delete the wrong boxes, drag the off ones into place, add what was missed, and press <code>Enter</code> (Done &amp; next).
 </li><li>
 To go even faster: after a few hundred images, train your own model with this data (Chapter 10) and pre-label locally from then on, without using quota.
 </li></ol>
@@ -1365,7 +1423,7 @@ Choose the time range (last 1 / 3 / 7 days), which model's alerts, and the maxim
 </li><li>
 The fetched images are in the project's <code>images/xuntong_&lt;time&gt;/</code> folder, with dashed boxes (source "Xuntong").
 </li><li>
-Fix them one by one: delete false-positive boxes (for an image with no real objects, just <strong>Approve</strong> it as a negative sample) and add what was missed.
+Fix them one by one: delete false-positive boxes (for an image with no real objects, just press <span class="kbd">Enter</span> (Done) to keep it as a negative sample) and add what was missed.
 </li><li>
 Retrain, evaluate, and upload a new version to replace the old model on the platform.
 </li></ol>
@@ -1407,7 +1465,9 @@ You can also sign out and sign in again.
 </tr></thead><tbody>
 <tr><td>1–9</td><td>Switch class (classification projects: pick the class directly)</td></tr>
 <tr><td>A / D or ← / →</td><td>Previous / next image</td></tr>
-<tr><td>Enter</td><td>Approve and go to the next image</td></tr>
+<tr><td>Enter</td><td>Done &amp; next (images with no objects are recorded as negative samples); with team collaboration, approve and go to the next image</td></tr>
+<tr><td>X</td><td>Skip (left out of training)</td></tr>
+<tr><td>Shift+D or Shift+→</td><td>Next unlabeled image</td></tr>
 <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo</td></tr>
 <tr><td>?</td><td>Open the keyboard shortcuts panel</td></tr>
 <tr><td>Ctrl+D</td><td>Copy the previous image's annotations (classification: reuse the previous image's class)</td></tr>

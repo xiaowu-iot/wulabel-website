@@ -249,7 +249,7 @@ En la página <strong>Proyectos</strong>, haz clic en <strong>Nuevo proyecto</st
 </li><li>
 <strong>Nombre del proyecto</strong>: por ejemplo, «Detección de cascos en obra».
 </li><li>
-<strong>Ubicación</strong>: haz clic en <strong>Examinar</strong> y elige una carpeta; el proyecto se creará dentro.
+<strong>Ubicación</strong>: por defecto es «Documents/Wulabel»; también puedes hacer clic en <strong>Examinar</strong> y elegir otra carpeta. El proyecto se creará dentro.
 </li><li>
 <strong>Tipo de tarea</strong> (no se puede cambiar después de crearlo):
 <div class="tbl"><table><thead><tr>
@@ -261,6 +261,8 @@ En la página <strong>Proyectos</strong>, haz clic en <strong>Nuevo proyecto</st
 <tr><td>Puntos clave</td><td>Cuadro del objeto + puntos uno a uno según la plantilla</td><td>Pose humana (caídas, escaladas), partes clave de objetos</td></tr>
 </tbody></table></div>
 </li><li>
+<strong>Clases</strong> (opcional): escribe de antemano las clases que vas a anotar, separadas por comas o saltos de línea; por ejemplo, «Casco, Persona, Chaleco reflectante». Si lo dejas vacío, puedes añadirlas en cualquier momento en la página Anotar.
+</li><li>
 Haz clic en <strong>Crear</strong>. Verás «Proyecto «…» creado» y se abrirá automáticamente.
 </li></ol>
 <h3 id="s3-2">3.2 Abrir un proyecto</h3>
@@ -269,7 +271,7 @@ Haz clic en un proyecto de la lista <strong>Proyectos recientes</strong> para ab
 </li><li>
 Si no está en la lista, haz clic en <strong>Abrir proyecto…</strong> y elige la carpeta del proyecto.
 </li><li>
-Si la carpeta del proyecto se movió o se eliminó, la lista mostrará «No se encuentra la carpeta». Puedes hacer clic en «Quitar de la lista» (no se eliminan los archivos).
+Si la carpeta del proyecto se movió, la lista mostrará «No se encuentra la carpeta»: haz clic en <strong>Ubicar…</strong> y elige su nueva ubicación para seguir usándolo. Si la carpeta ya se eliminó, haz clic en «Quitar de la lista» (no se eliminan los archivos).
 </li></ul>
 <h2 id="s4"><span class="num">04</span> Importar datos</h2>
 <p>Haz clic en <strong>Datos</strong>, a la izquierda.</p>
@@ -288,10 +290,10 @@ Haz clic en <strong>Importar carpeta</strong> y elige una carpeta (también busc
 </li><li>
 o haz clic en <strong>Más opciones de importación → Importar archivos de imagen</strong> y elige algunas imágenes;
 </li><li>
-o <strong>arrastra</strong> imágenes o carpetas directamente <strong>a la ventana</strong> y suelta cuando veas «Suelta para importar las imágenes».
+o <strong>arrastra</strong> imágenes o carpetas directamente <strong>a la ventana</strong> y suelta cuando veas «Suelta para importar imágenes o videos». Si arrastras un archivo de video, se abre directamente el diálogo «Extraer fotogramas de video» (ver 4.2).
 </li></ul>
 </li><li>
-Durante la importación verás el progreso «Procesadas N / M imágenes (calculando huellas, generando miniaturas)». Al terminar, te dirá cuántas se añadieron y cuántas duplicadas se omitieron.
+Durante la importación verás el progreso «Procesadas N / M imágenes (calculando huellas, generando miniaturas)». Si te equivocaste, haz clic en <strong>Detener</strong>; las imágenes ya procesadas se añaden igualmente. Al terminar, te dirá cuántas se añadieron y cuántas duplicadas se omitieron; haz clic en <strong>Empezar a anotar</strong> en el aviso para ir directamente a la página Anotar.
 </li></ol>
 <p>Al importar, las imágenes se <strong>deduplican por contenido</strong> (la misma imagen nunca se importa dos veces) y se <strong>endereza la orientación</strong> según los datos EXIF de la foto.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Imágenes de ejemplo de escenas de inspección"><figcaption>Ejemplo: imágenes importadas de escenas de inspección: vehículos aparcados en salidas de emergencia, bicicletas eléctricas en ascensores, personas sin casco, entrada de mascotas, fumar, humo e incendios, etc.</figcaption></figure>
@@ -306,7 +308,7 @@ En el diálogo «Extraer fotogramas de video», configura:
 <strong>Máximo por video N fotogramas</strong> (0 = sin límite).
 </li></ul>
 </li><li>
-Haz clic en <strong>Empezar a extraer</strong>. La primera vez se descarga ffmpeg automáticamente (unos 90 MB); después ya no.
+Haz clic en <strong>Empezar a extraer</strong>. La primera vez se descarga ffmpeg automáticamente (unos 90 MB); después ya no. Si configuraste mal los parámetros, haz clic en <strong>Detener</strong>; los fotogramas ya extraídos se importan igualmente.
 </li><li>
 Los fotogramas extraídos se copian al proyecto y se deduplican por contenido. Al terminar verás «Se extrajeron M fotogramas de N videos: K imágenes nuevas».
 </li></ol>
@@ -357,12 +359,25 @@ Elige la carpeta raíz del conjunto de datos; la aplicación detecta el formato 
 </li><li>
 Al terminar verás, por ejemplo, «Conjunto de datos YOLO importado» y qué clases nuevas se añadieron.
 </li></ol>
-<h3 id="s4-5">4.5 Deshacer, eliminar, vaciar</h3>
+<h3 id="s4-5">4.5 Acciones en lote, deshacer, eliminar, vaciar</h3>
+<p>Las tarjetas de estadísticas de la parte superior de la página Datos (Sin anotar, Anotadas, Omitida) se pueden pulsar: un clic muestra solo ese tipo de imágenes y otro clic vuelve a mostrar todas. Los botones de filtro de debajo funcionan igual.</p>
 <p>Todo está en el menú <strong>Gestionar</strong>:</p>
 <ul><li>
-<strong>Deshacer la última importación (N imágenes)</strong>: si te equivocaste al importar, elimina de un clic las imágenes de la última importación (cada captura de una transmisión de video cuenta como una importación).
+<strong>Selección múltiple</strong>: entra en el modo de selección; haz clic en las imágenes para marcarlas. Mantén pulsado <span class="kbd">Shift</span> y haz clic en otra imagen para seleccionar todo el tramo intermedio. «Seleccionar toda la página» selecciona esta página y «Seleccionar las N imágenes» selecciona todas las imágenes del filtro actual. Después puedes:
+<ul><li>
+<strong>Marcar como omitida</strong>: estas imágenes no se usan en el entrenamiento;
 </li><li>
-<strong>Seleccionar imágenes para eliminar</strong>: entra en el modo de selección, haz clic en las imágenes para marcarlas (puedes usar «Seleccionar toda la página»), haz clic en eliminar y, al final, en <strong>Listo</strong> para salir.
+<strong>Restaurar a sin anotar</strong>: las imágenes que ya tienen anotaciones vuelven a «Anotadas»;
+</li><li>
+<strong>Ir a anotar</strong>: envía solo las imágenes seleccionadas a la página Anotar para anotarlas una a una;
+</li><li>
+<strong>Dividir</strong>: moverlas al conjunto de entrenamiento, de validación o de prueba (solo afecta a las imágenes anotadas; ver 10.1);
+</li><li>
+<strong>Eliminar</strong>.
+<p>Al cambiar de filtro o de página se borra la selección, para que no elimines por error imágenes que no ves. Al final, haz clic en <strong>Listo</strong> para salir.</p>
+</li></ul>
+</li><li>
+<strong>Deshacer la última importación (N imágenes)</strong>: si te equivocaste al importar, elimina de un clic las imágenes de la última importación (cada captura de una transmisión de video cuenta como una importación).
 </li><li>
 <strong>Vaciar todas las imágenes</strong>: elimina todas las imágenes del proyecto.
 </li></ul>
@@ -400,23 +415,23 @@ Por defecto está marcado <strong>Usar los cuadros detectados por la plataforma 
 </li><li>
 Haz clic en <strong>Empezar a obtener</strong>. Las imágenes se guardan en la carpeta <code>images/xuntong_&lt;hora&gt;/</code> del proyecto, y los cuadros detectados se muestran con línea discontinua (origen «Xuntong»).
 </li><li>
-Revísalas en la página Anotar: elimina los cuadros de falsos positivos (las imágenes sin objetos, <strong>apruébalas</strong> directamente como muestras negativas), añade lo que falte y vuelve a entrenar.
+Revísalas en la página Anotar: elimina los cuadros de falsos positivos (en las imágenes sin objetos, basta con pulsar <span class="kbd">Enter</span> (Listo) para conservarlas como muestras negativas), añade lo que falte y vuelve a entrenar.
 </li></ol>
 <h2 id="s5"><span class="num">05</span> Anotar</h2>
 <p>Haz clic en <strong>Anotar</strong>, a la izquierda.</p>
 <h3 id="s5-1">5.1 La página Anotar</h3>
 <ul><li>
-<strong>Arriba</strong>: flechas izquierda/derecha para cambiar de imagen, nombre y posición de la imagen actual (número / total), resolución y etiqueta de estado (Sin anotar / Anotadas / Revisadas / Omitida); botones de filtro <strong>Todo / Sin anotar / Anotadas / Revisadas</strong>; a la derecha del todo, el zoom y el estado de guardado (Guardado / Sin guardar / Guardando… / No se pudo guardar).
+<strong>Arriba</strong>: flechas izquierda/derecha para cambiar de imagen, nombre y posición de la imagen actual (número / total; haz clic en el número para escribir uno y saltar directamente a esa imagen), resolución y etiqueta de estado (Sin anotar / Anotadas / Omitida; las imágenes sin objetos muestran «Sin objetos»); botones de filtro <strong>Todo / Sin anotar / Anotadas / Omitida</strong> (en la colaboración en equipo también «Revisadas» y «Rechazadas»); a la derecha del todo, el zoom y el estado de guardado (Guardado / Sin guardar / Guardando… / No se pudo guardar).
 </li><li>
 <strong>Barra de herramientas izquierda</strong>: seleccionar, dibujar cuadro (o contorno), selección inteligente de SAM, deshacer, rehacer, copiar la imagen anterior, interpolación de fotogramas clave, seguir hacia adelante, ajustar a la ventana. Al pasar el ratón por encima verás una descripción y el atajo.
 </li><li>
 <strong>Centro</strong>: el lienzo con la imagen. Usa la rueda para hacer zoom; mantén pulsado Espacio o el botón derecho y arrastra para mover la imagen.
 </li><li>
-<strong>Derecha</strong>: los bloques «Asistencia de IA», «Clase», «Objetos de esta imagen» («Clase de la imagen» en proyectos de clasificación) y «Revisión».
+<strong>Derecha</strong>: los bloques «Asistencia de IA», «Clase», «Objetos de esta imagen» («Clase de la imagen» en proyectos de clasificación) y «Listo» (en la colaboración en equipo, este último se llama «Revisión»).
 </li><li>
 <strong>Bajo el lienzo</strong>: los atajos disponibles en el proyecto actual; pulsa <strong>?</strong> para abrir el panel con todos los atajos.
 </li><li>
-<strong>Abajo del todo</strong>: una tira de miniaturas de las imágenes anteriores y siguientes; haz clic en una para saltar a ella.
+<strong>Abajo del todo</strong>: una tira de miniaturas de las imágenes anteriores y siguientes; haz clic en una para saltar a ella. El puntito de la esquina superior derecha de cada miniatura indica el estado: azul, anotada; gris, omitida; sin punto, sin anotar.
 </li></ul>
 <p>Los cambios se <strong>guardan automáticamente</strong>; no hace falta guardar a mano.</p>
 <h3 id="s5-2">5.2 Añadir y gestionar clases</h3>
@@ -433,7 +448,7 @@ rellenar el <strong>prompt en inglés</strong> (lo usa la anotación automática
 </li><li>
 rellenar las <strong>notas de reconocimiento</strong> (las usa «Reconocer por clases del proyecto» de Xuntong AI: qué significa exactamente esta clase y qué cuenta o no cuenta; por ejemplo, «una persona sin casco en la cabeza; también cuenta si lleva casco pero sin abrochar la correa»);
 </li><li>
-eliminar la clase (también se eliminan sus anotaciones).
+eliminar la clase. Si la clase ya tiene anotaciones, puedes elegir otra clase en «Fusionar en…»: las anotaciones pasan a esa clase y no se pierden (muy útil si usaste la clase equivocada o quieres unir dos clases en una). Si no eliges ninguna, la clase se elimina junto con sus anotaciones.
 </li></ul>
 </li></ol>
 <h3 id="s5-3">5.3 Detección de objetos: dibujar cuadros</h3>
@@ -511,16 +526,25 @@ Con el objeto seleccionado, haz clic en <strong>Recolocar puntos clave</strong> 
 </li><li>
 <span class="kbd">Ctrl+Z</span> para deshacer y <span class="kbd">Ctrl+Y</span> para rehacer.
 </li></ul>
-<h3 id="s5-8">5.8 Revisar y omitir</h3>
-<p>En el bloque «Revisión» de la derecha:</p>
+<h3 id="s5-8">5.8 Terminar y omitir</h3>
+<p>Si anotas tú solo, no hace falta revisar: las imágenes con objetos anotados cuentan automáticamente como «Anotadas» y se usan directamente en el entrenamiento. En el bloque «Listo» de la derecha:</p>
 <ul><li>
-<strong>Aprobar y siguiente</strong> (atajo <span class="kbd">Enter</span>): marca la imagen como «Revisadas» y pasa a la siguiente.
+<strong>Listo y siguiente</strong> (atajo <span class="kbd">Enter</span>): salta a la siguiente imagen sin anotar.
+<ul><li>
+Si la imagen de verdad no tiene objetos, al pulsar Enter se registra como «Sin objetos» y se usa en el entrenamiento como <strong>muestra negativa</strong> (enseña al modelo a no dar falsos positivos en escenas así). Si lo pulsaste por error, haz clic en <strong>Deshacer estado</strong> en el aviso.
 </li><li>
-<strong>Omitir</strong>: marca la imagen como «Omitida» y no se usa en el entrenamiento. Útil para imágenes borrosas o irrelevantes.
-</li><li>
-<strong>Deshacer estado</strong>: vuelve a «Anotadas» o «Sin anotar».
+Las imágenes preanotadas en lote (cuadros discontinuos), una vez revisadas y corregidas, cuentan como anotadas al pulsar Enter.
 </li></ul>
-<p>Con los filtros de arriba puedes ver solo las imágenes «Sin anotar»: cada imagen que anotas es una menos en la lista.</p>
+</li><li>
+<strong>Omitir</strong> (atajo <span class="kbd">X</span>): marca la imagen como «Omitida» y no se usa en el entrenamiento. Útil para imágenes borrosas o irrelevantes.
+</li><li>
+<strong>Deshacer estado</strong>: devuelve «Sin objetos» u «Omitida» al estado anterior.
+</li><li>
+<strong>Shift+D</strong>: salta directamente a la siguiente imagen sin anotar.
+</li></ul>
+<p>Al terminar la última imagen verás «Terminaste este lote», con el número de imágenes anotadas y las que faltan. Puedes hacer clic en <strong>Ir a entrenar</strong> o en <strong>Seguir con las sin anotar</strong>.</p>
+<p>Elige «Omitida» en el filtro de arriba para encontrar las imágenes omitidas y revisarlas de nuevo.</p>
+<p>El flujo de revisión solo existe en la colaboración en equipo (cuando has añadido miembros o activado la colaboración en tiempo real). Entonces este bloque pasa a llamarse «Revisión» y los botones son <strong>Aprobar y siguiente</strong> y <strong>Rechazar</strong>; ver el capítulo 9.</p>
 <h3 id="s5-9">5.9 Fotogramas de video: interpolación de fotogramas clave y seguir hacia adelante</h3>
 <p>Sirve para proyectos de detección y de puntos clave. Los fotogramas extraídos de un video (en la misma carpeta y ordenados por nombre de archivo) no tienes que dibujarlos uno a uno.</p>
 <p><strong>Interpolación de fotogramas clave</strong> (fragmentos en los que el objeto se mueve a velocidad constante):</p>
@@ -628,7 +652,7 @@ Si quieres que el reconocimiento propio de la plataforma Xuntong (asistente de c
 <p>Límites: el reconocimiento por clases del proyecto admite como máximo 30 clases, con nombres de 30 caracteres como máximo; las reglas generales, 1000 caracteres como máximo, y las notas de reconocimiento de cada clase, 500 caracteres como máximo.</p>
 <p>Durante la colaboración, los miembros también pueden abrir las reglas de reconocimiento y chatear con la IA (si el anfitrión habilitó la asistencia de IA, se usa la cuota del anfitrión); que puedan editar las reglas depende del interruptor «Los miembros pueden añadir y editar clases».</p>
 <h3 id="s6-5">6.5 Revisar los resultados de la asistencia</h3>
-<p>Los cuadros y contornos que marca la IA se muestran con <strong>línea discontinua</strong>. Revísalos: elimina los incorrectos, recoloca los desviados, añade los que falten y pulsa <span class="kbd">Enter</span> para aprobar.</p>
+<p>Los cuadros y contornos que marca la IA se muestran con <strong>línea discontinua</strong>. Revísalos: elimina los incorrectos, recoloca los desviados, añade los que falten y pulsa <span class="kbd">Enter</span> (Listo y siguiente).</p>
 <h2 id="s7"><span class="num">07</span> Diagnóstico de datos</h2>
 <p>Haz clic en <strong>Diagnóstico</strong>, a la izquierda, para encontrar con un clic los problemas de tus datos.</p>
 <ol><li>
@@ -662,11 +686,14 @@ Con cada problema puedes:
 <strong>Añadir como anotación</strong>: en un posible objeto sin anotar, añadir directamente un cuadro según la predicción del modelo;
 </li><li>
 <strong>No es un problema</strong>: ignorarlo; no volverá a aparecer en futuros diagnósticos.
+<p>Si un tipo de problema tiene muchas entradas, puedes resolverlas de una vez con <strong>Añadir todo como anotaciones</strong> (posibles objetos sin anotar) o <strong>Ignorar todo</strong>. Los problemas ignorados se recuperan haciendo clic en «Se ignoraron N elementos · Restaurar».</p>
 </li></ul>
 </li><li>
-Las imágenes duplicadas se muestran por grupos: puedes <strong>Conservar</strong> una de cada grupo y eliminar las demás.
+Las imágenes que corregiste en la página Anotar aparecen como «Modificada» y plegadas por defecto al volver a la página de diagnóstico, así que no hace falta repetir el diagnóstico.
 </li><li>
-Más abajo están la <strong>Distribución de clases</strong> (cuadros · imágenes) y la <strong>Distribución del tamaño de los cuadros</strong>; si hay clases con muy pocos ejemplos o cuadros demasiado pequeños, verás recomendaciones.
+Las imágenes duplicadas se muestran por grupos, y en cada imagen se ve su estado y su número de anotaciones. La del borde verde es la que se conserva; por defecto, la que tiene las anotaciones más completas (Revisadas &gt; Anotadas &gt; más anotaciones). Haz clic en otra imagen para cambiarla o doble clic para verla en la página Anotar. Haz clic en <strong>Conservar una por grupo</strong> para eliminar las demás; las imágenes con anotaciones no se eliminan por error.
+</li><li>
+Más abajo están la <strong>Distribución de clases</strong> (cuadros · imágenes) y la <strong>Distribución del tamaño de los cuadros</strong>; si hay clases con muy pocos ejemplos o cuadros demasiado pequeños, verás recomendaciones. En los proyectos de clasificación solo se comprueban las posibles clases incorrectas y las imágenes duplicadas.
 </li></ol>
 <h2 id="s8"><span class="num">08</span> Versiones del conjunto de datos</h2>
 <p>Guarda los datos de un momento dado como instantánea, para compararlos y volver atrás.</p>
@@ -911,7 +938,16 @@ Haz clic en <strong>Fusionar</strong>. El resultado indica cuántas imágenes se
 <h2 id="s10"><span class="num">10</span> Entrenar</h2>
 <p>Haz clic en <strong>Entrenar</strong>, a la izquierda. Antes del primer entrenamiento tienes que instalar el entorno de entrenamiento (ver capítulo 2); si no está instalado, la página te mostrará <strong>Instalar</strong>.</p>
 <h3 id="s10-1">10.1 Configurar los parámetros de entrenamiento</h3>
-<p>En la parte superior de la página verás el número de «Imágenes entrenables». Las imágenes que aún no estén divididas se reparten automáticamente 8:2 entre entrenamiento y validación al iniciar el entrenamiento.</p>
+<p>En la parte superior de la página verás el número de «Imágenes entrenables» (las imágenes anotadas; en la colaboración en equipo, también las revisadas). Las imágenes que aún no estén divididas se reparten automáticamente 8:2 entre entrenamiento y validación al iniciar el entrenamiento; las que ya están divididas no cambian solas, así que puedes comparar directamente varios entrenamientos.</p>
+<p>Haz clic en <strong>Ver y ajustar</strong>, junto a «Imágenes entrenables», para ver en qué conjunto está cada imagen:</p>
+<ul><li>
+<strong>Conjunto de entrenamiento</strong>: el modelo aprende de estas imágenes;
+</li><li>
+<strong>Conjunto de validación</strong>: no se usa para aprender; tras cada época se evalúa con él y se guarda la época con mejores resultados;
+</li><li>
+<strong>Conjunto de prueba</strong>: no se usa en absoluto durante el entrenamiento; al terminar se puntúa aparte en la página «Evaluar» y es lo más parecido al rendimiento real del modelo una vez desplegado.
+</li></ul>
+<p>En el diálogo, haz clic en las imágenes para seleccionarlas (doble clic para abrirlas y anotarlas) y usa <strong>Mover al conjunto de entrenamiento / Mover al conjunto de validación / Mover al conjunto de prueba</strong> para ajustarlo a mano. Debajo puedes cambiar las proporciones de entrenamiento / validación / prueba y hacer clic en <strong>Asignar ahora las N imágenes sin asignar</strong> o en <strong>Volver a dividir todo</strong> (la división anterior se mezcla y los entrenamientos de antes y de después ya no se pueden comparar directamente). Si el conjunto de entrenamiento se queda vacío, verás un aviso y no podrás iniciar el entrenamiento.</p>
 <div class="tbl"><table><thead><tr>
 <th>Opción</th><th>Descripción</th>
 </tr></thead><tbody>
@@ -922,9 +958,9 @@ Haz clic en <strong>Fusionar</strong>. El resultado indica cuántas imágenes se
 <tr><td>Tamaño de lote</td><td>Redúcelo si da error por falta de memoria de GPU.</td></tr>
 <tr><td>Datos de entrenamiento</td><td>«Datos actuales» o una versión del conjunto de datos.</td></tr>
 <tr><td>Dispositivo</td><td>«Automático (usa la GPU si hay una)» o «Solo CPU».</td></tr>
-<tr><td>Usar solo imágenes revisadas</td><td>Si lo marcas, solo se entrena con las imágenes revisadas.</td></tr>
+<tr><td>Usar solo imágenes revisadas</td><td>Solo en la colaboración en equipo: si lo marcas, solo se entrena con las imágenes revisadas.</td></tr>
 </tbody></table></div>
-<p>El tamaño de entrada, el tamaño de lote, el aumento de datos, el dispositivo y «Usar solo imágenes revisadas» están en «Ajustes avanzados», plegado por defecto; haz clic en «Ajustes avanzados» para desplegarlo. La aplicación recuerda si la última vez lo dejaste desplegado o plegado.</p>
+<p>El tamaño de entrada, el tamaño de lote, el aumento de datos, el dispositivo y «Usar solo imágenes revisadas» (solo en la colaboración en equipo) están en «Ajustes avanzados», plegado por defecto; haz clic en «Ajustes avanzados» para desplegarlo. La aplicación recuerda si la última vez lo dejaste desplegado o plegado.</p>
 <p>Si se agota la memoria de GPU al entrenar (desde v0.4.2), la aplicación reduce automáticamente el tamaño de lote a la mitad y vuelve a entrenar desde el principio, hasta llegar a 1. Verás un aviso una vez y el entrenamiento quedará registrado con algo como «Tamaño de lote 2 (reducido automáticamente desde 8 por falta de memoria de GPU)». Cuanto menor es el tamaño de lote, más lento es el entrenamiento; si la memoria de GPU no da para más, también puedes elegir un modelo un nivel más pequeño o reducir el tamaño de entrada.</p>
 <p>Modelos disponibles:</p>
 <div class="tbl"><table><thead><tr>
@@ -953,7 +989,7 @@ Haz clic en <strong>Fusionar</strong>. El resultado indica cuántas imágenes se
 </li><li>
 <strong>Épocas</strong>: YOLOX necesita algunas épocas más que Faster R-CNN; se recomiendan 50 o más, y con pocos datos (unos cientos de imágenes), alrededor de 100.
 </li><li>
-<strong>Tasa de aprendizaje</strong>: se ajusta automáticamente según el tamaño de lote (el valor de la interfaz corresponde a un tamaño de lote de 64); normalmente no hace falta cambiarla.
+<strong>Tasa de aprendizaje</strong>: se ajusta automáticamente según el tamaño de lote; no hay que configurarla.
 </li><li>
 <strong>Tamaño de entrada</strong>: Nano y Tiny usan 416 por defecto; S, M y L, 640. Puedes cambiarlo; se redondea a un múltiplo de 32.
 </li><li>
@@ -971,18 +1007,36 @@ Haz clic en <strong>Vista previa</strong> para ver cómo quedan algunas imágene
 </li></ol>
 <h3 id="s10-4">10.4 Iniciar el entrenamiento y seguir el proceso</h3>
 <ol><li>
+Antes de empezar, mira el texto «~N pasos por época · ~M en total» encima del botón. Si hay muy pocas imágenes (menos de 20 en el conjunto de entrenamiento) o muy pocos pasos en total (menos de unos 300), al hacer clic en <strong>Iniciar entrenamiento</strong> primero aparece un aviso: entrenar así casi seguro no aprenderá nada y las métricas pueden quedarse en 0. Es mejor anotar más imágenes o aumentar las épocas como se sugiere; con muy pocos datos también puedes empezar con Faster R-CNN MobileNetV3. Si de verdad solo quieres probar, haz clic en <strong>Empezar de todos modos</strong>. También verás un aviso si el conjunto de validación solo tiene una o dos imágenes: las métricas variarán mucho y no serán fiables.
+</li><li>
 Haz clic en <strong>Iniciar entrenamiento</strong>. La primera vez se descargan los pesos preentrenados y verás «Preparando…».
 </li><li>
 Durante el entrenamiento verás «Época N / M · progreso de la época · loss · tiempo restante» y, debajo, la curva de <strong>Pérdida (loss)</strong>, las curvas de métricas del <strong>Conjunto de validación</strong> y el <strong>Registro</strong>.
+<ul><li>
+La «Información clave», encima del registro, muestra siempre las primeras líneas del registro: el dispositivo usado, el número de imágenes de los conjuntos de entrenamiento y validación, y si se cargaron los pesos preentrenados. Las líneas de error y de advertencia aparecen en amarillo.
 </li><li>
-Para terminar antes, haz clic en <strong>Detener</strong> (se detiene cuando termina el lote actual).
+Si te desplazas hacia arriba en el registro, no te devuelve al final; si estás al final, sigue las líneas nuevas.
 </li><li>
-Al terminar el entrenamiento aparece una notificación del sistema y el icono de la barra de tareas parpadea (te enteras aunque la aplicación esté en segundo plano); dentro de la aplicación, abajo a la derecha, verás «Entrenamiento terminado» y podrás hacer clic directamente en <strong>Evaluar</strong> o <strong>Preanotar</strong>.
+Si no se pudieron descargar los pesos preentrenados (casi siempre por la red) o las métricas se quedan en 0 durante 10 épocas seguidas, aparece una barra amarilla en la parte superior de la página con la causa probable y qué hacer.
+</li></ul>
+</li><li>
+Para terminar antes, haz clic en <strong>Detener</strong> y confirma; se detiene cuando termina el lote actual. El mejor modelo hasta el momento se conserva y luego puedes elegirlo para «continuar entrenando».
+</li><li>
+Al terminar el entrenamiento aparece una notificación del sistema y el icono de la barra de tareas parpadea (te enteras aunque la aplicación esté en segundo plano); dentro de la aplicación, abajo a la derecha, verás «Entrenamiento terminado» con la mejor métrica y una valoración (bajo / regular / aceptable):
+<ul><li>
+si los resultados son buenos, puedes hacer clic directamente en <strong>Evaluar</strong> o <strong>Preanotar</strong>;
+</li><li>
+si son muy malos, se te sugerirá hacer clic en <strong>Ver la causa</strong> para volver a la página Entrenar y revisarlo;
+</li><li>
+si el entrenamiento falla, verás un aviso aunque no estés en la página Entrenar; haz clic en <strong>Ver error</strong> para consultarlo.
+</li></ul>
+</li><li>
+Cuando el entrenamiento da error, los errores habituales se explican en lenguaje sencillo y con un botón para solucionarlos: el controlador de la GPU no coincide con PyTorch (<strong>Cambiar la versión de PyTorch en Ajustes</strong>), falta memoria de GPU o RAM (<strong>Usar CPU</strong>), el disco está lleno, falló una descarga por la red o no se encuentran archivos de imagen (<strong>Ir a Datos</strong>). Haz clic en <strong>Detalles</strong> para desplegar el mensaje de error completo.
 </li></ol>
 <h3 id="s10-5">10.5 Entrenamientos y comparación</h3>
 <p>Cada entrenamiento se guarda automáticamente como un registro en <strong>Entrenamientos</strong>, con la fecha, el modelo, los datos, las épocas, las métricas y el estado (Entrenando / Listo / Detenido / Error). En cada uno puedes:</p>
 <ul><li>
-<strong>Ver evaluación</strong>, <strong>Exportar ONNX</strong>, <strong>Abrir carpeta de entrenamiento</strong> y eliminarlo.
+<strong>Ver evaluación</strong> (abre la evaluación de ese entrenamiento concreto), <strong>Exportar ONNX</strong>, <strong>Abrir carpeta de entrenamiento</strong> y eliminarlo. Los registros que siguen entrenando no se pueden evaluar ni desplegar hasta que terminen.
 </li></ul>
 <p><strong>Comparar entrenamientos</strong>:</p>
 <ol><li>
@@ -1013,10 +1067,12 @@ La aplicación detecta automáticamente:
 Haz clic en <strong>Importar</strong>. En Entrenamientos aparecerá un registro nuevo «… (externo)».
 </li></ol>
 <h2 id="s11"><span class="num">11</span> Evaluar</h2>
-<p>Haz clic en <strong>Evaluar</strong>, a la izquierda, y elige un entrenamiento.</p>
+<p>Haz clic en <strong>Evaluar</strong>, a la izquierda, y elige un entrenamiento (si llegas desde «Ver evaluación» en la página Entrenar, ya estará elegido ese). Los que siguen entrenando aparecen como «Entrenando» y solo se pueden elegir cuando terminan.</p>
 <h3 id="s11-1">11.1 Ver las métricas</h3>
 <ul><li>
 Arriba se indica de qué época es el mejor modelo usado en esta evaluación; puedes cambiar entre el <strong>Conjunto de validación</strong> y el <strong>Conjunto de prueba</strong>.
+</li><li>
+La primera línea es la <strong>Conclusión</strong>: una valoración «bajo / regular / aceptable» según la métrica principal (en detección y similares se usa mAP50: por debajo de 0.3 bajo, de 0.3 a 0.6 regular, por encima de 0.6 aceptable; en clasificación, la exactitud: por debajo de 0.6 bajo, de 0.6 a 0.85 regular, por encima de 0.85 aceptable), y señala la <strong>peor clase</strong>. Al lado están los botones del siguiente paso: ver los errores de objetos no detectados, enviar los errores a anotar, añadir datos y volver a entrenar / cambiar a un modelo más grande; si el resultado es aceptable, aparece <strong>Ir a desplegar</strong>. Si se evaluaron menos de 10 imágenes, verás el aviso de que las métricas varían mucho.
 </li><li>
 Proyectos de detección, segmentación y puntos clave: <strong>mAP50</strong> (la métrica de detección más habitual), <strong>mAP50-95</strong> (más exigente con la exactitud de los cuadros), <strong>Precisión</strong> (proporción de cuadros detectados que son correctos; si es baja, hay muchos falsos positivos) y <strong>Exhaustividad</strong> (proporción de objetos reales que se encuentran; si es baja, hay muchos objetos no detectados). En segmentación y puntos clave se calculan sobre el cuadro del objeto.
 </li><li>
@@ -1044,6 +1100,8 @@ Las curvas muestran cómo cambian la precisión, la exhaustividad y el F1 según
 Cómo elegir: si hay muchos falsos positivos, sube el umbral; si se escapan muchos objetos, bájalo.
 </li><li>
 La tabla de abajo muestra el <strong>umbral recomendado por clase</strong>.
+</li><li>
+El umbral recomendado se aplica automáticamente como umbral de confianza predeterminado en la prueba en vivo y en el paquete de servicio de inferencia de la página «Desplegar».
 </li></ol>
 <h3 id="s11-5">11.5 Evaluar con los datos actuales</h3>
 <p>Después de añadir datos o corregir anotaciones, no hace falta volver a entrenar: haz clic en <strong>Evaluar con los datos actuales</strong> para recalcular las métricas con los datos anotados actuales (conjuntos de validación / prueba). Los modelos externos importados también se evalúan así.</p>
@@ -1056,9 +1114,9 @@ Configura: <strong>Detectar N fotogramas/s</strong>, <strong>Generar alarma tras
 </li><li>
 Haz clic en <strong>Iniciar prueba</strong>; puedes hacer clic en <strong>Terminar antes</strong> en cualquier momento.
 </li><li>
-Resultado: cuánto duró la prueba, cuántas alarmas hubo y cuántas <strong>Por hora</strong>, con estadísticas por clase; debajo, los <strong>Fotogramas con falsos positivos</strong> (los cuadros rojos son lo que detectó el modelo).
+Resultado: cuánto duró la prueba, cuántas alarmas hubo y cuántas <strong>Por hora</strong>, con estadísticas por clase; debajo, los <strong>Fotogramas con falsos positivos</strong> (los cuadros rojos son lo que detectó el modelo; solo se conservan los 60 más recientes).
 </li><li>
-Haz clic en <strong>Añadir estos fotogramas al conjunto de datos como muestras negativas</strong>: se añaden como imágenes «revisadas y sin objetos», y en el siguiente entrenamiento el modelo aprenderá a no dar alarmas en este tipo de escenas. Si alguna contiene un objeto real, ve a la página Anotar después de añadirla y anótalo.
+Haz clic en <strong>Añadir estos fotogramas al conjunto de datos como muestras negativas</strong>: se añaden como imágenes «Sin objetos», y en el siguiente entrenamiento el modelo aprenderá a no dar alarmas en este tipo de escenas. Si alguna contiene un objeto real, ve a la página Anotar después de añadirla y anótalo.
 </li></ol>
 <h3 id="s11-7">11.7 Exportar el informe de entrega</h3>
 <ol><li>
@@ -1075,9 +1133,9 @@ Ajusta la <strong>Confianza</strong>.
 </li><li>
 Una imagen: pulsa <span class="kbd">P</span> o haz clic en <strong>Predecir esta imagen (P)</strong>.
 </li><li>
-Por lotes: haz clic en <strong>Preanotación por lotes</strong> para anotar un lote de imágenes sin anotar.
+Por lotes: haz clic en <strong>Preanotación por lotes</strong> para anotar un lote de imágenes sin anotar. El diálogo se cierra enseguida y la barra de progreso queda a la derecha, así que puedes seguir anotando mientras se ejecuta; para pararlo a mitad, haz clic en <strong>Detener</strong> junto a la barra de progreso; lo ya anotado se conserva.
 </li><li>
-Los cuadros preanotados tienen línea discontinua; revísalos, corrígelos y pulsa <span class="kbd">Enter</span> para aprobar. En proyectos de clasificación aparecen las «Sugerencias del modelo»: haz clic en una de las 3 primeras clases para aplicarla.
+Los cuadros preanotados tienen línea discontinua; revísalos, corrígelos y pulsa <span class="kbd">Enter</span> (Listo y siguiente): la imagen cuenta como anotada. En proyectos de clasificación aparecen las «Sugerencias del modelo»: haz clic en una de las 3 primeras clases para aplicarla.
 </li></ol>
 <p>Cuanto más anotas → más preciso es el modelo → menos trabajo te da la preanotación.</p>
 <figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Ejemplo de preanotación con modelo"><figcaption>Ejemplo de preanotación: el modelo enmarca automáticamente los objetos y tú solo revisas y corriges los pocos errores. La imagen muestra el resultado de la detección de «vehículos mal aparcados».</figcaption></figure>
@@ -1108,13 +1166,13 @@ Puntos clave: YOLO-pose, puntos clave COCO, VOC (solo el cuadro del objeto);
 Clasificación: carpetas por clase (train/clase/imagen.jpg).
 </li></ul>
 </li><li>
-<strong>Alcance</strong>: las imágenes sin anotar y las omitidas no se exportan; si marcas <strong>Exportar solo imágenes revisadas</strong>, solo se exportan las revisadas. Las imágenes revisadas sin anotaciones se exportan como muestras negativas.
+<strong>Alcance</strong>: las imágenes sin anotar y las omitidas no se exportan; las imágenes marcadas como «Sin objetos» se exportan como muestras negativas. En la colaboración en equipo también puedes marcar <strong>Exportar solo imágenes revisadas</strong>.
 </li><li>
 <strong>Proporción de entrenamiento / validación / prueba (%)</strong>: las imágenes aún sin dividir se reparten con estas proporciones. Si quieres volver a dividirlas todas, haz clic en <strong>Volver a dividir todo</strong> (los resultados de entrenamientos anteriores ya no serán directamente comparables con la nueva división).
 </li><li>
-<strong>Exportar a</strong>: haz clic en <strong>Examinar</strong> para elegir la ubicación; el <strong>Nombre de carpeta</strong> se genera automáticamente y puedes cambiarlo.
+<strong>Exportar a</strong>: haz clic en <strong>Examinar</strong> para elegir la ubicación; el <strong>Nombre de carpeta</strong> se genera automáticamente y puedes cambiarlo (si lo cambias, no se sobrescribe al cambiar de formato).
 </li><li>
-Haz clic en <strong>Exportar</strong>. Al terminar verás cuántas imágenes y anotaciones se exportaron y cuántas imágenes hay en cada división.
+Haz clic en <strong>Exportar</strong>. Al terminar verás cuántas imágenes y anotaciones se exportaron y cuántas imágenes hay en cada división; haz clic en <strong>Abrir carpeta</strong> para verlas.
 </li></ol>
 <p>Para exportar una versión del conjunto de datos: en la lista de versiones, haz clic en <strong>Exportar esta versión</strong>; la división será la guardada en la versión.</p>
 <h3 id="s13-2">13.2 Anonimizar</h3>
@@ -1140,7 +1198,7 @@ Introduce la dirección de la transmisión: una cámara RTSP (por ejemplo, <code
 </li><li>
 Haz clic en <strong>Iniciar</strong>: los resultados se dibujan en tiempo real sobre la imagen (cajas para los modelos de detección, contornos para los de segmentación, puntos y esqueleto para los de puntos clave, y las clases más probables arriba a la izquierda para los de clasificación). Arriba se muestra la resolución y si la inferencia va por GPU o CPU.
 </li><li>
-Arrastra el control deslizante de <strong>Confianza</strong> para ajustar el umbral.
+Arrastra el control deslizante de <strong>Confianza</strong> para ajustar el umbral. Por defecto usa el umbral recomendado de la página Evaluar; si lo cambias, haz clic en «Usar el recomendado (0.xx)» para volver a él.
 </li><li>
 Cuando veas un fotograma con un objeto no detectado o un falso positivo, haz clic en <strong>Añadir captura al conjunto de datos</strong>: la imagen se añade como «Sin anotar»; anótala y vuelve a entrenar.
 </li><li>
@@ -1179,7 +1237,7 @@ Elige la ubicación en <strong>Exportar a</strong> y el <strong>Nombre de carpet
 <ul><li>
 <strong>Clases que generan alarma</strong> (si no eliges ninguna, todas generan alarma);
 </li><li>
-<strong>Umbral de confianza</strong> (puedes usar como referencia el umbral recomendado de la página Evaluar);
+<strong>Umbral de confianza</strong> (por defecto, el umbral recomendado de la página Evaluar);
 </li><li>
 <strong>Intervalo para descartar repetidas (s)</strong>: para una misma transmisión y una misma clase, solo se genera una alarma en ese intervalo;
 </li><li>
@@ -1313,7 +1371,7 @@ Ajusta la <strong>Confianza</strong>: empieza con el valor predeterminado; si sa
 </li><li>
 Pulsa primero <code>P</code> para anotar la imagen actual y ver el resultado; cuando te convenza, haz clic en <strong>Preanotación por lotes</strong>. Se reconocen por lotes todas las imágenes «Sin anotar» que aún no tienen anotaciones, y la barra de progreso muestra el avance.
 </li><li>
-Los cuadros detectados tienen línea discontinua (origen «Xuntong»). Revísalos uno a uno: elimina los incorrectos, recoloca los desviados, añade los que falten y pulsa <code>Enter</code> para aprobar.
+Los cuadros detectados tienen línea discontinua (origen «Xuntong»). Revísalos uno a uno: elimina los incorrectos, recoloca los desviados, añade los que falten y pulsa <code>Enter</code> (Listo y siguiente).
 </li><li>
 Para ir aún más rápido: cuando tengas unos cientos de imágenes anotadas, entrena tu propio modelo con ellas (capítulo 10) y a partir de entonces preanota en tu equipo, sin gastar cuota.
 </li></ol>
@@ -1365,7 +1423,7 @@ Elige el rango de tiempo (últimos 1 / 3 / 7 días), de qué modelo son las alar
 </li><li>
 Las imágenes obtenidas están en la carpeta <code>images/xuntong_&lt;hora&gt;/</code> del proyecto, con cuadros de línea discontinua (origen «Xuntong»).
 </li><li>
-Corrígelas una a una: elimina los cuadros de falsos positivos (las imágenes en las que en realidad no hay ningún objeto, <strong>apruébalas</strong> directamente como muestras negativas) y añade lo que falte.
+Corrígelas una a una: elimina los cuadros de falsos positivos (en las imágenes en las que en realidad no hay ningún objeto, basta con pulsar <span class="kbd">Enter</span> (Listo) para conservarlas como muestras negativas) y añade lo que falte.
 </li><li>
 Vuelve a entrenar, evalúa y sube la nueva versión para sustituir el modelo antiguo de la plataforma.
 </li></ol>
@@ -1407,7 +1465,9 @@ también puedes cerrar sesión y volver a iniciarla.
 </tr></thead><tbody>
 <tr><td>1–9</td><td>Cambiar de clase (proyectos de clasificación: elegir la clase directamente)</td></tr>
 <tr><td>A / D o ← / →</td><td>Imagen anterior / siguiente</td></tr>
-<tr><td>Enter</td><td>Aprobar y pasar a la siguiente</td></tr>
+<tr><td>Enter</td><td>Listo y siguiente (las imágenes sin objetos se registran como muestras negativas); en la colaboración en equipo, aprobar y pasar a la siguiente</td></tr>
+<tr><td>X</td><td>Omitir (no se usa en el entrenamiento)</td></tr>
+<tr><td>Shift+D o Shift+→</td><td>Siguiente imagen sin anotar</td></tr>
 <tr><td>Ctrl+Z / Ctrl+Y</td><td>Deshacer / rehacer</td></tr>
 <tr><td>?</td><td>Abrir el panel de atajos</td></tr>
 <tr><td>Ctrl+D</td><td>Copiar las anotaciones de la imagen anterior (clasificación: reutilizar la clase de la imagen anterior)</td></tr>
