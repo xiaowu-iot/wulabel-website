@@ -1134,11 +1134,11 @@ Al exportar, el progreso tendrá una fase más de «anonimización».
 <h3 id="s14-1">14.1 Prueba en vivo</h3>
 <p>Conecta una cámara o un video y mira cómo funciona el modelo en condiciones reales:</p>
 <ol><li>
-Elige <strong>Cámara RTSP</strong> o <strong>Video local</strong>.
+Elige <strong>Transmisiones de video</strong> o <strong>Video local</strong>.
 </li><li>
-Introduce la dirección RTSP (por ejemplo, <code>rtsp://admin:contraseña@192.168.1.64:554/Streaming/Channels/101</code>) o haz clic en <strong>Elegir archivo de video</strong>.
+Introduce la dirección de la transmisión: una cámara RTSP (por ejemplo, <code>rtsp://admin:contraseña@192.168.1.64:554/Streaming/Channels/101</code>) o una dirección HTTP-FLV, HLS (m3u8) o MP4 por http. También puedes hacer clic en <strong>Elegir archivo de video</strong>.
 </li><li>
-Haz clic en <strong>Iniciar</strong>: los cuadros de detección se dibujan en tiempo real sobre la imagen, y arriba se muestra la resolución y si la inferencia va por GPU o CPU.
+Haz clic en <strong>Iniciar</strong>: los resultados se dibujan en tiempo real sobre la imagen (cajas para los modelos de detección, contornos para los de segmentación, puntos y esqueleto para los de puntos clave, y las clases más probables arriba a la izquierda para los de clasificación). Arriba se muestra la resolución y si la inferencia va por GPU o CPU.
 </li><li>
 Arrastra el control deslizante de <strong>Confianza</strong> para ajustar el umbral.
 </li><li>
@@ -1167,11 +1167,11 @@ Elige la ubicación en <strong>Exportar a</strong> y el <strong>Nombre de carpet
 </li></ol>
 <p>El Faster R-CNN integrado es un modelo de dos etapas con compatibilidad limitada en NPU (RKNN) y en versiones antiguas de TensorRT: la conversión puede fallar o quedar lenta. Si vas a usar este tipo de dispositivos, entrena mejor YOLOX u otro modelo de una etapa (RetinaNet, FCOS, SSDLite). ONNX y OpenVINO se pueden usar sin problema.</p>
 <p>Al exportar modelos YOLOX: con ONNX (tamaño dinámico) y OpenVINO funciona igual que con los demás modelos: el escalado, la decodificación y la eliminación de cuadros duplicados (NMS) ya están dentro del modelo, que devuelve directamente los resultados. ONNX (tamaño fijo) y los paquetes de conversión TensorRT y RKNN usan el formato oficial de YOLOX (entrada BGR 0~255, relleno con 114 desde la esquina superior izquierda, salida sin NMS). Todos los operadores son convoluciones normales, así que se ejecutan por completo en NPU y TensorRT; el posprocesado está explicado en el README del paquete de conversión.</p>
-<p>Los modelos de segmentación y de puntos clave (Mask R-CNN, Keypoint R-CNN) también se pueden exportar a ONNX, OpenVINO y otros formatos: los de segmentación tienen una salida extra, <code>masks</code> (probabilidad de máscara de cada objeto; lo que supera 0.5 es objeto), y los de puntos clave tienen <code>keypoints</code> (x, y y visibilidad de cada punto) y <code>keypoints_scores</code>. El paquete de servicio de inferencia y la prueba en vivo por ahora solo admiten modelos de detección.</p>
+<p>Los modelos de segmentación y de puntos clave (Mask R-CNN, Keypoint R-CNN) también se pueden exportar a ONNX, OpenVINO y otros formatos: los de segmentación tienen una salida extra, <code>masks</code> (probabilidad de máscara de cada objeto; lo que supera 0.5 es objeto), y los de puntos clave tienen <code>keypoints</code> (x, y y visibilidad de cada punto) y <code>keypoints_scores</code>. La prueba en vivo y el paquete de servicio de inferencia admiten modelos de detección, segmentación, puntos clave y clasificación.</p>
 <h3 id="s14-3">14.3 Paquete de servicio de inferencia</h3>
-<p>Genera un servicio de detección listo para ejecutarse en un equipo del lugar de instalación (por ahora admite modelos de detección):</p>
+<p>Genera un servicio de inferencia listo para ejecutarse en un equipo del lugar de instalación. Admite modelos de detección, segmentación, puntos clave y clasificación:</p>
 <ol><li>
-<strong>Transmisiones de video</strong>: rellena el nombre y la dirección (<code>rtsp://…</code> o la ruta de un archivo de video); haz clic en <strong>Añadir transmisión</strong> para añadir más.
+<strong>Transmisiones de video</strong>: rellena el nombre y la dirección (<code>rtsp://…</code>, una dirección <code>http(s)://…</code> FLV / m3u8 / MP4 o la ruta de un archivo de video); haz clic en <strong>Añadir transmisión</strong> para añadir más.
 </li><li>
 <strong>Intervalo de detección (s)</strong>: cada cuánto se detecta un fotograma de cada transmisión.
 </li><li>

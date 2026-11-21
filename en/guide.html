@@ -1134,11 +1134,11 @@ The export shows an extra "Anonymize" stage in its progress.
 <h3 id="s14-1">14.1 Live test</h3>
 <p>Connect a camera or a video and see how the model performs in the real world:</p>
 <ol><li>
-Choose <strong>RTSP camera</strong> or <strong>Local video</strong>.
+Choose <strong>Video streams</strong> or <strong>Local video</strong>.
 </li><li>
-Enter the RTSP address (e.g. <code>rtsp://admin:password@192.168.1.64:554/Streaming/Channels/101</code>), or click <strong>Choose video file</strong>.
+Enter the stream address: an RTSP camera (e.g. <code>rtsp://admin:password@192.168.1.64:554/Streaming/Channels/101</code>), or an HTTP-FLV, HLS (m3u8) or MP4-over-http address. You can also click <strong>Choose video file</strong>.
 </li><li>
-Click <strong>Start</strong>. Detection boxes are drawn on the video in real time, and the top shows the resolution and whether inference is on the GPU or the CPU.
+Click <strong>Start</strong>. Results are drawn on the video in real time: boxes for detection models, outlines for segmentation models, points and skeletons for keypoint models, and the top classes in the upper-left corner for classification models. The top shows the resolution and whether inference is on the GPU or the CPU.
 </li><li>
 Drag the <strong>Confidence</strong> slider to adjust the threshold.
 </li><li>
@@ -1167,11 +1167,11 @@ Choose the <strong>Export to</strong> location and the <strong>Folder name</stro
 </li></ol>
 <p>The built-in Faster R-CNN is a two-stage model, and NPUs (RKNN) and older versions of TensorRT have limited support for it, so conversion may fail or run slowly. For such devices, train YOLOX or another single-stage model (RetinaNet, FCOS, SSDLite). ONNX and OpenVINO are safe to use.</p>
 <p>When exporting YOLOX models: ONNX (dynamic size) and OpenVINO work the same as for other models, with resizing, decoding and duplicate box removal (NMS) built into the model, so they output results directly. ONNX (fixed size), TensorRT and RKNN conversion packages use the official YOLOX format (BGR input in 0–255, padded with 114 at the top left, output without NMS). All operators are plain convolutions, so NPUs and TensorRT can run the whole model; see the README in the conversion package for post-processing.</p>
-<p>Segmentation and keypoint models (Mask R-CNN, Keypoint R-CNN) can also be exported to ONNX, OpenVINO and other formats. Segmentation models have an extra output <code>masks</code> (mask probabilities for each object; above 0.5 is the object), and keypoint models have extra outputs <code>keypoints</code> (x, y and visibility of each point) and <code>keypoints_scores</code>. The inference service package and live test currently support detection models only.</p>
+<p>Segmentation and keypoint models (Mask R-CNN, Keypoint R-CNN) can also be exported to ONNX, OpenVINO and other formats. Segmentation models have an extra output <code>masks</code> (mask probabilities for each object; above 0.5 is the object), and keypoint models have extra outputs <code>keypoints</code> (x, y and visibility of each point) and <code>keypoints_scores</code>. Live test and the inference service package support detection, segmentation, keypoint and classification models.</p>
 <h3 id="s14-3">14.3 Inference service package</h3>
-<p>Builds a detection service that runs as soon as you copy it to an on-site computer (detection models only for now):</p>
+<p>Builds an inference service that runs as soon as you copy it to an on-site computer. Detection, segmentation, keypoint and classification models are all supported:</p>
 <ol><li>
-<strong>Video streams</strong>: enter a name and address (<code>rtsp://…</code> or a video file path). Click <strong>Add stream</strong> to add more streams.
+<strong>Video streams</strong>: enter a name and address (<code>rtsp://…</code>, an <code>http(s)://…</code> FLV / m3u8 / MP4 address, or a video file path). Click <strong>Add stream</strong> to add more streams.
 </li><li>
 <strong>Detection interval (s)</strong>: how often to run detection on one frame of each stream.
 </li><li>

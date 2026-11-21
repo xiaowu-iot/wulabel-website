@@ -1134,11 +1134,11 @@ Beim Export gibt es dann eine zusätzliche Fortschrittsphase „Anonymisieren“
 <h3 id="s14-1">14.1 Live-Test</h3>
 <p>Schließ eine Kamera oder ein Video an und sieh dir das Modell im Einsatz an:</p>
 <ol><li>
-Wähle <strong>RTSP-Kamera</strong> oder <strong>Lokales Video</strong>.
+Wähle <strong>Videostreams</strong> oder <strong>Lokales Video</strong>.
 </li><li>
-Gib die RTSP-Adresse ein (z. B. <code>rtsp://admin:Passwort@192.168.1.64:554/Streaming/Channels/101</code>) oder klicke auf <strong>Videodatei wählen</strong>.
+Gib die Stream-Adresse ein: eine RTSP-Kamera (z. B. <code>rtsp://admin:Passwort@192.168.1.64:554/Streaming/Channels/101</code>) oder eine HTTP-FLV-, HLS- (m3u8) oder MP4-Adresse über http. Du kannst auch auf <strong>Videodatei wählen</strong> klicken.
 </li><li>
-Klicke auf <strong>Start</strong>. Die Erkennungsboxen erscheinen live im Bild, oben stehen die Auflösung und ob GPU oder CPU rechnet.
+Klicke auf <strong>Start</strong>. Die Ergebnisse erscheinen live im Bild: Boxen bei Erkennungsmodellen, Umrisse bei Segmentierungsmodellen, Punkte und Skelett bei Keypoint-Modellen und die wahrscheinlichsten Klassen oben links bei Klassifizierungsmodellen. Oben stehen die Auflösung und ob GPU oder CPU rechnet.
 </li><li>
 Zieh den Schieberegler <strong>Konfidenz</strong>, um den Schwellenwert anzupassen.
 </li><li>
@@ -1167,11 +1167,11 @@ Wähle unter <strong>Exportieren nach</strong> den Ort und den <strong>Ordnernam
 </li></ol>
 <p>Das integrierte Faster R-CNN ist ein zweistufiges Modell, das von NPUs (RKNN) und älteren TensorRT-Versionen nur eingeschränkt unterstützt wird; die Konvertierung kann fehlschlagen oder langsam laufen. Für solche Geräte trainierst du besser YOLOX oder ein anderes einstufiges Modell (RetinaNet, FCOS, SSDLite). ONNX und OpenVINO sind problemlos nutzbar.</p>
 <p>Export von YOLOX-Modellen: Bei ONNX (dynamische Größe) und OpenVINO ist es wie bei den anderen Modellen. Skalierung, Dekodierung und das Entfernen doppelter Boxen (NMS) sind schon im Modell enthalten, es liefert direkt Ergebnisse. ONNX (feste Größe), TensorRT- und RKNN-Konvertierungspakete verwenden das offizielle YOLOX-Format (Eingabe BGR 0~255, Auffüllen mit 114 oben links, Ausgabe ohne NMS). Die Operatoren sind normale Faltungen, NPU und TensorRT führen alles vollständig aus. Die Nachverarbeitung steht im README des Konvertierungspakets.</p>
-<p>Segmentierungs- und Keypoint-Modelle (Mask R-CNN, Keypoint R-CNN) lassen sich ebenfalls nach ONNX, OpenVINO und in weitere Formate exportieren: Segmentierungsmodelle haben eine zusätzliche Ausgabe <code>masks</code> (Maskenwahrscheinlichkeit je Objekt, über 0.5 gehört zum Objekt), Keypoint-Modelle zusätzlich <code>keypoints</code> (x, y und Sichtbarkeit je Punkt) und <code>keypoints_scores</code>. Inferenz-Servicepakete und Live-Test unterstützen derzeit nur Erkennungsmodelle.</p>
+<p>Segmentierungs- und Keypoint-Modelle (Mask R-CNN, Keypoint R-CNN) lassen sich ebenfalls nach ONNX, OpenVINO und in weitere Formate exportieren: Segmentierungsmodelle haben eine zusätzliche Ausgabe <code>masks</code> (Maskenwahrscheinlichkeit je Objekt, über 0.5 gehört zum Objekt), Keypoint-Modelle zusätzlich <code>keypoints</code> (x, y und Sichtbarkeit je Punkt) und <code>keypoints_scores</code>. Live-Test und Inferenz-Servicepakete unterstützen Erkennungs-, Segmentierungs-, Keypoint- und Klassifizierungsmodelle.</p>
 <h3 id="s14-3">14.3 Inferenz-Servicepaket</h3>
-<p>Erzeugt einen Erkennungsdienst, der auf einem Rechner vor Ort sofort läuft (derzeit für Erkennungsmodelle):</p>
+<p>Erzeugt einen Inferenzdienst, der auf einem Rechner vor Ort sofort läuft. Erkennungs-, Segmentierungs-, Keypoint- und Klassifizierungsmodelle werden unterstützt:</p>
 <ol><li>
-<strong>Videostreams</strong>: Gib Name und Adresse ein (<code>rtsp://…</code> oder Pfad einer Videodatei). Mit <strong>Stream hinzufügen</strong> fügst du weitere hinzu.
+<strong>Videostreams</strong>: Gib Name und Adresse ein (<code>rtsp://…</code>, eine <code>http(s)://…</code>-Adresse für FLV / m3u8 / MP4 oder Pfad einer Videodatei). Mit <strong>Stream hinzufügen</strong> fügst du weitere hinzu.
 </li><li>
 <strong>Erkennungsintervall (s)</strong>: Wie oft pro Videostream ein Frame erkannt wird.
 </li><li>

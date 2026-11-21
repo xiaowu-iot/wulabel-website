@@ -1134,11 +1134,11 @@ L'export affiche alors une étape de progression supplémentaire, « Anonymiser 
 <h3 id="s14-1">14.1 Test en direct</h3>
 <p>Branchez une caméra ou une vidéo pour voir le modèle à l'œuvre sur le terrain :</p>
 <ol><li>
-Choisissez <strong>Caméra RTSP</strong> ou <strong>Vidéo locale</strong>.
+Choisissez <strong>Flux vidéo</strong> ou <strong>Vidéo locale</strong>.
 </li><li>
-Saisissez l'adresse RTSP (par exemple <code>rtsp://admin:motdepasse@192.168.1.64:554/Streaming/Channels/101</code>), ou cliquez sur <strong>Choisir un fichier vidéo</strong>.
+Saisissez l'adresse du flux : une caméra RTSP (par exemple <code>rtsp://admin:motdepasse@192.168.1.64:554/Streaming/Channels/101</code>), ou une adresse HTTP-FLV, HLS (m3u8) ou MP4 via http. Vous pouvez aussi cliquer sur <strong>Choisir un fichier vidéo</strong>.
 </li><li>
-Cliquez sur <strong>Démarrer</strong> : les boîtes de détection s'affichent en direct sur l'image, et le haut indique la résolution et si l'inférence se fait sur GPU ou CPU.
+Cliquez sur <strong>Démarrer</strong> : les résultats s'affichent en direct sur l'image (boîtes pour les modèles de détection, contours pour la segmentation, points et squelette pour les points clés, classes les plus probables en haut à gauche pour la classification). Le haut indique la résolution et si l'inférence se fait sur GPU ou CPU.
 </li><li>
 Faites glisser le curseur <strong>Confiance</strong> pour régler le seuil.
 </li><li>
@@ -1167,11 +1167,11 @@ Choisissez l'emplacement <strong>Exporter vers</strong> et le <strong>Nom du dos
 </li></ol>
 <p>Le Faster R-CNN intégré est un modèle à deux étapes : les NPU (RKNN) et les anciennes versions de TensorRT le prennent mal en charge, la conversion peut échouer ou être lente. Pour ce type d'appareil, entraînez plutôt YOLOX ou un autre modèle à une étape (RetinaNet, FCOS, SSDLite). ONNX et OpenVINO s'utilisent sans souci.</p>
 <p>Export d'un modèle YOLOX : en ONNX (taille dynamique) et OpenVINO, comme pour les autres modèles, la mise à l'échelle, le décodage et la suppression des boîtes redondantes (NMS) sont intégrés au modèle, qui donne directement le résultat ; en ONNX (taille fixe) et dans les packages de conversion TensorRT et RKNN, c'est le format officiel de YOLOX (entrée BGR 0~255, remplissage à 114 en haut à gauche, sortie sans NMS). Les opérateurs sont tous des convolutions classiques, entièrement exécutables sur NPU et TensorRT ; le post-traitement est décrit dans le README du package de conversion.</p>
-<p>Les modèles de segmentation et de points clés (Mask R-CNN, Keypoint R-CNN) s'exportent aussi en ONNX, OpenVINO, etc. : le modèle de segmentation a une sortie supplémentaire <code>masks</code> (probabilité de masque de chaque objet ; au-dessus de 0,5, c'est l'objet), et le modèle de points clés a en plus <code>keypoints</code> (x, y et visibilité de chaque point) et <code>keypoints_scores</code>. Le package de service d'inférence et le test en direct ne prennent en charge que les modèles de détection pour l'instant.</p>
+<p>Les modèles de segmentation et de points clés (Mask R-CNN, Keypoint R-CNN) s'exportent aussi en ONNX, OpenVINO, etc. : le modèle de segmentation a une sortie supplémentaire <code>masks</code> (probabilité de masque de chaque objet ; au-dessus de 0,5, c'est l'objet), et le modèle de points clés a en plus <code>keypoints</code> (x, y et visibilité de chaque point) et <code>keypoints_scores</code>. Le test en direct et le package de service d'inférence prennent en charge les modèles de détection, de segmentation, de points clés et de classification.</p>
 <h3 id="s14-3">14.3 Package de service d'inférence</h3>
-<p>Génère un service de détection prêt à tourner sur un ordinateur de terrain (modèles de détection uniquement pour l'instant) :</p>
+<p>Génère un service d'inférence prêt à tourner sur un ordinateur de terrain. Les modèles de détection, de segmentation, de points clés et de classification sont tous pris en charge :</p>
 <ol><li>
-<strong>Flux vidéo</strong> : saisissez un nom et une adresse (<code>rtsp://…</code> ou chemin d'un fichier vidéo) ; cliquez sur <strong>Ajouter un flux</strong> pour en ajouter plusieurs.
+<strong>Flux vidéo</strong> : saisissez un nom et une adresse (<code>rtsp://…</code>, une adresse <code>http(s)://…</code> FLV / m3u8 / MP4, ou chemin d'un fichier vidéo) ; cliquez sur <strong>Ajouter un flux</strong> pour en ajouter plusieurs.
 </li><li>
 <strong>Intervalle de détection (s)</strong> : fréquence à laquelle une image de chaque flux est analysée.
 </li><li>

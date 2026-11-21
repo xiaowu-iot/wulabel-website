@@ -173,5 +173,9 @@
   "最新版 v0.5.2": "Neueste Version v0.5.2",
   "{svg1} 下载 Windows 版 v0.5.2": "{svg1} Für Windows herunterladen v0.5.2",
   "{svg1} 下载 Mac 版 v0.5.2": "{svg1} Für Mac herunterladen v0.5.2",
-  "{svg1} 下载 Linux 版 v0.5.2（.deb）": "{svg1} Für Linux herunterladen v0.5.2 (.deb)"
+  "{svg1} 下载 Linux 版 v0.5.2（.deb）": "{svg1} Für Linux herunterladen v0.5.2 (.deb)",
+  "最新版 v0.6.0": "Neueste Version v0.6.0",
+  "{svg1} 下载 Windows 版 v0.6.0": "{svg1} Für Windows herunterladen v0.6.0",
+  "{svg1} 下载 Mac 版 v0.6.0": "{svg1} Für Mac herunterladen v0.6.0",
+  "{svg1} 下载 Linux 版 v0.6.0（.deb）": "{svg1} Für Linux herunterladen v0.6.0 (.deb)"
 }

@@ -1134,11 +1134,11 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 <h3 id="s14-1">14.1 即時驗證</h3>
 <p>接上攝影機或影片，現場查看模型效果：</p>
 <ol><li>
-選擇<strong>RTSP 攝影機</strong>或<strong>本機影片</strong>。
+選擇<strong>影像串流</strong>或<strong>本機影片</strong>。
 </li><li>
-填寫 RTSP 位址（例如 <code>rtsp://admin:密碼@192.168.1.64:554/Streaming/Channels/101</code>），或點<strong>選擇影片檔案</strong>。
+填寫影像串流位址：RTSP 攝影機（例如 <code>rtsp://admin:密碼@192.168.1.64:554/Streaming/Channels/101</code>），或 HTTP-FLV、HLS（m3u8）、http 上的 MP4 位址；也可以點<strong>選擇影片檔案</strong>。
 </li><li>
-點<strong>開始</strong>，畫面上會即時畫出偵測框，頂端顯示解析度，以及是用顯示卡還是 CPU 推論。
+點<strong>開始</strong>，畫面上會即時畫出結果：偵測模型畫框，分割模型畫輪廓，關鍵點模型畫點和骨架，分類模型在左上角顯示機率最高的幾個類別；頂端顯示解析度，以及是用顯示卡還是 CPU 推論。
 </li><li>
 拖曳<strong>信心值</strong>滑桿調整閾值。
 </li><li>
@@ -1167,11 +1167,11 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 </li></ol>
 <p>內建的 Faster R-CNN 是兩階段模型，NPU（RKNN）和舊版 TensorRT 對它的支援有限，轉換可能失敗或速度不理想；要用在這類裝置上，建議訓練 YOLOX 或其他單階段模型（RetinaNet、FCOS、SSDLite）。ONNX 和 OpenVINO 可以放心使用。</p>
 <p>YOLOX 模型匯出時：ONNX（動態尺寸）、OpenVINO 和其他模型一樣，模型中已經做好縮放、解碼和重複框過濾（NMS），直接輸出結果；ONNX（固定尺寸）、TensorRT、RKNN 轉換包使用的是 YOLOX 官方格式（輸入 BGR 0~255、左上角補 114，輸出未做 NMS），運算子都是一般卷積，NPU 和 TensorRT 都能完整執行，後處理請見轉換包中的 README。</p>
-<p>分割、關鍵點模型（Mask R-CNN、Keypoint R-CNN）也能匯出 ONNX、OpenVINO 等格式：分割模型多一個輸出 <code>masks</code>（每個目標的遮罩機率，大於 0.5 的是目標），關鍵點模型多 <code>keypoints</code>（每個點的 x、y、可見性）和 <code>keypoints_scores</code>。推論服務包和即時驗證目前只支援偵測模型。</p>
+<p>分割、關鍵點模型（Mask R-CNN、Keypoint R-CNN）也能匯出 ONNX、OpenVINO 等格式：分割模型多一個輸出 <code>masks</code>（每個目標的遮罩機率，大於 0.5 的是目標），關鍵點模型多 <code>keypoints</code>（每個點的 x、y、可見性）和 <code>keypoints_scores</code>。即時驗證和推論服務包對偵測、分割、關鍵點、分類模型都支援。</p>
 <h3 id="s14-3">14.3 推論服務包</h3>
-<p>產生一個帶到現場電腦就能執行的偵測服務（目前支援偵測模型）：</p>
+<p>產生一個帶到現場電腦就能執行的推論服務，偵測、分割、關鍵點、分類模型都支援：</p>
 <ol><li>
-<strong>影像串流</strong>：填寫名稱和位址（<code>rtsp://…</code> 或影片檔案路徑），點<strong>新增一路</strong>可以加入多路。
+<strong>影像串流</strong>：填寫名稱和位址（<code>rtsp://…</code>、<code>http(s)://…</code> 的 FLV / m3u8 / MP4，或影片檔案路徑），點<strong>新增一路</strong>可以加入多路。
 </li><li>
 <strong>偵測間隔（秒）</strong>：每路影片每隔多久偵測一個影格。
 </li><li>

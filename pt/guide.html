@@ -1134,11 +1134,11 @@ A exportação ganha uma etapa de progresso a mais, de "Anonimizar".
 <h3 id="s14-1">14.1 Teste ao vivo</h3>
 <p>Conecte uma câmera ou um vídeo e veja o desempenho do modelo na prática:</p>
 <ol><li>
-Escolha <strong>Câmera RTSP</strong> ou <strong>Vídeo local</strong>.
+Escolha <strong>Streams de vídeo</strong> ou <strong>Vídeo local</strong>.
 </li><li>
-Preencha o endereço RTSP (por exemplo, <code>rtsp://admin:senha@192.168.1.64:554/Streaming/Channels/101</code>) ou clique em <strong>Escolher arquivo de vídeo</strong>.
+Preencha o endereço do stream: uma câmera RTSP (por exemplo, <code>rtsp://admin:senha@192.168.1.64:554/Streaming/Channels/101</code>) ou um endereço HTTP-FLV, HLS (m3u8) ou MP4 via http. Também dá para clicar em <strong>Escolher arquivo de vídeo</strong>.
 </li><li>
-Clique em <strong>Iniciar</strong>: as caixas de detecção são desenhadas na imagem em tempo real, e o topo mostra a resolução e se a inferência está na GPU ou na CPU.
+Clique em <strong>Iniciar</strong>: os resultados são desenhados na imagem em tempo real (caixas para modelos de detecção, contornos para segmentação, pontos e esqueleto para pontos-chave e, para classificação, as classes mais prováveis no canto superior esquerdo). O topo mostra a resolução e se a inferência está na GPU ou na CPU.
 </li><li>
 Arraste o controle de <strong>Confiança</strong> para ajustar o limiar.
 </li><li>
@@ -1167,11 +1167,11 @@ Escolha o local em <strong>Exportar para</strong> e o <strong>Nome da pasta</str
 </li></ol>
 <p>O Faster R-CNN embutido é um modelo de dois estágios, com suporte limitado em NPUs (RKNN) e em versões antigas do TensorRT; a conversão pode falhar ou ficar lenta. Para esse tipo de dispositivo, recomendamos treinar o YOLOX ou outro modelo de estágio único (RetinaNet, FCOS, SSDLite). ONNX e OpenVINO podem ser usados sem preocupação.</p>
 <p>Ao exportar modelos YOLOX: no ONNX (tamanho dinâmico) e no OpenVINO, funciona como nos outros modelos: o redimensionamento, a decodificação e a remoção de caixas duplicadas (NMS) já estão dentro do modelo, que entrega o resultado final. Já o ONNX (tamanho fixo) e os pacotes de conversão TensorRT e RKNN usam o formato oficial do YOLOX (entrada BGR 0~255, preenchimento com 114 a partir do canto superior esquerdo, saída sem NMS); os operadores são convoluções comuns, que rodam por completo em NPU e TensorRT. O pós-processamento está descrito no README do pacote de conversão.</p>
-<p>Modelos de segmentação e pontos-chave (Mask R-CNN, Keypoint R-CNN) também podem ser exportados para ONNX, OpenVINO e outros formatos: o modelo de segmentação tem uma saída a mais, <code>masks</code> (probabilidade da máscara de cada objeto; acima de 0.5 é objeto), e o de pontos-chave tem <code>keypoints</code> (x, y e visibilidade de cada ponto) e <code>keypoints_scores</code>. O pacote de serviço de inferência e o teste ao vivo, no momento, só suportam modelos de detecção.</p>
+<p>Modelos de segmentação e pontos-chave (Mask R-CNN, Keypoint R-CNN) também podem ser exportados para ONNX, OpenVINO e outros formatos: o modelo de segmentação tem uma saída a mais, <code>masks</code> (probabilidade da máscara de cada objeto; acima de 0.5 é objeto), e o de pontos-chave tem <code>keypoints</code> (x, y e visibilidade de cada ponto) e <code>keypoints_scores</code>. O teste ao vivo e o pacote de serviço de inferência suportam modelos de detecção, segmentação, pontos-chave e classificação.</p>
 <h3 id="s14-3">14.3 Pacote de serviço de inferência</h3>
-<p>Gera um serviço de detecção que roda assim que chega ao computador do local (no momento, para modelos de detecção):</p>
+<p>Gera um serviço de inferência que roda assim que chega ao computador do local. Suporta modelos de detecção, segmentação, pontos-chave e classificação:</p>
 <ol><li>
-<strong>Streams de vídeo</strong>: preencha o nome e o endereço (<code>rtsp://…</code> ou o caminho de um arquivo de vídeo); clique em <strong>Adicionar stream</strong> para incluir vários.
+<strong>Streams de vídeo</strong>: preencha o nome e o endereço (<code>rtsp://…</code>, um endereço <code>http(s)://…</code> FLV / m3u8 / MP4 ou o caminho de um arquivo de vídeo); clique em <strong>Adicionar stream</strong> para incluir vários.
 </li><li>
 <strong>Intervalo de detecção (s)</strong>: de quanto em quanto tempo detectar um quadro de cada vídeo.
 </li><li>
