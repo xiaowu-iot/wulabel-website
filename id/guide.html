@@ -1134,11 +1134,11 @@ Saat ekspor, progres akan bertambah satu tahap "Anonimkan".
 <h3 id="s14-1">14.1 Uji langsung</h3>
 <p>Hubungkan kamera atau video untuk melihat hasil model secara nyata:</p>
 <ol><li>
-Pilih <strong>Kamera RTSP</strong> atau <strong>Video lokal</strong>.
+Pilih <strong>Stream video</strong> atau <strong>Video lokal</strong>.
 </li><li>
-Isi alamat RTSP (misalnya <code>rtsp://admin:&lt;sandi&gt;@192.168.1.64:554/Streaming/Channels/101</code>), atau klik <strong>Pilih file video</strong>.
+Isi alamat stream: kamera RTSP (misalnya <code>rtsp://admin:&lt;sandi&gt;@192.168.1.64:554/Streaming/Channels/101</code>), atau alamat HTTP-FLV, HLS (m3u8), atau MP4 lewat http. Bisa juga klik <strong>Pilih file video</strong>.
 </li><li>
-Klik <strong>Mulai</strong>. Kotak deteksi digambar secara real-time di atas video, dan bagian atas menampilkan resolusi serta apakah inferensi berjalan di GPU atau CPU.
+Klik <strong>Mulai</strong>. Hasil digambar secara real-time di atas video: kotak untuk model deteksi, kontur untuk model segmentasi, titik dan kerangka untuk model keypoint, dan kelas dengan probabilitas tertinggi di pojok kiri atas untuk model klasifikasi. Bagian atas menampilkan resolusi serta apakah inferensi berjalan di GPU atau CPU.
 </li><li>
 Seret slider <strong>Keyakinan</strong> untuk mengatur ambang.
 </li><li>
@@ -1167,11 +1167,11 @@ Pilih lokasi <strong>Ekspor ke</strong> dan <strong>Nama folder</strong>, lalu k
 </li></ol>
 <p>Faster R-CNN bawaan adalah model dua tahap; dukungan NPU (RKNN) dan TensorRT versi lama terhadapnya terbatas, sehingga konversi bisa gagal atau kecepatannya kurang memuaskan. Untuk perangkat seperti ini, sebaiknya latih YOLOX atau model satu tahap lain (RetinaNet, FCOS, SSDLite). ONNX dan OpenVINO aman digunakan.</p>
 <p>Saat mengekspor model YOLOX: ONNX (ukuran dinamis) dan OpenVINO sama seperti model lain; scaling, decoding, dan penghapusan kotak duplikat (NMS) sudah ada di dalam model, jadi hasilnya langsung keluar. ONNX (ukuran tetap), paket konversi TensorRT, dan RKNN memakai format resmi YOLOX (input BGR 0~255, padding 114 di kiri atas, output tanpa NMS). Semua operatornya konvolusi biasa, sehingga NPU dan TensorRT bisa menjalankannya sepenuhnya; pascapemrosesan dijelaskan di README dalam paket konversi.</p>
-<p>Model segmentasi dan keypoint (Mask R-CNN, Keypoint R-CNN) juga bisa diekspor ke ONNX, OpenVINO, dan format lain: model segmentasi punya output tambahan <code>masks</code> (probabilitas mask tiap objek; nilai di atas 0.5 adalah objek), model keypoint punya tambahan <code>keypoints</code> (x, y, dan visibilitas tiap titik) serta <code>keypoints_scores</code>. Paket layanan inferensi dan uji langsung saat ini hanya mendukung model deteksi.</p>
+<p>Model segmentasi dan keypoint (Mask R-CNN, Keypoint R-CNN) juga bisa diekspor ke ONNX, OpenVINO, dan format lain: model segmentasi punya output tambahan <code>masks</code> (probabilitas mask tiap objek; nilai di atas 0.5 adalah objek), model keypoint punya tambahan <code>keypoints</code> (x, y, dan visibilitas tiap titik) serta <code>keypoints_scores</code>. Uji langsung dan paket layanan inferensi mendukung model deteksi, segmentasi, keypoint, dan klasifikasi.</p>
 <h3 id="s14-3">14.3 Paket layanan inferensi</h3>
-<p>Membuat layanan deteksi yang langsung berjalan begitu disalin ke komputer di lapangan (saat ini mendukung model deteksi):</p>
+<p>Membuat layanan inferensi yang langsung berjalan begitu disalin ke komputer di lapangan. Mendukung model deteksi, segmentasi, keypoint, dan klasifikasi:</p>
 <ol><li>
-<strong>Stream video</strong>: isi nama dan alamat (<code>rtsp://…</code> atau path file video); klik <strong>Tambah stream</strong> untuk menambah beberapa stream.
+<strong>Stream video</strong>: isi nama dan alamat (<code>rtsp://…</code>, alamat <code>http(s)://…</code> FLV / m3u8 / MP4, atau path file video); klik <strong>Tambah stream</strong> untuk menambah beberapa stream.
 </li><li>
 <strong>Interval deteksi (dtk)</strong>: seberapa sering satu frame dideteksi dari tiap stream video.
 </li><li>

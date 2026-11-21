@@ -1134,11 +1134,11 @@ Khi xuất sẽ có thêm tiến độ của giai đoạn “Làm mờ”.
 <h3 id="s14-1">14.1 Kiểm thử trực tiếp</h3>
 <p>Kết nối camera hoặc video để xem trực tiếp hiệu quả của mô hình:</p>
 <ol><li>
-Chọn <strong>Camera RTSP</strong> hoặc <strong>Video cục bộ</strong>.
+Chọn <strong>Luồng video</strong> hoặc <strong>Video cục bộ</strong>.
 </li><li>
-Điền địa chỉ RTSP (ví dụ <code>rtsp://admin:&lt;mật-khẩu&gt;@192.168.1.64:554/Streaming/Channels/101</code>), hoặc nhấn <strong>Chọn tệp video</strong>.
+Điền địa chỉ luồng video: camera RTSP (ví dụ <code>rtsp://admin:&lt;mật-khẩu&gt;@192.168.1.64:554/Streaming/Channels/101</code>), hoặc địa chỉ HTTP-FLV, HLS (m3u8), MP4 qua http; cũng có thể nhấn <strong>Chọn tệp video</strong>.
 </li><li>
-Nhấn <strong>Bắt đầu</strong>, khung phát hiện được vẽ trực tiếp lên hình, phía trên hiện độ phân giải và đang suy luận bằng GPU hay CPU.
+Nhấn <strong>Bắt đầu</strong>, kết quả được vẽ trực tiếp lên hình: mô hình phát hiện vẽ khung, mô hình phân đoạn vẽ đường viền, mô hình điểm khóa vẽ điểm và khung xương, mô hình phân loại hiện vài lớp có xác suất cao nhất ở góc trên bên trái; phía trên hiện độ phân giải và đang suy luận bằng GPU hay CPU.
 </li><li>
 Kéo thanh trượt <strong>Độ tin cậy</strong> để chỉnh ngưỡng.
 </li><li>
@@ -1167,11 +1167,11 @@ Chọn vị trí <strong>Xuất đến</strong>, <strong>Tên thư mục</strong
 </li></ol>
 <p>Faster R-CNN tích hợp sẵn là mô hình hai giai đoạn, NPU (RKNN) và TensorRT bản cũ hỗ trợ hạn chế, việc chuyển đổi có thể thất bại hoặc tốc độ không như mong muốn; nếu cần chạy trên các thiết bị này, nên huấn luyện YOLOX hoặc mô hình một giai đoạn khác (RetinaNet, FCOS, SSDLite). ONNX và OpenVINO thì có thể yên tâm sử dụng.</p>
 <p>Khi xuất mô hình YOLOX: ONNX (kích thước động) và OpenVINO giống các mô hình khác, trong mô hình đã làm sẵn co giãn, giải mã và loại khung trùng (NMS), cho ra kết quả trực tiếp; ONNX (kích thước cố định), gói chuyển đổi TensorRT, RKNN dùng định dạng chính thức của YOLOX (đầu vào BGR 0~255, đệm giá trị 114 ở góc trên bên trái, đầu ra chưa làm NMS), các toán tử đều là tích chập thông thường, NPU và TensorRT đều chạy trọn vẹn được; phần hậu xử lý xem README trong gói chuyển đổi.</p>
-<p>Mô hình phân đoạn, điểm khóa (Mask R-CNN, Keypoint R-CNN) cũng xuất được ONNX, OpenVINO và các định dạng khác: mô hình phân đoạn có thêm đầu ra <code>masks</code> (xác suất mặt nạ của từng đối tượng, lớn hơn 0.5 là đối tượng), mô hình điểm khóa có thêm <code>keypoints</code> (x, y, độ hiển thị của từng điểm) và <code>keypoints_scores</code>. Gói dịch vụ suy luận và kiểm thử trực tiếp hiện chỉ hỗ trợ mô hình phát hiện.</p>
+<p>Mô hình phân đoạn, điểm khóa (Mask R-CNN, Keypoint R-CNN) cũng xuất được ONNX, OpenVINO và các định dạng khác: mô hình phân đoạn có thêm đầu ra <code>masks</code> (xác suất mặt nạ của từng đối tượng, lớn hơn 0.5 là đối tượng), mô hình điểm khóa có thêm <code>keypoints</code> (x, y, độ hiển thị của từng điểm) và <code>keypoints_scores</code>. Kiểm thử trực tiếp và gói dịch vụ suy luận hỗ trợ cả mô hình phát hiện, phân đoạn, điểm khóa và phân loại.</p>
 <h3 id="s14-3">14.3 Gói dịch vụ suy luận</h3>
-<p>Tạo một dịch vụ phát hiện mang đến máy tính ở hiện trường là chạy được (hiện hỗ trợ mô hình phát hiện):</p>
+<p>Tạo một dịch vụ suy luận mang đến máy tính ở hiện trường là chạy được, hỗ trợ cả mô hình phát hiện, phân đoạn, điểm khóa và phân loại:</p>
 <ol><li>
-<strong>Luồng video</strong>: điền tên và địa chỉ (<code>rtsp://…</code> hoặc đường dẫn tệp video), nhấn <strong>Thêm một luồng</strong> để thêm nhiều luồng.
+<strong>Luồng video</strong>: điền tên và địa chỉ (<code>rtsp://…</code>, địa chỉ <code>http(s)://…</code> FLV / m3u8 / MP4, hoặc đường dẫn tệp video), nhấn <strong>Thêm một luồng</strong> để thêm nhiều luồng.
 </li><li>
 <strong>Khoảng cách phát hiện (giây)</strong>: mỗi luồng video cứ bao lâu thì phát hiện một khung hình.
 </li><li>

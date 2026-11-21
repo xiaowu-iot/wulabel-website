@@ -1134,11 +1134,11 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 <h3 id="s14-1">14.1 实时验证</h3>
 <p>接上摄像头或视频，现场看模型效果：</p>
 <ol><li>
-选<strong>RTSP 摄像头</strong>或<strong>本地视频</strong>。
+选<strong>视频流</strong>或<strong>本地视频</strong>。
 </li><li>
-填 RTSP 地址（例如 <code>rtsp://admin:密码@192.168.1.64:554/Streaming/Channels/101</code>），或点<strong>选择视频文件</strong>。
+填视频流地址：RTSP 摄像头（例如 <code>rtsp://admin:密码@192.168.1.64:554/Streaming/Channels/101</code>），或 HTTP-FLV、HLS（m3u8）、http 上的 MP4 地址；也可以点<strong>选择视频文件</strong>。
 </li><li>
-点<strong>开始</strong>，画面上实时画出检测框，顶部显示分辨率和是显卡还是 CPU 推理。
+点<strong>开始</strong>，画面上实时画出结果：检测模型画框，分割模型画轮廓，关键点模型画点和骨架，分类模型在左上角显示概率最高的几个类别；顶部显示分辨率和是显卡还是 CPU 推理。
 </li><li>
 拖<strong>置信度</strong>滑块调阈值。
 </li><li>
@@ -1167,11 +1167,11 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 </li></ol>
 <p>内置的 Faster R-CNN 是两阶段模型，NPU（RKNN）和老版本 TensorRT 对它支持有限，转换可能失败或速度不理想；要上这类设备建议训练 YOLOX 或其他单阶段模型（RetinaNet、FCOS、SSDLite）。ONNX 和 OpenVINO 可以放心使用。</p>
 <p>YOLOX 模型导出时：ONNX（动态尺寸）、OpenVINO 和其他模型一样，模型里已经做好缩放、解码和去重框（NMS），直接出结果；ONNX（固定尺寸）、TensorRT、RKNN 转换包用的是 YOLOX 官方格式（输入 BGR 0~255、左上角补 114，输出没做 NMS），算子都是普通卷积，NPU 和 TensorRT 都能完整跑，后处理见转换包里的 README。</p>
-<p>分割、关键点模型（Mask R-CNN、Keypoint R-CNN）也能导出 ONNX、OpenVINO 等格式：分割模型多一个输出 <code>masks</code>（每个目标的掩膜概率，大于 0.5 的是目标），关键点模型多 <code>keypoints</code>（每个点的 x、y、可见性）和 <code>keypoints_scores</code>。推理服务包和实时验证目前只支持检测模型。</p>
+<p>分割、关键点模型（Mask R-CNN、Keypoint R-CNN）也能导出 ONNX、OpenVINO 等格式：分割模型多一个输出 <code>masks</code>（每个目标的掩膜概率，大于 0.5 的是目标），关键点模型多 <code>keypoints</code>（每个点的 x、y、可见性）和 <code>keypoints_scores</code>。实时验证和推理服务包对检测、分割、关键点、分类模型都支持。</p>
 <h3 id="s14-3">14.3 推理服务包</h3>
-<p>生成一个拿到现场电脑就能跑的检测服务（目前支持检测模型）：</p>
+<p>生成一个拿到现场电脑就能跑的推理服务，检测、分割、关键点、分类模型都支持：</p>
 <ol><li>
-<strong>视频流</strong>：填名称和地址（<code>rtsp://…</code> 或视频文件路径），点<strong>添加一路</strong>可以加多路。
+<strong>视频流</strong>：填名称和地址（<code>rtsp://…</code>、<code>http(s)://…</code> 的 FLV / m3u8 / MP4，或视频文件路径），点<strong>添加一路</strong>可以加多路。
 </li><li>
 <strong>检测间隔（秒）</strong>：每路视频每隔多久检测一帧。
 </li><li>
