@@ -439,7 +439,7 @@ Review them on the Annotate page: delete false-positive boxes (for an image with
 <p>Click <strong>Annotate</strong> on the left.</p>
 <h3 id="s5-1">5.1 The Annotate page</h3>
 <ul><li>
-<strong>Top</strong>: left/right arrows to browse images, the current image name and position (image N of M; click the number to type an image number and jump straight to it), resolution, and a status tag (Unlabeled / Labeled / Skipped; images with no objects show "No objects"); the filter buttons <strong>All / Unlabeled / Labeled / Skipped</strong> (with team collaboration, also "Reviewed" and "Rejected"); on the far right, the zoom level and save status (Saved / Unsaved / Saving… / Save failed).
+<strong>Top</strong>: left/right arrows to browse images, the current image name and position (image N of M; click the number to type an image number and jump straight to it), resolution, and a status tag (Unlabeled / Labeled / Skipped; images with no objects show "No objects"); the filter buttons <strong>All / Unlabeled / Labeled / Skipped</strong> (with team collaboration, they become <strong>All / Unlabeled / Pending review / Approved / Skipped / Rejected</strong>, and the status tags are also called "Pending review" and "Approved"; see 9.4); on the far right, the zoom level and save status (Saved / Unsaved / Saving… / Save failed).
 </li><li>
 <strong>Left toolbar</strong>: Select, Draw box (or Draw polygon), SAM smart select, Undo, Redo, Copy previous image, Keyframe interpolation, Track forward, Fit to window. Hover over a tool to see what it does and its shortcut.
 </li><li>
@@ -709,7 +709,7 @@ For each issue you can:
 </li><li>
 Images you fixed on the Annotate page are marked "Edited" and collapsed by default when you come back to the health check page, so you don't need to run the health check again.
 </li><li>
-Duplicate images are shown in groups, and each image shows its status and number of annotations. The one with the green border is kept; by default it's the one with the most complete annotations (Reviewed &gt; Labeled &gt; more annotations). Click another image to switch, or double-click to view it on the Annotate page. Click <strong>Keep one per group</strong> to delete the rest; images with annotations won't be deleted by mistake.
+Duplicate images are shown in groups, and each image shows its status and number of annotations. The one with the green border is kept; by default it's the one with the most complete annotations (Approved &gt; Labeled &gt; more annotations). Click another image to switch, or double-click to view it on the Annotate page. Click <strong>Keep one per group</strong> to delete the rest; images with annotations won't be deleted by mistake.
 </li><li>
 Further down the page are the <strong>Class distribution</strong> (boxes · images) and the <strong>Box size distribution</strong>. If a class has too few annotations or boxes are too small, you'll get suggestions. Classification projects are only checked for possibly wrong class and duplicate images.
 </li></ol>
@@ -720,7 +720,7 @@ On the <strong>Data</strong> page, click <strong>Manage → Dataset versions (sn
 </li><li>
 Fill in a <strong>Version name</strong> (e.g. v1, added night images) and a <strong>Note</strong> (optional), then click <strong>Save current data as new version</strong>.
 <ul><li>
-A version stores the currently labeled and reviewed images and annotations, plus the train / val / test split.
+A version stores the currently labeled images (with team collaboration, the pending review and approved ones) and annotations, plus the train / val / test split.
 </li></ul>
 </li><li>
 Each row in the version list lets you:
@@ -795,7 +795,7 @@ Choose the scope:
 </li><li>
 <strong>All unlabeled images</strong> (reassign assigned ones too);
 </li><li>
-<strong>Unreviewed images</strong> (unlabeled + labeled).
+<strong>Not yet reviewed</strong> (unlabeled + pending review).
 </li></ul>
 </li><li>
 <strong>N per person</strong>: leave it empty to split all images in the scope evenly. Images are assigned in order, so consecutive video frames go to the same person.
@@ -819,8 +819,9 @@ If someone else is working on an image, you'll see ""&lt;name&gt;" is annotating
 If the network drops, the top-right corner shows "Live connection lost, reconnecting". It continues automatically once the connection is back, and nothing already saved is lost.
 </li></ol>
 <h3 id="s9-4">9.4 Review</h3>
+<p>With team collaboration, image statuses go like this: <strong>Unlabeled</strong> → <strong>Pending review</strong> once the annotator submits → <strong>Approved</strong> once a reviewer approves; rejected images are under "Rejected". The filters and status tags on the Data, Annotate and Health check pages all use these names. When you annotate on your own there is no review step, so images just show "Labeled".</p>
 <ol><li>
-Reviewers (or you) filter by <strong>Labeled</strong> on the Annotate page and go through the images one by one.
+Reviewers (or you) filter by <strong>Pending review</strong> on the Annotate page and go through the images one by one.
 </li><li>
 If it's fine: click <strong>Approve &amp; next</strong> (<code>Enter</code>).
 </li><li>
@@ -883,7 +884,7 @@ Your computer must stay on, with Wulabel collaboration running, for members to c
 </li><li>
 <strong>Annotate</strong>: annotators open the address in a browser and sign in. They only see their own images, and press <code>Enter</code> to submit each one when done.
 </li><li>
-<strong>Review</strong>: Chris filters by "Labeled" and checks each image. If it's fine, press <code>Enter</code> to approve; if not, click "Reject", check "Missed objects" and write "There's another bottle in the bottom-right corner". The rejected image goes back to "Rejected" for the original annotator, who fixes it and submits again.
+<strong>Review</strong>: Chris filters by "Pending review" and checks each image. If it's fine, press <code>Enter</code> to approve; if not, click "Reject", check "Missed objects" and write "There's another bottle in the bottom-right corner". The rejected image goes back to "Rejected" for the original annotator, who fixes it and submits again.
 </li><li>
 <strong>Track progress</strong>: on the "Collaborate" page you can see who's online, who's fast and who gets rejected a lot. If someone falls behind, use "Take back tasks" to take back their unfinished images and assign them to someone else.
 </li><li>
@@ -935,7 +936,7 @@ On the <strong>Data</strong> page, click <strong>Manage → Team collaboration (
 </li><li>
 Enter the <strong>Annotators</strong>, one per line (or separated by commas), e.g. "Alice", "Bob". One package is created per person.
 </li><li>
-Choose the scope: <strong>Unlabeled images only</strong> / <strong>Unreviewed</strong> (unlabeled + labeled awaiting review) / <strong>All</strong> (except skipped).
+Choose the scope: <strong>Unlabeled images only</strong> / <strong>Not yet reviewed</strong> (unlabeled + pending review) / <strong>All</strong> (except skipped).
 </li><li>
 Check <strong>Include existing annotations</strong>: for images pre-labeled by a model, annotators can correct them, which is faster.
 </li><li>
@@ -956,7 +957,7 @@ Click <strong>Merge</strong>; the merge progress is shown below. The result show
 <h2 id="s10"><span class="num">10</span> Train</h2>
 <p>Click <strong>Train</strong> on the left. Before your first training run, install the training environment (see Chapter 2). If it isn't installed, the page shows <strong>Install</strong>.</p>
 <h3 id="s10-1">10.1 Set training parameters</h3>
-<p>The top of the page shows the number of "Trainable images" (labeled images; with team collaboration, reviewed images are included too). Images that haven't been split yet are split 8:2 into the training and validation sets automatically when training starts. Images that have already been split stay where they are, so you can compare training runs directly.</p>
+<p>The top of the page shows the number of "Trainable images" (labeled images; with team collaboration, pending review + approved). Images that haven't been split yet are split 8:2 into the training and validation sets automatically when training starts. Images that have already been split stay where they are, so you can compare training runs directly.</p>
 <p>Click <strong>View and adjust</strong> next to "Trainable images" to see which set each image is in:</p>
 <ul><li>
 <strong>Training set</strong>: the model learns from these images;
@@ -976,9 +977,9 @@ Click <strong>Merge</strong>; the merge progress is shown below. The result show
 <tr><td>Batch size</td><td>Lower it if you get out-of-memory errors.</td></tr>
 <tr><td>Training data</td><td>"Current data" or a dataset version.</td></tr>
 <tr><td>Device</td><td>"Auto (use GPU if available)" or "CPU only".</td></tr>
-<tr><td>Use reviewed images only</td><td>Only with team collaboration: when checked, only reviewed images are used for training.</td></tr>
+<tr><td>Use approved images only</td><td>Only with team collaboration: when checked, only "Approved" images are used for training; images pending review are left out this time.</td></tr>
 </tbody></table></div>
-<p>Input size, batch size, augmentation, device and "Use reviewed images only" (only with team collaboration) are under "Advanced settings", collapsed by default. Click "Advanced settings" to expand it; the app remembers whether you last left it expanded or collapsed.</p>
+<p>Input size, batch size, augmentation, device and "Use approved images only" (only with team collaboration) are under "Advanced settings", collapsed by default. Click "Advanced settings" to expand it; the app remembers whether you last left it expanded or collapsed.</p>
 <p>If GPU memory runs out during training (from v0.4.2), the app automatically halves the batch size and restarts training from the beginning, down to a minimum of 1. You'll see a one-time notice, and the training run also records "Batch size 2 (reduced from 8 automatically due to low GPU memory)". Smaller batch sizes train more slowly; if memory is really tight, you can also switch to a smaller model or reduce the input size.</p>
 <p>Available models:</p>
 <div class="tbl"><table><thead><tr>
@@ -1195,7 +1196,7 @@ Keypoints: YOLO-pose, COCO keypoints, VOC (object boxes only);
 Classification: class folders (<code>train/&lt;class&gt;/&lt;image&gt;.jpg</code>).
 </li></ul>
 </li><li>
-<strong>Scope</strong>: unlabeled and skipped images are not exported; images marked "No objects" are exported as negative samples. With team collaboration, you can also check <strong>Export reviewed images only</strong>.
+<strong>Scope</strong>: unlabeled and skipped images are not exported; images marked "No objects" are exported as negative samples. With team collaboration, you can also check <strong>Export approved images only</strong>.
 </li><li>
 <strong>Train / Val / Test ratio (%)</strong>: images not yet split are assigned by these ratios. To redo the whole split, click <strong>Re-split all</strong> (previous training results won't be directly comparable with the new split).
 </li><li>

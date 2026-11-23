@@ -439,7 +439,7 @@ Vào trang Gán nhãn để kiểm tra: xóa khung báo nhầm (ảnh không có
 <p>Nhấn <strong>Gán nhãn</strong> ở bên trái.</p>
 <h3 id="s5-1">5.1 Làm quen với trang Gán nhãn</h3>
 <ul><li>
-<strong>Phía trên</strong>: mũi tên trái phải để chuyển ảnh, tên và số thứ tự ảnh hiện tại (ảnh thứ mấy / tổng số, nhấp vào số thứ tự rồi nhập số để nhảy thẳng tới ảnh đó), độ phân giải, nhãn trạng thái (Chưa gán nhãn / Đã gán nhãn / Đã bỏ qua, ảnh không có đối tượng hiện “Không có đối tượng”); các nút lọc <strong>Tất cả / Chưa gán nhãn / Đã gán nhãn / Đã bỏ qua</strong> (khi cộng tác nhóm còn có “Đã duyệt”, “Bị trả lại”); ngoài cùng bên phải là tỉ lệ thu phóng và trạng thái lưu (Đã lưu / Chưa lưu / Đang lưu… / Lưu thất bại).
+<strong>Phía trên</strong>: mũi tên trái phải để chuyển ảnh, tên và số thứ tự ảnh hiện tại (ảnh thứ mấy / tổng số, nhấp vào số thứ tự rồi nhập số để nhảy thẳng tới ảnh đó), độ phân giải, nhãn trạng thái (Chưa gán nhãn / Đã gán nhãn / Đã bỏ qua, ảnh không có đối tượng hiện “Không có đối tượng”); các nút lọc <strong>Tất cả / Chưa gán nhãn / Đã gán nhãn / Đã bỏ qua</strong> (khi cộng tác nhóm đổi thành <strong>Tất cả / Chưa gán nhãn / Chờ duyệt / Đã được duyệt / Đã bỏ qua / Bị trả lại</strong>, nhãn trạng thái cũng gọi là “Chờ duyệt”, “Đã được duyệt”, xem 9.4); ngoài cùng bên phải là tỉ lệ thu phóng và trạng thái lưu (Đã lưu / Chưa lưu / Đang lưu… / Lưu thất bại).
 </li><li>
 <strong>Thanh công cụ bên trái</strong>: chọn, vẽ khung (hoặc vẽ đa giác), chọn thông minh SAM, hoàn tác, làm lại, sao chép ảnh trước, nội suy khung hình chính, theo dõi về sau, vừa cửa sổ. Rê chuột lên sẽ hiện mô tả và phím tắt.
 </li><li>
@@ -709,7 +709,7 @@ Với mỗi vấn đề, bạn có thể:
 </li><li>
 Ảnh đã sang trang Gán nhãn sửa, khi quay lại trang Kiểm tra dữ liệu sẽ được đánh dấu “Đã sửa” và mặc định thu gọn, không cần kiểm tra lại.
 </li><li>
-Ảnh trùng lặp được hiển thị theo nhóm, trên mỗi ảnh có ghi trạng thái và số nhãn. Ảnh có khung xanh lá là ảnh sẽ giữ lại, mặc định giữ ảnh có nhãn đầy đủ nhất (đã duyệt &gt; đã gán nhãn &gt; nhiều nhãn hơn); nhấp ảnh khác để đổi, nhấp đúp để sang trang Gán nhãn xem. Nhấn <strong>Mỗi nhóm chỉ giữ một ảnh</strong> để xóa các ảnh còn lại, ảnh có nhãn sẽ không bị xóa nhầm.
+Ảnh trùng lặp được hiển thị theo nhóm, trên mỗi ảnh có ghi trạng thái và số nhãn. Ảnh có khung xanh lá là ảnh sẽ giữ lại, mặc định giữ ảnh có nhãn đầy đủ nhất (đã được duyệt &gt; đã gán nhãn &gt; nhiều nhãn hơn); nhấp ảnh khác để đổi, nhấp đúp để sang trang Gán nhãn xem. Nhấn <strong>Mỗi nhóm chỉ giữ một ảnh</strong> để xóa các ảnh còn lại, ảnh có nhãn sẽ không bị xóa nhầm.
 </li><li>
 Phía dưới trang còn có <strong>Phân bố lớp</strong> (số khung · số ảnh) và <strong>Phân bố kích thước khung</strong>; khi lớp quá ít hoặc khung quá nhỏ sẽ có đề xuất. Dự án phân loại chỉ kiểm tra nghi sai lớp và ảnh trùng lặp.
 </li></ol>
@@ -720,7 +720,7 @@ Phía dưới trang còn có <strong>Phân bố lớp</strong> (số khung · s�
 </li><li>
 Điền <strong>tên phiên bản</strong> (ví dụ v1, bổ sung ảnh ban đêm) và <strong>Ghi chú</strong> (không bắt buộc), nhấn <strong>Lưu dữ liệu hiện tại thành phiên bản mới</strong>.
 <ul><li>
-Phiên bản lưu các ảnh đã gán nhãn, đã duyệt cùng nhãn hiện tại, và cách chia huấn luyện / kiểm định / kiểm tra.
+Phiên bản lưu các ảnh đã gán nhãn hiện tại (khi cộng tác nhóm là ảnh chờ duyệt và đã được duyệt) cùng nhãn, và cách chia huấn luyện / kiểm định / kiểm tra.
 </li></ul>
 </li><li>
 Mỗi dòng trong danh sách phiên bản có thể:
@@ -795,7 +795,7 @@ Chọn phạm vi:
 </li><li>
 <strong>Tất cả ảnh chưa gán nhãn</strong> (chia lại cả ảnh đã giao);
 </li><li>
-<strong>Ảnh chưa duyệt</strong> (chưa gán nhãn + đã gán nhãn).
+<strong>Ảnh chưa duyệt</strong> (chưa gán nhãn + chờ duyệt).
 </li></ul>
 </li><li>
 <strong>Mỗi người N ảnh</strong>: không điền thì chia đều hết số ảnh trong phạm vi. Ảnh được chia liên tiếp theo thứ tự, các khung hình liên tiếp của video sẽ giao cho cùng một người.
@@ -819,8 +819,9 @@ Gán xong nhấn <strong>Nộp và ảnh sau</strong> (<code>Enter</code>), ch�
 Khi mất mạng, góc trên bên phải sẽ báo “Mất kết nối thời gian thực, đang kết nối lại…”, có mạng lại thì tự tiếp tục, phần đã lưu không bị mất.
 </li></ol>
 <h3 id="s9-4">9.4 Duyệt</h3>
+<p>Khi cộng tác nhóm, trạng thái ảnh gồm: <strong>Chưa gán nhãn</strong> → người gán nhãn nộp xong thì thành <strong>Chờ duyệt</strong> → người duyệt duyệt xong thì thành <strong>Đã được duyệt</strong>; ảnh bị trả lại nằm trong “Bị trả lại”. Bộ lọc và nhãn trạng thái ở trang Dữ liệu, trang Gán nhãn và trang Kiểm tra dữ liệu đều dùng các tên này. Khi gán nhãn một mình thì không có bước duyệt, chỉ hiện “Đã gán nhãn”.</p>
 <ol><li>
-Người duyệt (hoặc chính bạn) lọc <strong>Đã gán nhãn</strong> trong trang Gán nhãn, xem từng ảnh.
+Người duyệt (hoặc chính bạn) lọc <strong>Chờ duyệt</strong> trong trang Gán nhãn, xem từng ảnh.
 </li><li>
 Không có vấn đề: nhấn <strong>Duyệt và ảnh sau</strong> (<code>Enter</code>).
 </li><li>
@@ -883,7 +884,7 @@ Máy tính của bạn phải luôn bật, Wulabel phải luôn bật cộng tá
 </li><li>
 <strong>Gán nhãn</strong>: người gán nhãn mở địa chỉ bằng trình duyệt và đăng nhập, chỉ thấy ảnh của mình, gán xong một ảnh thì nhấn <code>Enter</code> để nộp.
 </li><li>
-<strong>Duyệt</strong>: Dũng lọc “Đã gán nhãn” và kiểm tra từng ảnh. Không có vấn đề thì nhấn <code>Enter</code> để duyệt; có vấn đề thì nhấn “Trả lại”, chọn “Gán thiếu” và ghi “góc dưới bên phải còn một cái chai”. Ảnh bị trả lại quay về mục “Bị trả lại” của người gán ban đầu, sửa xong thì nộp lại.
+<strong>Duyệt</strong>: Dũng lọc “Chờ duyệt” và kiểm tra từng ảnh. Không có vấn đề thì nhấn <code>Enter</code> để duyệt; có vấn đề thì nhấn “Trả lại”, chọn “Gán thiếu” và ghi “góc dưới bên phải còn một cái chai”. Ảnh bị trả lại quay về mục “Bị trả lại” của người gán ban đầu, sửa xong thì nộp lại.
 </li><li>
 <strong>Theo dõi tiến độ</strong>: ở trang “Cộng tác”, bạn xem ai đang trực tuyến, ai gán nhanh, ai bị trả lại nhiều; ai bị tụt lại thì dùng “Thu hồi nhiệm vụ” để thu hồi ảnh họ chưa làm rồi giao cho người khác.
 </li><li>
@@ -935,7 +936,7 @@ Trung chuyển chính thức: kiểm tra đã đăng nhập tài khoản Xuntong
 </li><li>
 Điền <strong>Người gán nhãn</strong>, mỗi dòng một người (hoặc cách nhau bằng dấu phẩy), ví dụ “An”, “Bình”. Có bao nhiêu người thì chia bấy nhiêu gói.
 </li><li>
-Chọn phạm vi: <strong>Chỉ chia ảnh chưa gán nhãn</strong> / <strong>Chưa duyệt</strong> (chưa gán nhãn + đã gán nhãn chờ duyệt lại) / <strong>Tất cả</strong> (trừ ảnh bỏ qua).
+Chọn phạm vi: <strong>Chỉ chia ảnh chưa gán nhãn</strong> / <strong>Chưa duyệt</strong> (chưa gán nhãn + chờ duyệt) / <strong>Tất cả</strong> (trừ ảnh bỏ qua).
 </li><li>
 Chọn <strong>Mang theo nhãn hiện có</strong>: ảnh đã được mô hình gán nhãn trước thì người gán nhãn sửa trên đó, nhanh hơn.
 </li><li>
@@ -956,7 +957,7 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 <h2 id="s10"><span class="num">10</span> Huấn luyện</h2>
 <p>Nhấn <strong>Huấn luyện</strong> ở bên trái. Trước lần huấn luyện đầu tiên cần cài môi trường huấn luyện (xem chương 2); nếu chưa cài, trang sẽ nhắc bạn <strong>Cài đặt ngay</strong>.</p>
 <h3 id="s10-1">10.1 Thiết lập tham số huấn luyện</h3>
-<p>Phía trên trang hiện số “Ảnh dùng được để huấn luyện” (ảnh đã gán nhãn, khi cộng tác nhóm thì gồm cả ảnh đã duyệt). Ảnh chưa chia sẽ được tự động phân vào tập huấn luyện và tập kiểm định theo tỉ lệ 8:2 khi bắt đầu huấn luyện; ảnh đã chia rồi sẽ không tự thay đổi, nên có thể so sánh trực tiếp các lần huấn luyện trước sau.</p>
+<p>Phía trên trang hiện số “Ảnh dùng được để huấn luyện” (ảnh đã gán nhãn; khi cộng tác nhóm là ảnh chờ duyệt + đã được duyệt). Ảnh chưa chia sẽ được tự động phân vào tập huấn luyện và tập kiểm định theo tỉ lệ 8:2 khi bắt đầu huấn luyện; ảnh đã chia rồi sẽ không tự thay đổi, nên có thể so sánh trực tiếp các lần huấn luyện trước sau.</p>
 <p>Nhấn <strong>Xem và điều chỉnh</strong> cạnh “Ảnh dùng được để huấn luyện” để xem từng ảnh được chia vào đâu:</p>
 <ul><li>
 <strong>Tập huấn luyện</strong>: mô hình học từ những ảnh này;
@@ -976,9 +977,9 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 <tr><td>Kích thước batch</td><td>Giảm xuống nếu báo lỗi thiếu bộ nhớ GPU.</td></tr>
 <tr><td>Dữ liệu huấn luyện</td><td>“Dữ liệu hiện tại” hoặc một phiên bản tập dữ liệu.</td></tr>
 <tr><td>Thiết bị</td><td>“Tự động (có GPU thì dùng GPU)” hoặc “Chỉ dùng CPU”.</td></tr>
-<tr><td>Chỉ dùng ảnh đã duyệt</td><td>Chỉ có khi cộng tác nhóm: chọn thì chỉ dùng ảnh đã duyệt để huấn luyện.</td></tr>
+<tr><td>Chỉ dùng ảnh đã được duyệt</td><td>Chỉ có khi cộng tác nhóm: chọn thì chỉ dùng ảnh “Đã được duyệt” để huấn luyện, ảnh chờ duyệt lần này không tham gia.</td></tr>
 </tbody></table></div>
-<p>Kích thước đầu vào, kích thước batch, tăng cường dữ liệu, thiết bị và chỉ dùng ảnh đã duyệt (chỉ có khi cộng tác nhóm) nằm trong “Cài đặt nâng cao”, mặc định thu gọn, nhấn “Cài đặt nâng cao” để mở rộng; phần mềm sẽ nhớ lần trước bạn mở rộng hay thu gọn.</p>
+<p>Kích thước đầu vào, kích thước batch, tăng cường dữ liệu, thiết bị và chỉ dùng ảnh đã được duyệt (chỉ có khi cộng tác nhóm) nằm trong “Cài đặt nâng cao”, mặc định thu gọn, nhấn “Cài đặt nâng cao” để mở rộng; phần mềm sẽ nhớ lần trước bạn mở rộng hay thu gọn.</p>
 <p>Khi huấn luyện thiếu bộ nhớ GPU (từ v0.4.2): phần mềm tự giảm một nửa kích thước batch và huấn luyện lại từ đầu, giảm dần đến 1 thì thôi; giao diện sẽ báo một lần, lịch sử huấn luyện cũng ghi “Kích thước batch 2 (không đủ bộ nhớ GPU, tự động giảm từ 8)”. Kích thước batch càng nhỏ thì huấn luyện càng chậm; nếu bộ nhớ GPU thực sự không đủ, bạn cũng có thể đổi sang mô hình nhỏ hơn một bậc hoặc giảm kích thước đầu vào.</p>
 <p>Các mô hình có thể chọn:</p>
 <div class="tbl"><table><thead><tr>
@@ -1195,7 +1196,7 @@ Phân đoạn: YOLO-seg, COCO, VOC (chỉ có khung bao ngoài);
 Phân loại: thư mục theo lớp (train/&lt;lớp&gt;/&lt;ảnh&gt;.jpg).
 </li></ul>
 </li><li>
-<strong>Phạm vi</strong>: ảnh chưa gán nhãn và ảnh đã bỏ qua không được xuất; ảnh được đánh dấu “Không có đối tượng” sẽ được xuất làm mẫu âm. Khi cộng tác nhóm còn có thể chọn <strong>Chỉ xuất ảnh đã duyệt</strong>.
+<strong>Phạm vi</strong>: ảnh chưa gán nhãn và ảnh đã bỏ qua không được xuất; ảnh được đánh dấu “Không có đối tượng” sẽ được xuất làm mẫu âm. Khi cộng tác nhóm còn có thể chọn <strong>Chỉ xuất ảnh đã được duyệt</strong>.
 </li><li>
 <strong>Tỉ lệ huấn luyện / kiểm định / kiểm tra (%)</strong>: ảnh chưa chia sẽ được phân bổ theo tỉ lệ này. Muốn chia lại tất cả thì nhấn <strong>Chia lại toàn bộ</strong> (kết quả huấn luyện trước đó sẽ không so sánh trực tiếp được với cách chia mới).
 </li><li>

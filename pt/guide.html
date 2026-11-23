@@ -439,7 +439,7 @@ Confira na página Anotar: exclua as caixas de falsos positivos (em imagens sem 
 <p>Clique em <strong>Anotar</strong> à esquerda.</p>
 <h3 id="s5-1">5.1 Conhecendo a página Anotar</h3>
 <ul><li>
-<strong>Topo</strong>: setas para trocar de imagem, nome e posição da imagem atual (imagem tal de tantas; clique no número para digitar outro e ir direto até ela), resolução, etiqueta de status (Sem anotação / Anotada / Ignorada; imagens sem objetos mostram "Sem objetos"); botões de filtro <strong>Todos / Sem anotação / Anotadas / Ignoradas</strong> (na colaboração em equipe, também "Revisadas" e "Devolvidas"); na ponta direita, o zoom e o status de salvamento (Salvo / Não salvo / Salvando… / Falha ao salvar).
+<strong>Topo</strong>: setas para trocar de imagem, nome e posição da imagem atual (imagem tal de tantas; clique no número para digitar outro e ir direto até ela), resolução, etiqueta de status (Sem anotação / Anotada / Ignorada; imagens sem objetos mostram "Sem objetos"); botões de filtro <strong>Todos / Sem anotação / Anotadas / Ignoradas</strong> (na colaboração em equipe, passam a ser <strong>Todos / Sem anotação / Aguardando revisão / Aprovada / Ignoradas / Devolvidas</strong>, e a etiqueta de status também mostra "Aguardando revisão" e "Aprovada"; veja 9.4); na ponta direita, o zoom e o status de salvamento (Salvo / Não salvo / Salvando… / Falha ao salvar).
 </li><li>
 <strong>Barra de ferramentas à esquerda</strong>: selecionar, desenhar caixa (ou contorno), seleção inteligente SAM, desfazer, refazer, copiar a imagem anterior, interpolação de quadros-chave, rastrear adiante, ajustar à janela. Passe o mouse sobre um botão para ver a descrição e o atalho.
 </li><li>
@@ -709,7 +709,7 @@ Para cada problema, você pode:
 </li><li>
 As imagens que você corrigiu na página Anotar aparecem como "Modificada" e recolhidas por padrão quando você volta ao diagnóstico, sem precisar rodar o diagnóstico de novo.
 </li><li>
-As imagens repetidas aparecem em grupos, e cada imagem mostra o status e o número de anotações. A de borda verde é a que fica; por padrão, a que tem as anotações mais completas (Revisada &gt; Anotada &gt; mais anotações). Clique em outra imagem para trocar, ou dê um duplo clique para vê-la na página Anotar. Clique em <strong>Manter só uma por grupo</strong> para excluir as outras; imagens com anotações não são excluídas por engano.
+As imagens repetidas aparecem em grupos, e cada imagem mostra o status e o número de anotações. A de borda verde é a que fica; por padrão, a que tem as anotações mais completas (aprovada na revisão &gt; anotada &gt; mais anotações). Clique em outra imagem para trocar, ou dê um duplo clique para vê-la na página Anotar. Clique em <strong>Manter só uma por grupo</strong> para excluir as outras; imagens com anotações não são excluídas por engano.
 </li><li>
 Mais abaixo na página estão a <strong>Distribuição das classes</strong> (caixas · imagens) e a <strong>Distribuição do tamanho das caixas</strong>; quando há classes com poucos exemplos ou caixas pequenas demais, aparecem sugestões. Em projetos de classificação, só são verificadas as possíveis classes erradas e as imagens repetidas.
 </li></ol>
@@ -720,7 +720,7 @@ Na página <strong>Dados</strong>, clique em <strong>Gerenciar → Versões do c
 </li><li>
 Preencha o <strong>nome da versão</strong> (por exemplo, v1, imagens noturnas adicionadas) e a <strong>Observação</strong> (opcional) e clique em <strong>Salvar os dados atuais como nova versão</strong>.
 <ul><li>
-A versão guarda as imagens anotadas e revisadas no momento, suas anotações e a divisão treino / validação / teste.
+A versão guarda as imagens anotadas no momento (na colaboração em equipe, as aguardando revisão e as aprovadas), suas anotações e a divisão treino / validação / teste.
 </li></ul>
 </li><li>
 Em cada linha da lista de versões, você pode:
@@ -795,7 +795,7 @@ Escolha o escopo:
 </li><li>
 <strong>Todas as imagens sem anotação</strong> (redistribui também as já atribuídas);
 </li><li>
-<strong>Imagens não revisadas</strong> (sem anotação + anotadas).
+<strong>Imagens ainda não revisadas</strong> (sem anotação + aguardando revisão).
 </li></ul>
 </li><li>
 <strong>Por pessoa: N imagens</strong>: se deixar em branco, todas as imagens do escopo são divididas igualmente. As imagens são atribuídas em sequência, e os quadros consecutivos de vídeo vão para a mesma pessoa.
@@ -819,8 +819,9 @@ Uma imagem que outra pessoa está anotando mostra o aviso "Ana está anotando es
 Se a rede cair, o canto superior direito avisa "Conexão em tempo real perdida, reconectando…". Quando a conexão voltar, tudo continua automaticamente, e o que já foi salvo não se perde.
 </li></ol>
 <h3 id="s9-4">9.4 Revisão</h3>
+<p>Na colaboração em equipe, os status das imagens são: <strong>Sem anotação</strong> → depois que o anotador envia, <strong>Aguardando revisão</strong> → depois que o revisor aprova, <strong>Aprovada</strong>; as imagens devolvidas ficam em "Devolvidas". Os filtros e as etiquetas de status das páginas Dados, Anotar e Diagnóstico usam esses nomes. Quem anota sozinho não tem a etapa de revisão, e aparece só "Anotadas".</p>
 <ol><li>
-O revisor (ou você mesmo) filtra <strong>Anotadas</strong> na página de anotação e confere uma a uma.
+O revisor (ou você mesmo) filtra <strong>Aguardando revisão</strong> na página de anotação e confere uma a uma.
 </li><li>
 Sem problemas: clique em <strong>Aprovar e próxima</strong> (<code>Enter</code>).
 </li><li>
@@ -883,7 +884,7 @@ Seu computador precisa ficar ligado e o Wulabel com a colaboração ativa para o
 </li><li>
 <strong>Anotação</strong>: os anotadores abrem o endereço no navegador e entram; cada um vê só as próprias imagens e pressiona <code>Enter</code> para enviar cada imagem terminada.
 </li><li>
-<strong>Revisão</strong>: Diana filtra "Anotadas" e confere uma a uma. Sem problemas, pressiona <code>Enter</code> para aprovar; com problemas, clica em "Devolver", marca "Anotações faltando" e escreve "ainda tem uma garrafa no canto inferior direito". A imagem devolvida volta para "Devolvidas" do anotador original, que corrige e envia de novo.
+<strong>Revisão</strong>: Diana filtra "Aguardando revisão" e confere uma a uma. Sem problemas, pressiona <code>Enter</code> para aprovar; com problemas, clica em "Devolver", marca "Anotações faltando" e escreve "ainda tem uma garrafa no canto inferior direito". A imagem devolvida volta para "Devolvidas" do anotador original, que corrige e envia de novo.
 </li><li>
 <strong>Acompanhar o progresso</strong>: na página "Colaboração", você vê quem está online, quem anota mais rápido e quem tem mais devoluções. Se alguém ficar para trás, use "Recolher tarefas" para pegar de volta as imagens que ele não fez e atribuí-las a outra pessoa.
 </li><li>
@@ -935,7 +936,7 @@ Na página <strong>Dados</strong>, clique em <strong>Gerenciar → Colaboração
 </li><li>
 Preencha os <strong>Anotadores</strong>, um por linha (ou separados por vírgula), por exemplo "Ana", "Bruno". Será criado um pacote para cada pessoa.
 </li><li>
-Escolha o escopo: <strong>Só imagens sem anotação</strong> / <strong>Não revisadas</strong> (sem anotação + anotadas aguardando revisão) / <strong>Todos</strong> (exceto as ignoradas).
+Escolha o escopo: <strong>Só imagens sem anotação</strong> / <strong>Ainda não revisadas</strong> (sem anotação + aguardando revisão) / <strong>Todos</strong> (exceto as ignoradas).
 </li><li>
 Marque <strong>Incluir as anotações existentes</strong>: as imagens já pré-anotadas pelo modelo vão junto, para o anotador corrigir em cima, o que é mais rápido.
 </li><li>
@@ -956,7 +957,7 @@ Clique em <strong>Mesclar</strong>; o progresso da mesclagem aparece abaixo. O r
 <h2 id="s10"><span class="num">10</span> Treinar</h2>
 <p>Clique em <strong>Treinar</strong> à esquerda. Antes do primeiro treinamento, é preciso instalar o ambiente de treinamento (veja o capítulo 2); se ele não estiver instalado, a página mostra o botão <strong>Instalar</strong>.</p>
 <h3 id="s10-1">10.1 Configurar os parâmetros de treinamento</h3>
-<p>O topo da página mostra o número de "Imagens treináveis" (as imagens anotadas; na colaboração em equipe, também as revisadas). As imagens que ainda não foram divididas são distribuídas automaticamente entre os conjuntos de treino e de validação na proporção 8:2 ao iniciar o treinamento; as que já foram divididas não mudam sozinhas, então dá para comparar diretamente um treinamento com outro.</p>
+<p>O topo da página mostra o número de "Imagens treináveis" (as imagens anotadas; na colaboração em equipe, as aguardando revisão + as aprovadas). As imagens que ainda não foram divididas são distribuídas automaticamente entre os conjuntos de treino e de validação na proporção 8:2 ao iniciar o treinamento; as que já foram divididas não mudam sozinhas, então dá para comparar diretamente um treinamento com outro.</p>
 <p>Clique em <strong>Ver e ajustar</strong>, ao lado de "Imagens treináveis", para ver em qual conjunto está cada imagem:</p>
 <ul><li>
 <strong>Conjunto de treino</strong>: o modelo aprende com estas imagens;
@@ -976,9 +977,9 @@ Clique em <strong>Mesclar</strong>; o progresso da mesclagem aparece abaixo. O r
 <tr><td>Tamanho do lote</td><td>Diminua se aparecer erro de falta de memória de vídeo.</td></tr>
 <tr><td>Dados de treinamento</td><td>"Dados atuais" ou uma versão do conjunto de dados.</td></tr>
 <tr><td>Dispositivo</td><td>"Automático (usa a GPU se houver)" ou "Só CPU".</td></tr>
-<tr><td>Usar só imagens revisadas</td><td>Só na colaboração em equipe: quando marcado, treina só com as imagens revisadas.</td></tr>
+<tr><td>Usar só imagens aprovadas</td><td>Só na colaboração em equipe: quando marcado, treina só com as imagens "Aprovada"; as que estão aguardando revisão ficam de fora desta vez.</td></tr>
 </tbody></table></div>
-<p>Tamanho de entrada, tamanho do lote, aumento de dados, dispositivo e "Usar só imagens revisadas" (só na colaboração em equipe) ficam em "Configurações avançadas", recolhidas por padrão; clique em "Configurações avançadas" para expandir. O software lembra se você deixou expandido ou recolhido da última vez.</p>
+<p>Tamanho de entrada, tamanho do lote, aumento de dados, dispositivo e "Usar só imagens aprovadas" (só na colaboração em equipe) ficam em "Configurações avançadas", recolhidas por padrão; clique em "Configurações avançadas" para expandir. O software lembra se você deixou expandido ou recolhido da última vez.</p>
 <p>Falta de memória de vídeo durante o treinamento (desde a v0.4.2): o software reduz automaticamente o tamanho do lote pela metade e recomeça o treinamento, até chegar a 1. A interface avisa uma vez, e o registro do treinamento também mostra "Tamanho do lote 2 (reduzido automaticamente de 8 por falta de memória de GPU)". Quanto menor o lote, mais lento o treinamento; se a memória de vídeo realmente não for suficiente, você também pode trocar para um modelo um nível menor ou diminuir o tamanho de entrada.</p>
 <p>Modelos disponíveis:</p>
 <div class="tbl"><table><thead><tr>
@@ -1195,7 +1196,7 @@ Pontos-chave: YOLO-pose, pontos-chave COCO, VOC (só caixas dos objetos);
 Classificação: pastas por classe (train/classe/imagem.jpg).
 </li></ul>
 </li><li>
-<strong>Escopo</strong>: imagens sem anotação e ignoradas não são exportadas; imagens marcadas como "Sem objetos" são exportadas como amostras negativas. Na colaboração em equipe, também dá para marcar <strong>Exportar só imagens revisadas</strong>.
+<strong>Escopo</strong>: imagens sem anotação e ignoradas não são exportadas; imagens marcadas como "Sem objetos" são exportadas como amostras negativas. Na colaboração em equipe, também dá para marcar <strong>Exportar só imagens aprovadas</strong>.
 </li><li>
 <strong>Proporção treino / validação / teste (%)</strong>: as imagens que ainda não foram divididas são distribuídas nessa proporção. Para refazer a divisão de todas, clique em <strong>Refazer toda a divisão</strong> (os resultados de treinamentos anteriores deixam de ser diretamente comparáveis com a nova divisão).
 </li><li>

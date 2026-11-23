@@ -439,7 +439,7 @@ Prüfe sie auf der Seite „Annotieren“: Lösche Boxen von Fehlalarmen (Bilder
 <p>Klicke links auf <strong>Annotieren</strong>.</p>
 <h3 id="s5-1">5.1 Die Seite „Annotieren“</h3>
 <ul><li>
-<strong>Oben</strong>: Pfeile zum Blättern, Name und Nummer des aktuellen Bildes (Bild X von Y; klickst du auf die Nummer, kannst du eine Zahl eingeben und direkt dorthin springen), Auflösung, Status-Tag (Nicht annotiert / Annotiert / Übersprungen; Bilder ohne Objekte zeigen „Keine Objekte“); die Filter <strong>Alle / Nicht annotiert / Annotiert / Übersprungen</strong> (bei Teamarbeit zusätzlich „Geprüft“ und „Zurückgewiesen“); ganz rechts Zoomfaktor und Speicherstatus (Gespeichert / Nicht gespeichert / Wird gespeichert… / Speichern fehlgeschlagen).
+<strong>Oben</strong>: Pfeile zum Blättern, Name und Nummer des aktuellen Bildes (Bild X von Y; klickst du auf die Nummer, kannst du eine Zahl eingeben und direkt dorthin springen), Auflösung, Status-Tag (Nicht annotiert / Annotiert / Übersprungen; Bilder ohne Objekte zeigen „Keine Objekte“); die Filter <strong>Alle / Nicht annotiert / Annotiert / Übersprungen</strong> (bei Teamarbeit stattdessen <strong>Alle / Nicht annotiert / Wartet auf Prüfung / Freigegeben / Übersprungen / Zurückgewiesen</strong>; auch das Status-Tag heißt dann „Wartet auf Prüfung“ bzw. „Freigegeben“, siehe 9.4); ganz rechts Zoomfaktor und Speicherstatus (Gespeichert / Nicht gespeichert / Wird gespeichert… / Speichern fehlgeschlagen).
 </li><li>
 <strong>Werkzeugleiste links</strong>: Auswählen, Box zeichnen (bzw. Polygon zeichnen), SAM Smart-Auswahl, Rückgängig, Wiederholen, vorheriges Bild kopieren, Keyframe-Interpolation, Vorwärts verfolgen, An Fenster anpassen. Fährst du mit der Maus darüber, siehst du eine Erklärung und das Tastenkürzel.
 </li><li>
@@ -709,7 +709,7 @@ Für jedes Problem kannst du:
 </li><li>
 Bilder, die du auf der Seite „Annotieren“ geändert hast, sind beim Zurückkehren zum Datencheck als „Geändert“ markiert und standardmäßig eingeklappt. Du musst den Datencheck nicht neu starten.
 </li><li>
-Doppelte Bilder werden in Gruppen angezeigt; auf jedem Bild stehen Status und Zahl der Annotationen. Das Bild mit grünem Rahmen bleibt erhalten, standardmäßig das mit den vollständigsten Annotationen (geprüft &gt; annotiert &gt; mehr Annotationen). Mit einem Klick auf ein anderes Bild wechselst du, ein Doppelklick öffnet es auf der Seite „Annotieren“. Mit <strong>Pro Gruppe nur eins behalten</strong> löschst du die übrigen; Bilder mit Annotationen werden dabei nicht versehentlich gelöscht.
+Doppelte Bilder werden in Gruppen angezeigt; auf jedem Bild stehen Status und Zahl der Annotationen. Das Bild mit grünem Rahmen bleibt erhalten, standardmäßig das mit den vollständigsten Annotationen (freigegeben &gt; annotiert &gt; mehr Annotationen). Mit einem Klick auf ein anderes Bild wechselst du, ein Doppelklick öffnet es auf der Seite „Annotieren“. Mit <strong>Pro Gruppe nur eins behalten</strong> löschst du die übrigen; Bilder mit Annotationen werden dabei nicht versehentlich gelöscht.
 </li><li>
 Weiter unten stehen die <strong>Klassenverteilung</strong> (Boxen · Bilder) und die <strong>Verteilung der Boxgrößen</strong>. Bei zu wenigen Daten in einer Klasse oder zu kleinen Boxen bekommst du Tipps. In Klassifizierungsprojekten wird nur auf vermutlich falsche Klassen und doppelte Bilder geprüft.
 </li></ol>
@@ -720,7 +720,7 @@ Klicke auf der Seite <strong>Daten</strong> auf <strong>Verwalten → Datensatzv
 </li><li>
 Gib einen <strong>Versionsnamen</strong> ein (z. B. v1, Nachtbilder ergänzt) und eine <strong>Notiz</strong> (optional), und klicke auf <strong>Aktuelle Daten als neue Version speichern</strong>.
 <ul><li>
-Eine Version enthält die aktuell annotierten und geprüften Bilder samt Annotationen sowie die Aufteilung in Training / Validierung / Test.
+Eine Version enthält die aktuell annotierten Bilder (bei Teamarbeit die mit „Wartet auf Prüfung“ und „Freigegeben“) samt Annotationen sowie die Aufteilung in Training / Validierung / Test.
 </li></ul>
 </li><li>
 In jeder Zeile der Versionsliste kannst du:
@@ -795,7 +795,7 @@ Wähle den Bereich:
 </li><li>
 <strong>Alle nicht annotierten Bilder</strong> (bereits zugewiesene werden neu verteilt);
 </li><li>
-<strong>Nicht geprüfte Bilder</strong> (nicht annotiert + annotiert).
+<strong>Noch nicht geprüfte Bilder</strong> (nicht annotiert + wartet auf Prüfung).
 </li></ul>
 </li><li>
 <strong>Pro Person N Bilder</strong>: Leer lassen, und alle Bilder im Bereich werden gleichmäßig verteilt. Die Verteilung folgt der Bildreihenfolge, aufeinanderfolgende Videoframes gehen an dieselbe Person.
@@ -819,8 +819,9 @@ Annotiert gerade jemand anderes ein Bild, siehst du „„Name“ annotiert gera
 Bricht das Netzwerk ab, erscheint oben rechts „Live-Verbindung getrennt, neuer Verbindungsversuch…“. Danach geht es automatisch weiter; bereits Gespeichertes geht nicht verloren.
 </li></ol>
 <h3 id="s9-4">9.4 Prüfen</h3>
+<p>Bei Teamarbeit gibt es diese Bildstatus: <strong>Nicht annotiert</strong> → nach dem Einreichen durch den Annotator <strong>Wartet auf Prüfung</strong> → nach der Annahme durch den Prüfer <strong>Freigegeben</strong>; zurückgewiesene Bilder stehen unter „Zurückgewiesen“. Filter und Status-Tags auf den Seiten „Daten“, „Annotieren“ und „Datencheck“ verwenden diese Namen. Annotierst du allein, gibt es keine Prüfung, und es wird nur „Annotiert“ angezeigt.</p>
 <ol><li>
-Prüfer (oder du selbst) filtern auf der Seite „Annotieren“ nach <strong>Annotiert</strong> und sehen sich jedes Bild an.
+Prüfer (oder du selbst) filtern auf der Seite „Annotieren“ nach <strong>Wartet auf Prüfung</strong> und sehen sich jedes Bild an.
 </li><li>
 Alles in Ordnung: Klicke auf <strong>Annehmen und weiter</strong> (<code>Enter</code>).
 </li><li>
@@ -883,7 +884,7 @@ Dein Computer und die Zusammenarbeit in Wulabel müssen durchgehend laufen, dami
 </li><li>
 <strong>Annotieren</strong>: Die Annotatoren öffnen die Adresse im Browser, melden sich an und sehen nur ihre eigenen Bilder. Jedes fertige Bild reichen sie mit <code>Enter</code> ein.
 </li><li>
-<strong>Prüfen</strong>: Lena filtert nach „Annotiert“ und prüft Bild für Bild. Ist alles gut, nimmt sie es mit <code>Enter</code> an; sonst klickt sie auf „Zurückweisen“, wählt „Fehlende Annotationen“ und schreibt dazu „Unten rechts ist noch eine Flasche“. Zurückgewiesene Bilder landen beim ursprünglichen Annotator unter „Zurückgewiesen“, der sie korrigiert und erneut einreicht.
+<strong>Prüfen</strong>: Lena filtert nach „Wartet auf Prüfung“ und prüft Bild für Bild. Ist alles gut, nimmt sie es mit <code>Enter</code> an; sonst klickt sie auf „Zurückweisen“, wählt „Fehlende Annotationen“ und schreibt dazu „Unten rechts ist noch eine Flasche“. Zurückgewiesene Bilder landen beim ursprünglichen Annotator unter „Zurückgewiesen“, der sie korrigiert und erneut einreicht.
 </li><li>
 <strong>Fortschritt im Blick</strong>: Auf der Seite „Zusammenarbeit“ siehst du, wer online ist, wer schnell ist und wer oft zurückgewiesen wird. Fällt jemand zurück, holst du mit „Aufgaben zurücknehmen“ seine offenen Bilder zurück und gibst sie anderen.
 </li><li>
@@ -935,7 +936,7 @@ Klicke auf der Seite <strong>Daten</strong> auf <strong>Verwalten → Teamarbeit
 </li><li>
 Trag unter <strong>Annotator</strong> die Personen ein, eine pro Zeile (oder durch Kommas getrennt), z. B. „Anna“, „Ben“. Pro Person entsteht ein Paket.
 </li><li>
-Wähle den Bereich: <strong>Nur nicht annotierte Bilder</strong> / <strong>Nicht geprüft</strong> (nicht annotiert + annotiert, wartet auf Prüfung) / <strong>Alle (außer übersprungene)</strong>.
+Wähle den Bereich: <strong>Nur nicht annotierte Bilder</strong> / <strong>Noch nicht geprüft</strong> (nicht annotiert + wartet auf Prüfung) / <strong>Alle (außer übersprungene)</strong>.
 </li><li>
 Aktiviere <strong>Vorhandene Annotationen mitnehmen</strong>: Bilder mit Vorannotationen des Modells müssen die Annotatoren dann nur korrigieren, das geht schneller.
 </li><li>
@@ -956,7 +957,7 @@ Klicke auf <strong>Zusammenführen</strong>; darunter wird der Fortschritt angez
 <h2 id="s10"><span class="num">10</span> Training</h2>
 <p>Klicke links auf <strong>Trainieren</strong>. Vor dem ersten Training muss die Trainingsumgebung installiert sein (siehe Kapitel 2). Fehlt sie, zeigt die Seite <strong>Installieren</strong> an.</p>
 <h3 id="s10-1">10.1 Trainingsparameter einstellen</h3>
-<p>Oben auf der Seite steht die Zahl der „Trainierbare Bilder“ (annotierte Bilder, bei Teamarbeit auch geprüfte). Noch nicht aufgeteilte Bilder werden beim Trainingsstart automatisch im Verhältnis 8:2 auf Trainings- und Validierungsset verteilt. Bereits aufgeteilte Bilder ändern sich nicht von selbst, so lassen sich mehrere Trainingsläufe direkt vergleichen.</p>
+<p>Oben auf der Seite steht die Zahl der „Trainierbare Bilder“ (annotierte Bilder; bei Teamarbeit „Wartet auf Prüfung“ + „Freigegeben“). Noch nicht aufgeteilte Bilder werden beim Trainingsstart automatisch im Verhältnis 8:2 auf Trainings- und Validierungsset verteilt. Bereits aufgeteilte Bilder ändern sich nicht von selbst, so lassen sich mehrere Trainingsläufe direkt vergleichen.</p>
 <p>Mit <strong>Ansehen und anpassen</strong> neben „Trainierbare Bilder“ siehst du, wo jedes Bild liegt:</p>
 <ul><li>
 <strong>Trainingsset</strong>: Aus diesen Bildern lernt das Modell;
@@ -976,9 +977,9 @@ Klicke auf <strong>Zusammenführen</strong>; darunter wird der Fortschritt angez
 <tr><td>Batchgröße</td><td>Verringern, wenn ein Speicherfehler auftritt.</td></tr>
 <tr><td>Trainingsdaten</td><td>„Aktuelle Daten“ oder eine Datensatzversion.</td></tr>
 <tr><td>Gerät</td><td>„Automatisch (GPU verwenden, falls vorhanden)“ oder „Nur CPU“.</td></tr>
-<tr><td>Nur geprüfte Bilder verwenden</td><td>Nur bei Teamarbeit: Ist das aktiviert, wird nur mit geprüften Bildern trainiert.</td></tr>
+<tr><td>Nur freigegebene Bilder verwenden</td><td>Nur bei Teamarbeit: Ist das aktiviert, wird nur mit „Freigegeben“-Bildern trainiert; Bilder mit „Wartet auf Prüfung“ sind diesmal nicht dabei.</td></tr>
 </tbody></table></div>
-<p>Eingabegröße, Batchgröße, Datenaugmentierung, Gerät und „Nur geprüfte Bilder verwenden“ (nur bei Teamarbeit) stehen in den „Erweiterten Einstellungen“. Sie sind standardmäßig eingeklappt; ein Klick auf „Erweitert“ klappt sie auf. Die Software merkt sich, ob du sie zuletzt auf- oder zugeklappt hattest.</p>
+<p>Eingabegröße, Batchgröße, Datenaugmentierung, Gerät und „Nur freigegebene Bilder verwenden“ (nur bei Teamarbeit) stehen in den „Erweiterten Einstellungen“. Sie sind standardmäßig eingeklappt; ein Klick auf „Erweitert“ klappt sie auf. Die Software merkt sich, ob du sie zuletzt auf- oder zugeklappt hattest.</p>
 <p>Zu wenig Grafikspeicher beim Training (ab v0.4.2): Die Software halbiert die Batchgröße automatisch und startet das Training neu, notfalls bis hinunter auf 1. Du bekommst einmal einen Hinweis, und im Trainingslauf steht z. B. „Batchgröße 2 (wegen zu wenig GPU-Speicher automatisch von 8 reduziert)“. Je kleiner die Batchgröße, desto langsamer das Training. Reicht der Grafikspeicher trotzdem nicht, nimm ein kleineres Modell oder eine kleinere Eingabegröße.</p>
 <p>Verfügbare Modelle:</p>
 <div class="tbl"><table><thead><tr>
@@ -1195,7 +1196,7 @@ Keypoints: YOLO-pose, COCO-Keypoints, VOC (nur Objektboxen);
 Klassifizierung: Klassenordner (train/Klasse/Bild.jpg).
 </li></ul>
 </li><li>
-<strong>Bereich</strong>: Nicht annotierte und übersprungene Bilder werden nicht exportiert; als „Keine Objekte“ markierte Bilder werden als Negativbeispiele exportiert. Bei Teamarbeit kannst du zusätzlich <strong>Nur geprüfte Bilder exportieren</strong> aktivieren.
+<strong>Bereich</strong>: Nicht annotierte und übersprungene Bilder werden nicht exportiert; als „Keine Objekte“ markierte Bilder werden als Negativbeispiele exportiert. Bei Teamarbeit kannst du zusätzlich <strong>Nur freigegebene Bilder exportieren</strong> aktivieren.
 </li><li>
 <strong>Anteile Training / Validierung / Test (%)</strong>: Noch nicht aufgeteilte Bilder werden nach diesen Anteilen verteilt. Willst du alles neu verteilen, klicke auf <strong>Alles neu aufteilen</strong> (frühere Trainingsergebnisse sind dann nicht mehr direkt mit der neuen Aufteilung vergleichbar).
 </li><li>
