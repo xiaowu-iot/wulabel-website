@@ -439,7 +439,7 @@ Revísalas en la página Anotar: elimina los cuadros de falsos positivos (en las
 <p>Haz clic en <strong>Anotar</strong>, a la izquierda.</p>
 <h3 id="s5-1">5.1 La página Anotar</h3>
 <ul><li>
-<strong>Arriba</strong>: flechas izquierda/derecha para cambiar de imagen, nombre y posición de la imagen actual (número / total; haz clic en el número para escribir uno y saltar directamente a esa imagen), resolución y etiqueta de estado (Sin anotar / Anotadas / Omitida; las imágenes sin objetos muestran «Sin objetos»); botones de filtro <strong>Todo / Sin anotar / Anotadas / Omitida</strong> (en la colaboración en equipo también «Revisadas» y «Rechazadas»); a la derecha del todo, el zoom y el estado de guardado (Guardado / Sin guardar / Guardando… / No se pudo guardar).
+<strong>Arriba</strong>: flechas izquierda/derecha para cambiar de imagen, nombre y posición de la imagen actual (número / total; haz clic en el número para escribir uno y saltar directamente a esa imagen), resolución y etiqueta de estado (Sin anotar / Anotadas / Omitida; las imágenes sin objetos muestran «Sin objetos»); botones de filtro <strong>Todo / Sin anotar / Anotadas / Omitida</strong> (en la colaboración en equipo pasan a ser <strong>Todo / Sin anotar / Pendiente de revisión / Aprobada / Omitida / Rechazadas</strong>, y la etiqueta de estado también muestra «Pendiente de revisión» y «Aprobada»; ver 9.4); a la derecha del todo, el zoom y el estado de guardado (Guardado / Sin guardar / Guardando… / No se pudo guardar).
 </li><li>
 <strong>Barra de herramientas izquierda</strong>: seleccionar, dibujar cuadro (o contorno), selección inteligente de SAM, deshacer, rehacer, copiar la imagen anterior, interpolación de fotogramas clave, seguir hacia adelante, ajustar a la ventana. Al pasar el ratón por encima verás una descripción y el atajo.
 </li><li>
@@ -709,7 +709,7 @@ Con cada problema puedes:
 </li><li>
 Las imágenes que corregiste en la página Anotar aparecen como «Modificada» y plegadas por defecto al volver a la página de diagnóstico, así que no hace falta repetir el diagnóstico.
 </li><li>
-Las imágenes duplicadas se muestran por grupos, y en cada imagen se ve su estado y su número de anotaciones. La del borde verde es la que se conserva; por defecto, la que tiene las anotaciones más completas (Revisadas &gt; Anotadas &gt; más anotaciones). Haz clic en otra imagen para cambiarla o doble clic para verla en la página Anotar. Haz clic en <strong>Conservar una por grupo</strong> para eliminar las demás; las imágenes con anotaciones no se eliminan por error.
+Las imágenes duplicadas se muestran por grupos, y en cada imagen se ve su estado y su número de anotaciones. La del borde verde es la que se conserva; por defecto, la que tiene las anotaciones más completas (aprobadas en la revisión &gt; anotadas &gt; más anotaciones). Haz clic en otra imagen para cambiarla o doble clic para verla en la página Anotar. Haz clic en <strong>Conservar una por grupo</strong> para eliminar las demás; las imágenes con anotaciones no se eliminan por error.
 </li><li>
 Más abajo están la <strong>Distribución de clases</strong> (cuadros · imágenes) y la <strong>Distribución del tamaño de los cuadros</strong>; si hay clases con muy pocos ejemplos o cuadros demasiado pequeños, verás recomendaciones. En los proyectos de clasificación solo se comprueban las posibles clases incorrectas y las imágenes duplicadas.
 </li></ol>
@@ -720,7 +720,7 @@ En la página <strong>Datos</strong>, haz clic en <strong>Gestionar → Versione
 </li><li>
 Rellena el <strong>nombre de la versión</strong> (por ejemplo, v1, imágenes nocturnas añadidas) y una <strong>Nota</strong> (opcional), y haz clic en <strong>Guardar los datos actuales como nueva versión</strong>.
 <ul><li>
-La versión guarda las imágenes anotadas y revisadas actuales con sus anotaciones, y la división en entrenamiento / validación / prueba.
+La versión guarda las imágenes anotadas actuales (en la colaboración en equipo, las pendientes de revisión y las aprobadas) con sus anotaciones, y la división en entrenamiento / validación / prueba.
 </li></ul>
 </li><li>
 En cada fila de la lista de versiones puedes:
@@ -795,7 +795,7 @@ Elige el alcance:
 </li><li>
 <strong>Todas las imágenes sin anotar</strong> (también se reasignan las ya asignadas);
 </li><li>
-<strong>Imágenes sin revisar</strong> (sin anotar + anotadas).
+<strong>Imágenes sin revisar</strong> (sin anotar + pendientes de revisión).
 </li></ul>
 </li><li>
 <strong>Por persona N imágenes</strong>: si lo dejas vacío, todas las imágenes del alcance se reparten a partes iguales. Se asignan de forma consecutiva, por orden de imagen, así que los fotogramas seguidos de un video van a la misma persona.
@@ -819,8 +819,9 @@ Si otra persona está anotando una imagen, verás «Fulano está anotando esta i
 Si se corta la red, arriba a la derecha verás «Se perdió la conexión en tiempo real; reconectando…». Al volver la conexión se sigue automáticamente y no se pierde nada de lo guardado.
 </li></ol>
 <h3 id="s9-4">9.4 Revisión</h3>
+<p>En la colaboración en equipo, los estados de las imágenes son: <strong>Sin anotar</strong> → cuando el anotador la envía, <strong>Pendiente de revisión</strong> → cuando el revisor la aprueba, <strong>Aprobada</strong>; las imágenes rechazadas están en «Rechazadas». Los filtros y las etiquetas de estado de las páginas Datos, Anotar y Diagnóstico usan estos nombres. Si anotas tú solo, no hay paso de revisión y solo se muestra «Anotadas».</p>
 <ol><li>
-El revisor (o tú) filtra <strong>Anotadas</strong> en la página de anotación y las revisa una a una.
+El revisor (o tú) filtra <strong>Pendiente de revisión</strong> en la página de anotación y las revisa una a una.
 </li><li>
 Si está bien: haz clic en <strong>Aprobar y siguiente</strong> (<code>Enter</code>).
 </li><li>
@@ -883,7 +884,7 @@ Tu equipo tiene que estar encendido y Wulabel con la colaboración activa para q
 </li><li>
 <strong>Anotar</strong>: los anotadores abren la dirección en el navegador, inician sesión y solo ven sus imágenes; al terminar cada una, pulsan <code>Enter</code> para enviarla.
 </li><li>
-<strong>Revisar</strong>: Carlos filtra «Anotadas» y las revisa una a una. Si está bien, pulsa <code>Enter</code> para aprobar; si no, hace clic en «Rechazar», marca «Objetos sin anotar» y escribe «hay otra botella abajo a la derecha». La imagen rechazada vuelve a «Rechazadas» del anotador original, que la corrige y la reenvía.
+<strong>Revisar</strong>: Carlos filtra «Pendiente de revisión» y las revisa una a una. Si está bien, pulsa <code>Enter</code> para aprobar; si no, hace clic en «Rechazar», marca «Objetos sin anotar» y escribe «hay otra botella abajo a la derecha». La imagen rechazada vuelve a «Rechazadas» del anotador original, que la corrige y la reenvía.
 </li><li>
 <strong>Seguir el progreso</strong>: en la página «Colaborar» ves quién está conectado, quién va más rápido y a quién le rechazan más. Si alguien se queda atrás, usa «Retirar tareas» para recuperar sus imágenes pendientes y asignárselas a otra persona.
 </li><li>
@@ -935,7 +936,7 @@ En la página <strong>Datos</strong>, haz clic en <strong>Gestionar → Colabora
 </li><li>
 Rellena los <strong>Anotadores</strong>, uno por línea (o separados por comas), por ejemplo «Ana», «Luis». Habrá un paquete por persona.
 </li><li>
-Elige el alcance: <strong>Solo imágenes sin anotar</strong> / <strong>Sin revisar</strong> (sin anotar + anotadas pendientes de revisión) / <strong>Todas</strong> (excepto las omitidas).
+Elige el alcance: <strong>Solo imágenes sin anotar</strong> / <strong>Sin revisar</strong> (sin anotar + pendientes de revisión) / <strong>Todas</strong> (excepto las omitidas).
 </li><li>
 Marca <strong>Incluir las anotaciones existentes</strong>: así las imágenes preanotadas por el modelo se corrigen sobre lo ya hecho, que es más rápido.
 </li><li>
@@ -956,7 +957,7 @@ Haz clic en <strong>Fusionar</strong>; debajo se muestra el progreso de la fusi�
 <h2 id="s10"><span class="num">10</span> Entrenar</h2>
 <p>Haz clic en <strong>Entrenar</strong>, a la izquierda. Antes del primer entrenamiento tienes que instalar el entorno de entrenamiento (ver capítulo 2); si no está instalado, la página te mostrará <strong>Instalar</strong>.</p>
 <h3 id="s10-1">10.1 Configurar los parámetros de entrenamiento</h3>
-<p>En la parte superior de la página verás el número de «Imágenes entrenables» (las imágenes anotadas; en la colaboración en equipo, también las revisadas). Las imágenes que aún no estén divididas se reparten automáticamente 8:2 entre entrenamiento y validación al iniciar el entrenamiento; las que ya están divididas no cambian solas, así que puedes comparar directamente varios entrenamientos.</p>
+<p>En la parte superior de la página verás el número de «Imágenes entrenables» (las imágenes anotadas; en la colaboración en equipo, las pendientes de revisión + las aprobadas). Las imágenes que aún no estén divididas se reparten automáticamente 8:2 entre entrenamiento y validación al iniciar el entrenamiento; las que ya están divididas no cambian solas, así que puedes comparar directamente varios entrenamientos.</p>
 <p>Haz clic en <strong>Ver y ajustar</strong>, junto a «Imágenes entrenables», para ver en qué conjunto está cada imagen:</p>
 <ul><li>
 <strong>Conjunto de entrenamiento</strong>: el modelo aprende de estas imágenes;
@@ -976,9 +977,9 @@ Haz clic en <strong>Fusionar</strong>; debajo se muestra el progreso de la fusi�
 <tr><td>Tamaño de lote</td><td>Redúcelo si da error por falta de memoria de GPU.</td></tr>
 <tr><td>Datos de entrenamiento</td><td>«Datos actuales» o una versión del conjunto de datos.</td></tr>
 <tr><td>Dispositivo</td><td>«Automático (usa la GPU si hay una)» o «Solo CPU».</td></tr>
-<tr><td>Usar solo imágenes revisadas</td><td>Solo en la colaboración en equipo: si lo marcas, solo se entrena con las imágenes revisadas.</td></tr>
+<tr><td>Usar solo imágenes aprobadas</td><td>Solo en la colaboración en equipo: si lo marcas, solo se entrena con las imágenes «Aprobada»; las pendientes de revisión no participan esta vez.</td></tr>
 </tbody></table></div>
-<p>El tamaño de entrada, el tamaño de lote, el aumento de datos, el dispositivo y «Usar solo imágenes revisadas» (solo en la colaboración en equipo) están en «Ajustes avanzados», plegado por defecto; haz clic en «Ajustes avanzados» para desplegarlo. La aplicación recuerda si la última vez lo dejaste desplegado o plegado.</p>
+<p>El tamaño de entrada, el tamaño de lote, el aumento de datos, el dispositivo y «Usar solo imágenes aprobadas» (solo en la colaboración en equipo) están en «Ajustes avanzados», plegado por defecto; haz clic en «Ajustes avanzados» para desplegarlo. La aplicación recuerda si la última vez lo dejaste desplegado o plegado.</p>
 <p>Si se agota la memoria de GPU al entrenar (desde v0.4.2), la aplicación reduce automáticamente el tamaño de lote a la mitad y vuelve a entrenar desde el principio, hasta llegar a 1. Verás un aviso una vez y el entrenamiento quedará registrado con algo como «Tamaño de lote 2 (reducido automáticamente desde 8 por falta de memoria de GPU)». Cuanto menor es el tamaño de lote, más lento es el entrenamiento; si la memoria de GPU no da para más, también puedes elegir un modelo un nivel más pequeño o reducir el tamaño de entrada.</p>
 <p>Modelos disponibles:</p>
 <div class="tbl"><table><thead><tr>
@@ -1195,7 +1196,7 @@ Puntos clave: YOLO-pose, puntos clave COCO, VOC (solo el cuadro del objeto);
 Clasificación: carpetas por clase (train/clase/imagen.jpg).
 </li></ul>
 </li><li>
-<strong>Alcance</strong>: las imágenes sin anotar y las omitidas no se exportan; las imágenes marcadas como «Sin objetos» se exportan como muestras negativas. En la colaboración en equipo también puedes marcar <strong>Exportar solo imágenes revisadas</strong>.
+<strong>Alcance</strong>: las imágenes sin anotar y las omitidas no se exportan; las imágenes marcadas como «Sin objetos» se exportan como muestras negativas. En la colaboración en equipo también puedes marcar <strong>Exportar solo imágenes aprobadas</strong>.
 </li><li>
 <strong>Proporción de entrenamiento / validación / prueba (%)</strong>: las imágenes aún sin dividir se reparten con estas proporciones. Si quieres volver a dividirlas todas, haz clic en <strong>Volver a dividir todo</strong> (los resultados de entrenamientos anteriores ya no serán directamente comparables con la nueva división).
 </li><li>

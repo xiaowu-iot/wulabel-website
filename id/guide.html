@@ -439,7 +439,7 @@ Periksa di halaman Anotasi: hapus kotak positif palsu (gambar tanpa objek cukup 
 <p>Klik <strong>Anotasi</strong> di kiri.</p>
 <h3 id="s5-1">5.1 Mengenal halaman Anotasi</h3>
 <ul><li>
-<strong>Bagian atas</strong>: panah kiri/kanan untuk berpindah gambar, nama dan nomor gambar saat ini (gambar ke berapa / dari total; klik nomornya untuk mengetik angka dan langsung melompat), resolusi, label status (Belum dianotasi / Sudah dianotasi / Dilewati; gambar tanpa objek menampilkan "Tanpa objek"); tombol filter <strong>Semua / Belum dianotasi / Sudah dianotasi / Dilewati</strong> (saat kolaborasi tim juga ada "Sudah ditinjau" dan "Dikembalikan"); paling kanan ada skala zoom dan status penyimpanan (Tersimpan / Belum disimpan / Menyimpan… / Gagal menyimpan).
+<strong>Bagian atas</strong>: panah kiri/kanan untuk berpindah gambar, nama dan nomor gambar saat ini (gambar ke berapa / dari total; klik nomornya untuk mengetik angka dan langsung melompat), resolusi, label status (Belum dianotasi / Sudah dianotasi / Dilewati; gambar tanpa objek menampilkan "Tanpa objek"); tombol filter <strong>Semua / Belum dianotasi / Sudah dianotasi / Dilewati</strong> (saat kolaborasi tim menjadi <strong>Semua / Belum dianotasi / Menunggu tinjauan / Disetujui / Dilewati / Dikembalikan</strong>, dan label statusnya juga bernama "Menunggu tinjauan" dan "Disetujui", lihat 9.4); paling kanan ada skala zoom dan status penyimpanan (Tersimpan / Belum disimpan / Menyimpan… / Gagal menyimpan).
 </li><li>
 <strong>Bilah alat kiri</strong>: pilih, gambar kotak (atau gambar kontur), pilih cerdas SAM, urungkan, ulangi, salin anotasi gambar sebelumnya, interpolasi keyframe, lacak ke depan, sesuaikan dengan jendela. Arahkan mouse ke alat untuk melihat keterangan dan pintasannya.
 </li><li>
@@ -709,7 +709,7 @@ Untuk setiap masalah, Anda bisa:
 </li><li>
 Gambar yang sudah diperbaiki di halaman Anotasi akan ditandai "Sudah diubah" dan diciutkan secara bawaan saat kembali ke halaman cek data, jadi tidak perlu menjalankan cek ulang.
 </li><li>
-Gambar duplikat ditampilkan per grup, dan setiap gambar menampilkan status serta jumlah anotasinya. Gambar berbingkai hijau adalah yang dipertahankan; secara bawaan dipilih yang anotasinya paling lengkap (Sudah ditinjau &gt; Sudah dianotasi &gt; anotasi lebih banyak). Klik gambar lain untuk menggantinya, klik dua kali untuk melihatnya di halaman Anotasi. Klik <strong>Sisakan satu per grup</strong> untuk menghapus sisanya; gambar yang punya anotasi tidak akan terhapus tanpa sengaja.
+Gambar duplikat ditampilkan per grup, dan setiap gambar menampilkan status serta jumlah anotasinya. Gambar berbingkai hijau adalah yang dipertahankan; secara bawaan dipilih yang anotasinya paling lengkap (Disetujui &gt; Sudah dianotasi &gt; anotasi lebih banyak). Klik gambar lain untuk menggantinya, klik dua kali untuk melihatnya di halaman Anotasi. Klik <strong>Sisakan satu per grup</strong> untuk menghapus sisanya; gambar yang punya anotasi tidak akan terhapus tanpa sengaja.
 </li><li>
 Di bagian bawah halaman juga ada <strong>Distribusi kelas</strong> (jumlah kotak · jumlah gambar) dan <strong>Distribusi ukuran kotak</strong>; jika kelas terlalu sedikit atau kotak terlalu kecil, akan diberikan saran. Untuk proyek klasifikasi, hanya diperiksa kemungkinan salah kelas dan gambar duplikat.
 </li></ol>
@@ -720,7 +720,7 @@ Di halaman <strong>Data</strong>, klik <strong>Kelola → Versi dataset (simpan 
 </li><li>
 Isi <strong>Nama versi</strong> (misalnya v1, tambah gambar malam) dan <strong>Catatan</strong> (opsional), lalu klik <strong>Simpan data saat ini sebagai versi baru</strong>.
 <ul><li>
-Versi menyimpan gambar yang sudah dianotasi dan sudah ditinjau beserta anotasinya, serta pembagian latih / validasi / uji.
+Versi menyimpan gambar yang sudah dianotasi saat ini (saat kolaborasi tim: yang menunggu tinjauan dan yang disetujui) beserta anotasinya, serta pembagian latih / validasi / uji.
 </li></ul>
 </li><li>
 Setiap baris di daftar versi bisa:
@@ -795,7 +795,7 @@ Pilih cakupan:
 </li><li>
 <strong>Semua gambar belum dianotasi</strong> (yang sudah ditugaskan juga dibagi ulang);
 </li><li>
-<strong>Gambar belum ditinjau</strong> (belum dianotasi + sudah dianotasi).
+<strong>Gambar yang belum ditinjau</strong> (belum dianotasi + menunggu tinjauan).
 </li></ul>
 </li><li>
 <strong>Per orang</strong> N gambar: jika dikosongkan, semua gambar dalam cakupan dibagi rata. Gambar ditugaskan berurutan sesuai urutan, sehingga frame video yang berurutan diberikan ke orang yang sama.
@@ -819,8 +819,9 @@ Gambar yang sedang dianotasi orang lain akan menampilkan pesan seperti: "Budi" s
 Jika jaringan putus, di kanan atas muncul "Koneksi langsung terputus, menyambung ulang…". Setelah pulih, pekerjaan otomatis berlanjut, dan yang sudah tersimpan tidak hilang.
 </li></ol>
 <h3 id="s9-4">9.4 Peninjauan</h3>
+<p>Saat kolaborasi tim, status gambar terbagi menjadi: <strong>Belum dianotasi</strong> → setelah dikirim anotator menjadi <strong>Menunggu tinjauan</strong> → setelah disetujui peninjau menjadi <strong>Disetujui</strong>; gambar yang dikembalikan ada di "Dikembalikan". Filter dan label status di halaman Data, Anotasi, dan Cek data memakai nama-nama ini. Saat menganotasi sendiri tidak ada langkah peninjauan; yang tampil hanya "Sudah dianotasi".</p>
 <ol><li>
-Peninjau (atau Anda sendiri) memfilter <strong>Sudah dianotasi</strong> di halaman Anotasi dan melihatnya satu per satu.
+Peninjau (atau Anda sendiri) memfilter <strong>Menunggu tinjauan</strong> di halaman Anotasi dan melihatnya satu per satu.
 </li><li>
 Jika tidak ada masalah: klik <strong>Setujui &amp; berikutnya</strong> (<code>Enter</code>).
 </li><li>
@@ -883,7 +884,7 @@ Komputer Anda harus tetap menyala dan Wulabel harus tetap menjalankan kolaborasi
 </li><li>
 <strong>Anotasi</strong>: anotator membuka alamat di browser dan masuk, hanya melihat gambarnya sendiri, dan menekan <code>Enter</code> untuk mengirim setiap gambar yang selesai.
 </li><li>
-<strong>Tinjau</strong>: Rina memfilter "Sudah dianotasi" dan memeriksa satu per satu. Jika tidak ada masalah, tekan <code>Enter</code> untuk menyetujui; jika ada masalah, klik "Kembalikan", centang "Objek terlewat" dan tulis "masih ada satu botol di kanan bawah". Gambar yang dikembalikan masuk ke "Dikembalikan" milik anotator aslinya, yang memperbaikinya lalu mengirim lagi.
+<strong>Tinjau</strong>: Rina memfilter "Menunggu tinjauan" dan memeriksa satu per satu. Jika tidak ada masalah, tekan <code>Enter</code> untuk menyetujui; jika ada masalah, klik "Kembalikan", centang "Objek terlewat" dan tulis "masih ada satu botol di kanan bawah". Gambar yang dikembalikan masuk ke "Dikembalikan" milik anotator aslinya, yang memperbaikinya lalu mengirim lagi.
 </li><li>
 <strong>Pantau progres</strong>: di halaman "Kolaborasi", lihat siapa yang online, siapa yang cepat, dan siapa yang sering dikembalikan; jika seseorang tertinggal, gunakan "Tarik kembali tugas" untuk menarik gambar yang belum ia kerjakan, lalu tugaskan ke orang lain.
 </li><li>
@@ -935,7 +936,7 @@ Di halaman <strong>Data</strong>, klik <strong>Kelola → Kolaborasi tim (bagi p
 </li><li>
 Isi <strong>Anotator</strong>, satu per baris (atau pisahkan dengan koma), misalnya "Budi" dan "Siti". Jumlah orang menentukan jumlah paket.
 </li><li>
-Pilih cakupan: <strong>Hanya gambar yang belum dianotasi</strong> / <strong>Belum ditinjau</strong> (belum dianotasi + sudah dianotasi menunggu tinjauan) / <strong>Semua</strong> (kecuali yang dilewati).
+Pilih cakupan: <strong>Hanya gambar yang belum dianotasi</strong> / <strong>Belum ditinjau</strong> (belum dianotasi + menunggu tinjauan) / <strong>Semua</strong> (kecuali yang dilewati).
 </li><li>
 Centang <strong>Sertakan anotasi yang sudah ada</strong>: gambar yang sudah dipra-anotasi model bisa langsung diperbaiki anotator, lebih cepat.
 </li><li>
@@ -956,7 +957,7 @@ Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasiln
 <h2 id="s10"><span class="num">10</span> Pelatihan</h2>
 <p>Klik <strong>Pelatihan</strong> di kiri. Sebelum pelatihan pertama, lingkungan pelatihan harus sudah terpasang (lihat Bab 2); jika belum, halaman akan menampilkan tombol <strong>Instal</strong>.</p>
 <h3 id="s10-1">10.1 Mengatur parameter pelatihan</h3>
-<p>Di bagian atas halaman tampil jumlah "Gambar yang dapat dilatih" (gambar yang sudah dianotasi; saat kolaborasi tim, termasuk juga yang sudah ditinjau). Gambar yang belum dibagi akan otomatis dibagi 8:2 ke set latih dan set validasi saat pelatihan dimulai; gambar yang sudah dibagi tidak berubah sendiri, sehingga beberapa kali pelatihan bisa langsung dibandingkan.</p>
+<p>Di bagian atas halaman tampil jumlah "Gambar yang dapat dilatih" (gambar yang sudah dianotasi; saat kolaborasi tim: menunggu tinjauan + disetujui). Gambar yang belum dibagi akan otomatis dibagi 8:2 ke set latih dan set validasi saat pelatihan dimulai; gambar yang sudah dibagi tidak berubah sendiri, sehingga beberapa kali pelatihan bisa langsung dibandingkan.</p>
 <p>Klik <strong>Lihat dan atur</strong> di samping "Gambar yang dapat dilatih" untuk melihat setiap gambar masuk ke set mana:</p>
 <ul><li>
 <strong>Set pelatihan</strong>: model belajar dari gambar-gambar ini;
@@ -976,9 +977,9 @@ Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasiln
 <tr><td>Ukuran batch</td><td>Turunkan jika muncul error memori tidak cukup.</td></tr>
 <tr><td>Data pelatihan</td><td>"Data saat ini" atau salah satu versi dataset.</td></tr>
 <tr><td>Perangkat</td><td>"Otomatis (pakai GPU jika ada)" atau "Hanya CPU".</td></tr>
-<tr><td>Pakai hanya gambar yang sudah ditinjau</td><td>Hanya ada saat kolaborasi tim: jika dicentang, hanya gambar yang sudah ditinjau yang dipakai untuk pelatihan.</td></tr>
+<tr><td>Pakai hanya gambar yang disetujui</td><td>Hanya ada saat kolaborasi tim: jika dicentang, hanya gambar "Disetujui" yang dipakai untuk pelatihan; gambar yang menunggu tinjauan tidak ikut kali ini.</td></tr>
 </tbody></table></div>
-<p>Ukuran input, ukuran batch, augmentasi data, perangkat, dan pakai hanya gambar yang sudah ditinjau (hanya ada saat kolaborasi tim) ada di "Pengaturan lanjutan", yang secara bawaan tersembunyi; klik "Pengaturan lanjutan" untuk membukanya. Aplikasi mengingat apakah terakhir kali bagian ini dibuka atau disembunyikan.</p>
+<p>Ukuran input, ukuran batch, augmentasi data, perangkat, dan pakai hanya gambar yang disetujui (hanya ada saat kolaborasi tim) ada di "Pengaturan lanjutan", yang secara bawaan tersembunyi; klik "Pengaturan lanjutan" untuk membukanya. Aplikasi mengingat apakah terakhir kali bagian ini dibuka atau disembunyikan.</p>
 <p>Jika memori GPU tidak cukup saat pelatihan (mulai v0.4.2): aplikasi otomatis membagi dua ukuran batch dan memulai pelatihan dari awal lagi, terus sampai ukuran batch 1. Antarmuka menampilkan pemberitahuan sekali, dan riwayat pelatihan mencatat "Ukuran batch 2 (otomatis diturunkan dari 8 karena memori GPU tidak cukup)". Makin kecil ukuran batch, makin lambat pelatihan; jika memori GPU benar-benar tidak cukup, Anda juga bisa memilih model satu tingkat lebih kecil atau menurunkan ukuran input.</p>
 <p>Model yang tersedia:</p>
 <div class="tbl"><table><thead><tr>
@@ -1195,7 +1196,7 @@ Keypoint: YOLO-pose, keypoint COCO, VOC (hanya kotak objek);
 Klasifikasi: folder klasifikasi (<code>train/&lt;kelas&gt;/&lt;gambar&gt;.jpg</code>).
 </li></ul>
 </li><li>
-<strong>Cakupan</strong>: gambar yang belum dianotasi dan yang dilewati tidak diekspor; gambar yang ditandai "Tanpa objek" diekspor sebagai sampel negatif. Saat kolaborasi tim, Anda juga bisa mencentang <strong>Ekspor hanya gambar yang sudah ditinjau</strong>.
+<strong>Cakupan</strong>: gambar yang belum dianotasi dan yang dilewati tidak diekspor; gambar yang ditandai "Tanpa objek" diekspor sebagai sampel negatif. Saat kolaborasi tim, Anda juga bisa mencentang <strong>Ekspor hanya gambar yang disetujui</strong>.
 </li><li>
 <strong>Rasio latih / validasi / uji (%)</strong>: gambar yang belum dibagi akan dibagi dengan rasio ini. Untuk membagi ulang semuanya, klik <strong>Bagi ulang semua</strong> (hasil pelatihan sebelumnya tidak bisa langsung dibandingkan dengan pembagian baru).
 </li><li>

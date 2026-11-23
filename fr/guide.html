@@ -439,7 +439,7 @@ Vérifiez dans la page Annotation : supprimez les boîtes des faux positifs (pou
 <p>Cliquez sur <strong>Annotation</strong> à gauche.</p>
 <h3 id="s5-1">5.1 Découvrir la page Annotation</h3>
 <ul><li>
-<strong>En haut</strong> : flèches gauche / droite pour changer d'image, nom et numéro de l'image actuelle (n° / total ; cliquez sur le numéro pour saisir un nombre et y aller directement), résolution, étiquette d'état (Non annotée / Annotée / Ignorée ; une image sans objet affiche « Sans objet ») ; boutons de filtre <strong>Tout / Non annotées / Annotées / Ignorées</strong> (en travail d'équipe, il y a aussi « Vérifiées » et « Rejetées ») ; tout à droite, le niveau de zoom et l'état d'enregistrement (Enregistré / Non enregistré / Enregistrement… / Échec de l'enregistrement).
+<strong>En haut</strong> : flèches gauche / droite pour changer d'image, nom et numéro de l'image actuelle (n° / total ; cliquez sur le numéro pour saisir un nombre et y aller directement), résolution, étiquette d'état (Non annotée / Annotée / Ignorée ; une image sans objet affiche « Sans objet ») ; boutons de filtre <strong>Tout / Non annotées / Annotées / Ignorées</strong> (en travail d'équipe, ils deviennent <strong>Tout / Non annotées / En attente de vérification / Validée / Ignorées / Rejetées</strong>, et l'étiquette d'état s'appelle aussi « En attente de vérification » ou « Validée », voir 9.4) ; tout à droite, le niveau de zoom et l'état d'enregistrement (Enregistré / Non enregistré / Enregistrement… / Échec de l'enregistrement).
 </li><li>
 <strong>Barre d'outils à gauche</strong> : sélection, dessin de boîte (ou de polygone), sélection intelligente SAM, annuler, rétablir, copier l'image précédente, interpolation d'images clés, suivre vers l'avant, ajuster à la fenêtre. Survolez un outil pour voir sa description et son raccourci.
 </li><li>
@@ -709,7 +709,7 @@ Pour chaque problème, vous pouvez :
 </li><li>
 Les images modifiées dans la page Annotation sont marquées « Modifiée » et repliées par défaut quand vous revenez au diagnostic : inutile de relancer le diagnostic.
 </li><li>
-Les images en double sont affichées par groupe, avec l'état et le nombre d'annotations sur chaque image. L'image encadrée en vert est celle conservée ; par défaut, celle aux annotations les plus complètes (vérifiée &gt; annotée &gt; plus d'annotations). Cliquez sur une autre image pour changer, double-cliquez pour l'ouvrir dans la page Annotation. Cliquez sur <strong>Garder une image par groupe</strong> pour supprimer les autres ; les images annotées ne sont pas supprimées par erreur.
+Les images en double sont affichées par groupe, avec l'état et le nombre d'annotations sur chaque image. L'image encadrée en vert est celle conservée ; par défaut, celle aux annotations les plus complètes (validée &gt; annotée &gt; plus d'annotations). Cliquez sur une autre image pour changer, double-cliquez pour l'ouvrir dans la page Annotation. Cliquez sur <strong>Garder une image par groupe</strong> pour supprimer les autres ; les images annotées ne sont pas supprimées par erreur.
 </li><li>
 Le bas de la page affiche aussi la <strong>Distribution des classes</strong> (boîtes · images) et la <strong>Distribution des tailles de boîtes</strong>, avec des conseils quand une classe a trop peu d'exemples ou que les boîtes sont trop petites. Pour un projet de classification, seules les classes peut-être erronées et les images en double sont vérifiées.
 </li></ol>
@@ -720,7 +720,7 @@ Dans la page <strong>Données</strong>, cliquez sur <strong>Gérer → Versions 
 </li><li>
 Saisissez un <strong>nom de version</strong> (par ex. v1, ajout d'images de nuit) et une <strong>Note</strong> (facultative), puis cliquez sur <strong>Enregistrer les données actuelles comme nouvelle version</strong>.
 <ul><li>
-Une version contient les images annotées et vérifiées, leurs annotations, ainsi que le découpage entraînement / validation / test.
+Une version contient les images annotées actuelles (en travail d'équipe : celles en attente de vérification et les validées), leurs annotations, ainsi que le découpage entraînement / validation / test.
 </li></ul>
 </li><li>
 Pour chaque ligne de la liste des versions, vous pouvez :
@@ -795,7 +795,7 @@ Choisissez la portée :
 </li><li>
 <strong>Toutes les images non annotées</strong> (en réattribuant celles déjà attribuées) ;
 </li><li>
-<strong>Images non vérifiées</strong> (non annotées + annotées).
+<strong>Images pas encore vérifiées</strong> (non annotées + en attente de vérification).
 </li></ul>
 </li><li>
 <strong>N par personne</strong> : laissez vide pour répartir également toutes les images de la portée. Les images sont attribuées à la suite dans l'ordre : les images consécutives d'une vidéo vont à la même personne.
@@ -819,8 +819,9 @@ Si quelqu'un d'autre annote une image, le message « « Nom » annote cette imag
 En cas de coupure réseau, « Connexion en direct perdue, reconnexion… » s'affiche en haut à droite. Le travail reprend automatiquement au retour du réseau, et rien de ce qui est enregistré n'est perdu.
 </li></ol>
 <h3 id="s9-4">9.4 Vérification</h3>
+<p>En travail d'équipe, les images passent par ces états : <strong>Non annotées</strong> → après l'envoi par l'annotateur, <strong>En attente de vérification</strong> → après la validation par le vérificateur, <strong>Validée</strong> ; les images rejetées se trouvent dans « Rejetées ». Les filtres et les étiquettes d'état des pages Données, Annotation et Diagnostic utilisent ces noms. Quand vous annotez seul, il n'y a pas d'étape de vérification : seul « Annotées » s'affiche.</p>
 <ol><li>
-Le vérificateur (ou vous-même) filtre les images <strong>Annotées</strong> dans la page Annotation et les examine une à une.
+Le vérificateur (ou vous-même) filtre les images <strong>En attente de vérification</strong> dans la page Annotation et les examine une à une.
 </li><li>
 Si tout va bien : cliquez sur <strong>Valider et suivante</strong> (<code>Enter</code>).
 </li><li>
@@ -883,7 +884,7 @@ Votre ordinateur doit rester allumé et Wulabel doit garder la collaboration act
 </li><li>
 <strong>Annoter</strong> : les annotateurs ouvrent l'adresse dans leur navigateur et se connectent. Ils ne voient que leurs images et appuient sur <code>Enter</code> pour envoyer chaque image terminée.
 </li><li>
-<strong>Vérifier</strong> : Lucas filtre les images « Annotées » et les vérifie une à une. Si tout va bien, <code>Enter</code> pour valider ; sinon, il clique sur « Rejeter », coche « Objets non annotés » et écrit « il reste une bouteille en bas à droite ». L'image rejetée retourne dans les « Rejetées » de son annotateur, qui la corrige et l'envoie à nouveau.
+<strong>Vérifier</strong> : Lucas filtre les images « En attente de vérification » et les vérifie une à une. Si tout va bien, <code>Enter</code> pour valider ; sinon, il clique sur « Rejeter », coche « Objets non annotés » et écrit « il reste une bouteille en bas à droite ». L'image rejetée retourne dans les « Rejetées » de son annotateur, qui la corrige et l'envoie à nouveau.
 </li><li>
 <strong>Suivre la progression</strong> : dans la page « Collaborer », vous voyez qui est en ligne, qui va vite, qui est souvent rejeté ; si quelqu'un prend du retard, utilisez « Reprendre les tâches » pour récupérer ses images non traitées et les attribuer à quelqu'un d'autre.
 </li><li>
@@ -935,7 +936,7 @@ Dans la page <strong>Données</strong>, cliquez sur <strong>Gérer → Collabora
 </li><li>
 Saisissez les <strong>Annotateurs</strong>, un par ligne (ou séparés par des virgules), par exemple « Marie », « Pierre ». Il y a un package par personne.
 </li><li>
-Choisissez la portée : <strong>Images non annotées uniquement</strong> / <strong>Non vérifiées</strong> (non annotées + annotées en attente de vérification) / <strong>Tout</strong> (sauf les images ignorées).
+Choisissez la portée : <strong>Images non annotées uniquement</strong> / <strong>Pas encore vérifiées</strong> (non annotées + en attente de vérification) / <strong>Tout</strong> (sauf les images ignorées).
 </li><li>
 Cochez <strong>Inclure les annotations existantes</strong> : pour les images pré-annotées par un modèle, l'annotateur corrige directement, c'est plus rapide.
 </li><li>
@@ -956,7 +957,7 @@ Cliquez sur <strong>Fusionner</strong> ; la progression de la fusion s'affiche e
 <h2 id="s10"><span class="num">10</span> Entraînement</h2>
 <p>Cliquez sur <strong>Entraînement</strong> à gauche. Avant le premier entraînement, l'environnement d'entraînement doit être installé (voir le chapitre 2) ; s'il ne l'est pas, la page propose <strong>Installer</strong>.</p>
 <h3 id="s10-1">10.1 Régler les paramètres d'entraînement</h3>
-<p>Le haut de la page affiche le nombre d'« Images utilisables pour l'entraînement » (les images annotées, ainsi que les images vérifiées en travail d'équipe). Les images pas encore réparties le sont automatiquement au lancement, à 8:2 entre jeu d'entraînement et jeu de validation ; les images déjà réparties ne changent pas d'elles-mêmes, ce qui permet de comparer directement plusieurs entraînements.</p>
+<p>Le haut de la page affiche le nombre d'« Images utilisables pour l'entraînement » (les images annotées ; en travail d'équipe, les images en attente de vérification + validées). Les images pas encore réparties le sont automatiquement au lancement, à 8:2 entre jeu d'entraînement et jeu de validation ; les images déjà réparties ne changent pas d'elles-mêmes, ce qui permet de comparer directement plusieurs entraînements.</p>
 <p>Cliquez sur <strong>Voir et ajuster</strong> à côté de « Images utilisables pour l'entraînement » pour voir où se trouve chaque image :</p>
 <ul><li>
 <strong>Jeu d'entraînement</strong> : le modèle apprend à partir de ces images ;
@@ -976,9 +977,9 @@ Cliquez sur <strong>Fusionner</strong> ; la progression de la fusion s'affiche e
 <tr><td>Taille de lot</td><td>Réduisez-la en cas d'erreur de mémoire insuffisante.</td></tr>
 <tr><td>Données d'entraînement</td><td>« Données actuelles » ou une version du jeu de données.</td></tr>
 <tr><td>Appareil</td><td>« Auto (GPU si disponible) » ou « CPU uniquement ».</td></tr>
-<tr><td>Utiliser uniquement les images vérifiées</td><td>Uniquement en travail d'équipe : si coché, seules les images vérifiées servent à l'entraînement.</td></tr>
+<tr><td>Utiliser uniquement les images validées</td><td>Uniquement en travail d'équipe : si coché, seules les images « Validée » servent à l'entraînement ; celles en attente de vérification n'y participent pas cette fois.</td></tr>
 </tbody></table></div>
-<p>Taille d'entrée, taille de lot, augmentation de données, appareil et « Utiliser uniquement les images vérifiées » (uniquement en travail d'équipe) se trouvent dans les paramètres avancés, repliés par défaut ; cliquez sur « Avancé : … » pour les déplier. Le logiciel se souvient si vous les aviez dépliés ou repliés.</p>
+<p>Taille d'entrée, taille de lot, augmentation de données, appareil et « Utiliser uniquement les images validées » (uniquement en travail d'équipe) se trouvent dans les paramètres avancés, repliés par défaut ; cliquez sur « Avancé : … » pour les déplier. Le logiciel se souvient si vous les aviez dépliés ou repliés.</p>
 <p>Mémoire GPU insuffisante pendant l'entraînement (depuis la v0.4.2) : le logiciel divise automatiquement la taille de lot par deux et relance l'entraînement depuis le début, jusqu'à une taille de 1. L'interface l'indique une fois, et l'historique d'entraînement le note aussi (par ex. « Taille de lot 2 (réduite automatiquement depuis 8 par manque de mémoire GPU) »). Plus la taille de lot est petite, plus l'entraînement est lent ; si la mémoire GPU manque vraiment, vous pouvez aussi prendre un modèle plus petit ou réduire la taille d'entrée.</p>
 <p>Modèles disponibles :</p>
 <div class="tbl"><table><thead><tr>
@@ -1195,7 +1196,7 @@ points clés : YOLO-pose, points clés COCO, VOC (boîtes d'objets uniquement) ;
 classification : dossiers de classification (<code>train/&lt;classe&gt;/&lt;image&gt;.jpg</code>).
 </li></ul>
 </li><li>
-<strong>Portée</strong> : les images non annotées et ignorées ne sont pas exportées ; les images marquées « Sans objet » sont exportées comme échantillons négatifs. En travail d'équipe, vous pouvez aussi cocher <strong>Exporter uniquement les images vérifiées</strong>.
+<strong>Portée</strong> : les images non annotées et ignorées ne sont pas exportées ; les images marquées « Sans objet » sont exportées comme échantillons négatifs. En travail d'équipe, vous pouvez aussi cocher <strong>Exporter uniquement les images validées</strong>.
 </li><li>
 <strong>Proportions entraînement / validation / test (%)</strong> : les images pas encore réparties le sont selon ces proportions. Pour tout répartir à nouveau, cliquez sur <strong>Tout redécouper</strong> (les résultats des entraînements précédents ne seront alors plus directement comparables avec le nouveau découpage).
 </li><li>
