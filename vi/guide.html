@@ -189,18 +189,36 @@ Bản CPU: không có GPU NVIDIA.
 </li><li>
 (Không bắt buộc) <strong>Vị trí cài đặt</strong>: mặc định cài vào thư mục dữ liệu cục bộ trên ổ C. Nếu ổ C sắp đầy, nhấn chọn để chuyển sang ổ còn nhiều dung lượng, rồi nhấn <strong>Lưu</strong>.
 </li><li>
-Nhấn <strong>Cài đặt một chạm</strong>. Bản GPU khoảng 3 GB, sẽ tự tải uv, Python 3.11, PyTorch, dưới thanh tiến trình có hiện thời gian còn lại. Chỉ cần cài một lần.
+Nhấn <strong>Cài đặt một chạm</strong>. Bản GPU khoảng 3 GB, sẽ tự tải uv, Python 3.11, PyTorch, trên giao diện hiện “Bước N/5” cùng tiến độ tải và thời gian còn lại. Chỉ cần cài một lần.
+<ul><li>
+Mạng bị ngắt thì sẽ tải tiếp từ chỗ đang dở, mạng chậm cũng không bị thất bại giữa chừng; muốn dừng thì nhấn <strong>Hủy</strong>.
+</li><li>
+Khi phiên bản PyTorch đã chọn không khớp với card đồ họa, trình điều khiển (ví dụ không có GPU NVIDIA mà lại chọn bản GPU, chọn phiên bản CUDA mới hơn mức trình điều khiển hỗ trợ, dòng RTX 50 lại chọn bản cũ), phần mềm sẽ nhắc trước khi bắt đầu.
+</li><li>
+Khi trình điều khiển quá cũ, chỉ cài được bản CPU, phần mềm sẽ ghi rõ cần cập nhật trình điều khiển lên từ phiên bản nào trở lên thì mới huấn luyện được bằng GPU.
+</li></ul>
 </li><li>
 Cài xong, trạng thái chuyển thành <strong>Sẵn sàng</strong>, bên dưới hiện “GPU khả dụng (cuda)”.
+<ul><li>
+Khi thiếu các thành phần như numpy, onnx, opencv, phần mềm sẽ liệt kê ra; nhấn <strong>Cài bổ sung thành phần còn thiếu</strong> để chỉ cài đúng những thành phần còn thiếu.
+</li><li>
+Đã cài bản GPU nhưng GPU không dùng được thì sẽ hiện thông báo màu vàng “GPU không dùng được, hiện đang huấn luyện bằng CPU”.
+</li></ul>
+</li><li>
+Khi cài đặt thất bại, có thể nhấn ngay <strong>Phản hồi lỗi này</strong> trong hộp thoại báo lỗi, nhật ký cài đặt sẽ được tự động đính kèm.
 </li></ol>
 <div class="note">
 <p>Môi trường huấn luyện là độc lập, không ảnh hưởng đến các bản Python khác trong hệ thống.</p>
 </div>
 <h3 id="s2-2">2.2 Nguồn tải</h3>
 <ol><li>
+Khi chưa từng chọn, giao diện tiếng Trung mặc định dùng mirror Trung Quốc, các ngôn ngữ khác mặc định dùng nguồn chính thức.
+</li><li>
 Ở mục “Nguồn tải”, nhấn <strong>Đo tốc độ và đề xuất</strong>. Phần mềm sẽ tải thử vài MB từ nguồn chính thức và từ mirror Trung Quốc để đo tốc độ, rồi tự chọn nguồn nhanh hơn.
 </li><li>
 Khi chọn “Mirror Trung Quốc”, các mô hình hỗ trợ như SAM, gợi ý bằng văn bản cũng sẽ được tải từ mirror Trung Quốc (hf-mirror.com).
+</li><li>
+uv (công cụ dùng để cài Python) và ffmpeg (dùng để trích khung hình từ video) thường được tải tự động. Nếu không tự tải được, bạn có thể tự cài rồi chỉ định vị trí của chúng trong “uv và ffmpeg (nâng cao)”.
 </li></ol>
 <h3 id="s2-3">2.3 Xuntong AI (không bắt buộc)</h3>
 <p>Bạn chỉ cần phần này khi muốn dùng mô hình của nền tảng Xuntong AI để tự động gán nhãn, tải mô hình lên, lấy ảnh cảnh báo về, hoặc dùng “Trung chuyển chính thức của Xuntong” để cộng tác trực tuyến:</p>
@@ -228,7 +246,7 @@ Nhấn <strong>Lưu</strong>. Môi trường này cần có torch, torchvision, 
 Muốn quay lại môi trường của phần mềm: xóa trống đường dẫn rồi lưu.
 </li></ol>
 <h3 id="s2-5">2.5 Kiểm tra cập nhật</h3>
-<p>Mỗi lần khởi động, phần mềm tự kiểm tra một lần xem có phiên bản mới không; nếu có, góc dưới bên phải sẽ hiện thông báo. Nhấn <strong>Cập nhật ngay</strong>, phần mềm sẽ tải bản mới ở chế độ nền, kiểm tra xong thì tự cài, cài xong tự mở lại, bạn không phải nhấn nút nào (Windows chỉ hiện một thanh tiến trình cài đặt; trên Linux, nếu cài bằng .deb thì từ v0.4.2 cũng tự cập nhật được, khi cài có thể cần nhập mật khẩu hệ thống một lần). Dự án và dữ liệu đều được giữ nguyên (từ v0.4.1). Bạn cũng có thể nhấn “Tải xuống” để mở trang tải. Không muốn thấy thông báo của một phiên bản nào đó nữa thì nhấn “Không nhắc lại phiên bản này”. Trong mục “Giới thiệu &amp; cập nhật” ở cuối trang Cài đặt, bạn cũng có thể nhấn <strong>Kiểm tra cập nhật</strong> thủ công.</p>
+<p>Mỗi lần khởi động, phần mềm tự kiểm tra một lần xem có phiên bản mới không; nếu có, góc dưới bên phải sẽ hiện thông báo. Nhấn <strong>Cập nhật ngay</strong>, phần mềm sẽ tải bản mới ở chế độ nền, kiểm tra xong thì tự cài, cài xong tự mở lại, bạn không phải nhấn nút nào (Windows chỉ hiện một thanh tiến trình cài đặt; trên Linux, nếu cài bằng .deb thì từ v0.4.2 cũng tự cập nhật được, khi cài có thể cần nhập mật khẩu hệ thống một lần). Dự án và dữ liệu đều được giữ nguyên (từ v0.4.1). Bạn cũng có thể nhấn “Tải xuống” để mở trang tải. Không muốn thấy thông báo của một phiên bản nào đó nữa thì nhấn “Không nhắc lại phiên bản này”. Nếu nhấn cập nhật khi đang huấn luyện, đang cài môi trường huấn luyện, đang kiểm thử trực tiếp hoặc đang chia sẻ cộng tác, phần mềm sẽ liệt kê các tác vụ này trước, bạn có thể chọn <strong>Chưa cập nhật</strong>; trong lúc tải bản cập nhật có thể đóng hộp thoại, việc tải vẫn tiếp tục ở chế độ nền và tải xong sẽ tự cài. Trong mục “Giới thiệu &amp; cập nhật” ở cuối trang Cài đặt, bạn cũng có thể nhấn <strong>Kiểm tra cập nhật</strong> thủ công.</p>
 <p>Khi kiểm tra cập nhật, phần mềm chỉ gửi phiên bản phần mềm, loại hệ điều hành và một mã ẩn danh ngẫu nhiên, dùng để ước tính khoảng bao nhiêu người đang dùng; không có ảnh, dự án hay bất kỳ thông tin cá nhân nào. Không muốn kết nối mạng để kiểm tra thì tắt <strong>Tự động kiểm tra cập nhật khi khởi động</strong> trong “Giới thiệu &amp; cập nhật”.</p>
 <h3 id="s2-6">2.6 Ngôn ngữ, giao diện và công tắc Xuntong AI</h3>
 <p>Ở đầu trang Cài đặt, bạn có thể đổi các mục sau:</p>
@@ -293,7 +311,7 @@ Hoặc nhấn <strong>Thêm cách nhập → Nhập tệp ảnh</strong>, chọn
 Hoặc <strong>kéo thả</strong> thẳng ảnh, thư mục <strong>vào cửa sổ</strong>, khi thấy “Thả chuột để nhập ảnh hoặc video” thì thả ra. Nếu kéo vào là tệp video, hộp thoại “Trích khung hình từ video” sẽ mở ra ngay (xem 4.2).
 </li></ul>
 </li><li>
-Trong lúc nhập sẽ hiện tiến độ “Đã xử lý N / M ảnh (tính dấu vân tay, tạo ảnh thu nhỏ)”; chọn nhầm thì có thể nhấn <strong>Dừng</strong>, các ảnh đã xử lý vẫn được đưa vào dự án như thường. Xong sẽ báo đã thêm bao nhiêu ảnh, bỏ qua bao nhiêu ảnh trùng; nhấn <strong>Bắt đầu gán nhãn</strong> trong thông báo để chuyển thẳng sang trang Gán nhãn.
+Trong lúc nhập, tiến độ hiện theo hai giai đoạn: trước là “Đã xử lý N / M ảnh (tính dấu vân tay, tạo ảnh thu nhỏ)”, sau là “Đang sao chép và ghi N / M ảnh” (khi chỉ tham chiếu đường dẫn gốc thì là “Đang ghi vào dự án”). Nhập một lần vài chục nghìn ảnh cũng không bị treo, trong lúc nhập vẫn xem ảnh thu nhỏ như thường. Chọn nhầm thì có thể nhấn <strong>Dừng</strong>, các ảnh đã xử lý vẫn được đưa vào dự án như thường. Xong sẽ báo đã thêm bao nhiêu ảnh, bỏ qua bao nhiêu ảnh trùng; nhấn <strong>Bắt đầu gán nhãn</strong> trong thông báo để chuyển thẳng sang trang Gán nhãn.
 </li></ol>
 <p>Khi nhập, phần mềm tự <strong>loại trùng theo nội dung</strong> (cùng một ảnh không bị nhập hai lần) và <strong>xoay đúng chiều</strong> theo thông tin EXIF của ảnh.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Ảnh mẫu cảnh tuần tra"><figcaption>Ví dụ: ảnh cảnh tuần tra đã nhập — xe đỗ chắn lối thoát hiểm, xe điện vào thang máy, không đội mũ bảo hộ, thú cưng đi vào, hút thuốc, khói và lửa…</figcaption></figure>
@@ -381,7 +399,7 @@ Xong sẽ báo “Đã nhập tập dữ liệu YOLO” hoặc tương tự, kè
 </li><li>
 <strong>Xóa toàn bộ ảnh</strong>: xóa mọi ảnh trong dự án.
 </li></ul>
-<p>Khi xóa, nhãn của ảnh cũng bị xóa theo và không khôi phục được; bản sao ảnh đã chép vào dự án sẽ bị xóa, ảnh gốc trên máy tính của bạn không bị ảnh hưởng.</p>
+<p>Khi xóa, nhãn của ảnh cũng bị xóa theo và không khôi phục được; bản sao ảnh đã chép vào dự án sẽ bị xóa, ảnh gốc trên máy tính của bạn không bị ảnh hưởng. Khi xóa nhiều ảnh, hộp thoại sẽ hiện tiến độ xóa.</p>
 <h3 id="s4-6">4.6 Sàng lọc chất lượng ảnh</h3>
 <p>Ảnh mờ, quá tối, cháy sáng vừa khó gán nhãn, vừa dễ làm mô hình học lệch khi huấn luyện. Bạn có thể lọc chúng ra trước:</p>
 <ol><li>
@@ -577,7 +595,7 @@ Theo dõi xong sẽ tự chuyển tới khung hình cuối cùng theo dõi đư�
 <ol><li>
 Chọn lớp, nhấn <span class="kbd">S</span> (hoặc nhấn nút SAM bên trái).
 </li><li>
-Lần đầu dùng cần cài thành phần và tải mô hình, có thể mất vài phút, trên khung hình hiện “Đang chuẩn bị SAM…”. Có GPU NVIDIA thì dùng SAM ViT-B, nếu không thì dùng SlimSAM gọn nhẹ.
+Lần đầu dùng cần cài thành phần và tải mô hình, có thể mất vài phút, trên khung hình hiện “Đang chuẩn bị SAM…”, góc dưới bên phải hiện “Đang tải và cài đặt” cùng tiến độ của từng tệp (bị ngắt sẽ tải tiếp, chỉ cần một lần). Có GPU NVIDIA thì dùng SAM ViT-B, nếu không thì dùng SlimSAM gọn nhẹ.
 </li><li>
 <strong>Nhấp một lần</strong> lên đối tượng, phần mềm tự chọn ra đường viền của đối tượng (bản xem trước).
 <ul><li>
@@ -663,7 +681,7 @@ Chọn cách kiểm tra:
 Chưa có mô hình: chọn “Chỉ kiểm tra theo quy tắc (không dùng mô hình)”.
 </li></ul>
 </li><li>
-Nhấn <strong>Bắt đầu kiểm tra dữ liệu</strong>.
+Nhấn <strong>Bắt đầu kiểm tra dữ liệu</strong>. Tiến độ hiện theo từng giai đoạn: “Kiểm tra trùng lặp: tính dấu vân tay” → “Kiểm tra trùng lặp: so sánh từng cặp” → “Kiểm tra bằng mô hình”. Nhiều ảnh thì mất vài phút, có thể nhấn <strong>Dừng</strong> (lần bị dừng sẽ không lưu kết quả); rời trang Kiểm tra dữ liệu rồi quay lại vẫn thấy tiến độ của lần đang chạy. Dấu vân tay của các ảnh đã kiểm tra được lưu đệm, lần sau chỉ tính các ảnh mới thêm.
 </li><li>
 Kết quả được hiển thị theo loại vấn đề:
 <div class="tbl"><table><thead><tr>
@@ -933,7 +951,7 @@ Mở <strong>Cộng tác nhiều người</strong>, chuyển sang <strong>Gộp 
 </li><li>
 Chọn thư mục gói. Tùy chọn: <strong>Khi xung đột thì ghi đè bằng bản trong gói</strong> (những ảnh cũng đã được sửa trong dự án gốc sau khi chia gói; mặc định không ghi đè), <strong>Nhập cả ảnh mà người gán nhãn thêm mới vào gói</strong>.
 </li><li>
-Nhấn <strong>Gộp</strong>. Kết quả hiện số ảnh đã gộp, số ảnh không thay đổi, số ảnh thêm mới, số ảnh xung đột. Khi có xung đột, nhấn <strong>Xem từng ảnh</strong>.
+Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kết quả hiện số ảnh đã gộp, số ảnh không thay đổi, số ảnh thêm mới, số ảnh xung đột. Khi có xung đột, nhấn <strong>Xem từng ảnh</strong>.
 </li></ol>
 <h2 id="s10"><span class="num">10</span> Huấn luyện</h2>
 <p>Nhấn <strong>Huấn luyện</strong> ở bên trái. Trước lần huấn luyện đầu tiên cần cài môi trường huấn luyện (xem chương 2); nếu chưa cài, trang sẽ nhắc bạn <strong>Cài đặt ngay</strong>.</p>
@@ -1009,7 +1027,7 @@ Nhấn <strong>Xem trước hiệu quả</strong> để xem vài ảnh sau khi t
 <ol><li>
 Trước khi bắt đầu, hãy xem dòng “Mỗi epoch khoảng N bước · tổng khoảng M bước” phía trên nút. Khi ảnh quá ít (tập huấn luyện dưới 20 ảnh) hoặc tổng số bước quá ít (dưới khoảng 300 bước), nhấn <strong>Bắt đầu huấn luyện</strong> sẽ hiện nhắc nhở trước: huấn luyện như vậy nhiều khả năng không học được gì, chỉ số có thể luôn là 0. Nên gán nhãn thêm ảnh, hoặc làm theo gợi ý tăng số epoch; dữ liệu rất ít thì cũng có thể dùng Faster R-CNN MobileNetV3 trước. Nếu thật sự chỉ muốn thử thì nhấn <strong>Vẫn bắt đầu</strong>. Khi tập kiểm định chỉ có một hai ảnh cũng sẽ có nhắc nhở: chỉ số sẽ dao động rất mạnh, không đáng tin.
 </li><li>
-Nhấn <strong>Bắt đầu huấn luyện</strong>. Lần đầu sẽ tải trọng số tiền huấn luyện, hiện “Đang chuẩn bị…”.
+Nhấn <strong>Bắt đầu huấn luyện</strong>. Trước tiên phần mềm chuẩn bị dữ liệu huấn luyện (nhiều ảnh thì bên dưới nút hiện “Đang chuẩn bị dữ liệu huấn luyện N/M”); lần đầu dùng một mô hình nào đó sẽ tải trọng số tiền huấn luyện, trang Huấn luyện hiện “Đang tải trọng số huấn luyện sẵn tên tệp: đã tải / tổng bao nhiêu MB · tốc độ”, góc dưới bên phải cũng có thanh tiến trình. Mạng bị ngắt sẽ tải tiếp, đã tải một lần thì không cần tải lại.
 </li><li>
 Trong lúc huấn luyện sẽ hiện “Epoch N / M · tiến độ epoch hiện tại · loss · thời gian còn lại dự kiến”, bên dưới có đường cong <strong>Hàm mất mát (loss)</strong>, đường cong chỉ số trên <strong>Tập kiểm định</strong> và <strong>Nhật ký</strong>.
 <ul><li>
@@ -1020,7 +1038,15 @@ Khi cuộn nhật ký lên trên sẽ không bị kéo về cuối; khi đang �
 Khi không tải được trọng số tiền huấn luyện (thường là do mạng), hoặc chỉ số bằng 0 suốt 10 epoch liên tiếp, phía trên trang sẽ hiện thanh nhắc màu vàng, ghi nguyên nhân có thể và cách xử lý.
 </li></ul>
 </li><li>
-Muốn kết thúc sớm thì nhấn <strong>Dừng</strong>, xác nhận xong thì tính xong lô hiện tại là dừng. Mô hình tốt nhất tính đến lúc đó được giữ lại, sau này có thể chọn nó để “huấn luyện tiếp”.
+Muốn kết thúc sớm thì nhấn <strong>Dừng</strong>, xác nhận xong thì tính xong lô hiện tại là dừng. Các epoch đã huấn luyện xong và mô hình tốt nhất tính đến lúc đó đều được giữ lại.
+<ul><li>
+Nếu đóng phần mềm khi đang huấn luyện, phần mềm sẽ hỏi xác nhận trước “Huấn luyện chưa xong. Đóng phần mềm sẽ làm gián đoạn huấn luyện”, tránh đóng nhầm.
+</li></ul>
+</li><li>
+<strong>Chạy tiếp từ điểm lưu cuối</strong>: sau khi huấn luyện bị dừng, phần mềm bị đóng hoặc bị gián đoạn do lỗi, dòng đó sẽ có nút <strong>Tiếp tục huấn luyện</strong>. Nhấn nút này, phần mềm sẽ chạy tiếp số epoch còn lại từ epoch đã xong cuối cùng ngay trên cùng dòng đó, đường cong và nhật ký nối tiếp phía sau, không phải chạy lại từ đầu. Khi huấn luyện chạy xong bình thường, điểm lưu sẽ tự động bị xóa (điểm lưu của mô hình lớn nặng vài trăm MB).
+<ul><li>
+Khác với “Huấn luyện tiếp từ “một lần huấn luyện”” ở mục Điểm bắt đầu: cách đó lấy mô hình đã huấn luyện của một lần nào đó làm điểm bắt đầu và mở một lần huấn luyện mới, phù hợp để huấn luyện lại sau khi bổ sung dữ liệu mới.
+</li></ul>
 </li><li>
 Khi huấn luyện xong sẽ hiện thông báo hệ thống, biểu tượng trên thanh tác vụ nhấp nháy một cái (phần mềm chạy nền cũng biết được); trong phần mềm, góc dưới bên phải báo “Huấn luyện xong”, kèm chỉ số tốt nhất và đánh giá (kém / tạm được / dùng được):
 <ul><li>
@@ -1036,11 +1062,14 @@ Khi huấn luyện gặp lỗi, các lỗi thường gặp sẽ được diễn 
 <h3 id="s10-5">10.5 Lịch sử huấn luyện và so sánh huấn luyện</h3>
 <p>Mỗi lần huấn luyện được tự động lưu thành một dòng trong <strong>Lịch sử huấn luyện</strong>, liệt kê thời gian, mô hình, dữ liệu, số epoch, chỉ số, trạng thái (Đang huấn luyện / Xong / Đã dừng / Thất bại). Với mỗi dòng, bạn có thể:</p>
 <ul><li>
-<strong>Xem đánh giá</strong> (mở đúng đánh giá của lần huấn luyện này), <strong>Xuất ONNX</strong>, <strong>Mở thư mục huấn luyện</strong>, xóa. Dòng vẫn đang huấn luyện thì phải đợi huấn luyện xong mới xem đánh giá, triển khai được.
+<strong>Xem đánh giá</strong> (mở đúng đánh giá của lần huấn luyện này), <strong>Xuất ONNX</strong> (khi xuất có hiện tiến độ), <strong>Mở thư mục huấn luyện</strong>, xóa. Dòng vẫn đang huấn luyện thì phải đợi huấn luyện xong mới xem đánh giá, triển khai được.
+</li><li>
+Dòng đã dừng, bị gián đoạn hoặc thất bại có nút <strong>Tiếp tục huấn luyện</strong> (xem 10.4).
 </li></ul>
+<p><strong>Xóa hàng loạt</strong>: trong lịch sử huấn luyện, chọn vài dòng, nhấn <strong>Xóa mục đã chọn (N)</strong>, xác nhận xong sẽ xóa cùng lúc (tệp mô hình, nhật ký và bản sao tập dữ liệu dùng cho lần huấn luyện đó đều bị xóa, không khôi phục được). Không chọn được dòng đang huấn luyện.</p>
 <p><strong>So sánh huấn luyện</strong>:</p>
 <ol><li>
-Trong lịch sử huấn luyện, <strong>chọn từ 2 lần huấn luyện trở lên</strong>.
+Trong lịch sử huấn luyện, <strong>chọn từ 2 lần huấn luyện trở lên</strong> (so sánh tối đa 8 lần cùng lúc).
 </li><li>
 Nhấn <strong>So sánh mục đã chọn (N)</strong>.
 </li><li>
@@ -1104,7 +1133,7 @@ Bảng bên dưới là <strong>ngưỡng đề xuất cho từng lớp</strong>
 Ngưỡng đề xuất sẽ tự động được đưa sang phần kiểm thử trực tiếp và gói dịch vụ suy luận ở trang “Triển khai”, làm ngưỡng tin cậy mặc định.
 </li></ol>
 <h3 id="s11-5">11.5 Đánh giá bằng dữ liệu hiện tại</h3>
-<p>Sau khi bổ sung dữ liệu, sửa nhãn, không cần huấn luyện lại, chỉ cần nhấn <strong>Đánh giá bằng dữ liệu hiện tại</strong> để tính lại chỉ số bằng dữ liệu đã gán nhãn hiện tại (tập kiểm định / tập kiểm tra). Mô hình bên ngoài đã nhập cũng được đánh giá bằng cách này.</p>
+<p>Sau khi bổ sung dữ liệu, sửa nhãn, không cần huấn luyện lại, chỉ cần nhấn <strong>Đánh giá bằng dữ liệu hiện tại</strong> để tính lại chỉ số bằng dữ liệu đã gán nhãn hiện tại (tập kiểm định / tập kiểm tra), trên giao diện hiện “Đang đánh giá tập kiểm định N/M ảnh”. Mô hình bên ngoài đã nhập cũng được đánh giá bằng cách này.</p>
 <h3 id="s11-6">11.6 Kiểm thử báo nhầm</h3>
 <p>Dùng một đoạn video <strong>không nên có cảnh báo</strong> (không có đối tượng, hoặc chỉ có thứ dễ nhận nhầm, như lối đi trống, khu nhà xưởng ban đêm) để kiểm tra mô hình báo nhầm bao nhiêu lần:</p>
 <ol><li>
@@ -1196,7 +1225,7 @@ Chọn <strong>Luồng video</strong> hoặc <strong>Video cục bộ</strong>.
 </li><li>
 Điền địa chỉ luồng video: camera RTSP (ví dụ <code>rtsp://admin:&lt;mật-khẩu&gt;@192.168.1.64:554/Streaming/Channels/101</code>), hoặc địa chỉ HTTP-FLV, HLS (m3u8), MP4 qua http; cũng có thể nhấn <strong>Chọn tệp video</strong>.
 </li><li>
-Nhấn <strong>Bắt đầu</strong>, kết quả được vẽ trực tiếp lên hình: mô hình phát hiện vẽ khung, mô hình phân đoạn vẽ đường viền, mô hình điểm khóa vẽ điểm và khung xương, mô hình phân loại hiện vài lớp có xác suất cao nhất ở góc trên bên trái; phía trên hiện độ phân giải và đang suy luận bằng GPU hay CPU.
+Nhấn <strong>Bắt đầu</strong>. Khi khởi động sẽ lần lượt hiện “Đang chuẩn bị môi trường chạy…”, “Đang tải mô hình…”, “Đang kết nối nguồn video…”; có hình rồi thì kết quả được vẽ trực tiếp lên hình: mô hình phát hiện vẽ khung, mô hình phân đoạn vẽ đường viền, mô hình điểm khóa vẽ điểm và khung xương, mô hình phân loại hiện vài lớp có xác suất cao nhất ở góc trên bên trái; phía trên hiện độ phân giải và đang suy luận bằng GPU hay CPU.
 </li><li>
 Kéo thanh trượt <strong>Độ tin cậy</strong> để chỉnh ngưỡng. Mặc định dùng ngưỡng đề xuất của trang Đánh giá; đã chỉnh rồi thì nhấn “Dùng giá trị khuyên dùng 0.xx” để trả về.
 </li><li>
@@ -1212,7 +1241,7 @@ Chọn định dạng:
 </li><li>
 <strong>ONNX (kích thước cố định)</strong>: đầu vào cố định là [1,3,N,N], dành cho các framework suy luận cần hình dạng cố định;
 </li><li>
-<strong>OpenVINO</strong>: tăng tốc cho CPU Intel, GPU tích hợp, máy tính công nghiệp; chuyển đổi và kiểm chứng ngay trong phần mềm (lần đầu dùng sẽ tự cài OpenVINO);
+<strong>OpenVINO</strong>: tăng tốc cho CPU Intel, GPU tích hợp, máy tính công nghiệp; chuyển đổi và kiểm chứng ngay trong phần mềm (lần đầu dùng sẽ tự cài OpenVINO; nếu không cài được thì chỉ bỏ qua định dạng này, các định dạng khác vẫn xuất như thường);
 </li><li>
 <strong>Gói chuyển đổi TensorRT</strong>: GPU NVIDIA, Jetson; cần chạy script trên thiết bị đích để tạo engine;
 </li><li>
@@ -1221,7 +1250,7 @@ Chọn định dạng:
 </li><li>
 Nếu cần kích thước cố định thì đặt kích thước.
 </li><li>
-Chọn vị trí <strong>Xuất đến</strong>, <strong>Tên thư mục</strong>, nhấn <strong>Xuất</strong>. Mỗi định dạng sẽ hiện thành công hay thất bại, nhấn <strong>Mở</strong> để xem.
+Chọn vị trí <strong>Xuất đến</strong>, <strong>Tên thư mục</strong>, nhấn <strong>Xuất</strong>. Mặc định chỉ chọn ONNX. Trong lúc xuất sẽ hiện “Bước N / tổng M” và định dạng đang xuất, xong thì mỗi định dạng sẽ hiện thành công hay thất bại, nhấn <strong>Mở</strong> để xem.
 </li></ol>
 <p>Faster R-CNN tích hợp sẵn là mô hình hai giai đoạn, NPU (RKNN) và TensorRT bản cũ hỗ trợ hạn chế, việc chuyển đổi có thể thất bại hoặc tốc độ không như mong muốn; nếu cần chạy trên các thiết bị này, nên huấn luyện YOLOX hoặc mô hình một giai đoạn khác (RetinaNet, FCOS, SSDLite). ONNX và OpenVINO thì có thể yên tâm sử dụng.</p>
 <p>Khi xuất mô hình YOLOX: ONNX (kích thước động) và OpenVINO giống các mô hình khác, trong mô hình đã làm sẵn co giãn, giải mã và loại khung trùng (NMS), cho ra kết quả trực tiếp; ONNX (kích thước cố định), gói chuyển đổi TensorRT, RKNN dùng định dạng chính thức của YOLOX (đầu vào BGR 0~255, đệm giá trị 114 ở góc trên bên trái, đầu ra chưa làm NMS), các toán tử đều là tích chập thông thường, NPU và TensorRT đều chạy trọn vẹn được; phần hậu xử lý xem README trong gói chuyển đổi.</p>
@@ -1257,17 +1286,17 @@ MQTT: địa chỉ máy chủ, chủ đề (topic), tên người dùng, mật k
 </li><li>
 <strong>Dữ liệu hồi lưu từ hiện trường</strong>: khung hình mà mô hình chưa chắc chắn (độ tin cậy nằm trong khoảng đã đặt) sẽ được lưu vào thư mục <code>reflux/</code> của gói dịch vụ.
 </li><li>
-Chọn vị trí <strong>Xuất ra</strong>, nhấn <strong>Tạo gói dịch vụ suy luận</strong>.
+Chọn vị trí <strong>Xuất ra</strong>, nhấn <strong>Tạo gói dịch vụ suy luận</strong>, trong lúc tạo sẽ hiện “Bước N / tổng M”.
 </li><li>
-Chép cả thư mục sang máy tính ở hiện trường: Windows nhấp đúp <code>run.bat</code>, Linux chạy <code>sh run.sh</code>. Cấu hình nằm trong <code>config.json</code>, hướng dẫn xem <code>README.md</code>. Máy tính ở hiện trường không cần PyTorch và GPU, chỉ cần onnxruntime, OpenCV, numpy.
+Chép cả thư mục sang máy tính ở hiện trường: Windows nhấp đúp <code>run.bat</code>, Linux chạy <code>sh run.sh</code>. Cấu hình nằm trong <code>config.json</code>, hướng dẫn xem <code>README.md</code>. Máy tính ở hiện trường không cần PyTorch và GPU, chỉ cần onnxruntime, OpenCV, numpy; lần chạy đầu tiên cần cài sẵn Python 3.9 trở lên và kết nối mạng để cài các thư viện phụ thuộc này, nếu cài giữa chừng bị lỗi thì lần chạy sau sẽ tự cài lại.
 </li></ol>
 <h3 id="s14-4">14.4 Dữ liệu hồi lưu từ hiện trường</h3>
 <ol><li>
 Khi gói dịch vụ chạy ở hiện trường, nó sẽ lưu các khung hình mà mô hình chưa chắc chắn vào thư mục <code>reflux/</code>.
 </li><li>
-Định kỳ chép <code>reflux/</code> về, ở thẻ <strong>Dữ liệu hồi lưu từ hiện trường</strong> nhấn <strong>Nhập ảnh thu từ hiện trường</strong>, chọn thư mục này.
+Định kỳ chép <code>reflux/</code> về, ở thẻ <strong>Dữ liệu hồi lưu từ hiện trường</strong> nhấn <strong>Nhập ảnh thu từ hiện trường</strong>, chọn thư mục này. Khi nhập có hiện tiến độ và có thể dừng.
 </li><li>
-Nhấn <strong>Đi gán nhãn</strong>, lọc “Chưa gán nhãn”, dùng mô hình gán nhãn trước rồi chỉnh sửa.
+Nhấn <strong>Gán nhãn lô này</strong>, chỉ đưa lô ảnh vừa nhập sang trang Gán nhãn, dùng mô hình gán nhãn trước rồi chỉnh sửa.
 </li><li>
 Huấn luyện lại, tạo gói dịch vụ mới, thay <code>model.onnx</code> ở hiện trường. Mô hình sẽ càng dùng càng chính xác.
 </li></ol>

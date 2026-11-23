@@ -189,18 +189,36 @@ CPU version: no NVIDIA GPU.
 </li><li>
 (Optional) <strong>Install location</strong>: by default it goes into the local app data folder on drive C. If drive C is low on space, click to choose a drive with more space, then click <strong>Save</strong>.
 </li><li>
-Click <strong>Install</strong>. The GPU version is about 3 GB. uv, Python 3.11 and PyTorch are downloaded automatically, and the time remaining is shown under the progress bar. You only need to install it once.
+Click <strong>Install</strong>. The GPU version is about 3 GB. uv, Python 3.11 and PyTorch are downloaded automatically, and the screen shows "Step N / 5" along with the download progress and time remaining. You only need to install it once.
+<ul><li>
+If the network drops, the download resumes where it left off, and a slow network won't make it fail halfway; to stop, click <strong>Cancel</strong>.
+</li><li>
+If the selected PyTorch version doesn't match your GPU or driver (for example, the GPU version without an NVIDIA GPU, a CUDA version newer than your driver supports, or an older version on an RTX 50 series card), you're warned before it starts.
+</li><li>
+If the driver is too old and only the CPU version can be installed, it tells you which driver version or later you need to train on the GPU.
+</li></ul>
 </li><li>
 When it's done, the status changes to <strong>Ready</strong> and shows "GPU available (cuda)" below.
+<ul><li>
+If components such as numpy, onnx or opencv are missing, they're listed; click <strong>Install missing components</strong> to install only the missing ones.
+</li><li>
+If the GPU version is installed but the GPU can't be used, a yellow notice shows "GPU unavailable, training on CPU for now".
+</li></ul>
+</li><li>
+If installation fails, you can click <strong>Report this issue</strong> right in the failure dialog; the install log is attached automatically.
 </li></ol>
 <div class="note">
 <p>The training environment is self-contained and doesn't affect any other Python on your system.</p>
 </div>
 <h3 id="s2-2">2.2 Download sources</h3>
 <ol><li>
+If you haven't chosen one yet, the Chinese interface uses the China mirrors by default, and other languages use the official sources.
+</li><li>
 In the "Download source" section, click <strong>Test speed and recommend</strong>. The app downloads a few MB from the official sources and the China mirrors, then selects the faster one automatically.
 </li><li>
 When "China mirrors" is selected, helper models such as SAM and text prompt are also downloaded from a China mirror (hf-mirror.com).
+</li><li>
+uv (the tool used to install Python) and ffmpeg (used to extract video frames) are usually downloaded automatically. If the automatic download doesn't work, you can install them yourself and point to their locations under "uv and ffmpeg (advanced)".
 </li></ol>
 <h3 id="s2-3">2.3 Xuntong AI (optional)</h3>
 <p>You only need this if you want to auto-label with models from the Xuntong AI platform, upload models, fetch alert images, or collaborate online through the "Xuntong official relay":</p>
@@ -228,7 +246,7 @@ Click <strong>Save</strong>. The environment needs torch, torchvision, numpy and
 To switch back to the app's own environment, clear the path and save.
 </li></ol>
 <h3 id="s2-5">2.5 Check for updates</h3>
-<p>The app checks once for a new version at startup and shows a notice in the bottom-right corner if there is one. Click <strong>Update now</strong>, and the app downloads the new version in the background, verifies it, installs it and reopens itself, with no buttons to click along the way (Windows only shows an install progress bar; Linux installs from .deb can also update automatically from v0.4.2, and you may be asked for your system password once during install). Your projects and data are kept (from v0.4.1). You can also click "Download" to open the download page. To stop seeing the notice for a version, click "Don't remind me about this version". You can also click <strong>Check for updates</strong> manually under "About &amp; updates" at the bottom of the Settings page.</p>
+<p>The app checks once for a new version at startup and shows a notice in the bottom-right corner if there is one. Click <strong>Update now</strong>, and the app downloads the new version in the background, verifies it, installs it and reopens itself, with no buttons to click along the way (Windows only shows an install progress bar; Linux installs from .deb can also update automatically from v0.4.2, and you may be asked for your system password once during install). Your projects and data are kept (from v0.4.1). You can also click "Download" to open the download page. To stop seeing the notice for a version, click "Don't remind me about this version". If you click update while training, a training environment install, a live test or collaboration sharing is running, these tasks are listed first and you can choose <strong>Not now</strong>. While an update downloads, you can close the dialog; the download continues in the background and installs automatically when it's done. You can also click <strong>Check for updates</strong> manually under "About &amp; updates" at the bottom of the Settings page.</p>
 <p>The update check only sends the app version, OS type and a random anonymous ID, used to estimate roughly how many people use the app. It contains no images, projects or personal information. If you don't want it to go online, turn off <strong>Check for updates at startup</strong> under "About &amp; updates".</p>
 <h3 id="s2-6">2.6 Language, appearance and the Xuntong AI switch</h3>
 <p>At the top of the Settings page you can change:</p>
@@ -293,7 +311,7 @@ Or click <strong>More import options → Import image files</strong> and select 
 Or just <strong>drag</strong> images and folders <strong>into the window</strong> and let go when you see "Release to import images or videos". If you drag in a video file, the "Extract frames from video" dialog opens directly (see 4.2).
 </li></ul>
 </li><li>
-Progress is shown during import: "Processed N / M images (computing fingerprints, generating thumbnails)". If you picked the wrong thing, click <strong>Stop</strong>; images already processed are still added. When it's done, it tells you how many were added and how many duplicates were skipped; click <strong>Start annotating</strong> in the message to go straight to the Annotate page.
+Progress is shown in two stages during import: first "Processed N / M images (computing fingerprints, generating thumbnails)", then "Copying and writing: N / M images" ("Writing to project" when only referencing original paths). Importing tens of thousands of images at once won't freeze the app, and thumbnails can still be viewed during the import. If you picked the wrong thing, click <strong>Stop</strong>; images already processed are still added. When it's done, it tells you how many were added and how many duplicates were skipped; click <strong>Start annotating</strong> in the message to go straight to the Annotate page.
 </li></ol>
 <p>Imports are automatically <strong>deduplicated by content</strong> (the same image is never imported twice), and photos are <strong>rotated upright</strong> based on their EXIF data.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Sample inspection scene images"><figcaption>Example: imported inspection scene images, including illegal parking in fire lanes, e-bikes in elevators, no hard hat, pets indoors, smoking, and smoke and fire.</figcaption></figure>
@@ -381,7 +399,7 @@ When it's done, you'll see "Imported YOLO dataset" or similar, plus which classe
 </li><li>
 <strong>Clear all images</strong>: deletes every image in the project.
 </li></ul>
-<p>Deleting an image also deletes its annotations, and this can't be undone. Image copies made inside the project are deleted; the original images on your computer are not affected.</p>
+<p>Deleting an image also deletes its annotations, and this can't be undone. Image copies made inside the project are deleted; the original images on your computer are not affected. When deleting many images, the dialog shows the deletion progress.</p>
 <h3 id="s4-6">4.6 Image quality check</h3>
 <p>Blurry, too dark or overexposed images are hard to annotate and can mislead the model in training. You can filter them out first:</p>
 <ol><li>
@@ -577,7 +595,7 @@ When it's done, it jumps to the last tracked frame. If a box has drifted, drag i
 <ol><li>
 Pick a class and press <span class="kbd">S</span> (or click the SAM button on the left).
 </li><li>
-The first time, it installs components and downloads the model, which may take a few minutes. The canvas shows "Preparing SAM…". With an NVIDIA GPU it uses SAM ViT-B; otherwise it uses the compact SlimSAM.
+The first time, it installs components and downloads the model, which may take a few minutes. The canvas shows "Preparing SAM…", and the bottom-right corner shows "Downloading and installing" with the progress of each file (it resumes if interrupted, and is only needed once). With an NVIDIA GPU it uses SAM ViT-B; otherwise it uses the compact SlimSAM.
 </li><li>
 <strong>Click once</strong> on an object to select its outline automatically (preview).
 <ul><li>
@@ -663,7 +681,7 @@ If you have a trained model: choose "Check with model: &lt;model name&gt; · mAP
 If you have no model: choose "Rule checks only (no model)".
 </li></ul>
 </li><li>
-Click <strong>Start health check</strong>.
+Click <strong>Start health check</strong>. Progress is shown by stage: "Duplicate check: computing fingerprints" → "Duplicate check: comparing pairs" → "Model check". With many images it takes a few minutes; you can click <strong>Stop</strong> (results of a stopped run aren't saved). If you leave the Health check page and come back, you can still see the progress of a check that's running. Image fingerprints are cached, so next time only newly added images are computed.
 </li><li>
 Results are grouped by problem:
 <div class="tbl"><table><thead><tr>
@@ -933,7 +951,7 @@ Open <strong>Team collaboration</strong> and switch to <strong>Merge back</stron
 </li><li>
 Select the package folder. Options: <strong>On conflict, overwrite with the package version</strong> (images that were also changed in the original project after splitting are not overwritten by default), <strong>Also import images the annotator added to the package</strong>.
 </li><li>
-Click <strong>Merge</strong>. The result shows how many images were merged, how many were unchanged, how many were added, and how many conflicts there were. If there are conflicts, click <strong>Review one by one</strong>.
+Click <strong>Merge</strong>; the merge progress is shown below. The result shows how many images were merged, how many were unchanged, how many were added, and how many conflicts there were. If there are conflicts, click <strong>Review one by one</strong>.
 </li></ol>
 <h2 id="s10"><span class="num">10</span> Train</h2>
 <p>Click <strong>Train</strong> on the left. Before your first training run, install the training environment (see Chapter 2). If it isn't installed, the page shows <strong>Install</strong>.</p>
@@ -1009,7 +1027,7 @@ Click <strong>Preview</strong> to see a few images after random augmentation (ea
 <ol><li>
 Before you start, check "~N steps per epoch · ~M total" above the button. If there are too few images (fewer than 20 in the training set) or too few total steps (fewer than about 300), clicking <strong>Start training</strong> first shows a warning: training like this will most likely learn nothing, and the metrics may stay at 0. Label more images, or increase the epochs as suggested; with very little data you can also start with Faster R-CNN MobileNetV3. If you really just want to try it, click <strong>Start anyway</strong>. You'll also be warned when the val set has only one or two images: the metrics will swing a lot and can't be trusted.
 </li><li>
-Click <strong>Start training</strong>. The first time, pretrained weights are downloaded, and it shows "Preparing…".
+Click <strong>Start training</strong>. The training data is prepared first (with many images, "Preparing training data N/M" is shown below the button). The first time you use a model, its pretrained weights are downloaded: the Train page shows "Downloading pretrained weights &lt;file name&gt;: downloaded / total MB · speed", and there's also a progress bar in the bottom-right corner. If the network drops, the download resumes, and once downloaded it never needs downloading again.
 </li><li>
 During training it shows "Epoch N / M · progress in this epoch · loss · ETA", with the <strong>Loss</strong> curve, the <strong>Val set</strong> metric curves and the <strong>Log</strong> below.
 <ul><li>
@@ -1020,7 +1038,15 @@ Scrolling up in the log won't pull you back to the bottom; when you're at the bo
 If the pretrained weights couldn't be downloaded (usually a network problem), or the metrics stay at 0 for 10 epochs in a row, a yellow banner appears at the top of the page with the likely cause and what to do.
 </li></ul>
 </li><li>
-To finish early, click <strong>Stop</strong> and confirm; it stops after the current batch finishes. The best model so far is kept, and you can pick it later to "continue training".
+To finish early, click <strong>Stop</strong> and confirm; it stops after the current batch finishes. The finished epochs and the best model so far are both kept.
+<ul><li>
+If you close the app while training is still running, it first asks you to confirm ("Training isn't finished. Closing the app will interrupt it"), so you don't close it by mistake.
+</li></ul>
+</li><li>
+<strong>Resume from a checkpoint</strong>: after training is stopped, the app is closed, or an error interrupts it, a <strong>Resume training</strong> button appears on that run. Clicking it continues on the same run from the last finished epoch through the remaining epochs, with the curves and log picking up where they left off, so you don't have to start over. When training finishes normally, the checkpoint is deleted automatically (checkpoints of large models are several hundred MB).
+<ul><li>
+This is different from "Continue from "&lt;run&gt;"" under Starting point: that option uses a trained model as the starting point for a new training run, which suits retraining after you've added new data.
+</li></ul>
 </li><li>
 When training ends, a system notification pops up and the taskbar icon flashes (so you'll know even if the app is in the background). Inside the app, the bottom-right corner shows "Training finished" with the best metric and a rating (poor / fair / good enough):
 <ul><li>
@@ -1036,11 +1062,14 @@ When training fails, common errors are explained in plain words with a button to
 <h3 id="s10-5">10.5 Training runs and comparison</h3>
 <p>Each training run is saved automatically as an entry under <strong>Training runs</strong>, listing the time, model, data, epochs, metrics and status (Training / Done / Stopped / Failed). For each entry you can:</p>
 <ul><li>
-<strong>View evaluation</strong> (opens the evaluation of this particular run), <strong>Export ONNX</strong>, <strong>Open training folder</strong>, or delete it. Runs still in training can't be evaluated or deployed until they finish.
+<strong>View evaluation</strong> (opens the evaluation of this particular run), <strong>Export ONNX</strong> (progress is shown while exporting), <strong>Open training folder</strong>, or delete it. Runs still in training can't be evaluated or deployed until they finish.
+</li><li>
+Runs that were stopped, interrupted or failed have <strong>Resume training</strong> (see 10.4).
 </li></ul>
+<p><strong>Bulk delete</strong>: check several entries in Training runs, click <strong>Delete selected (N)</strong>, and confirm to delete them all at once (the model files, logs and the copy of the dataset used for those runs are all deleted, and this can't be undone). Runs still in training can't be selected.</p>
 <p><strong>Compare training runs</strong>:</p>
 <ol><li>
-In Training runs, <strong>check two or more</strong> runs.
+In Training runs, <strong>check two or more</strong> runs (up to 8 can be compared at once).
 </li><li>
 Click <strong>Compare selected (N)</strong>.
 </li><li>
@@ -1104,7 +1133,7 @@ The table below shows the <strong>recommended threshold per class</strong>.
 The recommended threshold is carried over automatically to the live test and the inference service package on the "Deploy" page as the default confidence threshold.
 </li></ol>
 <h3 id="s11-5">11.5 Evaluate with current data</h3>
-<p>After adding data or fixing annotations, you don't need to retrain. Click <strong>Evaluate with current data</strong> to recompute the metrics with the current annotated data (val set / test set). Imported external models are evaluated this way too.</p>
+<p>After adding data or fixing annotations, you don't need to retrain. Click <strong>Evaluate with current data</strong> to recompute the metrics with the current annotated data (val set / test set); the screen shows "Evaluating val set: N/M images". Imported external models are evaluated this way too.</p>
 <h3 id="s11-6">11.6 False-positive test</h3>
 <p>Use a video that <strong>shouldn't trigger alerts</strong> (no objects, or only things that are easy to mistake, such as an empty walkway or a factory at night) to test how many false alarms the model raises:</p>
 <ol><li>
@@ -1196,7 +1225,7 @@ Choose <strong>Video streams</strong> or <strong>Local video</strong>.
 </li><li>
 Enter the stream address: an RTSP camera (e.g. <code>rtsp://admin:password@192.168.1.64:554/Streaming/Channels/101</code>), or an HTTP-FLV, HLS (m3u8) or MP4-over-http address. You can also click <strong>Choose video file</strong>.
 </li><li>
-Click <strong>Start</strong>. Results are drawn on the video in real time: boxes for detection models, outlines for segmentation models, points and skeletons for keypoint models, and the top classes in the upper-left corner for classification models. The top shows the resolution and whether inference is on the GPU or the CPU.
+Click <strong>Start</strong>. While starting up it shows "Preparing the runtime environment…", "Loading model…" and "Connecting to the video source…" in turn. Once the video appears, results are drawn on it in real time: boxes for detection models, outlines for segmentation models, points and skeletons for keypoint models, and the top classes in the upper-left corner for classification models. The top shows the resolution and whether inference is on the GPU or the CPU.
 </li><li>
 Drag the <strong>Confidence</strong> slider to adjust the threshold. It defaults to the recommended threshold from the Evaluate page; after changing it, click "Use recommended 0.xx" to change it back.
 </li><li>
@@ -1212,7 +1241,7 @@ Choose formats:
 </li><li>
 <strong>ONNX (fixed size)</strong>: input fixed at [1,3,N,N], for inference frameworks that need a fixed shape;
 </li><li>
-<strong>OpenVINO</strong>: acceleration on Intel CPUs, integrated graphics and industrial PCs, converted and verified right in the app (OpenVINO is installed automatically on first use);
+<strong>OpenVINO</strong>: acceleration on Intel CPUs, integrated graphics and industrial PCs, converted and verified right in the app (OpenVINO is installed automatically on first use; if it can't be installed, only this format is skipped and the other formats export as usual);
 </li><li>
 <strong>TensorRT conversion package</strong>: for NVIDIA GPUs and Jetson; run the script on the target device to build the engine;
 </li><li>
@@ -1221,7 +1250,7 @@ Choose formats:
 </li><li>
 If you need a fixed size, set the size.
 </li><li>
-Choose the <strong>Export to</strong> location and the <strong>Folder name</strong>, then click <strong>Export</strong>. Each format shows whether it succeeded or failed; click <strong>Open</strong> to view it.
+Choose the <strong>Export to</strong> location and the <strong>Folder name</strong>, then click <strong>Export</strong>. Only ONNX is checked by default. During export it shows "Step N / M" and the current format; when it's done, each format shows whether it succeeded or failed; click <strong>Open</strong> to view it.
 </li></ol>
 <p>The built-in Faster R-CNN is a two-stage model, and NPUs (RKNN) and older versions of TensorRT have limited support for it, so conversion may fail or run slowly. For such devices, train YOLOX or another single-stage model (RetinaNet, FCOS, SSDLite). ONNX and OpenVINO are safe to use.</p>
 <p>When exporting YOLOX models: ONNX (dynamic size) and OpenVINO work the same as for other models, with resizing, decoding and duplicate box removal (NMS) built into the model, so they output results directly. ONNX (fixed size), TensorRT and RKNN conversion packages use the official YOLOX format (BGR input in 0–255, padded with 114 at the top left, output without NMS). All operators are plain convolutions, so NPUs and TensorRT can run the whole model; see the README in the conversion package for post-processing.</p>
@@ -1257,17 +1286,17 @@ MQTT: server address, topic, username, password (leave empty to disable).
 </li><li>
 <strong>Field data loop</strong>: frames the model is unsure about (confidence within the set range) are saved to the service package's <code>reflux/</code> folder.
 </li><li>
-Choose the <strong>Output to</strong> location and click <strong>Build inference service package</strong>.
+Choose the <strong>Output to</strong> location and click <strong>Build inference service package</strong>. It shows "Step N / M" while building.
 </li><li>
-Copy the whole folder to the on-site computer: on Windows, double-click <code>run.bat</code>; on Linux, run <code>sh run.sh</code>. The configuration is in <code>config.json</code>, and instructions are in <code>README.md</code>. The on-site computer doesn't need PyTorch or a GPU; it only depends on onnxruntime, OpenCV and numpy.
+Copy the whole folder to the on-site computer: on Windows, double-click <code>run.bat</code>; on Linux, run <code>sh run.sh</code>. The configuration is in <code>config.json</code>, and instructions are in <code>README.md</code>. The on-site computer doesn't need PyTorch or a GPU; it only depends on onnxruntime, OpenCV and numpy. The first run needs Python 3.9 or later and a network connection to install these dependencies; if the installation fails halfway, it's reinstalled automatically on the next run.
 </li></ol>
 <h3 id="s14-4">14.4 Field data loop</h3>
 <ol><li>
 While the service package runs on site, it saves frames the model is unsure about to the <code>reflux/</code> folder.
 </li><li>
-Regularly copy <code>reflux/</code> back, then on the <strong>Field data loop</strong> tab click <strong>Import field images</strong> and select that folder.
+Regularly copy <code>reflux/</code> back, then on the <strong>Field data loop</strong> tab click <strong>Import field images</strong> and select that folder. Progress is shown during import, and you can stop it.
 </li><li>
-Click <strong>Go to annotation</strong>, filter by "Unlabeled", pre-label with the model, then correct the results.
+Click <strong>Annotate this batch</strong> to send only the newly imported batch to the Annotate page, pre-label with the model, then correct the results.
 </li><li>
 Retrain, then build a new service package to replace <code>model.onnx</code> on site. The model keeps getting better the more it's used.
 </li></ol>

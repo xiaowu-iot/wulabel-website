@@ -189,18 +189,36 @@ Versão CPU: sem GPU NVIDIA.
 </li><li>
 (Opcional) <strong>Local de instalação</strong>: por padrão, a instalação vai para a pasta de dados local no disco C. Se o disco C estiver com pouco espaço, clique para escolher outro disco com mais espaço e clique em <strong>Salvar</strong>.
 </li><li>
-Clique em <strong>Instalar</strong>. A versão para GPU tem cerca de 3 GB; uv, Python 3.11 e PyTorch são baixados automaticamente, e o tempo restante aparece abaixo da barra de progresso. Só é preciso instalar uma vez.
+Clique em <strong>Instalar</strong>. A versão para GPU tem cerca de 3 GB; uv, Python 3.11 e PyTorch são baixados automaticamente, e a tela mostra "Etapa N / 5", o progresso do download e o tempo restante. Só é preciso instalar uma vez.
+<ul><li>
+Se a rede cair, o download continua de onde parou, e uma rede lenta não faz a instalação falhar no meio; para parar, clique em <strong>Cancelar</strong>.
+</li><li>
+Se a versão do PyTorch escolhida não combinar com a GPU ou o driver (por exemplo, a versão para GPU sem ter GPU NVIDIA, uma versão do CUDA mais nova do que o driver suporta, ou uma versão antiga numa RTX série 50), você é avisado antes de começar.
+</li><li>
+Se o driver for antigo demais e só der para instalar a versão para CPU, aparece para qual versão do driver (ou mais nova) é preciso atualizar para treinar na GPU.
+</li></ul>
 </li><li>
 Ao terminar, o status muda para <strong>Pronto</strong> e aparece "GPU disponível (cuda)" logo abaixo.
+<ul><li>
+Se faltarem componentes como numpy, onnx ou opencv, eles são listados; clique em <strong>Instalar os componentes que faltam</strong> para instalar só os que faltam.
+</li><li>
+Se a versão para GPU foi instalada mas a GPU não pode ser usada, aparece um aviso amarelo: "GPU indisponível; treinando na CPU por enquanto".
+</li></ul>
+</li><li>
+Se a instalação falhar, dá para clicar em <strong>Relatar este problema</strong> direto na caixa de diálogo do erro; o log da instalação é anexado automaticamente.
 </li></ol>
 <div class="note">
 <p>O ambiente de treinamento é independente e não afeta outras instalações de Python no sistema.</p>
 </div>
 <h3 id="s2-2">2.2 Fonte de download</h3>
 <ol><li>
+Se você ainda não escolheu, a interface em chinês usa os espelhos na China por padrão, e os outros idiomas usam as fontes oficiais.
+</li><li>
 Na seção "Fonte de download", clique em <strong>Testar velocidade e recomendar</strong>. O software baixa alguns MB da fonte oficial e dos espelhos na China para medir a velocidade e seleciona automaticamente a mais rápida.
 </li><li>
 Com "Espelhos na China" selecionado, os modelos auxiliares, como o SAM e o prompt de texto, também são baixados de um espelho na China (hf-mirror.com).
+</li><li>
+O uv (ferramenta usada para instalar o Python) e o ffmpeg (usado para extrair quadros de vídeo) normalmente são baixados automaticamente. Se o download automático não funcionar, você pode instalá-los por conta própria e indicar onde estão em "uv e ffmpeg (avançado)".
 </li></ol>
 <h3 id="s2-3">2.3 Xuntong AI (opcional)</h3>
 <p>Só é necessário se você quiser usar os modelos da plataforma Xuntong AI para anotar automaticamente, enviar modelos, buscar imagens de alarme ou colaborar online pelo "Retransmissor oficial da Xuntong":</p>
@@ -228,7 +246,7 @@ Clique em <strong>Salvar</strong>. O ambiente precisa ter torch, torchvision, nu
 Para voltar ao ambiente do próprio software: apague o caminho e salve.
 </li></ol>
 <h3 id="s2-5">2.5 Verificar atualizações</h3>
-<p>Ao iniciar, o software verifica uma vez se há uma versão nova; se houver, aparece um aviso no canto inferior direito. Clique em <strong>Atualizar agora</strong>: o software baixa a nova versão em segundo plano, confere se está íntegra, instala automaticamente e reabre sozinho, sem você precisar clicar em nada (no Windows aparece só uma barra de progresso da instalação; no Linux instalado pelo .deb, a atualização automática também funciona desde a v0.4.2, e pode ser pedida a senha do sistema uma vez durante a instalação). Projetos e dados são mantidos (desde a v0.4.1). Você também pode clicar em "Baixar" para abrir a página de download. Para não ver mais o aviso de uma versão, clique em "Não lembrar mais desta versão". Também dá para clicar manualmente em <strong>Verificar atualizações</strong> em "Sobre e atualizações", no final da página de configurações.</p>
+<p>Ao iniciar, o software verifica uma vez se há uma versão nova; se houver, aparece um aviso no canto inferior direito. Clique em <strong>Atualizar agora</strong>: o software baixa a nova versão em segundo plano, confere se está íntegra, instala automaticamente e reabre sozinho, sem você precisar clicar em nada (no Windows aparece só uma barra de progresso da instalação; no Linux instalado pelo .deb, a atualização automática também funciona desde a v0.4.2, e pode ser pedida a senha do sistema uma vez durante a instalação). Projetos e dados são mantidos (desde a v0.4.1). Você também pode clicar em "Baixar" para abrir a página de download. Para não ver mais o aviso de uma versão, clique em "Não lembrar mais desta versão". Se você clicar em atualizar enquanto há um treinamento, uma instalação do ambiente de treinamento, um teste ao vivo ou um compartilhamento de colaboração em andamento, essas tarefas são listadas primeiro e você pode escolher <strong>Agora não</strong>. Durante o download da atualização, dá para fechar a caixa de diálogo: o download continua em segundo plano e a instalação é automática ao terminar. Também dá para clicar manualmente em <strong>Verificar atualizações</strong> em "Sobre e atualizações", no final da página de configurações.</p>
 <p>A verificação de atualizações só envia a versão do software, o tipo de sistema e um identificador anônimo aleatório, usado para estimar quantas pessoas usam o software; não inclui imagens, projetos nem qualquer dado pessoal. Se não quiser essa verificação online, desligue <strong>Verificar atualizações ao iniciar</strong> em "Sobre e atualizações".</p>
 <h3 id="s2-6">2.6 Idioma, aparência e a chave do Xuntong AI</h3>
 <p>No topo da página Configurações você pode mudar:</p>
@@ -293,7 +311,7 @@ ou clique em <strong>Mais opções de importação → Importar arquivos de imag
 ou <strong>arraste para a janela</strong> as imagens e pastas e solte quando aparecer "Solte para importar imagens ou vídeos". Se você arrastar um arquivo de vídeo, a janela "Extrair quadros de vídeo" abre direto (veja 4.2).
 </li></ul>
 </li><li>
-Durante a importação, aparece o progresso "N / M imagens processadas (calculando impressões digitais, gerando miniaturas)". Se escolheu errado, clique em <strong>Parar</strong>; as imagens já processadas entram normalmente. No final, uma mensagem informa quantas imagens foram adicionadas e quantas repetidas foram puladas; clique em <strong>Começar a anotar</strong> na mensagem para ir direto à página Anotar.
+Durante a importação, o progresso aparece em duas fases: primeiro "N / M imagens processadas (calculando impressões digitais, gerando miniaturas)" e depois "Copiando e gravando: N / M imagens" ("Gravando no projeto" quando só se referenciam os caminhos originais). Importar dezenas de milhares de imagens de uma vez não trava o software, e as miniaturas continuam visíveis durante a importação. Se escolheu errado, clique em <strong>Parar</strong>; as imagens já processadas entram normalmente. No final, uma mensagem informa quantas imagens foram adicionadas e quantas repetidas foram puladas; clique em <strong>Começar a anotar</strong> na mensagem para ir direto à página Anotar.
 </li></ol>
 <p>A importação <strong>remove duplicatas pelo conteúdo</strong> (a mesma imagem não entra duas vezes) e <strong>corrige a orientação</strong> das fotos de acordo com as informações EXIF.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Imagens de exemplo de cenas de inspeção"><figcaption>Exemplo: imagens importadas de cenas de inspeção: carro parado na saída de emergência, scooter elétrica entrando no elevador, pessoa sem capacete, animal de estimação no local, alguém fumando, fumaça e fogo etc.</figcaption></figure>
@@ -381,7 +399,7 @@ No final, aparece uma mensagem como "Conjunto de dados YOLO importado", com as c
 </li><li>
 <strong>Limpar todas as imagens</strong>: exclui todas as imagens do projeto.
 </li></ul>
-<p>Ao excluir, as anotações das imagens também são excluídas, sem como recuperar. As cópias das imagens dentro do projeto são apagadas, mas as imagens originais no seu computador não são afetadas.</p>
+<p>Ao excluir, as anotações das imagens também são excluídas, sem como recuperar. As cópias das imagens dentro do projeto são apagadas, mas as imagens originais no seu computador não são afetadas. Ao excluir muitas imagens, a caixa de diálogo mostra o progresso da exclusão.</p>
 <h3 id="s4-6">4.6 Triagem de qualidade de imagem</h3>
 <p>Imagens borradas, escuras demais ou superexpostas são difíceis de anotar e podem atrapalhar o treinamento. Você pode filtrá-las antes:</p>
 <ol><li>
@@ -577,7 +595,7 @@ Ao terminar, vai automaticamente para o último quadro rastreado. Se uma caixa s
 <ol><li>
 Escolha a classe e pressione <span class="kbd">S</span> (ou clique no botão SAM à esquerda).
 </li><li>
-No primeiro uso, é preciso instalar componentes e baixar o modelo, o que pode levar alguns minutos; a tela mostra "Preparando o SAM…". Com GPU NVIDIA, é usado o SAM ViT-B; sem ela, o compacto SlimSAM.
+No primeiro uso, é preciso instalar componentes e baixar o modelo, o que pode levar alguns minutos; a tela mostra "Preparando o SAM…", e o canto inferior direito mostra "Baixando e instalando" com o progresso de cada arquivo (se cair, continua de onde parou; só uma vez). Com GPU NVIDIA, é usado o SAM ViT-B; sem ela, o compacto SlimSAM.
 </li><li>
 <strong>Clique uma vez</strong> sobre o objeto e o contorno dele é selecionado automaticamente (pré-visualização).
 <ul><li>
@@ -663,7 +681,7 @@ Se tiver um modelo treinado: escolha "Verificar com o modelo: nome do modelo · 
 Sem modelo: escolha "Só verificação por regras (sem modelo)".
 </li></ul>
 </li><li>
-Clique em <strong>Iniciar diagnóstico</strong>.
+Clique em <strong>Iniciar diagnóstico</strong>. O progresso aparece por etapas: "Verificação de duplicatas: calculando impressões digitais" → "Verificação de duplicatas: comparando em pares" → "Verificação com modelo". Com muitas imagens leva alguns minutos; você pode clicar em <strong>Parar</strong> (o resultado de uma verificação interrompida não é salvo). Se sair da página de diagnóstico e voltar, ainda verá o progresso da verificação em andamento. As impressões digitais das imagens já verificadas ficam em cache, então na próxima vez só as imagens novas são calculadas.
 </li><li>
 Os resultados aparecem agrupados por problema:
 <div class="tbl"><table><thead><tr>
@@ -933,7 +951,7 @@ Abra <strong>Colaboração em equipe</strong> e mude para <strong>Mesclar de vol
 </li><li>
 Escolha a pasta do pacote. Opções: <strong>Em caso de conflito, sobrescrever com a versão do pacote</strong> (por padrão, as imagens também alteradas no projeto original depois da divisão não são sobrescritas) e <strong>Importar também as imagens que o anotador adicionou ao pacote</strong>.
 </li><li>
-Clique em <strong>Mesclar</strong>. O resultado mostra quantas imagens foram mescladas, quantas não mudaram, quantas são novas e quantas têm conflito. Se houver conflitos, clique em <strong>Revisar uma a uma</strong>.
+Clique em <strong>Mesclar</strong>; o progresso da mesclagem aparece abaixo. O resultado mostra quantas imagens foram mescladas, quantas não mudaram, quantas são novas e quantas têm conflito. Se houver conflitos, clique em <strong>Revisar uma a uma</strong>.
 </li></ol>
 <h2 id="s10"><span class="num">10</span> Treinar</h2>
 <p>Clique em <strong>Treinar</strong> à esquerda. Antes do primeiro treinamento, é preciso instalar o ambiente de treinamento (veja o capítulo 2); se ele não estiver instalado, a página mostra o botão <strong>Instalar</strong>.</p>
@@ -1009,7 +1027,7 @@ Clique em <strong>Pré-visualizar</strong> para ver como algumas imagens ficam c
 <ol><li>
 Antes de começar, confira o "~N passos por época · ~M no total" acima do botão. Se houver poucas imagens (menos de 20 no conjunto de treino) ou poucos passos no total (menos de uns 300), ao clicar em <strong>Iniciar treinamento</strong> aparece antes um aviso: treinando assim, o modelo provavelmente não aprende nada, e as métricas podem ficar em 0. O ideal é anotar mais imagens ou aumentar as épocas como sugerido; com pouquíssimos dados, também dá para começar com o Faster R-CNN MobileNetV3. Se quer mesmo só testar, clique em <strong>Começar mesmo assim</strong>. Também aparece um aviso quando o conjunto de validação tem só uma ou duas imagens: as métricas vão oscilar muito e não são confiáveis.
 </li><li>
-Clique em <strong>Iniciar treinamento</strong>. Na primeira vez, os pesos pré-treinados são baixados, e aparece "Preparando…".
+Clique em <strong>Iniciar treinamento</strong>. Primeiro os dados de treinamento são preparados (com muitas imagens, aparece "Preparando os dados de treinamento N/M" abaixo do botão). Na primeira vez que você usa um modelo, os pesos pré-treinados dele são baixados: a página Treinar mostra "Baixando pesos pré-treinados nome do arquivo: baixado / total MB · velocidade", e há também uma barra de progresso no canto inferior direito. Se a rede cair, o download continua de onde parou, e depois de baixados uma vez não é preciso baixar de novo.
 </li><li>
 Durante o treinamento, aparece "Época N / M · progresso da época · loss · restante estimado", e abaixo ficam a curva de <strong>Perda (loss)</strong>, as curvas de métricas do <strong>Conjunto de validação</strong> e o <strong>Log</strong>.
 <ul><li>
@@ -1020,7 +1038,15 @@ Ao rolar o log para cima, ele não puxa você de volta para o fim; quando você 
 Se não foi possível baixar os pesos pré-treinados (geralmente por problema de rede), ou se as métricas ficam em 0 por 10 épocas seguidas, aparece uma barra amarela no topo da página com a causa provável e o que fazer.
 </li></ul>
 </li><li>
-Para terminar antes, clique em <strong>Parar</strong> e confirme; o treinamento para quando o lote atual terminar. O melhor modelo até o momento é mantido, e depois você pode escolhê-lo para "continuar o treinamento".
+Para terminar antes, clique em <strong>Parar</strong> e confirme; o treinamento para quando o lote atual terminar. As épocas já concluídas e o melhor modelo até o momento são mantidos.
+<ul><li>
+Se você fechar o software com o treinamento ainda em andamento, primeiro aparece uma confirmação ("O treino ainda não terminou. Fechar o app vai interrompê-lo"), para evitar fechar por engano.
+</li></ul>
+</li><li>
+<strong>Retomar do ponto salvo</strong>: depois que o treinamento é parado, o software é fechado ou um erro o interrompe, aparece o botão <strong>Retomar treino</strong> nesse registro. Clicando nele, o mesmo registro continua a partir da última época concluída e roda as épocas que faltam; os gráficos e o log seguem de onde pararam, sem recomeçar do zero. Quando o treinamento termina normalmente, o ponto salvo é apagado automaticamente (em modelos grandes ele tem algumas centenas de MB).
+<ul><li>
+É diferente de "Continuar a partir de …" no ponto de partida: essa opção usa um modelo já treinado como ponto de partida de um treinamento novo, indicado para treinar de novo depois de acrescentar dados.
+</li></ul>
 </li><li>
 Quando o treinamento termina, aparece uma notificação do sistema e o ícone da barra de tarefas pisca (você fica sabendo mesmo com o software em segundo plano); no software, o canto inferior direito mostra "Treinamento concluído", com a melhor métrica e uma avaliação (fraco / regular / aceitável):
 <ul><li>
@@ -1036,11 +1062,14 @@ Quando o treinamento dá erro, os erros comuns são explicados em linguagem simp
 <h3 id="s10-5">10.5 Treinamentos e comparação de treinamentos</h3>
 <p>Cada treinamento é salvo automaticamente como um registro em <strong>Treinamentos</strong>, com data e hora, modelo, dados, épocas, métricas e status (Treinando / Concluído / Parado / Falhou). Em cada registro, você pode:</p>
 <ul><li>
-<strong>Ver avaliação</strong> (abre a avaliação deste treinamento específico), <strong>Exportar ONNX</strong>, <strong>Abrir pasta do treinamento</strong> e excluir. Registros que ainda estão treinando só podem ser avaliados e implantados depois de terminar.
+<strong>Ver avaliação</strong> (abre a avaliação deste treinamento específico), <strong>Exportar ONNX</strong> (o progresso aparece durante a exportação), <strong>Abrir pasta do treinamento</strong> e excluir. Registros que ainda estão treinando só podem ser avaliados e implantados depois de terminar.
+</li><li>
+Registros parados, interrompidos ou com falha têm <strong>Retomar treino</strong> (veja 10.4).
 </li></ul>
+<p><strong>Excluir em lote</strong>: marque vários registros em Treinamentos, clique em <strong>Excluir selecionados (N)</strong> e confirme para excluí-los de uma vez (os arquivos do modelo, os logs e a cópia do conjunto de dados usada nesses treinamentos são todos apagados, sem como recuperar). Registros que ainda estão treinando não podem ser selecionados.</p>
 <p><strong>Comparar treinamentos</strong>:</p>
 <ol><li>
-Em Treinamentos, <strong>marque 2 ou mais</strong> treinamentos.
+Em Treinamentos, <strong>marque 2 ou mais</strong> treinamentos (no máximo 8 ao mesmo tempo).
 </li><li>
 Clique em <strong>Comparar selecionados (N)</strong>.
 </li><li>
@@ -1104,7 +1133,7 @@ A tabela abaixo mostra o <strong>limiar recomendado de cada classe</strong>.
 O limiar recomendado é levado automaticamente para o teste ao vivo e para o pacote de serviço de inferência da página "Implantar", como limiar de confiança padrão.
 </li></ol>
 <h3 id="s11-5">11.5 Avaliar com os dados atuais</h3>
-<p>Depois de acrescentar dados ou alterar anotações, não é preciso treinar de novo: clique em <strong>Avaliar com os dados atuais</strong> para recalcular as métricas com os dados anotados de agora (conjunto de validação / teste). Os modelos externos importados também são avaliados assim.</p>
+<p>Depois de acrescentar dados ou alterar anotações, não é preciso treinar de novo: clique em <strong>Avaliar com os dados atuais</strong> para recalcular as métricas com os dados anotados de agora (conjunto de validação / teste); a tela mostra "Avaliando o conjunto de validação: N/M imagens". Os modelos externos importados também são avaliados assim.</p>
 <h3 id="s11-6">11.6 Teste de falsos positivos</h3>
 <p>Use um vídeo que <strong>não deveria disparar alarmes</strong> (sem objetos, ou só com coisas fáceis de confundir, como um corredor vazio ou uma fábrica à noite) para medir quantos falsos positivos o modelo gera:</p>
 <ol><li>
@@ -1196,7 +1225,7 @@ Escolha <strong>Streams de vídeo</strong> ou <strong>Vídeo local</strong>.
 </li><li>
 Preencha o endereço do stream: uma câmera RTSP (por exemplo, <code>rtsp://admin:senha@192.168.1.64:554/Streaming/Channels/101</code>) ou um endereço HTTP-FLV, HLS (m3u8) ou MP4 via http. Também dá para clicar em <strong>Escolher arquivo de vídeo</strong>.
 </li><li>
-Clique em <strong>Iniciar</strong>: os resultados são desenhados na imagem em tempo real (caixas para modelos de detecção, contornos para segmentação, pontos e esqueleto para pontos-chave e, para classificação, as classes mais prováveis no canto superior esquerdo). O topo mostra a resolução e se a inferência está na GPU ou na CPU.
+Clique em <strong>Iniciar</strong>. Na inicialização aparecem, em sequência, "Preparando o ambiente de execução…", "Carregando o modelo…" e "Conectando à fonte de vídeo…"; quando a imagem aparece, os resultados são desenhados nela em tempo real (caixas para modelos de detecção, contornos para segmentação, pontos e esqueleto para pontos-chave e, para classificação, as classes mais prováveis no canto superior esquerdo). O topo mostra a resolução e se a inferência está na GPU ou na CPU.
 </li><li>
 Arraste o controle de <strong>Confiança</strong> para ajustar o limiar. O padrão é o limiar recomendado da página Avaliar; se mudar, clique em "Usar o recomendado (0.xx)" para voltar a ele.
 </li><li>
@@ -1212,7 +1241,7 @@ Escolha o formato:
 </li><li>
 <strong>ONNX (tamanho fixo)</strong>: a entrada fica fixa em [1,3,N,N], para frameworks de inferência que exigem formato fixo;
 </li><li>
-<strong>OpenVINO</strong>: aceleração em CPUs Intel, GPUs integradas e PCs industriais; a conversão e a verificação são feitas direto no software (o OpenVINO é instalado automaticamente no primeiro uso);
+<strong>OpenVINO</strong>: aceleração em CPUs Intel, GPUs integradas e PCs industriais; a conversão e a verificação são feitas direto no software (o OpenVINO é instalado automaticamente no primeiro uso; se não der para instalar, só este formato é pulado, e os outros são exportados normalmente);
 </li><li>
 <strong>Pacote de conversão TensorRT</strong>: GPUs NVIDIA, Jetson; é preciso rodar um script no dispositivo de destino para gerar o engine;
 </li><li>
@@ -1221,7 +1250,7 @@ Escolha o formato:
 </li><li>
 Se precisar de tamanho fixo, defina o tamanho.
 </li><li>
-Escolha o local em <strong>Exportar para</strong> e o <strong>Nome da pasta</strong> e clique em <strong>Exportar</strong>. Cada formato mostra se deu certo ou falhou; clique em <strong>Abrir</strong> para ver.
+Escolha o local em <strong>Exportar para</strong> e o <strong>Nome da pasta</strong> e clique em <strong>Exportar</strong>. Por padrão, só o ONNX vem marcado. Durante a exportação aparecem "Etapa N / M" e o formato atual; no final, cada formato mostra se deu certo ou falhou; clique em <strong>Abrir</strong> para ver.
 </li></ol>
 <p>O Faster R-CNN embutido é um modelo de dois estágios, com suporte limitado em NPUs (RKNN) e em versões antigas do TensorRT; a conversão pode falhar ou ficar lenta. Para esse tipo de dispositivo, recomendamos treinar o YOLOX ou outro modelo de estágio único (RetinaNet, FCOS, SSDLite). ONNX e OpenVINO podem ser usados sem preocupação.</p>
 <p>Ao exportar modelos YOLOX: no ONNX (tamanho dinâmico) e no OpenVINO, funciona como nos outros modelos: o redimensionamento, a decodificação e a remoção de caixas duplicadas (NMS) já estão dentro do modelo, que entrega o resultado final. Já o ONNX (tamanho fixo) e os pacotes de conversão TensorRT e RKNN usam o formato oficial do YOLOX (entrada BGR 0~255, preenchimento com 114 a partir do canto superior esquerdo, saída sem NMS); os operadores são convoluções comuns, que rodam por completo em NPU e TensorRT. O pós-processamento está descrito no README do pacote de conversão.</p>
@@ -1257,17 +1286,17 @@ MQTT: endereço do servidor, tópico, usuário e senha (em branco, nada é envia
 </li><li>
 <strong>Retorno do campo</strong>: os quadros em que o modelo está inseguro (confiança dentro do intervalo definido) são salvos na pasta <code>reflux/</code> do pacote de serviço.
 </li><li>
-Escolha o local em <strong>Gerar em</strong> e clique em <strong>Gerar pacote de serviço de inferência</strong>.
+Escolha o local em <strong>Gerar em</strong> e clique em <strong>Gerar pacote de serviço de inferência</strong>; durante a geração aparece "Etapa N / M".
 </li><li>
-Copie a pasta inteira para o computador do local: no Windows, dê um duplo clique em <code>run.bat</code>; no Linux, execute <code>sh run.sh</code>. A configuração fica em <code>config.json</code>, e as instruções, em <code>README.md</code>. O computador do local não precisa de PyTorch nem de GPU; só depende de onnxruntime, OpenCV e numpy.
+Copie a pasta inteira para o computador do local: no Windows, dê um duplo clique em <code>run.bat</code>; no Linux, execute <code>sh run.sh</code>. A configuração fica em <code>config.json</code>, e as instruções, em <code>README.md</code>. O computador do local não precisa de PyTorch nem de GPU; só depende de onnxruntime, OpenCV e numpy. Na primeira execução é preciso ter o Python 3.9 ou mais novo instalado e conexão com a internet para instalar essas dependências; se a instalação falhar no meio, ela é refeita automaticamente na próxima execução.
 </li></ol>
 <h3 id="s14-4">14.4 Retorno do campo</h3>
 <ol><li>
 Enquanto o pacote de serviço roda no local, os quadros em que o modelo está inseguro são salvos na pasta <code>reflux/</code>.
 </li><li>
-De tempos em tempos, copie a pasta <code>reflux/</code> de volta e, na aba <strong>Retorno do campo</strong>, clique em <strong>Importar imagens de campo</strong> e escolha essa pasta.
+De tempos em tempos, copie a pasta <code>reflux/</code> de volta e, na aba <strong>Retorno do campo</strong>, clique em <strong>Importar imagens de campo</strong> e escolha essa pasta. O progresso aparece durante a importação, e dá para parar.
 </li><li>
-Clique em <strong>Ir para anotação</strong>, filtre por "Sem anotação", pré-anote com o modelo e corrija.
+Clique em <strong>Anotar este lote</strong> para mandar só o lote recém-importado para a página Anotar, pré-anote com o modelo e corrija.
 </li><li>
 Treine de novo, gere um novo pacote de serviço e substitua o <code>model.onnx</code> no local. O modelo fica mais preciso com o uso.
 </li></ol>
