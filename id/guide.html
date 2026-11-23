@@ -189,18 +189,36 @@ Versi CPU: tanpa GPU NVIDIA.
 </li><li>
 (Opsional) <strong>Lokasi instalasi</strong>: secara bawaan dipasang di folder data lokal di drive C. Jika ruang drive C terbatas, klik pilih, ganti ke drive yang lebih lega, lalu klik <strong>Simpan</strong>.
 </li><li>
-Klik <strong>Instal sekali klik</strong>. Versi GPU sekitar 3 GB; uv, Python 3.11, dan PyTorch diunduh otomatis, dan sisa waktu tampil di bawah bilah progres. Cukup dipasang sekali.
+Klik <strong>Instal sekali klik</strong>. Versi GPU sekitar 3 GB; uv, Python 3.11, dan PyTorch diunduh otomatis, dan layar menampilkan "Langkah N / 5" beserta progres unduhan dan sisa waktu. Cukup dipasang sekali.
+<ul><li>
+Jika jaringan terputus, unduhan dilanjutkan dari titik terakhir, dan jaringan yang lambat tidak membuatnya gagal di tengah jalan; untuk berhenti, klik <strong>Batal</strong>.
+</li><li>
+Jika versi PyTorch yang dipilih tidak cocok dengan GPU atau driver (misalnya memilih versi GPU padahal tidak ada GPU NVIDIA, versi CUDA lebih baru dari yang didukung driver, atau versi lama untuk RTX seri 50), Anda akan diperingatkan sebelum mulai.
+</li><li>
+Jika driver terlalu lama sehingga hanya versi CPU yang bisa dipasang, ditampilkan versi driver minimal yang perlu dipasang agar bisa melatih dengan GPU.
+</li></ul>
 </li><li>
 Setelah selesai, status berubah menjadi <strong>Siap</strong>, dan di bawahnya muncul "GPU tersedia (cuda)".
+<ul><li>
+Jika ada komponen yang kurang seperti numpy, onnx, atau opencv, komponen itu akan didaftar; klik <strong>Instal komponen yang kurang</strong> untuk memasang yang kurang saja.
+</li><li>
+Jika versi GPU sudah terpasang tetapi GPU tidak dapat dipakai, muncul peringatan kuning "GPU tidak dapat digunakan, saat ini pelatihan memakai CPU".
+</li></ul>
+</li><li>
+Jika instalasi gagal, Anda bisa langsung klik <strong>Laporkan masalah ini</strong> di dialog kegagalan; log instalasi otomatis dilampirkan.
 </li></ol>
 <div class="note">
 <p>Lingkungan pelatihan berdiri sendiri dan tidak memengaruhi Python lain di sistem.</p>
 </div>
 <h3 id="s2-2">2.2 Sumber unduhan</h3>
 <ol><li>
+Jika belum pernah dipilih, antarmuka berbahasa Tionghoa memakai mirror Tiongkok secara bawaan, sedangkan bahasa lain memakai sumber resmi.
+</li><li>
 Di bagian "Sumber unduhan", klik <strong>Uji kecepatan dan sarankan</strong>. Aplikasi mengunduh beberapa MB dari sumber resmi dan mirror Tiongkok untuk mengukur kecepatan, lalu otomatis memilih yang lebih cepat.
 </li><li>
 Jika memilih "Mirror Tiongkok", model bantuan seperti SAM dan Prompt teks juga diunduh dari mirror Tiongkok (hf-mirror.com).
+</li><li>
+uv (alat untuk memasang Python) dan ffmpeg (untuk mengekstrak frame video) biasanya diunduh otomatis. Jika unduhan otomatis gagal, Anda bisa memasangnya sendiri lalu menentukan lokasinya di "uv dan ffmpeg (lanjutan)".
 </li></ol>
 <h3 id="s2-3">2.3 Xuntong AI (opsional)</h3>
 <p>Bagian ini hanya diperlukan jika Anda ingin menganotasi otomatis dengan model di platform Xuntong AI, mengunggah model, mengambil gambar alarm, atau berkolaborasi online lewat "Relay resmi Xuntong":</p>
@@ -228,7 +246,7 @@ Klik <strong>Simpan</strong>. Lingkungan ini harus punya torch, torchvision, num
 Untuk kembali ke lingkungan milik aplikasi: kosongkan path lalu simpan.
 </li></ol>
 <h3 id="s2-5">2.5 Periksa pembaruan</h3>
-<p>Saat dibuka, aplikasi otomatis memeriksa sekali apakah ada versi baru; jika ada, muncul notifikasi di kanan bawah. Klik <strong>Perbarui sekarang</strong>: aplikasi mengunduh versi baru di latar belakang, memverifikasinya, lalu memasangnya otomatis dan membuka dirinya kembali. Anda tidak perlu mengklik tombol apa pun selama proses (Windows hanya menampilkan satu bilah progres instalasi; di Linux yang dipasang dengan .deb, pembaruan otomatis juga berfungsi mulai v0.4.2, dan mungkin perlu memasukkan kata sandi sistem sekali). Proyek dan data tetap aman (mulai v0.4.1). Anda juga bisa klik "Unduh" untuk membuka halaman unduhan. Jika tidak ingin diingatkan lagi tentang versi tertentu, klik "Jangan ingatkan lagi untuk versi ini". Di bagian "Tentang &amp; pembaruan" paling bawah halaman Pengaturan, Anda juga bisa mengklik <strong>Periksa pembaruan</strong> secara manual.</p>
+<p>Saat dibuka, aplikasi otomatis memeriksa sekali apakah ada versi baru; jika ada, muncul notifikasi di kanan bawah. Klik <strong>Perbarui sekarang</strong>: aplikasi mengunduh versi baru di latar belakang, memverifikasinya, lalu memasangnya otomatis dan membuka dirinya kembali. Anda tidak perlu mengklik tombol apa pun selama proses (Windows hanya menampilkan satu bilah progres instalasi; di Linux yang dipasang dengan .deb, pembaruan otomatis juga berfungsi mulai v0.4.2, dan mungkin perlu memasukkan kata sandi sistem sekali). Proyek dan data tetap aman (mulai v0.4.1). Anda juga bisa klik "Unduh" untuk membuka halaman unduhan. Jika tidak ingin diingatkan lagi tentang versi tertentu, klik "Jangan ingatkan lagi untuk versi ini". Jika Anda klik perbarui saat pelatihan, instalasi lingkungan pelatihan, uji langsung, atau berbagi kolaborasi sedang berjalan, tugas-tugas itu akan didaftar dulu dan Anda bisa memilih <strong>Nanti saja</strong>. Saat pembaruan diunduh, dialognya boleh ditutup; unduhan berlanjut di latar belakang dan otomatis dipasang setelah selesai. Di bagian "Tentang &amp; pembaruan" paling bawah halaman Pengaturan, Anda juga bisa mengklik <strong>Periksa pembaruan</strong> secara manual.</p>
 <p>Saat memeriksa pembaruan, aplikasi hanya mengirim versi aplikasi, jenis sistem operasi, dan sebuah ID anonim acak untuk memperkirakan jumlah pengguna, tanpa gambar, proyek, atau informasi pribadi apa pun. Jika tidak ingin aplikasi terhubung ke internet untuk memeriksa, matikan <strong>Periksa pembaruan saat aplikasi dibuka</strong> di "Tentang &amp; pembaruan".</p>
 <h3 id="s2-6">2.6 Bahasa, tampilan, dan sakelar Xuntong AI</h3>
 <p>Di bagian atas halaman Pengaturan Anda bisa mengubah:</p>
@@ -293,7 +311,7 @@ Atau klik <strong>Opsi impor lainnya → Impor file gambar</strong> dan pilih be
 Atau <strong>seret</strong> gambar atau folder langsung <strong>ke jendela</strong>, lalu lepaskan saat muncul "Lepaskan untuk mengimpor gambar atau video". Jika yang diseret adalah file video, dialog "Ekstrak frame dari video" langsung terbuka (lihat 4.2).
 </li></ul>
 </li><li>
-Selama impor tampil progres "Diproses N / M gambar (menghitung sidik jari, membuat thumbnail)". Jika salah pilih, klik <strong>Hentikan</strong>; gambar yang sudah diproses tetap masuk. Setelah selesai, muncul berapa gambar baru dan berapa duplikat yang dilewati; klik <strong>Mulai anotasi</strong> di pesan tersebut untuk langsung ke halaman Anotasi.
+Selama impor, progres tampil dalam dua tahap: pertama "Diproses N / M gambar (menghitung sidik jari, membuat thumbnail)", lalu "Menyalin dan menulis: N / M gambar" ("Menulis ke proyek" jika hanya mereferensikan path asli). Mengimpor puluhan ribu gambar sekaligus tidak membuat aplikasi macet, dan thumbnail tetap bisa dilihat selama impor. Jika salah pilih, klik <strong>Hentikan</strong>; gambar yang sudah diproses tetap masuk. Setelah selesai, muncul berapa gambar baru dan berapa duplikat yang dilewati; klik <strong>Mulai anotasi</strong> di pesan tersebut untuk langsung ke halaman Anotasi.
 </li></ol>
 <p>Saat impor, gambar otomatis <strong>dideduplikasi berdasarkan isi</strong> (gambar yang sama tidak diimpor dua kali), dan <strong>orientasinya diluruskan</strong> berdasarkan informasi EXIF foto.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Contoh gambar adegan inspeksi"><figcaption>Contoh: gambar adegan inspeksi yang diimpor — parkir liar di jalur pemadam kebakaran, sepeda listrik masuk lift, tidak memakai helm, hewan peliharaan masuk, merokok, asap dan api, dan lainnya.</figcaption></figure>
@@ -381,7 +399,7 @@ Setelah selesai muncul pesan seperti "Dataset YOLO diimpor", beserta kelas baru 
 </li><li>
 <strong>Hapus semua gambar</strong>: menghapus semua gambar di proyek.
 </li></ul>
-<p>Saat gambar dihapus, anotasinya ikut terhapus dan tidak bisa dipulihkan. Salinan gambar di proyek dihapus, tetapi gambar asli di komputer Anda tidak terpengaruh.</p>
+<p>Saat gambar dihapus, anotasinya ikut terhapus dan tidak bisa dipulihkan. Salinan gambar di proyek dihapus, tetapi gambar asli di komputer Anda tidak terpengaruh. Jika yang dihapus banyak, dialog menampilkan progres penghapusan.</p>
 <h3 id="s4-6">4.6 Penyaringan kualitas gambar</h3>
 <p>Gambar yang buram, terlalu gelap, atau terlalu terang sulit dianotasi dan bisa menyesatkan model saat pelatihan. Saring dulu:</p>
 <ol><li>
@@ -577,7 +595,7 @@ Setelah selesai, aplikasi otomatis melompat ke frame terakhir yang terlacak. Jik
 <ol><li>
 Pilih kelas, tekan <span class="kbd">S</span> (atau klik tombol SAM di kiri).
 </li><li>
-Pemakaian pertama akan menginstal komponen dan mengunduh model, mungkin butuh beberapa menit; di layar tampil "Menyiapkan SAM…". Dengan GPU NVIDIA dipakai SAM ViT-B; jika tidak, dipakai SlimSAM yang ringan.
+Pemakaian pertama akan menginstal komponen dan mengunduh model, mungkin butuh beberapa menit; di layar tampil "Menyiapkan SAM…", dan kanan bawah menampilkan "Mengunduh dan menginstal" beserta progres setiap file (jika terputus akan dilanjutkan; cukup sekali). Dengan GPU NVIDIA dipakai SAM ViT-B; jika tidak, dipakai SlimSAM yang ringan.
 </li><li>
 <strong>Klik sekali</strong> pada objek, dan kontur objek terpilih otomatis (pratinjau).
 <ul><li>
@@ -663,7 +681,7 @@ Jika sudah punya model terlatih: pilih "Periksa dengan model: nama model · mAP5
 Jika belum punya model: pilih "Hanya pemeriksaan aturan (tanpa model)".
 </li></ul>
 </li><li>
-Klik <strong>Mulai cek data</strong>.
+Klik <strong>Mulai cek data</strong>. Progres ditampilkan per tahap: "Cek duplikat: menghitung sidik jari" → "Cek duplikat: membandingkan berpasangan" → "Pemeriksaan dengan model". Jika gambarnya banyak, prosesnya butuh beberapa menit; Anda bisa klik <strong>Hentikan</strong> (hasil pemeriksaan yang dihentikan tidak disimpan). Jika Anda meninggalkan halaman cek data lalu kembali, progres yang masih berjalan tetap terlihat. Sidik jari gambar yang sudah diperiksa disimpan di cache, jadi lain kali hanya gambar baru yang dihitung.
 </li><li>
 Hasil ditampilkan per jenis masalah:
 <div class="tbl"><table><thead><tr>
@@ -933,7 +951,7 @@ Buka <strong>Kolaborasi tim</strong>, beralih ke <strong>Gabungkan kembali</stro
 </li><li>
 Pilih folder paket. Opsi: <strong>Saat konflik, timpa dengan versi paket</strong> (gambar yang juga diubah di proyek asli setelah dibagi; secara bawaan tidak ditimpa), <strong>Impor juga gambar yang ditambahkan anotator ke paket</strong>.
 </li><li>
-Klik <strong>Gabungkan</strong>. Hasilnya menampilkan berapa gambar yang digabung, tidak berubah, baru ditambahkan, dan berkonflik. Jika ada konflik, klik <strong>Periksa satu per satu</strong>.
+Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasilnya menampilkan berapa gambar yang digabung, tidak berubah, baru ditambahkan, dan berkonflik. Jika ada konflik, klik <strong>Periksa satu per satu</strong>.
 </li></ol>
 <h2 id="s10"><span class="num">10</span> Pelatihan</h2>
 <p>Klik <strong>Pelatihan</strong> di kiri. Sebelum pelatihan pertama, lingkungan pelatihan harus sudah terpasang (lihat Bab 2); jika belum, halaman akan menampilkan tombol <strong>Instal</strong>.</p>
@@ -1009,7 +1027,7 @@ Klik <strong>Pratinjau efek</strong> untuk melihat beberapa gambar setelah augme
 <ol><li>
 Sebelum mulai, lihat "~N langkah per epoch · total ~M" di atas tombol. Jika gambarnya terlalu sedikit (set pelatihan kurang dari 20 gambar) atau total langkahnya terlalu sedikit (kurang dari sekitar 300), mengklik <strong>Mulai pelatihan</strong> akan memunculkan peringatan lebih dulu: pelatihan seperti ini kemungkinan besar tidak mempelajari apa-apa, dan metriknya bisa tetap 0. Sebaiknya anotasi lebih banyak gambar, atau naikkan jumlah epoch sesuai saran; jika datanya sangat sedikit, Anda juga bisa mulai dengan Faster R-CNN MobileNetV3. Jika memang hanya ingin mencoba, klik <strong>Tetap mulai</strong>. Peringatan juga muncul jika set validasi hanya berisi satu atau dua gambar: metrik akan sangat fluktuatif dan tidak bisa dipercaya.
 </li><li>
-Klik <strong>Mulai pelatihan</strong>. Pertama kali, bobot pralatih akan diunduh dan tampil "Menyiapkan…".
+Klik <strong>Mulai pelatihan</strong>. Data pelatihan disiapkan dulu (jika gambarnya banyak, di bawah tombol tampil "Menyiapkan data pelatihan N/M"). Saat pertama kali memakai suatu model, bobot pralatihnya akan diunduh: halaman Pelatihan menampilkan "Mengunduh bobot pralatih nama file: terunduh / total MB · kecepatan", dan di kanan bawah juga ada bilah progres. Jika jaringan terputus, unduhan dilanjutkan, dan setelah sekali terunduh tidak perlu diunduh lagi.
 </li><li>
 Selama pelatihan tampil "Epoch N / M · progres epoch ini · loss · perkiraan sisa waktu", dan di bawahnya ada kurva <strong>Loss</strong>, kurva metrik <strong>Set validasi</strong>, dan <strong>Log</strong>.
 <ul><li>
@@ -1020,7 +1038,15 @@ Saat menggulir log ke atas, tampilan tidak akan ditarik kembali ke bawah; saat b
 Jika bobot pralatih gagal diunduh (biasanya masalah jaringan), atau metrik bernilai 0 selama 10 epoch berturut-turut, bilah peringatan kuning muncul di bagian atas halaman, berisi kemungkinan penyebab dan langkah yang harus diambil.
 </li></ul>
 </li><li>
-Untuk berhenti lebih awal, klik <strong>Hentikan</strong> lalu konfirmasi; pelatihan berhenti setelah batch saat ini selesai. Model terbaik sejauh ini tetap disimpan, dan nanti bisa dipilih untuk "melanjutkan pelatihan".
+Untuk berhenti lebih awal, klik <strong>Hentikan</strong> lalu konfirmasi; pelatihan berhenti setelah batch saat ini selesai. Epoch yang sudah selesai dan model terbaik sejauh ini tetap disimpan.
+<ul><li>
+Jika Anda menutup aplikasi saat pelatihan masih berjalan, akan muncul konfirmasi "Pelatihan belum selesai. Menutup aplikasi akan menghentikan pelatihan" agar tidak tertutup tanpa sengaja.
+</li></ul>
+</li><li>
+<strong>Lanjutkan dari titik simpan</strong>: setelah pelatihan dihentikan, aplikasi ditutup, atau terhenti karena error, entri tersebut akan menampilkan tombol <strong>Lanjutkan pelatihan</strong>. Klik tombol itu untuk melanjutkan di entri yang sama, mulai dari epoch terakhir yang selesai hingga sisa epoch; grafik dan log bersambung dari sebelumnya, tanpa perlu mengulang dari awal. Setelah pelatihan selesai dengan normal, titik simpan otomatis dihapus (titik simpan model besar bisa beberapa ratus MB).
+<ul><li>
+Ini berbeda dengan opsi "Lanjutkan pelatihan dari …" di Titik awal: opsi itu memakai model hasil suatu pelatihan sebagai titik awal untuk pelatihan baru, cocok untuk melatih ulang setelah menambah data baru.
+</li></ul>
 </li><li>
 Saat pelatihan selesai, muncul notifikasi sistem dan ikon di taskbar berkedip (Anda tetap tahu meski aplikasi di latar belakang); di dalam aplikasi, kanan bawah menampilkan "Pelatihan selesai" beserta metrik terbaik dan penilaiannya (kurang / cukup / layak):
 <ul><li>
@@ -1036,11 +1062,14 @@ Saat pelatihan error, kesalahan umum dijelaskan dengan bahasa sederhana dan dise
 <h3 id="s10-5">10.5 Riwayat pelatihan dan perbandingan pelatihan</h3>
 <p>Setiap pelatihan otomatis disimpan sebagai satu entri <strong>Riwayat pelatihan</strong>, berisi waktu, model, data, jumlah epoch, metrik, dan status (Sedang dilatih / Selesai / Dihentikan / Gagal). Setiap entri bisa:</p>
 <ul><li>
-<strong>Lihat evaluasi</strong> (membuka evaluasi untuk pelatihan yang satu ini), <strong>Ekspor ONNX</strong>, <strong>Buka folder pelatihan</strong>, hapus. Entri yang masih dalam pelatihan baru bisa dievaluasi dan di-deploy setelah selesai.
+<strong>Lihat evaluasi</strong> (membuka evaluasi untuk pelatihan yang satu ini), <strong>Ekspor ONNX</strong> (progres ditampilkan saat mengekspor), <strong>Buka folder pelatihan</strong>, hapus. Entri yang masih dalam pelatihan baru bisa dievaluasi dan di-deploy setelah selesai.
+</li><li>
+Entri yang dihentikan, terputus, atau gagal memiliki tombol <strong>Lanjutkan pelatihan</strong> (lihat 10.4).
 </li></ul>
+<p><strong>Hapus massal</strong>: centang beberapa entri di riwayat pelatihan, klik <strong>Hapus yang dipilih (N)</strong>, lalu konfirmasi untuk menghapus semuanya sekaligus (file model, log, dan salinan dataset yang dipakai pelatihan itu ikut dihapus dan tidak bisa dipulihkan). Entri yang masih dalam pelatihan tidak bisa dipilih.</p>
 <p><strong>Bandingkan pelatihan</strong>:</p>
 <ol><li>
-Di riwayat pelatihan, <strong>centang dua pelatihan atau lebih</strong>.
+Di riwayat pelatihan, <strong>centang dua pelatihan atau lebih</strong> (maksimal 8 sekaligus).
 </li><li>
 Klik <strong>Bandingkan yang dipilih (N)</strong>.
 </li><li>
@@ -1104,7 +1133,7 @@ Tabel di bawah adalah <strong>ambang yang disarankan per kelas</strong>.
 Ambang yang disarankan otomatis dibawa ke uji langsung dan paket layanan inferensi di halaman "Deploy" sebagai ambang keyakinan bawaan.
 </li></ol>
 <h3 id="s11-5">11.5 Evaluasi dengan data saat ini</h3>
-<p>Setelah menambah data atau memperbaiki anotasi, Anda tidak perlu melatih ulang: klik <strong>Evaluasi dengan data saat ini</strong> untuk menghitung ulang metrik dengan data beranotasi saat ini (set validasi / set uji). Model eksternal yang diimpor juga dievaluasi dengan cara ini.</p>
+<p>Setelah menambah data atau memperbaiki anotasi, Anda tidak perlu melatih ulang: klik <strong>Evaluasi dengan data saat ini</strong> untuk menghitung ulang metrik dengan data beranotasi saat ini (set validasi / set uji); layar menampilkan "Mengevaluasi set validasi: N/M gambar". Model eksternal yang diimpor juga dievaluasi dengan cara ini.</p>
 <h3 id="s11-6">11.6 Uji positif palsu</h3>
 <p>Gunakan video yang <strong>seharusnya tidak memicu alarm</strong> (tanpa objek, atau hanya berisi hal yang mudah salah dikenali, misalnya lorong kosong atau area pabrik di malam hari) untuk menguji berapa kali model memberi positif palsu:</p>
 <ol><li>
@@ -1196,7 +1225,7 @@ Pilih <strong>Stream video</strong> atau <strong>Video lokal</strong>.
 </li><li>
 Isi alamat stream: kamera RTSP (misalnya <code>rtsp://admin:&lt;sandi&gt;@192.168.1.64:554/Streaming/Channels/101</code>), atau alamat HTTP-FLV, HLS (m3u8), atau MP4 lewat http. Bisa juga klik <strong>Pilih file video</strong>.
 </li><li>
-Klik <strong>Mulai</strong>. Hasil digambar secara real-time di atas video: kotak untuk model deteksi, kontur untuk model segmentasi, titik dan kerangka untuk model keypoint, dan kelas dengan probabilitas tertinggi di pojok kiri atas untuk model klasifikasi. Bagian atas menampilkan resolusi serta apakah inferensi berjalan di GPU atau CPU.
+Klik <strong>Mulai</strong>. Saat memulai, berturut-turut tampil "Menyiapkan lingkungan runtime…", "Memuat model…", "Menghubungkan ke sumber video…"; setelah gambar muncul, hasil digambar secara real-time di atas video: kotak untuk model deteksi, kontur untuk model segmentasi, titik dan kerangka untuk model keypoint, dan kelas dengan probabilitas tertinggi di pojok kiri atas untuk model klasifikasi. Bagian atas menampilkan resolusi serta apakah inferensi berjalan di GPU atau CPU.
 </li><li>
 Seret slider <strong>Keyakinan</strong> untuk mengatur ambang. Bawaannya memakai ambang yang disarankan dari halaman Evaluasi; setelah diubah, klik "Pakai nilai disarankan 0.xx" untuk mengembalikannya.
 </li><li>
@@ -1212,7 +1241,7 @@ Pilih format:
 </li><li>
 <strong>ONNX (ukuran tetap)</strong>: input tetap [1,3,N,N], untuk framework inferensi yang membutuhkan bentuk tetap;
 </li><li>
-<strong>OpenVINO</strong>: akselerasi untuk CPU Intel, GPU terintegrasi, dan PC industri; dikonversi dan diverifikasi langsung di aplikasi (pemakaian pertama otomatis menginstal OpenVINO);
+<strong>OpenVINO</strong>: akselerasi untuk CPU Intel, GPU terintegrasi, dan PC industri; dikonversi dan diverifikasi langsung di aplikasi (pemakaian pertama otomatis menginstal OpenVINO; jika gagal dipasang, hanya format ini yang dilewati dan format lain tetap diekspor seperti biasa);
 </li><li>
 <strong>Paket konversi TensorRT</strong>: GPU NVIDIA, Jetson; skrip harus dijalankan di perangkat target untuk membuat engine;
 </li><li>
@@ -1221,7 +1250,7 @@ Pilih format:
 </li><li>
 Jika butuh ukuran tetap, atur ukurannya.
 </li><li>
-Pilih lokasi <strong>Ekspor ke</strong> dan <strong>Nama folder</strong>, lalu klik <strong>Ekspor</strong>. Setiap format menampilkan berhasil atau gagal; klik <strong>Buka</strong> untuk melihat.
+Pilih lokasi <strong>Ekspor ke</strong> dan <strong>Nama folder</strong>, lalu klik <strong>Ekspor</strong>. Secara bawaan hanya ONNX yang dicentang. Selama ekspor tampil "Langkah N / M" dan format yang sedang diproses; setelah selesai, setiap format menampilkan berhasil atau gagal; klik <strong>Buka</strong> untuk melihat.
 </li></ol>
 <p>Faster R-CNN bawaan adalah model dua tahap; dukungan NPU (RKNN) dan TensorRT versi lama terhadapnya terbatas, sehingga konversi bisa gagal atau kecepatannya kurang memuaskan. Untuk perangkat seperti ini, sebaiknya latih YOLOX atau model satu tahap lain (RetinaNet, FCOS, SSDLite). ONNX dan OpenVINO aman digunakan.</p>
 <p>Saat mengekspor model YOLOX: ONNX (ukuran dinamis) dan OpenVINO sama seperti model lain; scaling, decoding, dan penghapusan kotak duplikat (NMS) sudah ada di dalam model, jadi hasilnya langsung keluar. ONNX (ukuran tetap), paket konversi TensorRT, dan RKNN memakai format resmi YOLOX (input BGR 0~255, padding 114 di kiri atas, output tanpa NMS). Semua operatornya konvolusi biasa, sehingga NPU dan TensorRT bisa menjalankannya sepenuhnya; pascapemrosesan dijelaskan di README dalam paket konversi.</p>
@@ -1257,17 +1286,17 @@ MQTT: alamat server, topik, nama pengguna, kata sandi (jika tidak diisi, tidak d
 </li><li>
 <strong>Data balik dari lapangan</strong>: frame yang membuat model ragu (keyakinan dalam rentang yang diatur) disimpan ke folder <code>reflux/</code> di paket layanan.
 </li><li>
-Pilih lokasi <strong>Hasilkan ke</strong>, lalu klik <strong>Buat paket layanan inferensi</strong>.
+Pilih lokasi <strong>Hasilkan ke</strong>, lalu klik <strong>Buat paket layanan inferensi</strong>; selama pembuatan tampil "Langkah N / M".
 </li><li>
-Salin seluruh folder ke komputer di lapangan: di Windows klik dua kali <code>run.bat</code>, di Linux jalankan <code>sh run.sh</code>. Konfigurasi ada di <code>config.json</code>, penjelasan di <code>README.md</code>. Komputer di lapangan tidak memerlukan PyTorch maupun GPU; hanya bergantung pada onnxruntime, OpenCV, dan numpy.
+Salin seluruh folder ke komputer di lapangan: di Windows klik dua kali <code>run.bat</code>, di Linux jalankan <code>sh run.sh</code>. Konfigurasi ada di <code>config.json</code>, penjelasan di <code>README.md</code>. Komputer di lapangan tidak memerlukan PyTorch maupun GPU; hanya bergantung pada onnxruntime, OpenCV, dan numpy. Saat pertama dijalankan, perlu Python 3.9 ke atas dan koneksi internet untuk memasang dependensi tersebut; jika pemasangan gagal di tengah jalan, dependensi akan dipasang ulang otomatis saat dijalankan berikutnya.
 </li></ol>
 <h3 id="s14-4">14.4 Data balik dari lapangan</h3>
 <ol><li>
 Saat paket layanan berjalan di lapangan, frame yang membuat model ragu disimpan ke folder <code>reflux/</code>.
 </li><li>
-Salin <code>reflux/</code> kembali secara berkala, lalu di tab <strong>Data balik dari lapangan</strong> klik <strong>Impor gambar dari lapangan</strong> dan pilih folder tersebut.
+Salin <code>reflux/</code> kembali secara berkala, lalu di tab <strong>Data balik dari lapangan</strong> klik <strong>Impor gambar dari lapangan</strong> dan pilih folder tersebut. Progres ditampilkan selama impor, dan bisa dihentikan.
 </li><li>
-Klik <strong>Ke anotasi</strong>, filter "Belum dianotasi", lakukan pra-anotasi dengan model, lalu perbaiki.
+Klik <strong>Anotasi batch ini</strong> untuk mengirim hanya batch yang baru diimpor ke halaman Anotasi, lakukan pra-anotasi dengan model, lalu perbaiki.
 </li><li>
 Latih ulang, buat paket layanan baru, dan ganti <code>model.onnx</code> di lapangan. Model akan makin akurat seiring pemakaian.
 </li></ol>

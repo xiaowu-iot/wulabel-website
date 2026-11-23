@@ -189,18 +189,36 @@ CPU-Version: keine NVIDIA-Grafikkarte.
 </li><li>
 (Optional) <strong>Installationsort</strong>: Standard ist der lokale Anwendungsdatenordner auf Laufwerk C. Ist dort wenig Platz, wähle ein Laufwerk mit mehr Speicher und klicke auf <strong>Speichern</strong>.
 </li><li>
-Klicke auf <strong>Installieren</strong>. Die GPU-Version ist ca. 3 GB groß. uv, Python 3.11 und PyTorch werden automatisch heruntergeladen, unter dem Fortschrittsbalken steht die Restzeit. Das ist nur einmal nötig.
+Klicke auf <strong>Installieren</strong>. Die GPU-Version ist ca. 3 GB groß. uv, Python 3.11 und PyTorch werden automatisch heruntergeladen; angezeigt werden „Schritt N / 5“, der Download-Fortschritt und die Restzeit. Das ist nur einmal nötig.
+<ul><li>
+Bricht die Verbindung ab, wird an der Abbruchstelle weitergeladen; auch bei langsamem Netz schlägt die Installation nicht mittendrin fehl. Willst du aufhören, klicke auf <strong>Abbrechen</strong>.
+</li><li>
+Passt die gewählte PyTorch-Version nicht zu Grafikkarte und Treiber (z. B. GPU-Version ohne NVIDIA-Grafikkarte, eine neuere CUDA-Version als der Treiber unterstützt, oder eine alte Version für die RTX 50-Serie), bekommst du vor dem Start einen Hinweis.
+</li><li>
+Ist der Treiber so alt, dass nur die CPU-Version geht, steht dort, ab welcher Treiberversion du mit der Grafikkarte trainieren kannst.
+</li></ul>
 </li><li>
 Danach wechselt der Status auf <strong>Bereit</strong>, darunter steht „Grafikkarte verfügbar (cuda)“.
+<ul><li>
+Fehlen Komponenten wie numpy, onnx oder opencv, werden sie aufgelistet. <strong>Fehlende Komponenten nachinstallieren</strong> installiert nur diese.
+</li><li>
+Ist die GPU-Version installiert, die Grafikkarte aber nicht nutzbar, erscheint der gelbe Hinweis „Grafikkarte nicht nutzbar, Training derzeit auf der CPU“.
+</li></ul>
+</li><li>
+Schlägt die Installation fehl, kannst du im Fehlerdialog direkt auf <strong>Dieses Problem melden</strong> klicken; das Installationsprotokoll wird automatisch angehängt.
 </li></ol>
 <div class="note">
 <p>Die Trainingsumgebung ist eigenständig und beeinflusst kein anderes Python auf deinem System.</p>
 </div>
 <h3 id="s2-2">2.2 Downloadquelle</h3>
 <ol><li>
+Hast du noch nichts gewählt, werden bei chinesischer Oberfläche standardmäßig die China-Mirrors verwendet, bei allen anderen Sprachen die offiziellen Quellen.
+</li><li>
 Klicke im Bereich „Downloadquelle“ auf <strong>Geschwindigkeit testen und empfehlen</strong>. Die Software lädt von der offiziellen Quelle und von den China-Mirrors jeweils einige MB herunter und wählt automatisch die schnellere.
 </li><li>
 Mit „China-Mirrors“ werden auch Hilfsmodelle wie SAM und Text-Prompt von einem Mirror in China (hf-mirror.com) geladen.
+</li><li>
+uv (Werkzeug zur Python-Installation) und ffmpeg (zum Extrahieren von Videoframes) werden normalerweise automatisch heruntergeladen. Klappt das nicht, installierst du sie selbst und gibst ihren Ort unter „uv und ffmpeg (erweitert)“ an.
 </li></ol>
 <h3 id="s2-3">2.3 Xuntong AI (optional)</h3>
 <p>Das brauchst du nur, wenn du mit Modellen der Xuntong AI-Plattform automatisch annotieren, Modelle hochladen, Alarmbilder abrufen oder online über das „Offizielle Xuntong-Relay“ zusammenarbeiten willst:</p>
@@ -228,7 +246,7 @@ Klicke auf <strong>Speichern</strong>. Die Umgebung braucht torch, torchvision, 
 Zurück zur Umgebung der Software: Pfad leeren und speichern.
 </li></ol>
 <h3 id="s2-5">2.5 Nach Updates suchen</h3>
-<p>Beim Start prüft die Software einmal, ob es eine neue Version gibt. Wenn ja, erscheint unten rechts ein Hinweis. Klicke auf <strong>Jetzt aktualisieren</strong>: Die Software lädt die neue Version im Hintergrund, prüft sie, installiert sie automatisch und startet danach von selbst neu. Du musst zwischendurch nichts anklicken (unter Windows siehst du nur einen Installationsbalken; unter Linux mit .deb-Installation klappt das automatische Update ab v0.4.2 ebenfalls, eventuell musst du einmal das Systempasswort eingeben). Projekte und Daten bleiben erhalten (ab v0.4.1). Du kannst auch auf „Herunterladen“ klicken, um die Download-Seite zu öffnen. Willst du für eine Version keinen Hinweis mehr sehen, klicke auf „Für diese Version nicht mehr erinnern“. Ganz unten in den Einstellungen kannst du unter „Info und Updates“ auch manuell auf <strong>Nach Updates suchen</strong> klicken.</p>
+<p>Beim Start prüft die Software einmal, ob es eine neue Version gibt. Wenn ja, erscheint unten rechts ein Hinweis. Klicke auf <strong>Jetzt aktualisieren</strong>: Die Software lädt die neue Version im Hintergrund, prüft sie, installiert sie automatisch und startet danach von selbst neu. Du musst zwischendurch nichts anklicken (unter Windows siehst du nur einen Installationsbalken; unter Linux mit .deb-Installation klappt das automatische Update ab v0.4.2 ebenfalls, eventuell musst du einmal das Systempasswort eingeben). Projekte und Daten bleiben erhalten (ab v0.4.1). Du kannst auch auf „Herunterladen“ klicken, um die Download-Seite zu öffnen. Willst du für eine Version keinen Hinweis mehr sehen, klicke auf „Für diese Version nicht mehr erinnern“. Klickst du auf Aktualisieren, während ein Training, die Installation der Trainingsumgebung, ein Live-Test oder eine Zusammenarbeit läuft, werden diese Aufgaben zuerst aufgelistet, und du kannst <strong>Später</strong> wählen. Während das Update heruntergeladen wird, kannst du den Dialog schließen; der Download läuft im Hintergrund weiter und wird danach automatisch installiert. Ganz unten in den Einstellungen kannst du unter „Info und Updates“ auch manuell auf <strong>Nach Updates suchen</strong> klicken.</p>
 <p>Bei der Prüfung werden nur Softwareversion, Betriebssystemtyp und eine zufällige anonyme ID gesendet, um grob zu zählen, wie viele Personen die Software nutzen. Bilder, Projekte und persönliche Daten werden nicht übertragen. Willst du keine Online-Prüfung, schalte unter „Info und Updates“ <strong>Beim Start automatisch nach Updates suchen</strong> aus.</p>
 <h3 id="s2-6">2.6 Sprache, Darstellung und der Xuntong-AI-Schalter</h3>
 <p>Oben auf der Seite Einstellungen kannst du Folgendes ändern:</p>
@@ -293,7 +311,7 @@ oder klicke auf <strong>Weitere Importoptionen → Bilddateien importieren</stro
 oder zieh Bilder und Ordner direkt <strong>ins Fenster</strong> und lass los, sobald „Loslassen, um Bilder oder Videos zu importieren“ erscheint. Ziehst du eine Videodatei hinein, öffnet sich direkt der Dialog „Frames aus Video extrahieren“ (siehe 4.2).
 </li></ul>
 </li><li>
-Beim Import siehst du den Fortschritt „N / M Bilder verarbeitet (Fingerabdrücke berechnen, Miniaturen erzeugen)“. Hast du das Falsche gewählt, klicke auf <strong>Stoppen</strong>; bereits verarbeitete Bilder werden trotzdem übernommen. Am Ende steht, wie viele Bilder neu sind und wie viele Duplikate übersprungen wurden. Mit <strong>Annotieren starten</strong> im Hinweis geht es direkt zur Seite „Annotieren“.
+Beim Import wird der Fortschritt in zwei Phasen angezeigt: zuerst „N / M Bilder verarbeitet (Fingerabdrücke berechnen, Miniaturen erzeugen)“, dann „Kopieren und Schreiben: N / M Bilder“ (bei „Nur Originalpfade referenzieren“ heißt es „Wird ins Projekt geschrieben“). Auch zehntausende Bilder auf einmal bringen die Software nicht zum Stocken, und die Miniaturen bleiben während des Imports sichtbar. Hast du das Falsche gewählt, klicke auf <strong>Stoppen</strong>; bereits verarbeitete Bilder werden trotzdem übernommen. Am Ende steht, wie viele Bilder neu sind und wie viele Duplikate übersprungen wurden. Mit <strong>Annotieren starten</strong> im Hinweis geht es direkt zur Seite „Annotieren“.
 </li></ol>
 <p>Beim Import werden Bilder automatisch <strong>nach Inhalt dedupliziert</strong> (dasselbe Bild wird nicht zweimal importiert) und anhand der EXIF-Daten <strong>richtig gedreht</strong>.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Beispielbilder aus Inspektionsszenen"><figcaption>Beispiel: importierte Bilder aus Inspektionsszenen – falsch parkende Autos in Feuerwehrzufahrten, E-Roller im Aufzug, fehlende Schutzhelme, Haustiere, Rauchen, Rauch und Feuer usw.</figcaption></figure>
@@ -381,7 +399,7 @@ Am Ende steht z. B. „YOLO-Datensatz importiert“ und welche Klassen neu hinzu
 </li><li>
 <strong>Alle Bilder entfernen</strong>: Löscht alle Bilder des Projekts.
 </li></ul>
-<p>Beim Löschen werden die Annotationen der Bilder mitgelöscht und können nicht wiederhergestellt werden. Gelöscht werden die ins Projekt kopierten Bilder, die Originale auf deinem Computer bleiben unberührt.</p>
+<p>Beim Löschen werden die Annotationen der Bilder mitgelöscht und können nicht wiederhergestellt werden. Gelöscht werden die ins Projekt kopierten Bilder, die Originale auf deinem Computer bleiben unberührt. Löschst du viele Bilder, zeigt der Dialog den Fortschritt an.</p>
 <h3 id="s4-6">4.6 Bildqualitätsprüfung</h3>
 <p>Unscharfe, zu dunkle oder überbelichtete Bilder sind mühsam zu annotieren und können das Modell beim Training in die Irre führen. Sortier sie vorher aus:</p>
 <ol><li>
@@ -577,7 +595,7 @@ Danach springst du automatisch zum letzten verfolgten Frame. Sitzt eine Box schi
 <ol><li>
 Wähle eine Klasse und drücke <span class="kbd">S</span> (oder klicke links auf die SAM-Schaltfläche).
 </li><li>
-Beim ersten Mal werden Komponenten installiert und das Modell heruntergeladen. Das kann einige Minuten dauern; im Bild steht „SAM wird vorbereitet…“. Mit NVIDIA-Grafikkarte wird SAM ViT-B verwendet, sonst das kompakte SlimSAM.
+Beim ersten Mal werden Komponenten installiert und das Modell heruntergeladen. Das kann einige Minuten dauern; im Bild steht „SAM wird vorbereitet…“, unten rechts stehen „Wird heruntergeladen und installiert“ und der Fortschritt jeder Datei (bei Abbruch wird weitergeladen; nur einmal nötig). Mit NVIDIA-Grafikkarte wird SAM ViT-B verwendet, sonst das kompakte SlimSAM.
 </li><li>
 <strong>Klicke einmal</strong> auf das Objekt, und seine Kontur wird automatisch ausgewählt (Vorschau).
 <ul><li>
@@ -663,7 +681,7 @@ Mit trainiertem Modell: „Prüfung mit Modell: Modellname · mAP50 …“; Rege
 ohne Modell: „Nur Regelprüfung (ohne Modell)“.
 </li></ul>
 </li><li>
-Klicke auf <strong>Datencheck starten</strong>.
+Klicke auf <strong>Datencheck starten</strong>. Der Fortschritt wird in Phasen angezeigt: „Duplikatsuche: Fingerabdrücke berechnen“ → „Duplikatsuche: paarweiser Vergleich“ → „Prüfung mit Modell“. Bei vielen Bildern dauert das einige Minuten; du kannst auf <strong>Stoppen</strong> klicken (das Ergebnis dieses abgebrochenen Laufs wird nicht gespeichert). Verlässt du die Seite „Datencheck“ und kommst zurück, siehst du den Fortschritt des laufenden Checks. Die Fingerabdrücke geprüfter Bilder werden zwischengespeichert, beim nächsten Mal werden nur neu hinzugekommene Bilder berechnet.
 </li><li>
 Die Ergebnisse sind nach Problem sortiert:
 <div class="tbl"><table><thead><tr>
@@ -933,7 +951,7 @@ Kopiere die fertigen Paketordner zurück.
 </li><li>
 Wähle den Paketordner. Optionen: <strong>Bei Konflikten mit der Paketversion überschreiben</strong> (Bilder, die nach der Aufteilung auch im ursprünglichen Projekt geändert wurden; standardmäßig wird nicht überschrieben), <strong>Auch Bilder importieren, die der Annotator im Paket hinzugefügt hat</strong>.
 </li><li>
-Klicke auf <strong>Zusammenführen</strong>. Das Ergebnis zeigt, wie viele Bilder zusammengeführt wurden, wie viele unverändert sind, wie viele neu sind und wie viele Konflikte es gibt. Bei Konflikten klicke auf <strong>Einzeln durchsehen</strong>.
+Klicke auf <strong>Zusammenführen</strong>; darunter wird der Fortschritt angezeigt. Das Ergebnis zeigt, wie viele Bilder zusammengeführt wurden, wie viele unverändert sind, wie viele neu sind und wie viele Konflikte es gibt. Bei Konflikten klicke auf <strong>Einzeln durchsehen</strong>.
 </li></ol>
 <h2 id="s10"><span class="num">10</span> Training</h2>
 <p>Klicke links auf <strong>Trainieren</strong>. Vor dem ersten Training muss die Trainingsumgebung installiert sein (siehe Kapitel 2). Fehlt sie, zeigt die Seite <strong>Installieren</strong> an.</p>
@@ -951,7 +969,7 @@ Klicke auf <strong>Zusammenführen</strong>. Das Ergebnis zeigt, wie viele Bilde
 <div class="tbl"><table><thead><tr>
 <th>Option</th><th>Erklärung</th>
 </tr></thead><tbody>
-<tr><td>Ausgangspunkt</td><td>Standard ist „Mit vortrainierten Gewichten beginnen (von Grund auf)“. Hast du neue Daten ergänzt, kannst du „Fortgesetzt von „Trainingslauf““ wählen. Das ist schneller und stabiler als von Grund auf; haben sich die Klassen geändert, wird der Klassifizierungsteil neu gelernt.</td></tr>
+<tr><td>Ausgangspunkt</td><td>Standard ist „Mit vortrainierten Gewichten beginnen (von Grund auf)“. Hast du neue Daten ergänzt, kannst du „Von „Trainingslauf“ weitertrainieren“ wählen. Das ist schneller und stabiler als von Grund auf; haben sich die Klassen geändert, wird der Klassifizierungsteil neu gelernt.</td></tr>
 <tr><td>Modell</td><td>Je nach Projektaufgabe aufgelistet. „Empfohlen“ ist auf diesen Computer abgestimmt: Für Erkennungsprojekte ohne dedizierte Grafikkarte YOLOX-Tiny, ab 4 GB Grafikspeicher YOLOX-S, ab 8 GB YOLOX-M, auf dem Mac YOLOX-S. Neue Erkennungsprojekte starten mit YOLOX-S. Beim Weitertrainieren wird das Modell jenes Laufs verwendet.</td></tr>
 <tr><td>Epochen</td><td>Je weniger Daten, desto mehr Epochen. Meist 20~50.</td></tr>
 <tr><td>Eingabegröße</td><td>Für kleine Objekte (entfernte Personen, Schutzhelme) eine große Eingabegröße, das macht es langsamer. Klassifizierung meist 224.</td></tr>
@@ -1009,7 +1027,7 @@ Klicke auf <strong>Vorschau</strong>, um einige Bilder nach zufälliger Augmenti
 <ol><li>
 Wirf vor dem Start einen Blick auf „~N Schritte pro Epoche · insgesamt ~M“ über der Schaltfläche. Bei zu wenigen Bildern (unter 20 im Trainingsset) oder zu wenigen Schritten insgesamt (unter ca. 300) erscheint beim Klick auf <strong>Training starten</strong> zuerst eine Warnung: So lernt das Modell meist nichts, und die Metriken bleiben womöglich bei 0. Annotiere am besten mehr Bilder oder erhöhe wie vorgeschlagen die Epochen; bei sehr wenigen Daten kannst du auch zuerst Faster R-CNN MobileNetV3 nehmen. Willst du wirklich nur etwas ausprobieren, klicke auf <strong>Trotzdem starten</strong>. Auch wenn das Validierungsset nur ein oder zwei Bilder hat, kommt eine Warnung: Die Metriken schwanken dann stark und sind nicht verlässlich.
 </li><li>
-Klicke auf <strong>Training starten</strong>. Beim ersten Mal werden die vortrainierten Gewichte heruntergeladen, angezeigt wird „Wird vorbereitet…“.
+Klicke auf <strong>Training starten</strong>. Zuerst werden die Trainingsdaten vorbereitet (bei vielen Bildern steht unter der Schaltfläche „Trainingsdaten werden vorbereitet N/M“). Verwendest du ein Modell zum ersten Mal, werden die vortrainierten Gewichte heruntergeladen; die Trainingsseite zeigt „Vortrainierte Gewichte Dateiname werden geladen: geladen / gesamt MB · Geschwindigkeit“, unten rechts gibt es ebenfalls einen Fortschrittsbalken. Bricht die Verbindung ab, wird weitergeladen; nach dem ersten Download ist das nicht mehr nötig.
 </li><li>
 Während des Trainings siehst du „Epoche N / M · Fortschritt der Epoche · Loss · geschätzte Restzeit“, darunter die <strong>Loss</strong>-Kurve, die Kurven der Metriken auf dem <strong>Validierungsset</strong> und das <strong>Protokoll</strong>.
 <ul><li>
@@ -1020,7 +1038,15 @@ Scrollst du im Protokoll nach oben, wirst du nicht wieder nach unten gezogen; bi
 Konnten die vortrainierten Gewichte nicht heruntergeladen werden (meist ein Netzwerkproblem) oder bleiben die Metriken 10 Epochen in Folge bei 0, erscheint oben auf der Seite ein gelber Hinweisbalken mit möglichen Ursachen und Tipps, was zu tun ist.
 </li></ul>
 </li><li>
-Zum vorzeitigen Beenden klickst du auf <strong>Stoppen</strong>; nach der Bestätigung wird der aktuelle Batch noch fertig gerechnet. Das bisher beste Modell bleibt erhalten, und du kannst es später zum „Weitertrainieren“ auswählen.
+Zum vorzeitigen Beenden klickst du auf <strong>Stoppen</strong>; nach der Bestätigung wird der aktuelle Batch noch fertig gerechnet. Die fertigen Epochen und das bisher beste Modell bleiben erhalten.
+<ul><li>
+Schließt du die Software, während das Training noch läuft, fragt sie zuerst nach („Das Training ist noch nicht fertig. Beim Schließen wird es abgebrochen“), damit du es nicht versehentlich beendest.
+</li></ul>
+</li><li>
+<strong>Ab Unterbrechung fortsetzen</strong>: Wurde das Training gestoppt, die Software geschlossen oder das Training durch einen Fehler abgebrochen, erscheint bei diesem Trainingslauf die Schaltfläche <strong>Training fortsetzen</strong>. Damit läuft das Training im selben Trainingslauf ab der letzten fertigen Epoche mit den restlichen Epochen weiter; Kurven und Protokoll werden fortgeführt, du musst nicht von vorn anfangen. Läuft das Training normal zu Ende, wird der Zwischenstand automatisch gelöscht (bei großen Modellen sind das mehrere hundert MB).
+<ul><li>
+Das ist etwas anderes als „Von „Trainingslauf“ weitertrainieren“ beim Ausgangspunkt: Dort wird ein fertig trainiertes Modell als Ausgangspunkt für einen neuen Trainingslauf genommen, praktisch, wenn du neue Daten ergänzt hast.
+</li></ul>
 </li><li>
 Am Ende des Trainings kommt eine Systembenachrichtigung, und das Taskleistensymbol blinkt kurz (so merkst du es auch, wenn die Software im Hintergrund läuft). In der Software erscheint unten rechts „Training abgeschlossen“, mit der besten Metrik und einer Bewertung (schwach / mittel / brauchbar):
 <ul><li>
@@ -1036,11 +1062,14 @@ Bei Trainingsfehlern werden häufige Fehler in verständliche Sprache übersetzt
 <h3 id="s10-5">10.5 Trainingsläufe und Vergleich</h3>
 <p>Jedes Training wird automatisch als <strong>Trainingslauf</strong> gespeichert, mit Zeit, Modell, Daten, Epochen, Metriken und Status (Training läuft / Fertig / Gestoppt / Fehlgeschlagen). Für jeden Lauf kannst du:</p>
 <ul><li>
-<strong>Evaluierung ansehen</strong> (öffnet die Evaluierung genau dieses Trainingslaufs), <strong>ONNX exportieren</strong>, <strong>Trainingsordner öffnen</strong>, löschen. Läufe, die noch trainieren, kannst du erst nach dem Ende evaluieren und bereitstellen.
+<strong>Evaluierung ansehen</strong> (öffnet die Evaluierung genau dieses Trainingslaufs), <strong>ONNX exportieren</strong> (mit Fortschrittsanzeige beim Export), <strong>Trainingsordner öffnen</strong>, löschen. Läufe, die noch trainieren, kannst du erst nach dem Ende evaluieren und bereitstellen.
+</li><li>
+Gestoppte, unterbrochene oder fehlgeschlagene Läufe haben <strong>Training fortsetzen</strong> (siehe 10.4).
 </li></ul>
+<p><strong>Mehrere löschen</strong>: Wähle in den Trainingsläufen einige aus, klicke auf <strong>Auswahl löschen (N)</strong> und bestätige; sie werden gemeinsam gelöscht (Modelldateien, Protokolle und die Kopie des Datensatzes für diesen Lauf werden entfernt und lassen sich nicht wiederherstellen). Läufe, die noch trainieren, lassen sich nicht auswählen.</p>
 <p><strong>Trainingsläufe vergleichen</strong>:</p>
 <ol><li>
-Wähle in den Trainingsläufen <strong>zwei oder mehr</strong> Läufe aus.
+Wähle in den Trainingsläufen <strong>zwei oder mehr</strong> Läufe aus (höchstens 8 gleichzeitig).
 </li><li>
 Klicke auf <strong>Auswahl vergleichen (N)</strong>.
 </li><li>
@@ -1104,7 +1133,7 @@ Darunter steht der <strong>empfohlene Schwellenwert pro Klasse</strong>.
 Der empfohlene Schwellenwert wird automatisch in den Live-Test und das Inferenz-Servicepaket auf der Seite „Bereitstellen“ übernommen, als Standard-Konfidenzschwellenwert.
 </li></ol>
 <h3 id="s11-5">11.5 Mit aktuellen Daten evaluieren</h3>
-<p>Hast du Daten ergänzt oder Annotationen geändert, musst du nicht neu trainieren: Klicke auf <strong>Mit aktuellen Daten evaluieren</strong>, und die Metriken werden mit den aktuell annotierten Daten (Validierungs- / Testset) neu berechnet. Importierte externe Modelle werden ebenfalls so evaluiert.</p>
+<p>Hast du Daten ergänzt oder Annotationen geändert, musst du nicht neu trainieren: Klicke auf <strong>Mit aktuellen Daten evaluieren</strong>, und die Metriken werden mit den aktuell annotierten Daten (Validierungs- / Testset) neu berechnet; angezeigt wird „Validierungsset wird evaluiert: N/M Bilder“. Importierte externe Modelle werden ebenfalls so evaluiert.</p>
 <h3 id="s11-6">11.6 Fehlalarmtest</h3>
 <p>Teste mit einem Video, das <strong>keinen Alarm auslösen sollte</strong> (ohne Objekte oder nur mit leicht verwechselbaren Dingen, z. B. ein leerer Gang oder ein Werksgelände bei Nacht), wie oft das Modell fälschlich alarmiert:</p>
 <ol><li>
@@ -1196,7 +1225,7 @@ Wähle <strong>Videostreams</strong> oder <strong>Lokales Video</strong>.
 </li><li>
 Gib die Stream-Adresse ein: eine RTSP-Kamera (z. B. <code>rtsp://admin:Passwort@192.168.1.64:554/Streaming/Channels/101</code>) oder eine HTTP-FLV-, HLS- (m3u8) oder MP4-Adresse über http. Du kannst auch auf <strong>Videodatei wählen</strong> klicken.
 </li><li>
-Klicke auf <strong>Start</strong>. Die Ergebnisse erscheinen live im Bild: Boxen bei Erkennungsmodellen, Umrisse bei Segmentierungsmodellen, Punkte und Skelett bei Keypoint-Modellen und die wahrscheinlichsten Klassen oben links bei Klassifizierungsmodellen. Oben stehen die Auflösung und ob GPU oder CPU rechnet.
+Klicke auf <strong>Start</strong>. Beim Start erscheinen nacheinander „Laufzeitumgebung wird vorbereitet…“, „Modell wird geladen…“ und „Verbindung zur Videoquelle wird hergestellt…“. Sobald das Bild da ist, erscheinen die Ergebnisse live: Boxen bei Erkennungsmodellen, Umrisse bei Segmentierungsmodellen, Punkte und Skelett bei Keypoint-Modellen und die wahrscheinlichsten Klassen oben links bei Klassifizierungsmodellen. Oben stehen die Auflösung und ob GPU oder CPU rechnet.
 </li><li>
 Zieh den Schieberegler <strong>Konfidenz</strong>, um den Schwellenwert anzupassen. Standard ist der empfohlene Schwellenwert von der Seite „Evaluieren“; hast du ihn geändert, kommst du mit „Empfohlenen Wert 0.xx verwenden“ wieder dorthin zurück.
 </li><li>
@@ -1212,7 +1241,7 @@ Wähle die Formate:
 </li><li>
 <strong>ONNX (feste Größe)</strong>: Eingabe fest auf [1,3,N,N], für Inferenz-Frameworks, die eine feste Form brauchen;
 </li><li>
-<strong>OpenVINO</strong>: Beschleunigung für Intel-CPUs, integrierte Grafik und Industrie-PCs; Konvertierung und Prüfung direkt in der Software (OpenVINO wird beim ersten Mal automatisch installiert);
+<strong>OpenVINO</strong>: Beschleunigung für Intel-CPUs, integrierte Grafik und Industrie-PCs; Konvertierung und Prüfung direkt in der Software (OpenVINO wird beim ersten Mal automatisch installiert; klappt das nicht, wird nur dieses Format übersprungen, die anderen werden normal exportiert);
 </li><li>
 <strong>TensorRT-Konvertierungspaket</strong>: NVIDIA-Grafikkarten, Jetson; die Engine wird mit einem Skript auf dem Zielgerät erzeugt;
 </li><li>
@@ -1221,7 +1250,7 @@ Wähle die Formate:
 </li><li>
 Brauchst du eine feste Größe, stell sie ein.
 </li><li>
-Wähle unter <strong>Exportieren nach</strong> den Ort und den <strong>Ordnernamen</strong> und klicke auf <strong>Exportieren</strong>. Für jedes Format siehst du Erfolg oder Fehler; mit <strong>Öffnen</strong> siehst du dir das Ergebnis an.
+Wähle unter <strong>Exportieren nach</strong> den Ort und den <strong>Ordnernamen</strong> und klicke auf <strong>Exportieren</strong>. Standardmäßig ist nur ONNX ausgewählt. Beim Export werden „Schritt N / M“ und das aktuelle Format angezeigt; danach siehst du für jedes Format Erfolg oder Fehler; mit <strong>Öffnen</strong> siehst du dir das Ergebnis an.
 </li></ol>
 <p>Das integrierte Faster R-CNN ist ein zweistufiges Modell, das von NPUs (RKNN) und älteren TensorRT-Versionen nur eingeschränkt unterstützt wird; die Konvertierung kann fehlschlagen oder langsam laufen. Für solche Geräte trainierst du besser YOLOX oder ein anderes einstufiges Modell (RetinaNet, FCOS, SSDLite). ONNX und OpenVINO sind problemlos nutzbar.</p>
 <p>Export von YOLOX-Modellen: Bei ONNX (dynamische Größe) und OpenVINO ist es wie bei den anderen Modellen. Skalierung, Dekodierung und das Entfernen doppelter Boxen (NMS) sind schon im Modell enthalten, es liefert direkt Ergebnisse. ONNX (feste Größe), TensorRT- und RKNN-Konvertierungspakete verwenden das offizielle YOLOX-Format (Eingabe BGR 0~255, Auffüllen mit 114 oben links, Ausgabe ohne NMS). Die Operatoren sind normale Faltungen, NPU und TensorRT führen alles vollständig aus. Die Nachverarbeitung steht im README des Konvertierungspakets.</p>
@@ -1257,17 +1286,17 @@ MQTT: Serveradresse, Topic, Benutzername, Passwort (leer = keine Weiterleitung).
 </li><li>
 <strong>Felddaten-Rückfluss</strong>: Bilder, bei denen das Modell unsicher ist (Konfidenz im eingestellten Bereich), werden im Ordner <code>reflux/</code> des Servicepakets gespeichert.
 </li><li>
-Wähle unter <strong>Ausgabe nach</strong> den Ort und klicke auf <strong>Inferenz-Servicepaket erstellen</strong>.
+Wähle unter <strong>Ausgabe nach</strong> den Ort und klicke auf <strong>Inferenz-Servicepaket erstellen</strong>; beim Erstellen wird „Schritt N / M“ angezeigt.
 </li><li>
-Kopiere den ganzen Ordner auf den Rechner vor Ort: Unter Windows doppelklickst du <code>run.bat</code>, unter Linux führst du <code>sh run.sh</code> aus. Die Konfiguration steht in <code>config.json</code>, die Erklärung in <code>README.md</code>. Der Rechner vor Ort braucht weder PyTorch noch Grafikkarte, nur onnxruntime, OpenCV und numpy.
+Kopiere den ganzen Ordner auf den Rechner vor Ort: Unter Windows doppelklickst du <code>run.bat</code>, unter Linux führst du <code>sh run.sh</code> aus. Die Konfiguration steht in <code>config.json</code>, die Erklärung in <code>README.md</code>. Der Rechner vor Ort braucht weder PyTorch noch Grafikkarte, nur onnxruntime, OpenCV und numpy. Beim ersten Start muss Python 3.9 oder neuer installiert sein, und diese Abhängigkeiten werden online installiert; bricht die Installation mittendrin ab, wird sie beim nächsten Start automatisch neu ausgeführt.
 </li></ol>
 <h3 id="s14-4">14.4 Felddaten-Rückfluss</h3>
 <ol><li>
 Läuft das Servicepaket vor Ort, speichert es Bilder, bei denen das Modell unsicher ist, im Ordner <code>reflux/</code>.
 </li><li>
-Kopiere <code>reflux/</code> regelmäßig zurück, klicke im Tab <strong>Felddaten-Rückfluss</strong> auf <strong>Felddaten-Bilder importieren</strong> und wähle diesen Ordner.
+Kopiere <code>reflux/</code> regelmäßig zurück, klicke im Tab <strong>Felddaten-Rückfluss</strong> auf <strong>Felddaten-Bilder importieren</strong> und wähle diesen Ordner. Beim Import wird der Fortschritt angezeigt, du kannst ihn stoppen.
 </li><li>
-Klicke auf <strong>Zum Annotieren</strong>, filtere nach „Nicht annotiert“, lass das Modell vorannotieren und korrigiere.
+Klicke auf <strong>Diesen Batch annotieren</strong>: Nur die gerade importierten Bilder kommen auf die Seite „Annotieren“. Lass das Modell vorannotieren und korrigiere.
 </li><li>
 Trainiere neu, erstelle ein neues Servicepaket und ersetze vor Ort die <code>model.onnx</code>. So wird das Modell mit der Zeit immer genauer.
 </li></ol>
