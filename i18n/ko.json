@@ -191,5 +191,10 @@
   "{svg1} 下载 Mac 版 v0.6.3": "{svg1} Mac 버전 v0.6.3 다운로드",
   "{svg1} 下载 Linux 版 v0.6.3（.deb）": "{svg1} Linux 버전 v0.6.3(.deb) 다운로드",
   "审核": "검수",
-  "空格": "Space"
+  "空格": "Space",
+  "最新版 v0.6.4": "최신 버전 v0.6.4",
+  "{svg1} 下载 Windows 版 v0.6.4": "{svg1} Windows 버전 v0.6.4 다운로드",
+  "{svg1} 下载 Mac 版 v0.6.4": "{svg1} Mac 버전 v0.6.4 다운로드",
+  "{svg1} 下载 Linux 版 v0.6.4（.deb）": "{svg1} Linux 버전 v0.6.4(.deb) 다운로드",
+  "场景": "상황"
 }
