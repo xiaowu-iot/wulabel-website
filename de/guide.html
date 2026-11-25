@@ -277,6 +277,7 @@ Klicke auf der Seite <strong>Projekte</strong> auf <strong>Neues Projekt</strong
 <tr><td>Objekterkennung</td><td>Rechteckige Box</td><td>Position von Schutzhelmen, Fahrzeugen, Rauch und Feuer finden</td></tr>
 <tr><td>Instanzsegmentierung</td><td>Polygon-Kontur</td><td>Genaue Formen: Pfützen, Müllhaufen, Defektbereiche</td></tr>
 <tr><td>Bildklassifizierung</td><td>Eine Klasse pro Bild</td><td>Bild „normal / auffällig“, Szenen einordnen</td></tr>
+<tr><td>Multi-Label-Klassifizierung</td><td>Mehrere Klassen pro Bild</td><td>Mehreres in einem Bild: mehrere Schäden an einem Produkt, mehrere Szenenmerkmale</td></tr>
 <tr><td>Keypoints</td><td>Objektbox + Punkte nach Vorlage</td><td>Körperhaltung (Sturz, Klettern), wichtige Teile von Objekten</td></tr>
 </tbody></table></div>
 </li><li>
@@ -284,6 +285,42 @@ Klicke auf der Seite <strong>Projekte</strong> auf <strong>Neues Projekt</strong
 </li><li>
 Klicke auf <strong>Erstellen</strong>. Es erscheint „Projekt „…“ erstellt“, und das Projekt öffnet sich automatisch.
 </li></ol>
+<h3>Den passenden Aufgabentyp wählen</h3>
+<p>Der Aufgabentyp lässt sich nach dem Erstellen nicht mehr ändern. Kläre deshalb vorher diese drei Fragen:</p>
+<ol><li>
+<strong>Musst du wissen, wo etwas im Bild ist?</strong> Brauchst du die Position oder willst du zählen, nimm Objekterkennung, Instanzsegmentierung oder Keypoints. Geht es nur darum, „was das Bild zeigt und welches Problem es gibt“, nimm Bildklassifizierung oder Multi-Label-Klassifizierung.
+</li><li>
+<strong>Wie genau muss die Position sein?</strong> Reicht eine ungefähre Position (eine Box), nimm <strong>Objekterkennung</strong>; brauchst du genaue Formen, Flächen oder Ränder, nimm <strong>Instanzsegmentierung</strong>; willst du wissen, wo die einzelnen Teile einer Person oder eines Objekts sind (Kopf, Hände, Füße), nimm <strong>Keypoints</strong>.
+</li><li>
+<strong>Wie viele Aussagen hat ein Bild?</strong> Gibt es nur eine und schließen sich die Möglichkeiten gegenseitig aus (Gutteil oder Ausschuss, Tag oder Nacht), nimm <strong>Bildklassifizierung</strong>; können mehrere gleichzeitig zutreffen (verkratzt und Zubehör fehlt), nimm <strong>Multi-Label-Klassifizierung</strong>.
+</li></ol>
+<p>Was in typischen Fällen passt:</p>
+<div class="tbl"><table><thead><tr>
+<th>Fall</th><th>Empfohlener Typ</th><th>So annotierst du</th>
+</tr></thead><tbody>
+<tr><td>Schutzhelme und Warnwesten auf Baustellen, Personen zählen</td><td>Objekterkennung</td><td>Um jeden Kopf und jede Warnweste eine Box ziehen</td></tr>
+<tr><td>Rauch, offenes Feuer, Fahrzeuge, Fußgänger</td><td>Objekterkennung</td><td>Jedes Objekt mit einer Box umrahmen; Rauch und Feuer sind unregelmäßig geformt, der ungefähre Bereich reicht</td></tr>
+<tr><td>Ausdehnung und Fläche von Pfützen, Ölaustritt, Müllhaufen</td><td>Instanzsegmentierung</td><td>Kontur nachzeichnen</td></tr>
+<tr><td>Position von Rissen, Kratzern und Abplatzungen auf Produktoberflächen</td><td>Instanzsegmentierung (wenn die Form zählt) oder Objekterkennung (wenn nur die Position zählt)</td><td>Lange, schmale oder unregelmäßige Defekte als Kontur, sonst als Box</td></tr>
+<tr><td>Haltungen wie Sturz, Klettern, Hand heben</td><td>Keypoints</td><td>Erst eine Box um die Person ziehen, dann die 17 Punkte nach Vorlage setzen</td></tr>
+<tr><td>Gutteil / Ausschuss an der Fertigungslinie, Messgerät normal / auffällig</td><td>Bildklassifizierung</td><td>Pro Bild mit einer Zifferntaste eine Klasse wählen</td></tr>
+<tr><td>Szenen einordnen: Tag / Nacht, innen / außen</td><td>Bildklassifizierung</td><td>Wie oben</td></tr>
+<tr><td>E-Commerce-Retouren: Schadensart bestimmen (Lüfterflügel beschädigt, Staub/Flecken, Zubehör fehlt …)</td><td>Multi-Label-Klassifizierung</td><td>Pro Bild alle sichtbaren Schäden ankreuzen, bei einwandfreien Artikeln „Neu“ ankreuzen</td></tr>
+<tr><td>Attribute für Produktfotos (Farbe, Modell, mit oder ohne Verpackung)</td><td>Multi-Label-Klassifizierung</td><td>Pro Bild alle zutreffenden Attribute ankreuzen</td></tr>
+</tbody></table></div>
+<p>Häufige Fehlgriffe:</p>
+<ul><li>
+<strong>Klassifizierung oder Erkennung</strong>: Sind mehrere Objekte im Bild, sind die Objekte klein oder musst du Positionen oder Anzahlen melden, nimm Erkennung. Hat das ganze Bild nur ein Hauptmotiv und interessiert dich nur, was es ist, nimm Klassifizierung. Das Annotieren geht damit viel schneller (eine Taste pro Bild).
+</li><li>
+<strong>Single-Label oder Multi-Label</strong>: Schließen sich die Klassen gegenseitig aus und passt zu jedem Bild nur eine, nimm Bildklassifizierung; können mehrere gleichzeitig zutreffen, nimm Multi-Label-Klassifizierung. Im Multi-Label-Projekt braucht jedes Bild mindestens eine Klasse. Leg deshalb für einwandfreie Bilder eine Klasse wie „Neu“ oder „Normal“ an.
+</li><li>
+<strong>Erkennung oder Segmentierung</strong>: Für Alarme, Zählen oder Positionen reicht Erkennung; Segmentierung brauchst du nur für Flächen oder genaue Ränder. Segmentieren dauert deutlich länger als Boxen ziehen.
+</li><li>
+<strong>Sehr kleine Probleme</strong>: Nimmt ein Defekt nur einen winzigen Teil des Bildes ein, erkennt die Klassifizierung des ganzen Bildes ihn womöglich nicht. Wechsle dann zur Erkennung und umrahme den Defekt, oder fotografiere näher, damit der Defekt mehr vom Bild ausfüllt.
+</li><li>
+<strong>Trainingsbilder</strong>: Trainiere nicht direkt mit zusammengesetzten Vergleichsbildern oder Bildern mit eingezeichneten roten Kreisen oder Text. Das Modell lernt sonst womöglich „roter Kreis = Problem“. Nimm möglichst die Originalbilder.
+</li></ul>
+<p>Wenn du unsicher bist, leg zuerst ein kleines Projekt an, annotiere ein paar Dutzend Bilder, trainiere einmal und entscheide anhand der Evaluierungsergebnisse.</p>
 <h3 id="s3-2">3.2 Projekt öffnen</h3>
 <ul><li>
 In der Liste <strong>Zuletzt verwendete Projekte</strong> genügt ein Klick. Die Liste zeigt, wann du jedes Projekt zuletzt geöffnet hast.
@@ -505,6 +542,9 @@ Schaltest du rechts <strong>Automatisch weiter</strong> ein, springst du nach de
 </li><li>
 Mit <span class="kbd">Del</span> entfernst du die Klasse dieses Bildes; mit <span class="kbd">Ctrl+D</span> übernimmst du die Klasse des vorherigen Bildes.
 </li></ol>
+<p>In einem Projekt zur <strong>Multi-Label-Klassifizierung</strong> kann ein Bild mehrere Klassen haben: <span class="kbd">1–9</span> schaltet eine Klasse ein und beim nächsten Drücken wieder aus, danach <span class="kbd">Enter</span>; <span class="kbd">Del</span> entfernt alle, <span class="kbd">Ctrl+D</span> übernimmt alle Klassen des vorherigen Bildes und <span class="kbd">P</span> lässt das Modell alle Klassen ankreuzen, deren Score die Konfidenz erreicht. Die Seite Evaluieren nutzt <strong>mAP</strong> als Hauptkennzahl, dazu den Anteil exakter Übereinstimmungen, und zeigt Fehler als „Fehlt: … · Zu viel: …“.</p>
+<p>Bilder, die du schon für die Objekterkennung (oder Segmentierung, Keypoints) annotiert hast, musst du nicht neu annotieren: Wähle auf der Seite <strong>Daten</strong> des ursprünglichen Projekts <strong>Verwalten → In Multi-Label-Klassifizierungsprojekt umwandeln</strong>. Es entsteht ein neues Multi-Label-Projekt, in dem jedes Bild alle darauf annotierten Klassen bekommt; Bilder mit „Keine Objekte“ können eine Klasse wie „Normal“ erhalten. Das ursprüngliche Projekt bleibt unverändert.</p>
+<p>Manche Klassen sind schwerer zu erkennen als andere („Staub und Flecken“ erzielt z. B. meist niedrigere Werte), deshalb berechnet die Tabelle der empfohlenen Schwellen auf der Seite „Evaluieren“ für jede Klasse eine eigene. Live-Prüfung, Stapelerkennung und Inferenzdienst-Paket auf der Seite <strong>Bereitstellen</strong> haben <strong>Für jede Klasse ihre eigene empfohlene Schwelle verwenden</strong> standardmäßig aktiviert, sodass jede Klasse nach ihrer eigenen Schwelle beurteilt wird; deaktiviere es, um für alle Klassen dieselbe Schwelle zu nutzen.</p>
 <h3 id="s5-6">5.6 Keypoints</h3>
 <ol><li>
 Sieh dir zuerst rechts die <strong>Keypoint-Vorlage</strong> an. Standard ist „COCO Person 17 Punkte“ (Nase, linkes Auge, rechtes Auge … linker Knöchel, rechter Knöchel). Zum Ändern klickst du auf <strong>Bearbeiten</strong>:
@@ -1076,7 +1116,7 @@ Klicke auf <strong>Vorschau</strong>, um einige Bilder nach zufälliger Augmenti
 </li></ol>
 <h3 id="s10-4">10.4 Training starten und verfolgen</h3>
 <ol><li>
-Wirf vor dem Start einen Blick auf „~N Schritte pro Epoche · insgesamt ~M“ über der Schaltfläche. Bei zu wenigen Bildern (unter 20 im Trainingsset) oder zu wenigen Schritten insgesamt (unter ca. 300) erscheint beim Klick auf <strong>Training starten</strong> zuerst eine Warnung: So lernt das Modell meist nichts, und die Metriken bleiben womöglich bei 0. Annotiere am besten mehr Bilder oder erhöhe wie vorgeschlagen die Epochen; bei sehr wenigen Daten kannst du auch zuerst Faster R-CNN MobileNetV3 nehmen. Willst du wirklich nur etwas ausprobieren, klicke auf <strong>Trotzdem starten</strong>. Auch wenn das Validierungsset nur ein oder zwei Bilder hat, kommt eine Warnung: Die Metriken schwanken dann stark und sind nicht verlässlich.
+Wirf vor dem Start einen Blick auf „~N Schritte pro Epoche · insgesamt ~M“ über der Schaltfläche. Bei zu wenigen Bildern (unter 20 im Trainingsset) oder zu wenigen Schritten insgesamt (unter ca. 300) erscheint beim Klick auf <strong>Training starten</strong> zuerst eine Warnung: So lernt das Modell meist nichts, und die Metriken bleiben womöglich bei 0. Annotiere am besten mehr Bilder oder erhöhe wie vorgeschlagen die Epochen; bei sehr wenigen Daten kannst du auch zuerst Faster R-CNN MobileNetV3 nehmen. Willst du wirklich nur etwas ausprobieren, klicke auf <strong>Trotzdem starten</strong>. Auch wenn das Validierungsset nur ein oder zwei Bilder hat, kommt eine Warnung: Die Metriken schwanken dann stark und sind nicht verlässlich. Hat eine Klasse zu wenige Annotationen (bei Klassifikation weniger als 20 Bilder, sonst weniger als 30 Boxen), werden diese Klassen über der Schaltfläche angezeigt, und vor dem Start erscheint ein Hinweis: Das Modell lernt sie schwer und erkennt sie leicht nicht. Wenn es nicht reicht, lösche die Klasse auf der Seite „Annotieren“ und übernimm ihre Annotationen dabei in eine ähnliche Klasse. Annotierte Bilder, die nur unbearbeitete Vorannotationen haben, werden ebenfalls über der Schaltfläche angezeigt; mit <strong>Ansehen</strong> gehst du nur diese Bilder durch. Machen sie 30 % oder mehr aus, erscheint vor dem Start ein Hinweis: Wurden sie ohne genaues Hinsehen bestätigt, lernt das Modell seine eigenen Fehler und driftet mit jedem Training weiter ab. Wenn du sie geprüft hast, klicke auf <strong>Alle geprüft</strong>, dann wird nicht mehr daran erinnert.
 </li><li>
 Klicke auf <strong>Training starten</strong>. Zuerst werden die Trainingsdaten vorbereitet (bei vielen Bildern steht unter der Schaltfläche „Trainingsdaten werden vorbereitet N/M“). Verwendest du ein Modell zum ersten Mal, werden die vortrainierten Gewichte heruntergeladen; die Trainingsseite zeigt „Vortrainierte Gewichte Dateiname werden geladen: geladen / gesamt MB · Geschwindigkeit“, unten rechts gibt es ebenfalls einen Fortschrittsbalken. Bricht die Verbindung ab, wird weitergeladen; nach dem ersten Download ist das nicht mehr nötig.
 </li><li>
@@ -1268,7 +1308,7 @@ Beim Export gibt es dann eine zusätzliche Fortschrittsphase „Anonymisieren“
 </li></ol>
 <p>Anonymisiert werden nur die exportierten Kopien, die Originale im Projekt bleiben unverändert. Die automatische Suche kann sehr kleine, seitliche oder weit entfernte Objekte übersehen. Prüf wichtige Daten stichprobenartig.</p>
 <h2 id="s14"><span class="num">14</span> Bereitstellung</h2>
-<p>Klicke links auf <strong>Bereitstellen</strong> und wähle ein trainiertes Modell. Die Seite hat vier Tabs: <strong>Live-Test</strong>, <strong>Modell exportieren</strong>, <strong>Inferenz-Servicepaket</strong>, <strong>Felddaten-Rückfluss</strong>.</p>
+<p>Klicke links auf <strong>Bereitstellen</strong> und wähle ein trainiertes Modell. Die Seite hat fünf Tabs: <strong>Live-Test</strong>, <strong>Stapelerkennung</strong>, <strong>Modell exportieren</strong>, <strong>Inferenz-Servicepaket</strong>, <strong>Felddaten-Rückfluss</strong>.</p>
 <h3 id="s14-1">14.1 Live-Test</h3>
 <p>Schließ eine Kamera oder ein Video an und sieh dir das Modell im Einsatz an:</p>
 <ol><li>
@@ -1365,6 +1405,28 @@ Klicke auf <strong>Konsole öffnen</strong> und dort unter „Eigene Modelle“ 
 Darunter listet „Eigene Modelle auf der Plattform“ die hochgeladenen Modelle mit Prüfstatus und ob sie aktiviert sind. Konten ohne Hosting-Tarif können nur 1 Modell ablegen. Für eine neue Version <strong>löschst</strong> du zuerst die alte.
 </li><li>
 Alarmbilder von der Plattform kannst du wieder abrufen und annotieren (siehe 4.7).
+</li></ol>
+<h3 id="s14-6">14.6 Einen ganzen Ordner per Stapelerkennung auswerten</h3>
+<p>Ohne einen Dienst bereitzustellen, kannst du alle Bilder eines Ordners direkt auf deinem Rechner erkennen lassen. Zum Beispiel legst du die Retourenfotos jedes Tages in einen Ordner und lässt sie danach nach Klassen sortieren:</p>
+<ol><li>
+Wähle unter <strong>Bereitstellen → Stapelerkennung</strong> bei <strong>Zu erkennender Ordner</strong> den Quellordner (Bilder in Unterordnern werden mit erkannt) und bei <strong>Ergebnisse speichern in</strong> den Zielordner. Der Ergebnisordner darf nicht im zu erkennenden Ordner liegen.
+</li><li>
+Stell den <strong>Konfidenzschwellenwert</strong> ein. Standard ist der empfohlene Schwellenwert von der Seite „Evaluieren“:
+<ul><li>
+Bildklassifizierung: Liegt der Score der wahrscheinlichsten Klasse unter dem Schwellenwert, wird das Bild als „Unsicher“ markiert und bleibt für eine Prüfung durch einen Menschen;
+</li><li>
+Multi-Label-Klassifizierung: Alle Klassen, deren Score den Schwellenwert erreicht, zählen; erreicht keine ihn, wird das Bild als „Unsicher“ markiert;
+</li><li>
+Erkennung, Segmentierung, Keypoints: Objekte unter dem Schwellenwert zählen nicht; wird keins gefunden, wird das Bild als „Keine Objekte“ markiert.
+</li></ul>
+</li><li>
+Aktivierst du <strong>In einen Ordner je Klasse kopieren</strong>, werden die Bilder in Ordner mit dem Namen der jeweiligen Klasse im Ergebnisordner kopiert (ein Bild mit mehreren Klassen wird für jede Klasse einmal kopiert, die Originale bleiben unverändert). Bei Bildern aus Unterordnern wird der Name des Unterordners vor den Dateinamen gesetzt, damit keine Namen doppelt vorkommen.
+</li><li>
+Klicke auf <strong>Starten</strong>. Du kannst jederzeit auf <strong>Stoppen</strong> klicken; bereits erkannte Bilder werden trotzdem in die Tabelle geschrieben.
+</li><li>
+Am Ende siehst du, wie viele Bilder jede Klasse hat. Die Datei „Ergebnisse.csv“ im Ergebnisordner öffnest du direkt in Excel: eine Zeile pro Bild mit Datei, Ergebnis und höchstem Score, danach eine Spalte pro Klasse (bei Klassifizierung der Score, bei Erkennung die Anzahl der Funde). Bilder, die sich nicht lesen lassen, werden als „Fehler“ markiert.
+</li><li>
+Gibt es „unsichere“ Bilder (bei Erkennung „Keine Objekte“), klicke auf <strong>Die N unsicheren Bilder zum Annotieren ins Projekt aufnehmen</strong>, um sie ins aktuelle Projekt zu importieren, und dann auf <strong>Diesen Batch annotieren</strong>, um nur diese Bilder durchzugehen. Annotieren und neu trainieren – das Modell wird mit der Zeit immer genauer.
 </li></ol>
 <h2 id="s15"><span class="num">15</span> Feedback senden</h2>
 <ol><li>

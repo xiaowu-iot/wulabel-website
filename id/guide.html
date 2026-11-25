@@ -277,6 +277,7 @@ Di halaman <strong>Proyek</strong>, klik <strong>Proyek baru</strong>.
 <tr><td>Deteksi objek</td><td>Kotak persegi</td><td>Menemukan posisi helm, kendaraan, asap dan api</td></tr>
 <tr><td>Segmentasi instans</td><td>Kontur poligon</td><td>Butuh bentuk yang presisi: genangan air, tumpukan sampah, area cacat</td></tr>
 <tr><td>Klasifikasi gambar</td><td>Satu kelas per gambar</td><td>Gambar "normal / abnormal", pengelompokan adegan</td></tr>
+<tr><td>Klasifikasi multi-label</td><td>Beberapa kelas per gambar</td><td>Beberapa hal dalam satu gambar: beberapa jenis kerusakan produk, beberapa atribut adegan</td></tr>
 <tr><td>Keypoint</td><td>Kotak objek + klik titik satu per satu sesuai templat</td><td>Postur tubuh (jatuh, memanjat), bagian penting suatu objek</td></tr>
 </tbody></table></div>
 </li><li>
@@ -284,6 +285,42 @@ Di halaman <strong>Proyek</strong>, klik <strong>Proyek baru</strong>.
 </li><li>
 Klik <strong>Buat</strong>. Muncul pesan bahwa proyek "…" sudah dibuat, dan proyek langsung terbuka.
 </li></ol>
+<h3>Cara memilih jenis tugas</h3>
+<p>Jenis tugas tidak bisa diubah setelah proyek dibuat, jadi pikirkan dulu tiga pertanyaan berikut:</p>
+<ol><li>
+<strong>Apakah Anda perlu tahu letak objek di gambar?</strong> Jika perlu tahu posisinya atau menghitung jumlahnya, pilih deteksi objek, segmentasi instans, atau keypoint. Jika hanya peduli "gambar ini apa, ada masalah apa", pilih klasifikasi gambar atau klasifikasi multi-label.
+</li><li>
+<strong>Seberapa presisi posisinya?</strong> Jika posisi kira-kira (satu kotak) sudah cukup, pilih <strong>Deteksi objek</strong>; jika butuh bentuk, luas, atau batas yang presisi, pilih <strong>Segmentasi instans</strong>; jika ingin tahu letak tiap bagian orang atau objek (kepala, tangan, kaki), pilih <strong>Keypoint</strong>.
+</li><li>
+<strong>Berapa kesimpulan dalam satu gambar?</strong> Jika hanya satu dan saling meniadakan (produk baik atau cacat, siang atau malam), pilih <strong>Klasifikasi gambar</strong>; jika beberapa bisa berlaku sekaligus (tergores sekaligus kurang aksesori), pilih <strong>Klasifikasi multi-label</strong>.
+</li></ol>
+<p>Pilihan untuk kasus yang umum:</p>
+<div class="tbl"><table><thead><tr>
+<th>Kasus</th><th>Jenis yang disarankan</th><th>Cara anotasi</th>
+</tr></thead><tbody>
+<tr><td>Helm dan rompi reflektif di proyek konstruksi, menghitung orang</td><td>Deteksi objek</td><td>Satu kotak untuk tiap kepala dan tiap rompi reflektif</td></tr>
+<tr><td>Asap dan api, api terbuka, kendaraan, pejalan kaki</td><td>Deteksi objek</td><td>Kotaki tiap objek; asap dan api bentuknya tidak beraturan, cukup kotaki area kira-kiranya</td></tr>
+<tr><td>Cakupan dan luas genangan air, tumpahan oli, tumpukan sampah</td><td>Segmentasi instans</td><td>Telusuri konturnya</td></tr>
+<tr><td>Letak retakan, goresan, dan bagian gompal di permukaan produk</td><td>Segmentasi instans (perlu bentuk) atau Deteksi objek (cukup posisi)</td><td>Cacat yang panjang tipis atau tidak beraturan pakai kontur, selain itu pakai kotak</td></tr>
+<tr><td>Postur seperti jatuh, memanjat, mengangkat tangan</td><td>Keypoint</td><td>Gambar dulu kotak orangnya, lalu klik 17 titik sesuai templat</td></tr>
+<tr><td>Produk baik / cacat di lini produksi, meteran normal / abnormal</td><td>Klasifikasi gambar</td><td>Di tiap gambar, tekan tombol angka untuk memilih satu kelas</td></tr>
+<tr><td>Pengelompokan adegan: siang / malam, dalam ruangan / luar ruangan</td><td>Klasifikasi gambar</td><td>Sama seperti di atas</td></tr>
+<tr><td>Retur e-commerce, menentukan jenis kerusakan (bilah kipas rusak, debu/noda, aksesori hilang…)</td><td>Klasifikasi multi-label</td><td>Di tiap gambar, centang semua kerusakan yang terlihat; jika tidak ada masalah, centang "Baru"</td></tr>
+<tr><td>Atribut foto produk (warna, model, ada kemasan atau tidak)</td><td>Klasifikasi multi-label</td><td>Di tiap gambar, centang semua atribut yang sesuai</td></tr>
+</tbody></table></div>
+<p>Kasus yang sering salah pilih:</p>
+<ul><li>
+<strong>Klasifikasi atau deteksi</strong>: jika satu gambar berisi beberapa objek, objeknya kecil, atau Anda perlu melaporkan posisi dan jumlah, pakai deteksi. Jika seluruh gambar hanya punya satu subjek utama dan Anda hanya peduli apa itu, pakai klasifikasi; anotasinya jauh lebih cepat (satu tombol per gambar).
+</li><li>
+<strong>Satu label atau multi-label</strong>: jika kelas-kelasnya saling meniadakan dan tiap gambar hanya bisa salah satunya, pakai klasifikasi gambar; jika beberapa bisa berlaku sekaligus, pakai klasifikasi multi-label. Di proyek multi-label tiap gambar wajib punya minimal satu kelas, jadi tambahkan kelas seperti "Baru" atau "Normal" untuk gambar yang tidak bermasalah.
+</li><li>
+<strong>Deteksi atau segmentasi</strong>: jika hanya perlu peringatan, hitungan, atau posisi, pakai deteksi; pakai segmentasi hanya jika perlu luas atau batas yang presisi. Anotasi segmentasi jauh lebih lambat dibanding menggambar kotak.
+</li><li>
+<strong>Masalahnya sangat kecil</strong>: jika cacat hanya menempati bagian kecil gambar, klasifikasi seluruh gambar mungkin tidak bisa mengenalinya. Ganti ke deteksi untuk mengotaki cacatnya, atau foto dari lebih dekat agar cacat tampak lebih besar di gambar.
+</li><li>
+<strong>Gambar untuk pelatihan</strong>: jangan langsung melatih dengan gambar perbandingan hasil gabungan atau gambar yang diberi lingkaran merah atau tulisan, karena model bisa belajar bahwa "ada lingkaran merah berarti ada masalah". Sebisa mungkin pakai gambar asli.
+</li></ul>
+<p>Jika ragu, buat dulu proyek kecil, anotasi beberapa puluh gambar, coba latih sekali, lalu putuskan setelah melihat hasil evaluasi.</p>
 <h3 id="s3-2">3.2 Membuka proyek</h3>
 <ul><li>
 Klik proyek di daftar <strong>Proyek terbaru</strong> untuk membukanya; daftar ini menampilkan kapan tiap proyek terakhir dibuka.
@@ -505,6 +542,9 @@ Setelah sakelar <strong>Otomatis lanjut</strong> di kanan dinyalakan, setiap kal
 </li><li>
 Tekan <span class="kbd">Del</span> untuk menghapus kelas gambar ini; tekan <span class="kbd">Ctrl+D</span> untuk memakai kelas gambar sebelumnya.
 </li></ol>
+<p>Dalam proyek <strong>klasifikasi multi-label</strong>, satu gambar bisa punya beberapa kelas: tekan <span class="kbd">1–9</span> untuk mencentang kelas dan tekan lagi untuk menghapus centang, lalu <span class="kbd">Enter</span>; <span class="kbd">Del</span> menghapus semuanya, <span class="kbd">Ctrl+D</span> memakai semua kelas dari gambar sebelumnya, dan <span class="kbd">P</span> membuat model mencentang semua kelas yang skornya mencapai ambang keyakinan. Halaman Evaluasi memakai <strong>mAP</strong> sebagai metrik utama, ditambah porsi yang cocok persis, dan menampilkan kesalahan sebagai "Terlewat: … · Lebih: …".</p>
+<p>Gambar yang sudah dianotasi untuk deteksi objek (atau segmentasi, titik kunci) tidak perlu diulang: di halaman <strong>Data</strong> proyek asal, pilih <strong>Kelola → Ubah menjadi proyek klasifikasi multi-label</strong>. Proyek multi-label baru dibuat dan setiap gambar diberi semua kelas yang dianotasi di dalamnya; gambar bertanda "Tidak ada objek" bisa diberi kelas seperti "Normal". Proyek asal tidak berubah.</p>
+<p>Tiap kelas punya tingkat kemudahan dikenali yang berbeda (misalnya "debu dan noda" cenderung skornya lebih rendah), jadi tabel ambang rekomendasi di halaman Evaluasi menghitung satu untuk tiap kelas. Di halaman <strong>Deploy</strong>, verifikasi langsung, pengenalan massal, dan paket layanan inferensi secara bawaan mencentang <strong>Pakai ambang rekomendasi masing-masing kelas</strong>, sehingga tiap kelas dinilai dengan ambangnya sendiri; hapus centang untuk memakai satu ambang bagi semua kelas.</p>
 <h3 id="s5-6">5.6 Keypoint</h3>
 <ol><li>
 Lihat dulu <strong>Templat keypoint</strong> di kanan. Bawaannya "COCO tubuh manusia 17 titik" (hidung, mata kiri, mata kanan … pergelangan kaki kiri, pergelangan kaki kanan). Untuk mengubahnya, klik <strong>Edit</strong>:
@@ -1076,7 +1116,7 @@ Klik <strong>Pratinjau efek</strong> untuk melihat beberapa gambar setelah augme
 </li></ol>
 <h3 id="s10-4">10.4 Memulai pelatihan, memantau proses</h3>
 <ol><li>
-Sebelum mulai, lihat "~N langkah per epoch · total ~M" di atas tombol. Jika gambarnya terlalu sedikit (set pelatihan kurang dari 20 gambar) atau total langkahnya terlalu sedikit (kurang dari sekitar 300), mengklik <strong>Mulai pelatihan</strong> akan memunculkan peringatan lebih dulu: pelatihan seperti ini kemungkinan besar tidak mempelajari apa-apa, dan metriknya bisa tetap 0. Sebaiknya anotasi lebih banyak gambar, atau naikkan jumlah epoch sesuai saran; jika datanya sangat sedikit, Anda juga bisa mulai dengan Faster R-CNN MobileNetV3. Jika memang hanya ingin mencoba, klik <strong>Tetap mulai</strong>. Peringatan juga muncul jika set validasi hanya berisi satu atau dua gambar: metrik akan sangat fluktuatif dan tidak bisa dipercaya.
+Sebelum mulai, lihat "~N langkah per epoch · total ~M" di atas tombol. Jika gambarnya terlalu sedikit (set pelatihan kurang dari 20 gambar) atau total langkahnya terlalu sedikit (kurang dari sekitar 300), mengklik <strong>Mulai pelatihan</strong> akan memunculkan peringatan lebih dulu: pelatihan seperti ini kemungkinan besar tidak mempelajari apa-apa, dan metriknya bisa tetap 0. Sebaiknya anotasi lebih banyak gambar, atau naikkan jumlah epoch sesuai saran; jika datanya sangat sedikit, Anda juga bisa mulai dengan Faster R-CNN MobileNetV3. Jika memang hanya ingin mencoba, klik <strong>Tetap mulai</strong>. Peringatan juga muncul jika set validasi hanya berisi satu atau dua gambar: metrik akan sangat fluktuatif dan tidak bisa dipercaya. Jika ada kelas yang terlalu sedikit anotasinya (kurang dari 20 gambar untuk klasifikasi, atau kurang dari 30 kotak untuk tugas lain), kelas tersebut ditampilkan di atas tombol dan Anda akan diingatkan sebelum mulai: model sulit mempelajarinya dan mudah melewatkannya. Jika tetap kurang, hapus kelas ini di halaman Anotasi sambil menggabungkan anotasinya ke kelas yang mirip. Gambar beranotasi yang hanya berisi pra-anotasi yang belum diubah juga ditandai di atas tombol; klik <strong>Lihat</strong> untuk melihat gambar-gambar itu saja. Jika jumlahnya 30% atau lebih, Anda akan diingatkan sebelum mulai: jika dikonfirmasi tanpa dicek teliti, model ikut mempelajari kesalahannya sendiri dan makin melenceng setiap dilatih. Setelah diperiksa, klik <strong>Sudah dicek</strong> agar pengingat tidak muncul lagi.
 </li><li>
 Klik <strong>Mulai pelatihan</strong>. Data pelatihan disiapkan dulu (jika gambarnya banyak, di bawah tombol tampil "Menyiapkan data pelatihan N/M"). Saat pertama kali memakai suatu model, bobot pralatihnya akan diunduh: halaman Pelatihan menampilkan "Mengunduh bobot pralatih nama file: terunduh / total MB · kecepatan", dan di kanan bawah juga ada bilah progres. Jika jaringan terputus, unduhan dilanjutkan, dan setelah sekali terunduh tidak perlu diunduh lagi.
 </li><li>
@@ -1268,7 +1308,7 @@ Saat ekspor, progres akan bertambah satu tahap "Anonimkan".
 </li></ol>
 <p>Anonimisasi hanya mengubah salinan yang diekspor; gambar asli di proyek tidak diubah. Deteksi otomatis bisa melewatkan objek yang sangat kecil, wajah dari samping, atau yang jauh; untuk data penting, periksa beberapa sampel.</p>
 <h2 id="s14"><span class="num">14</span> Deploy</h2>
-<p>Klik <strong>Deploy</strong> di kiri dan pilih model yang sudah dilatih. Halaman ini punya empat tab: <strong>Uji langsung</strong>, <strong>Ekspor model</strong>, <strong>Paket layanan inferensi</strong>, <strong>Data balik dari lapangan</strong>.</p>
+<p>Klik <strong>Deploy</strong> di kiri dan pilih model yang sudah dilatih. Halaman ini punya lima tab: <strong>Uji langsung</strong>, <strong>Pengenalan massal</strong>, <strong>Ekspor model</strong>, <strong>Paket layanan inferensi</strong>, <strong>Data balik dari lapangan</strong>.</p>
 <h3 id="s14-1">14.1 Uji langsung</h3>
 <p>Hubungkan kamera atau video untuk melihat hasil model secara nyata:</p>
 <ol><li>
@@ -1365,6 +1405,28 @@ Klik <strong>Buka konsol</strong>, lalu di "Model kustom" klik <strong>Aktifkan<
 Di bawahnya, "Model kustom di platform" menampilkan model yang sudah diunggah, status validasi, dan apakah sudah diaktifkan. Akun tanpa layanan hosting hanya bisa menyimpan 1 model; untuk mengunggah versi baru, <strong>hapus</strong> dulu versi lama.
 </li><li>
 Gambar alarm yang dihasilkan platform bisa diambil kembali untuk dianotasi (lihat 4.7).
+</li></ol>
+<h3 id="s14-6">14.6 Mengenali satu folder sekaligus</h3>
+<p>Tanpa men-deploy layanan, Anda bisa langsung mengenali semua gambar dalam satu folder di komputer. Misalnya, setiap hari foto barang retur dimasukkan ke satu folder, lalu setelah dikenali langsung terpilah per kelas:</p>
+<ol><li>
+Di <strong>Deploy → Pengenalan massal</strong>, pilih <strong>Folder yang akan dikenali</strong> (gambar di subfolder juga ikut dikenali) dan folder tujuan di <strong>Simpan hasil ke</strong>. Folder hasil tidak boleh berada di dalam folder yang akan dikenali.
+</li><li>
+Atur <strong>Ambang keyakinan</strong>; bawaannya memakai ambang yang disarankan dari halaman Evaluasi:
+<ul><li>
+Klasifikasi gambar: jika skor kelas yang paling mirip di bawah ambang, gambar dicatat sebagai "Belum pasti" untuk diperiksa orang;
+</li><li>
+Klasifikasi multi-label: semua kelas yang skornya mencapai ambang dihitung ada; jika tidak ada satu pun, gambar dicatat sebagai "Belum pasti";
+</li><li>
+Deteksi, segmentasi, keypoint: objek dengan skor di bawah ambang tidak dihitung; jika tidak ditemukan satu pun, gambar dicatat sebagai "Tanpa objek".
+</li></ul>
+</li><li>
+Jika <strong>Salin ke folder per kelas</strong> dicentang, gambar disalin ke folder bernama kelas di dalam folder hasil (gambar dengan beberapa kelas disalin sebanyak jumlah kelasnya; gambar asli tidak diubah). Gambar dari subfolder diberi awalan nama subfolder pada nama filenya agar tidak bentrok.
+</li><li>
+Klik <strong>Mulai</strong>. Anda bisa klik <strong>Hentikan</strong> kapan saja; gambar yang sudah dikenali tetap ditulis ke tabel.
+</li><li>
+Setelah selesai, jumlah gambar untuk tiap kelas ditampilkan. File "hasil.csv" di folder hasil bisa langsung dibuka dengan Excel: satu baris per gambar, berisi file, hasil, dan skor tertinggi, lalu satu kolom untuk tiap kelas (skor untuk klasifikasi, jumlah yang ditemukan untuk deteksi). Gambar yang tidak bisa dibaca ditandai "Galat".
+</li><li>
+Jika ada gambar "belum pasti" ("tanpa objek" untuk deteksi), klik <strong>Tambahkan N gambar yang belum pasti ke proyek untuk dianotasi</strong> untuk mengimpornya ke proyek saat ini, lalu klik <strong>Anotasi batch ini</strong> untuk melihat gambar-gambar itu saja. Anotasi lalu latih ulang, model akan makin akurat seiring dipakai.
 </li></ol>
 <h2 id="s15"><span class="num">15</span> Mengirim masukan</h2>
 <ol><li>

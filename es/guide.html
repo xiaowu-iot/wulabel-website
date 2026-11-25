@@ -277,6 +277,7 @@ En la página <strong>Proyectos</strong>, haz clic en <strong>Nuevo proyecto</st
 <tr><td>Detección de objetos</td><td>Cuadros rectangulares</td><td>Localizar cascos, vehículos, humo o fuego</td></tr>
 <tr><td>Segmentación de instancias</td><td>Contornos poligonales</td><td>Cuando necesitas la forma exacta: charcos, montones de basura, zonas con defectos</td></tr>
 <tr><td>Clasificación de imágenes</td><td>Una clase por imagen</td><td>Imagen «normal / anómala», clasificar escenas</td></tr>
+<tr><td>Clasificación multietiqueta</td><td>Varias clases por imagen</td><td>Varias cosas en una imagen: varios daños de un producto, varios atributos de la escena</td></tr>
 <tr><td>Puntos clave</td><td>Cuadro del objeto + puntos uno a uno según la plantilla</td><td>Pose humana (caídas, escaladas), partes clave de objetos</td></tr>
 </tbody></table></div>
 </li><li>
@@ -284,6 +285,42 @@ En la página <strong>Proyectos</strong>, haz clic en <strong>Nuevo proyecto</st
 </li><li>
 Haz clic en <strong>Crear</strong>. Verás «Proyecto «…» creado» y se abrirá automáticamente.
 </li></ol>
+<h3>Cómo elegir el tipo de tarea</h3>
+<p>El tipo de tarea no se puede cambiar después de crear el proyecto, así que antes piensa en estas tres preguntas:</p>
+<ol><li>
+<strong>¿Necesitas saber dónde está cada cosa en la imagen?</strong> Si necesitas la posición o contar cuántos hay, elige detección de objetos, segmentación de instancias o puntos clave. Si solo te importa «qué es esta imagen o qué problema tiene», elige clasificación de imágenes o clasificación multietiqueta.
+</li><li>
+<strong>¿Qué precisión necesitas en la posición?</strong> Si basta con una posición aproximada (un cuadro), elige <strong>Detección de objetos</strong>; si necesitas la forma, el área o los bordes exactos, elige <strong>Segmentación de instancias</strong>; si quieres saber dónde está cada parte de una persona u objeto (cabeza, manos, pies), elige <strong>Puntos clave</strong>.
+</li><li>
+<strong>¿Cuántas conclusiones tiene una imagen?</strong> Si solo hay una y las opciones se excluyen entre sí (pieza buena o defectuosa, día o noche), elige <strong>Clasificación de imágenes</strong>; si pueden darse varias a la vez (tiene arañazos y además le falta un accesorio), elige <strong>Clasificación multietiqueta</strong>.
+</li></ol>
+<p>Qué elegir en casos habituales:</p>
+<div class="tbl"><table><thead><tr>
+<th>Caso</th><th>Tipo recomendado</th><th>Cómo anotar</th>
+</tr></thead><tbody>
+<tr><td>Cascos y chalecos reflectantes en obra, conteo de personas</td><td>Detección de objetos</td><td>Un cuadro por cada cabeza y por cada chaleco reflectante</td></tr>
+<tr><td>Humo, llamas, vehículos, peatones</td><td>Detección de objetos</td><td>Encuadra cada objeto; el humo y el fuego tienen forma irregular, así que basta con encuadrar la zona aproximada</td></tr>
+<tr><td>Extensión y área de charcos, fugas de aceite, montones de basura</td><td>Segmentación de instancias</td><td>Traza el contorno</td></tr>
+<tr><td>Posición de grietas, arañazos y desconchones en la superficie de un producto</td><td>Segmentación de instancias (si necesitas la forma) o Detección de objetos (si solo necesitas la posición)</td><td>Contorno para defectos alargados o irregulares; si no, un cuadro</td></tr>
+<tr><td>Posturas como caídas, escaladas o levantar la mano</td><td>Puntos clave</td><td>Primero dibuja el cuadro de la persona y luego marca los 17 puntos según la plantilla</td></tr>
+<tr><td>Piezas buenas / defectuosas en la línea de producción, indicador normal / anómalo</td><td>Clasificación de imágenes</td><td>En cada imagen, pulsa una tecla numérica para elegir una clase</td></tr>
+<tr><td>Clasificar escenas: día / noche, interior / exterior</td><td>Clasificación de imágenes</td><td>Igual que arriba</td></tr>
+<tr><td>Devoluciones de comercio electrónico: tipo de daño (aspa del ventilador dañada, polvo o manchas, faltan accesorios…)</td><td>Clasificación multietiqueta</td><td>Marca todos los daños que veas en cada imagen; si no tiene ningún problema, marca «Nuevo»</td></tr>
+<tr><td>Atributos de fotos de producto (color, estilo, con o sin embalaje)</td><td>Clasificación multietiqueta</td><td>Marca todos los atributos que correspondan a cada imagen</td></tr>
+</tbody></table></div>
+<p>Errores frecuentes al elegir:</p>
+<ul><li>
+<strong>Clasificación o detección</strong>: si en una imagen hay varios objetos, los objetos son pequeños o necesitas indicar posiciones o contar, usa detección. Si toda la imagen tiene un solo sujeto principal y solo te importa qué es, usa clasificación: se anota mucho más rápido (una tecla por imagen).
+</li><li>
+<strong>Una etiqueta o varias</strong>: si las clases se excluyen entre sí y cada imagen solo puede ser una de ellas, usa clasificación de imágenes; si pueden darse varias a la vez, usa clasificación multietiqueta. En un proyecto multietiqueta cada imagen necesita al menos una clase, así que añade una clase como «Nuevo» o «Normal» para las imágenes sin problemas.
+</li><li>
+<strong>Detección o segmentación</strong>: si solo necesitas alertas, conteos o posiciones, usa detección; usa segmentación solo cuando necesites áreas o bordes exactos. Segmentar lleva mucho más tiempo que dibujar cuadros.
+</li><li>
+<strong>Problemas muy pequeños</strong>: si el defecto ocupa una parte muy pequeña de la imagen, la clasificación de la imagen entera puede no notarlo. Cambia a detección y encuadra el defecto, o haz la foto más de cerca para que el defecto ocupe más espacio.
+</li><li>
+<strong>Imágenes para entrenar</strong>: no entrenes directamente con montajes comparativos ni con imágenes en las que se han dibujado círculos rojos o texto; el modelo podría aprender que «círculo rojo = problema». Usa las imágenes originales siempre que puedas.
+</li></ul>
+<p>Si no lo tienes claro, crea un proyecto pequeño, anota unas decenas de imágenes, entrena una vez y decide según los resultados de la evaluación.</p>
 <h3 id="s3-2">3.2 Abrir un proyecto</h3>
 <ul><li>
 Haz clic en un proyecto de la lista <strong>Proyectos recientes</strong> para abrirlo; la lista muestra cuándo se abrió cada uno por última vez.
@@ -505,6 +542,9 @@ Si activas el interruptor <strong>Avanzar al elegir</strong>, a la derecha, desp
 </li><li>
 Pulsa <span class="kbd">Del</span> para borrar la clase de esta imagen; pulsa <span class="kbd">Ctrl+D</span> para reutilizar la clase de la imagen anterior.
 </li></ol>
+<p>En un proyecto de <strong>clasificación multietiqueta</strong> una imagen puede tener varias clases: pulsa <span class="kbd">1–9</span> para marcar una clase y otra vez para desmarcarla, y <span class="kbd">Enter</span> al terminar; <span class="kbd">Del</span> las quita todas, <span class="kbd">Ctrl+D</span> reutiliza todas las clases de la imagen anterior y <span class="kbd">P</span> hace que el modelo marque todas las clases que alcanzan la confianza. La página Evaluar usa <strong>mAP</strong> como métrica principal, además de la proporción de coincidencia exacta, y muestra los errores como «Falta: … · Sobra: …».</p>
+<p>Las imágenes que ya anotaste para detección de objetos (o segmentación, puntos clave) no hay que rehacerlas: en la página <strong>Datos</strong> del proyecto original elige <strong>Gestionar → Convertir en proyecto de clasificación multietiqueta</strong>. Se crea un proyecto multietiqueta nuevo donde cada imagen recibe todas las clases anotadas en ella; a las imágenes marcadas «Sin objetos» se les puede poner una clase como «Normal». El proyecto original no cambia.</p>
+<p>No todas las clases son igual de fáciles de reconocer (por ejemplo, «polvo y manchas» suele puntuar más bajo), así que la tabla de umbrales recomendados de la página Evaluar calcula uno por clase. En la página <strong>Desplegar</strong>, la verificación en vivo, el reconocimiento por lotes y el paquete de servicio de inferencia tienen marcada por defecto la opción <strong>Usar el umbral recomendado de cada clase</strong>, de modo que cada clase se juzga con su propio umbral; desmárcala para usar un único umbral para todas.</p>
 <h3 id="s5-6">5.6 Puntos clave</h3>
 <ol><li>
 Primero mira la <strong>Plantilla de puntos clave</strong>, a la derecha. Por defecto es «COCO persona 17 puntos» (nariz, ojo izquierdo, ojo derecho… tobillo izquierdo, tobillo derecho). Para cambiarla, haz clic en <strong>Editar</strong>:
@@ -1076,7 +1116,7 @@ Haz clic en <strong>Vista previa</strong> para ver cómo quedan algunas imágene
 </li></ol>
 <h3 id="s10-4">10.4 Iniciar el entrenamiento y seguir el proceso</h3>
 <ol><li>
-Antes de empezar, mira el texto «~N pasos por época · ~M en total» encima del botón. Si hay muy pocas imágenes (menos de 20 en el conjunto de entrenamiento) o muy pocos pasos en total (menos de unos 300), al hacer clic en <strong>Iniciar entrenamiento</strong> primero aparece un aviso: entrenar así casi seguro no aprenderá nada y las métricas pueden quedarse en 0. Es mejor anotar más imágenes o aumentar las épocas como se sugiere; con muy pocos datos también puedes empezar con Faster R-CNN MobileNetV3. Si de verdad solo quieres probar, haz clic en <strong>Empezar de todos modos</strong>. También verás un aviso si el conjunto de validación solo tiene una o dos imágenes: las métricas variarán mucho y no serán fiables.
+Antes de empezar, mira el texto «~N pasos por época · ~M en total» encima del botón. Si hay muy pocas imágenes (menos de 20 en el conjunto de entrenamiento) o muy pocos pasos en total (menos de unos 300), al hacer clic en <strong>Iniciar entrenamiento</strong> primero aparece un aviso: entrenar así casi seguro no aprenderá nada y las métricas pueden quedarse en 0. Es mejor anotar más imágenes o aumentar las épocas como se sugiere; con muy pocos datos también puedes empezar con Faster R-CNN MobileNetV3. Si de verdad solo quieres probar, haz clic en <strong>Empezar de todos modos</strong>. También verás un aviso si el conjunto de validación solo tiene una o dos imágenes: las métricas variarán mucho y no serán fiables. Si una clase tiene muy pocas anotaciones (menos de 20 imágenes en clasificación o menos de 30 cajas en las demás tareas), esas clases aparecen sobre el botón y se te avisará antes de empezar: al modelo le costará aprenderlas y puede no reconocerlas. Si no consigues suficientes, elimina la clase en la página Anotar y combina sus anotaciones con una clase parecida. Las imágenes anotadas cuyas etiquetas son solo preanotaciones sin editar también se indican sobre el botón; haz clic en <strong>Revisarlas</strong> para recorrer solo esas imágenes. Si son el 30 % o más, se te avisará antes de empezar: si se confirmaron sin mirarlas bien, el modelo aprende sus propios errores y se desvía más con cada entrenamiento. Cuando las hayas revisado, haz clic en <strong>Ya revisadas</strong> para que no se vuelva a avisar.
 </li><li>
 Haz clic en <strong>Iniciar entrenamiento</strong>. Primero se preparan los datos de entrenamiento (con muchas imágenes, debajo del botón verás «Preparando los datos de entrenamiento N/M»). La primera vez que usas un modelo se descargan sus pesos preentrenados: la página Entrenar muestra «Descargando pesos preentrenados nombre del archivo: descargado / total MB · velocidad», y abajo a la derecha también hay una barra de progreso. Si se corta la red, la descarga continúa donde se quedó, y una vez descargados no hace falta volver a descargarlos.
 </li><li>
@@ -1268,7 +1308,7 @@ Al exportar, el progreso tendrá una fase más de «anonimización».
 </li></ol>
 <p>La anonimización solo modifica las copias exportadas; las imágenes originales del proyecto no se tocan. La detección automática puede pasar por alto objetivos muy pequeños, caras de perfil u objetivos lejanos; si los datos son importantes, revisa una muestra.</p>
 <h2 id="s14"><span class="num">14</span> Desplegar</h2>
-<p>Haz clic en <strong>Desplegar</strong>, a la izquierda, y elige un modelo entrenado. La página tiene cuatro pestañas: <strong>Prueba en vivo</strong>, <strong>Exportar modelo</strong>, <strong>Paquete de servicio de inferencia</strong> y <strong>Retorno de datos de campo</strong>.</p>
+<p>Haz clic en <strong>Desplegar</strong>, a la izquierda, y elige un modelo entrenado. La página tiene cinco pestañas: <strong>Prueba en vivo</strong>, <strong>Reconocimiento por lotes</strong>, <strong>Exportar modelo</strong>, <strong>Paquete de servicio de inferencia</strong> y <strong>Retorno de datos de campo</strong>.</p>
 <h3 id="s14-1">14.1 Prueba en vivo</h3>
 <p>Conecta una cámara o un video y mira cómo funciona el modelo en condiciones reales:</p>
 <ol><li>
@@ -1365,6 +1405,28 @@ Haz clic en <strong>Abrir consola</strong>, ve a «Modelos personalizados» y ha
 Debajo, «Modelos personalizados en la plataforma» muestra los modelos subidos, su estado de verificación y si están activados. Las cuentas sin el servicio de alojamiento solo pueden tener 1 modelo; para subir una versión nueva, primero <strong>Elimina</strong> la antigua.
 </li><li>
 Las imágenes de alarmas que genere la plataforma se pueden traer de vuelta para anotarlas (ver 4.7).
+</li></ol>
+<h3 id="s14-6">14.6 Reconocer una carpeta entera por lotes</h3>
+<p>Sin desplegar ningún servicio, puedes pasar el modelo por todas las imágenes de una carpeta directamente en tu equipo. Por ejemplo, metes cada día las fotos de devoluciones en una carpeta y, al terminar, quedan separadas por clase:</p>
+<ol><li>
+En <strong>Desplegar → Reconocimiento por lotes</strong>, elige la <strong>Carpeta que reconocer</strong> (también se reconocen las imágenes de las subcarpetas) y la carpeta en <strong>Guardar resultados en</strong>. La carpeta de resultados no puede estar dentro de la carpeta que se reconoce.
+</li><li>
+Ajusta el <strong>Umbral de confianza</strong>; por defecto usa el umbral recomendado de la página Evaluar:
+<ul><li>
+Clasificación de imágenes: si la clase más probable queda por debajo del umbral, la imagen se marca como «Dudosa» para que la revise una persona;
+</li><li>
+Clasificación multietiqueta: cuentan todas las clases que alcanzan el umbral; si no hay ninguna, la imagen se marca como «Dudosa»;
+</li><li>
+Detección, segmentación y puntos clave: no cuentan los objetos por debajo del umbral; si no se encuentra ninguno, la imagen se marca como «Sin objetos».
+</li></ul>
+</li><li>
+Si marcas <strong>Copiar a una carpeta por clase</strong>, las imágenes se copian dentro de la carpeta de resultados, en carpetas con el nombre de cada clase (una imagen con varias clases se copia una vez por clase; los originales no se tocan). A las imágenes de subcarpetas se les antepone el nombre de la subcarpeta al nombre del archivo, para que no se repitan nombres.
+</li><li>
+Haz clic en <strong>Empezar</strong>. Puedes hacer clic en <strong>Detener</strong> en cualquier momento; lo ya reconocido se escribe igualmente en la tabla.
+</li><li>
+Al terminar verás cuántas imágenes tiene cada clase. El archivo «resultados.csv» de la carpeta de resultados se abre directamente en Excel: una fila por imagen, con el archivo, el resultado y la puntuación máxima, y después una columna por clase (la puntuación en clasificación, el número de objetos encontrados en detección). Las imágenes que no se pueden leer se marcan como «Error».
+</li><li>
+Si hay imágenes «dudosas» («sin objetos» en detección), haz clic en <strong>Añadir las N imágenes dudosas al proyecto para anotarlas</strong> para importarlas al proyecto actual y luego en <strong>Anotar este lote</strong> para recorrer solo esas imágenes. Anótalas y vuelve a entrenar: el modelo mejora cuanto más lo usas.
 </li></ol>
 <h2 id="s15"><span class="num">15</span> Enviar comentarios</h2>
 <ol><li>

@@ -191,5 +191,10 @@
   "{svg1} 下载 Mac 版 v0.6.3": "{svg1} Télécharger pour Mac v0.6.3",
   "{svg1} 下载 Linux 版 v0.6.3（.deb）": "{svg1} Télécharger pour Linux v0.6.3 (.deb)",
   "审核": "Vérification",
-  "空格": "Espace"
+  "空格": "Espace",
+  "最新版 v0.6.4": "Dernière version v0.6.4",
+  "{svg1} 下载 Windows 版 v0.6.4": "{svg1} Télécharger pour Windows v0.6.4",
+  "{svg1} 下载 Mac 版 v0.6.4": "{svg1} Télécharger pour Mac v0.6.4",
+  "{svg1} 下载 Linux 版 v0.6.4（.deb）": "{svg1} Télécharger pour Linux v0.6.4 (.deb)",
+  "场景": "Scénario"
 }

@@ -277,6 +277,7 @@ On the <strong>Projects</strong> page, click <strong>New project</strong>.
 <tr><td>Object detection</td><td>Rectangle boxes</td><td>Locating hard hats, vehicles, smoke and fire</td></tr>
 <tr><td>Instance segmentation</td><td>Polygon outlines</td><td>Precise shapes: puddles, garbage piles, defect areas</td></tr>
 <tr><td>Image classification</td><td>One class per image</td><td>"Normal / abnormal" scenes, scene categories</td></tr>
+<tr><td>Multi-label classification</td><td>Several classes per image</td><td>Several things in one image: multiple kinds of product damage, several scene attributes</td></tr>
 <tr><td>Keypoints</td><td>Object box + points placed by template</td><td>Human pose (falls, climbing), key parts of objects</td></tr>
 </tbody></table></div>
 </li><li>
@@ -284,6 +285,42 @@ On the <strong>Projects</strong> page, click <strong>New project</strong>.
 </li><li>
 Click <strong>Create</strong>. You'll see "Project "…" created" and it opens automatically.
 </li></ol>
+<h3>How to choose a task type</h3>
+<p>The task type can't be changed after the project is created, so think through these three questions first:</p>
+<ol><li>
+<strong>Do you need to know where things are in the image?</strong> If you need their positions or a count, choose object detection, instance segmentation or keypoints. If you only care about "what this image shows, or what's wrong with it", choose image classification or multi-label classification.
+</li><li>
+<strong>How precise does the position need to be?</strong> If a rough position (a box) is enough, choose <strong>Object detection</strong>; for exact shapes, areas or boundaries, choose <strong>Instance segmentation</strong>; to know where each part of a person or object is (head, hands, feet), choose <strong>Keypoints</strong>.
+</li><li>
+<strong>How many conclusions does one image have?</strong> If there's only one and the options exclude each other (good or defective, day or night), choose <strong>Image classification</strong>; if several can be true at once (scratched and missing an accessory), choose <strong>Multi-label classification</strong>.
+</li></ol>
+<p>What to choose for common scenarios:</p>
+<div class="tbl"><table><thead><tr>
+<th>Scenario</th><th>Recommended type</th><th>How to annotate</th>
+</tr></thead><tbody>
+<tr><td>Hard hats, reflective vests and head counts on construction sites</td><td>Object detection</td><td>Draw one box around each head and each reflective vest</td></tr>
+<tr><td>Smoke, open flames, vehicles, pedestrians</td><td>Object detection</td><td>Box each object; smoke and fire have irregular shapes, so boxing the rough area is enough</td></tr>
+<tr><td>Extent and area of puddles, oil leaks, garbage piles</td><td>Instance segmentation</td><td>Trace the outline</td></tr>
+<tr><td>Location of cracks, scratches and chips on product surfaces</td><td>Instance segmentation (if you need the shape) or Object detection (if you only need the position)</td><td>Outlines for long, thin or irregular defects; boxes otherwise</td></tr>
+<tr><td>Poses such as falling, climbing or raising a hand</td><td>Keypoints</td><td>Draw a box around the person first, then place the 17 points by template</td></tr>
+<tr><td>Good / defective parts on a production line, gauge normal / abnormal</td><td>Image classification</td><td>Press a number key to pick one class for each image</td></tr>
+<tr><td>Scene categories: day / night, indoor / outdoor</td><td>Image classification</td><td>Same as above</td></tr>
+<tr><td>E-commerce returns: identifying the damage (fan blade damage, dust/stains, missing accessories…)</td><td>Multi-label classification</td><td>Tick every kind of damage you see in each image; tick "Brand new" when there's no problem</td></tr>
+<tr><td>Product photo attributes (color, style, packaged or not)</td><td>Multi-label classification</td><td>Tick every attribute that applies to each image</td></tr>
+</tbody></table></div>
+<p>Common mix-ups:</p>
+<ul><li>
+<strong>Classification or detection</strong>: if an image has several objects, the objects are small, or you need to report positions or counts, use detection. If the whole image has one main subject and you only care what it is, use classification. It's much faster to annotate (one key per image).
+</li><li>
+<strong>Single-label or multi-label</strong>: if the classes exclude each other and each image can only be one of them, use image classification; if several can apply at once, use multi-label classification. In a multi-label project every image needs at least one class, so add a class such as "Brand new" or "Normal" for images with no problems.
+</li><li>
+<strong>Detection or segmentation</strong>: if you only need alerts, counts or positions, use detection; use segmentation only when you need areas or exact boundaries. Segmentation takes much longer to annotate than drawing boxes.
+</li><li>
+<strong>Tiny problems</strong>: when a defect covers only a small part of the image, whole-image classification may not catch it. Switch to detection and box the defect, or shoot closer so the defect fills more of the frame.
+</li><li>
+<strong>Training images</strong>: don't train directly on stitched side-by-side comparison images or on images with red circles or text drawn on them. The model may learn that "a red circle means a problem". Use the original images whenever you can.
+</li></ul>
+<p>If you're not sure, create a small project, annotate a few dozen images, train once, and decide after looking at the evaluation results.</p>
 <h3 id="s3-2">3.2 Open a project</h3>
 <ul><li>
 Click a project in the <strong>Recent projects</strong> list to open it. The list shows when each project was last opened.
@@ -505,6 +542,9 @@ Turn on the <strong>Auto-advance</strong> switch on the right, and each number k
 </li><li>
 Press <span class="kbd">Del</span> to clear this image's class; press <span class="kbd">Ctrl+D</span> to reuse the previous image's class.
 </li></ol>
+<p>In a <strong>multi-label classification</strong> project an image can have several classes: press <span class="kbd">1–9</span> to tick a class and again to untick it, then <span class="kbd">Enter</span> when done; <span class="kbd">Del</span> clears them all, <span class="kbd">Ctrl+D</span> reuses all classes of the previous image, and <span class="kbd">P</span> lets the model tick every class whose score reaches the confidence. The Evaluate page uses <strong>mAP</strong> as the main metric, plus the exact-match share, and lists errors as "Missed: … · Extra: …".</p>
+<p>Images you already annotated for object detection (or segmentation, keypoints) don't need to be redone: on the original project's <strong>Data</strong> page, choose <strong>Manage → Convert to a multi-label classification project</strong>. It creates a new multi-label project where each image is tagged with every class annotated on it; images marked "No objects" can all get a class such as "Normal". The original project is unchanged.</p>
+<p>Some classes are harder to recognize than others (for example, "dust and stains" tends to score lower), so the recommended-threshold table on the Evaluate page computes one for each class. Live verification, batch recognition and the inference service package on the <strong>Deploy</strong> page have <strong>Use each class's own recommended threshold</strong> checked by default, so each class is judged against its own threshold; uncheck it to use one threshold for all classes.</p>
 <h3 id="s5-6">5.6 Keypoints</h3>
 <ol><li>
 First look at the <strong>Keypoint template</strong> on the right. The default is "COCO person 17 points" (nose, left eye, right eye … left ankle, right ankle). To change it, click <strong>Edit</strong>:
@@ -1076,7 +1116,7 @@ Click <strong>Preview</strong> to see a few images after random augmentation (ea
 </li></ol>
 <h3 id="s10-4">10.4 Start training and watch progress</h3>
 <ol><li>
-Before you start, check "~N steps per epoch · ~M total" above the button. If there are too few images (fewer than 20 in the training set) or too few total steps (fewer than about 300), clicking <strong>Start training</strong> first shows a warning: training like this will most likely learn nothing, and the metrics may stay at 0. Label more images, or increase the epochs as suggested; with very little data you can also start with Faster R-CNN MobileNetV3. If you really just want to try it, click <strong>Start anyway</strong>. You'll also be warned when the val set has only one or two images: the metrics will swing a lot and can't be trusted.
+Before you start, check "~N steps per epoch · ~M total" above the button. If there are too few images (fewer than 20 in the training set) or too few total steps (fewer than about 300), clicking <strong>Start training</strong> first shows a warning: training like this will most likely learn nothing, and the metrics may stay at 0. Label more images, or increase the epochs as suggested; with very little data you can also start with Faster R-CNN MobileNetV3. If you really just want to try it, click <strong>Start anyway</strong>. You'll also be warned when the val set has only one or two images: the metrics will swing a lot and can't be trusted. If a class has too few annotations (fewer than 20 images for classification, or fewer than 30 boxes for the other tasks), those classes are listed above the button and you'll be warned before training starts: the model will struggle to learn them and may miss them. If you can't get enough, delete the class on the Annotate page and merge its annotations into a similar class. Annotated images whose labels are all unedited pre-labels are also flagged above the button; click <strong>Review them</strong> to go through just those images. If they make up 30% or more, you'll be warned before training starts: if they were confirmed without a close look, the model learns its own mistakes and drifts further with each training. Once you've checked them, click <strong>All checked</strong> to stop the reminder.
 </li><li>
 Click <strong>Start training</strong>. The training data is prepared first (with many images, "Preparing training data N/M" is shown below the button). The first time you use a model, its pretrained weights are downloaded: the Train page shows "Downloading pretrained weights &lt;file name&gt;: downloaded / total MB · speed", and there's also a progress bar in the bottom-right corner. If the network drops, the download resumes, and once downloaded it never needs downloading again.
 </li><li>
@@ -1268,7 +1308,7 @@ The export shows an extra "Anonymize" stage in its progress.
 </li></ol>
 <p>Anonymization only changes the exported copies; the original images in the project are untouched. Auto-detection may miss very small faces, side profiles and distant objects, so spot-check important data.</p>
 <h2 id="s14"><span class="num">14</span> Deploy</h2>
-<p>Click <strong>Deploy</strong> on the left and choose a trained model. The page has four tabs: <strong>Live test</strong>, <strong>Export model</strong>, <strong>Inference service package</strong>, <strong>Field data loop</strong>.</p>
+<p>Click <strong>Deploy</strong> on the left and choose a trained model. The page has five tabs: <strong>Live test</strong>, <strong>Batch recognition</strong>, <strong>Export model</strong>, <strong>Inference service package</strong>, <strong>Field data loop</strong>.</p>
 <h3 id="s14-1">14.1 Live test</h3>
 <p>Connect a camera or a video and see how the model performs in the real world:</p>
 <ol><li>
@@ -1365,6 +1405,28 @@ Click <strong>Open console</strong>, go to "Custom models", and click <strong>En
 "Custom models on the platform" below lists the uploaded models, their validation status and whether they're enabled. Accounts without hosting can only hold 1 model; <strong>Delete</strong> the old one before uploading a new version.
 </li><li>
 Alert images generated on the platform can be fetched back for annotation (see 4.7).
+</li></ol>
+<h3 id="s14-6">14.6 Batch-recognize a folder</h3>
+<p>Without deploying a service, you can run the model over a whole folder of images right on your computer. For example, drop each day's return photos into one folder and have them sorted by class:</p>
+<ol><li>
+In <strong>Deploy → Batch recognition</strong>, choose the <strong>Folder to recognize</strong> (images in subfolders are included) and where to <strong>Save results to</strong>. The results folder can't be inside the folder being recognized.
+</li><li>
+Adjust the <strong>Confidence threshold</strong>. It defaults to the recommended threshold from the Evaluate page:
+<ul><li>
+Image classification: if the best class scores below the threshold, the image is marked "Unsure" and left for a person to check;
+</li><li>
+Multi-label classification: every class that reaches the threshold counts; if none does, the image is marked "Unsure";
+</li><li>
+Detection, segmentation, keypoints: objects scoring below the threshold don't count; if none are found, the image is marked "No objects".
+</li></ul>
+</li><li>
+If you check <strong>Copy into a folder per class</strong>, images are copied into folders named after each class inside the results folder (an image with several classes is copied once per class; the originals stay untouched). Images from subfolders get the subfolder name added to the front of their file name so names don't clash.
+</li><li>
+Click <strong>Start</strong>. You can click <strong>Stop</strong> at any time; images already recognized are still written to the spreadsheet.
+</li><li>
+When it's done, it shows how many images each class has. Open "results.csv" in the results folder directly in Excel: one row per image, with the file, the result and the top score, followed by one column per class (a score for classification, the number found for detection). Images that can't be read are marked "Error".
+</li><li>
+If some images are "Unsure" ("No objects" for detection), click <strong>Add the N unsure images to the project to annotate</strong> to import them into the current project, then click <strong>Annotate this batch</strong> to go through just those images. Annotate them and retrain, and the model gets better the more you use it.
 </li></ol>
 <h2 id="s15"><span class="num">15</span> Send feedback</h2>
 <ol><li>
