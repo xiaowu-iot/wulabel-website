@@ -161,6 +161,7 @@ Der Mac meldet beim ersten Öffnen, dass der Entwickler nicht verifiziert werden
 <tr><td>Trainieren</td><td>Modell wählen, Parameter einstellen, Training starten, Trainingsläufe ansehen</td></tr>
 <tr><td>Evaluieren</td><td>Metriken, Konfusionsmatrix, Fehlerbeispiele, empfohlener Schwellenwert, Fehlalarmtest, Bericht exportieren</td></tr>
 <tr><td>Bereitstellen</td><td>Live-Test, Modell exportieren, Inferenz-Servicepaket erstellen, Felddaten-Rückfluss importieren</td></tr>
+<tr><td>Prüfen</td><td>Nur bei Teamarbeit: nach Mitglied und Status filtern, im Stapel annehmen oder zurückweisen, Stichprobe</td></tr>
 <tr><td>Zusammenarbeit</td><td>Echtzeit-Zusammenarbeit im Team: Freigabe starten (LAN / online), Mitglieder, Aufgaben zuweisen, Fortschritt</td></tr>
 <tr><td>Einstellungen</td><td>Trainingsumgebung installieren, Downloadquelle, Xuntong AI</td></tr>
 </tbody></table></div>
@@ -562,7 +563,7 @@ Per Batch vorannotierte Bilder (gestrichelte Boxen) zählen als annotiert, sobal
 </li></ul>
 <p>Nach dem letzten Bild erscheint „Dieser Stapel ist fertig“ mit der Zahl der annotierten und der noch offenen Bilder. Du kannst auf <strong>Zum Training</strong> oder <strong>Mit nicht annotierten weitermachen</strong> klicken.</p>
 <p>Mit dem Filter „Übersprungen“ oben findest du die übersprungenen Bilder wieder und kannst sie noch einmal prüfen.</p>
-<p>Einen Prüfablauf gibt es nur bei Teamarbeit (wenn Mitglieder hinzugefügt sind oder die Echtzeit-Zusammenarbeit läuft). Dann heißt dieser Bereich „Prüfen“, und die Schaltflächen sind <strong>Annehmen und weiter</strong> und <strong>Zurückweisen</strong>, siehe Kapitel 9.</p>
+<p>Einen Prüfablauf gibt es nur bei Teamarbeit (wenn Mitglieder hinzugefügt sind oder die Echtzeit-Zusammenarbeit läuft). Dann heißt dieser Bereich „Prüfen“, und die Schaltflächen sind <strong>Annehmen und weiter</strong> und <strong>Zurückweisen</strong>. Bei vielen Bildern geht es auf der Seite <strong>Prüfen</strong> links im Stapel schneller, siehe 9.4.</p>
 <h3 id="s5-9">5.9 Videoframes: Keyframe-Interpolation und Vorwärts verfolgen</h3>
 <p>Gilt für Erkennungs- und Keypoint-Projekte. Aus Videos extrahierte Frames (im selben Ordner, nach Dateiname sortiert) musst du nicht einzeln zeichnen.</p>
 <p><strong>Keyframe-Interpolation</strong> (für Abschnitte, in denen sich Objekte gleichmäßig bewegen):</p>
@@ -808,9 +809,9 @@ In der Mitgliederliste siehst du für jede Person, wie viele Bilder zugewiesen, 
 <ol><li>
 Öffne die Adresse vom Host in Chrome oder Edge und melde dich mit <strong>Name</strong> und <strong>Passwort</strong> an. Am eigenen Computer kannst du <strong>Angemeldet bleiben</strong> aktivieren. Keine Installation nötig.
 </li><li>
-Du landest direkt auf der Seite „Annotieren“ und siehst nur deine zugewiesenen Bilder. Die Bedienung ist wie in Wulabel: Boxen zeichnen, Tastenkürzel, KI-Unterstützung (falls der Host sie freigegeben hat). Oben rechts steht, wie viele Bilder du heute eingereicht hast.
+Als Annotator landest du direkt auf der Seite „Annotieren“ und siehst nur deine zugewiesenen Bilder; als Prüfer landest du auf der Prüfseite (siehe 9.4) und kannst oben zu <strong>Annotieren</strong> wechseln. Die Bedienung ist wie in Wulabel: Boxen zeichnen, Tastenkürzel, KI-Unterstützung (falls der Host sie freigegeben hat). Oben rechts steht, wie viele Bilder du heute eingereicht hast.
 </li><li>
-Ist ein Bild fertig, klicke auf <strong>Einreichen und weiter</strong> (<code>Enter</code>). Dann wartet es auf die Prüfung.
+Ist ein Bild fertig, klicke auf <strong>Einreichen und weiter</strong> (<code>Enter</code>). Dann wartet es auf die Prüfung. Ist auf einem Bild wirklich kein Objekt, reich es einfach ein: Es kommt als Negativbeispiel zu „Wartet auf Prüfung“ (in Klassifizierungsprojekten musst du vor dem Einreichen eine Klasse wählen).
 </li><li>
 Zurückgewiesene Bilder findest du im Filter <strong>Zurückgewiesen</strong>. Über dem Bild steht der Grund. Korrigiere es und reich es erneut ein.
 </li><li>
@@ -820,18 +821,65 @@ Bricht das Netzwerk ab, erscheint oben rechts „Live-Verbindung getrennt, neuer
 </li></ol>
 <h3 id="s9-4">9.4 Prüfen</h3>
 <p>Bei Teamarbeit gibt es diese Bildstatus: <strong>Nicht annotiert</strong> → nach dem Einreichen durch den Annotator <strong>Wartet auf Prüfung</strong> → nach der Annahme durch den Prüfer <strong>Freigegeben</strong>; zurückgewiesene Bilder stehen unter „Zurückgewiesen“. Filter und Status-Tags auf den Seiten „Daten“, „Annotieren“ und „Datencheck“ verwenden diese Namen. Annotierst du allein, gibt es keine Prüfung, und es wird nur „Annotiert“ angezeigt.</p>
+<p>Für die Prüfung gibt es eine eigene Seite <strong>Prüfen</strong>. Sie erscheint nur bei Teamarbeit (wenn Mitglieder hinzugefügt sind oder die Echtzeit-Zusammenarbeit läuft):</p>
+<ul><li>
+Du (Administrator): In der linken Navigation kommt <strong>Prüfen</strong> dazu; die Zahl daneben ist die Anzahl der Bilder, die auf Prüfung warten. Beendest du die Zusammenarbeit und löschst alle Mitglieder, verschwindet der Eintrag automatisch.
+</li><li>
+Prüfer (Browser): Nach der Anmeldung landen sie direkt auf der Prüfseite und können oben zwischen <strong>Prüfen / Annotieren</strong> wechseln.
+</li><li>
+Annotatoren sehen die Prüfseite nicht.
+</li></ul>
+<p><strong>Filter</strong></p>
 <ol><li>
-Prüfer (oder du selbst) filtern auf der Seite „Annotieren“ nach <strong>Wartet auf Prüfung</strong> und sehen sich jedes Bild an.
+<strong>Mitglied</strong>: In der obersten Reihe steht jedes Mitglied mit der Zahl seiner Bilder, die auf Prüfung warten, und seiner Annahmequote (angenommen ÷ Anzahl der Prüfungen). Liegt die Quote unter 80 %, ist sie gelb markiert. Klicke auf eine Person, um nur ihre Bilder zu sehen, oder auf <strong>Alle Mitglieder</strong> für die Bilder aller.
 </li><li>
-Alles in Ordnung: Klicke auf <strong>Annehmen und weiter</strong> (<code>Enter</code>).
+<strong>Status</strong>: Mehrfachauswahl möglich; standardmäßig nur <strong>Wartet auf Prüfung</strong>. Du kannst dir auch freigegebene, zurückgewiesene, nicht annotierte und übersprungene Bilder anzeigen lassen.
 </li><li>
-Etwas stimmt nicht: Klicke auf <strong>Zurückweisen</strong>, wähle häufige Gründe (Fehlende Annotationen, Ungenaue Box, Falsche Klasse, Überflüssige Annotationen, Falsche Keypoints) oder beschreib genau, was zu ändern ist, und klicke auf <strong>Zurückweisen</strong>.
+<strong>Dateiname suchen</strong>: Gib einen Teil des Dateinamens ein.
 </li><li>
-Zurückgewiesene Bilder landen beim ursprünglichen Annotator unter „Zurückgewiesen“. Er korrigiert sie und reicht sie erneut ein.
+<strong>Sortierung</strong>: nach Einreichzeit (neueste zuerst) oder nach Dateiname.
+</li><li>
+<strong>Weitere Filter</strong>: nur Bilder mit einer bestimmten Klasse, nur ohne Objekte (Negativbeispiele), nur bereits zurückgewiesene; außerdem lässt sich die Bildgröße im Raster einstellen. <strong>Filter zurücksetzen</strong> stellt den Standard wieder her.
 </li></ol>
+<p><strong>Im Stapel prüfen (Raster)</strong></p>
+<ol><li>
+Im Raster zeigt jedes Bild seine Boxen, Konturen oder Keypoints (bei Klassifizierungsprojekten den Klassennamen). Darunter stehen Dateiname, Annotator, die Anzahl pro Klasse und die Einreichzeit. Bereits zurückgewiesene Bilder sind mit „Schon zurückgewiesen“ markiert.
+</li><li>
+Klicke auf ein Bild, um es auszuwählen. Hältst du <code>Shift</code> gedrückt und klickst auf ein anderes, werden alle dazwischen mit ausgewählt. Du kannst auch auf <strong>Alle auf dieser Seite auswählen</strong> oder <strong>Alle Ergebnisse auswählen</strong> klicken (auch die weiteren Seiten, praktisch für „alle wartenden Bilder von Anna annehmen“).
+</li><li>
+Klicke auf <strong>Annehmen</strong>: Die ausgewählten Bilder werden „Freigegeben“.
+</li><li>
+Klicke auf <strong>Zurückweisen…</strong>: Wähle häufige Gründe (Fehlende Annotationen, Ungenaue Box, Falsche Klasse, Überflüssige Annotationen, Falsche Keypoints) oder beschreib genau, was zu ändern ist. Alle diese Bilder bekommen denselben Grund und landen jeweils beim ursprünglichen Annotator unter „Zurückgewiesen“.
+</li><li>
+Bilder, die gerade jemand bearbeitet, und Bilder, die nicht auf Prüfung warten, werden automatisch übersprungen. Der Hinweis nennt, wie viele übersprungen wurden.
+</li><li>
+Verklickt? <strong>Rückgängig</strong> im Hinweis funktioniert 10 Sekunden lang und setzt diese Bilder auf ihren vorherigen Status zurück (Bilder, die danach jemand anderes geändert hat, bleiben unberührt).
+</li><li>
+Ein Bild genauer ansehen: Wähle es aus und drück die <strong>Leertaste</strong>, um es zu vergrößern. Mit den Pfeiltasten links und rechts blätterst du, mit der Leertaste schließt du es wieder.
+</li></ol>
+<p><strong>Einzeln prüfen</strong></p>
+<ol><li>
+Doppelklicke auf ein Bild oder klicke auf <strong>Einzeln</strong>, um die Bilder groß nacheinander anzusehen. Rechts stehen Annotator, Einreichzeit, ob das Bild schon zurückgewiesen wurde und wie viele Objekte pro Klasse annotiert sind.
+</li><li>
+Alles in Ordnung: Klicke auf <strong>Annehmen</strong> (<code>A</code>), dann geht es automatisch zum nächsten Bild. Stimmt etwas nicht, klicke auf <strong>Zurückweisen</strong> (<code>R</code>).
+</li><li>
+Selbst Hand anlegen: Klicke auf <strong>Selbst korrigieren</strong> (<code>E</code>). Du kommst mit diesem Stapel Bilder auf die Seite „Annotieren“. Bist du fertig, klicke dort auf <strong>Zurück zur Prüfung</strong>; Filter und Position sind noch da.
+</li><li>
+Klicke auf <strong>Zurück zum Raster</strong> (<code>Esc</code>).
+</li></ol>
+<p><strong>Stichprobe</strong></p>
+<p>Hat ein Mitglied viele Bilder, musst du nicht jedes ansehen:</p>
+<ol><li>
+Klicke auf <strong>Stichprobe…</strong>, wähle das Mitglied und den Anteil (10 % / 20 % / 50 %) und klicke auf <strong>Stichprobe starten</strong>.
+</li><li>
+Die Software zieht zufällig so viele Bilder aus seinen wartenden Bildern, und du prüfst sie einzeln (wie oben).
+</li><li>
+Am Ende siehst du die Annahmequote. Ist sie hoch, klicke auf <strong>Übrige N annehmen</strong>; ist sie niedrig, klicke auf <strong>Übrige N zurückweisen</strong>, mit dem Grund „Stichprobe nicht bestanden. Bitte selbst prüfen und erneut einreichen“. Du kannst es auch erst einmal offen lassen.
+</li></ol>
+<p>Du kannst auch wie bisher auf der Seite „Annotieren“ nach <strong>Wartet auf Prüfung</strong> filtern, jedes Bild ansehen und auf <strong>Annehmen und weiter</strong> (<code>Enter</code>) oder <strong>Zurückweisen</strong> klicken.</p>
 <h3 id="s9-5">9.5 Fortschritt, Arbeitsaufwand und Protokoll</h3>
 <ul><li>
-<strong>Online</strong>: Die Mitgliederliste zeigt, wer online ist und welches Bild er gerade ansieht. Ein Klick springt dorthin. Der grüne Punkt an „Zusammenarbeit“ in der linken Navigation zeigt, dass die Zusammenarbeit läuft.
+<strong>Online</strong>: Die Mitgliederliste zeigt, wer online ist und welches Bild er gerade ansieht. Ein Klick springt dorthin. In der Zeile eines Annotators führt <strong>Bilder des Mitglieds ansehen</strong> direkt zur Prüfseite mit seinen wartenden Bildern. Der grüne Punkt an „Zusammenarbeit“ in der linken Navigation zeigt, dass die Zusammenarbeit läuft.
 </li><li>
 <strong>Fortschritt und Arbeitsaufwand</strong>: Für Heute / Letzte 7 Tage / Letzte 30 Tage / Alle siehst du pro Person die eingereichten Bilder, annotierten Objekte, wie oft angenommen und zurückgewiesen wurde, die Annahmequote, die Zahl der Prüfungen und die Arbeitszeit (summiert werden Abstände von höchstens 5 Minuten zwischen zwei Aktionen). Mit <strong>CSV exportieren</strong> öffnest du die Daten in Excel, praktisch für die Abrechnung nach Stückzahl.
 </li><li>
@@ -861,7 +909,7 @@ Dein Computer und die Zusammenarbeit in Wulabel müssen durchgehend laufen, dami
 <tr><td>Sichtbare Bilder</td><td>Alle</td><td>Alle</td><td>Nur die eigenen zugewiesenen</td></tr>
 <tr><td>Boxen zeichnen, Annotationen ändern</td><td>✓</td><td>✓</td><td>✓ (nur eigene Bilder)</td></tr>
 <tr><td>Einreichen</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Annehmen, zurückweisen</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Prüfseite: annehmen, zurückweisen, Stichprobe</td><td>✓</td><td>✓</td><td></td></tr>
 <tr><td>Klassen und Erkennungshinweise hinzufügen und bearbeiten</td><td>✓</td><td>Je nach Schalter „Mitglieder können Klassen … bearbeiten“</td><td>Je nach Schalter</td></tr>
 <tr><td>Klassen löschen</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, Vorannotation per Modell, Text-Prompt</td><td>✓</td><td>Je nach Schalter „Mitglieder können die KI-Unterstützung nutzen“ (läuft auf deinem Computer)</td><td>Je nach Schalter</td></tr>
@@ -884,7 +932,7 @@ Dein Computer und die Zusammenarbeit in Wulabel müssen durchgehend laufen, dami
 </li><li>
 <strong>Annotieren</strong>: Die Annotatoren öffnen die Adresse im Browser, melden sich an und sehen nur ihre eigenen Bilder. Jedes fertige Bild reichen sie mit <code>Enter</code> ein.
 </li><li>
-<strong>Prüfen</strong>: Lena filtert nach „Wartet auf Prüfung“ und prüft Bild für Bild. Ist alles gut, nimmt sie es mit <code>Enter</code> an; sonst klickt sie auf „Zurückweisen“, wählt „Fehlende Annotationen“ und schreibt dazu „Unten rechts ist noch eine Flasche“. Zurückgewiesene Bilder landen beim ursprünglichen Annotator unter „Zurückgewiesen“, der sie korrigiert und erneut einreicht.
+<strong>Prüfen</strong>: Lena öffnet die Prüfseite, klickt auf das Mitglied „Anna“ und überfliegt im Raster ihre wartenden Bilder. Die guten wählt sie aus und klickt auf „Annehmen“; die fehlerhaften wählt sie aus, klickt auf „Zurückweisen“, wählt „Fehlende Annotationen“ und schreibt dazu „Unten rechts ist noch eine Flasche“. Zurückgewiesene Bilder landen beim ursprünglichen Annotator unter „Zurückgewiesen“, der sie korrigiert und erneut einreicht. Bei sehr vielen Bildern nimmt sie mit „Stichprobe“ 20 % und nimmt bei hoher Annahmequote den Rest auf einmal an.
 </li><li>
 <strong>Fortschritt im Blick</strong>: Auf der Seite „Zusammenarbeit“ siehst du, wer online ist, wer schnell ist und wer oft zurückgewiesen wird. Fällt jemand zurück, holst du mit „Aufgaben zurücknehmen“ seine offenen Bilder zurück und gibst sie anderen.
 </li><li>
@@ -915,6 +963,8 @@ offizielles Relay: Prüfe, ob du beim Xuntong AI-Konto angemeldet bist.
 <strong>Ein Mitglied sieht „Dieses Bild ist Ihnen nicht zugewiesen“</strong>: Annotatoren können nur ihre zugewiesenen Bilder öffnen. Lass den Administrator das Bild zuweisen oder gib es jemand anderem.
 </li><li>
 <strong>Zwei Personen wollen gleichzeitig dasselbe Bild bearbeiten</strong>: Das geht nicht, wer später öffnet, sieht es nur. Sobald die erste Person weiterblättert, kannst du es bearbeiten.
+</li><li>
+<strong>Beim Annehmen im Stapel heißt es, einige Bilder wurden übersprungen</strong>: Bilder, die gerade jemand bearbeitet, und Bilder, die nicht mehr auf Prüfung warten, werden nicht im Stapel verarbeitet. Warte, bis die Person fertig ist und eingereicht hat, und prüfe dann.
 </li><li>
 <strong>Geht etwas verloren, wenn ein Mitglied offline geht?</strong> Bereits Gespeichertes nicht (jede Änderung wird automatisch auf deinem Computer gespeichert). Ist das Netzwerk zurück, verbindet sich die Seite automatisch neu.
 </li><li>
@@ -1521,6 +1571,20 @@ du kannst dich auch ab- und wieder anmelden.
 <p><strong>Beim Setzen von Keypoints</strong>: Klick = sichtbar, Shift+Klick = verdeckt, N überspringt, Rücktaste geht zum vorherigen Punkt zurück, Esc oder Enter beendet.</p>
 <p><strong>Bei der SAM-Auswahl</strong>: Klick wählt aus, Shift+Klick schließt aus, Rücktaste entfernt den letzten Punkt, Enter übernimmt, Esc verwirft.</p>
 <p><strong>Klassifizierungsprojekte</strong>: Del entfernt die Klasse.</p>
+<p><strong>Seite „Prüfen“</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Taste</th><th>Funktion</th>
+</tr></thead><tbody>
+<tr><td>← → ↑ ↓</td><td>Im Raster bewegen</td></tr>
+<tr><td>X</td><td>Aktuelles Bild auswählen / abwählen</td></tr>
+<tr><td>Shift+Klick</td><td>Bereich auswählen</td></tr>
+<tr><td>Ctrl+A</td><td>Alle auf dieser Seite auswählen</td></tr>
+<tr><td>Leertaste</td><td>Vergrößern / schließen</td></tr>
+<tr><td>A</td><td>Annehmen (ausgewählte Bilder; ohne Auswahl das aktuelle)</td></tr>
+<tr><td>R</td><td>Zurückweisen</td></tr>
+<tr><td>E</td><td>Zum Korrigieren auf die Seite „Annotieren“</td></tr>
+<tr><td>Esc</td><td>Auswahl aufheben; beim Einzelprüfen zurück zum Raster</td></tr>
+</tbody></table></div>
 
     <hr>
     <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>

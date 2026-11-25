@@ -161,6 +161,7 @@ Saat pertama dibuka di Mac akan muncul pesan "pengembang tidak dapat diverifikas
 <tr><td>Pelatihan</td><td>Memilih model, mengatur parameter, memulai pelatihan, melihat riwayat pelatihan</td></tr>
 <tr><td>Evaluasi</td><td>Melihat metrik, matriks konfusi, contoh kesalahan, ambang yang disarankan, uji positif palsu, ekspor laporan</td></tr>
 <tr><td>Deploy</td><td>Uji langsung, ekspor model, membuat paket layanan inferensi, mengimpor data balik dari lapangan</td></tr>
+<tr><td>Tinjau</td><td>Hanya ada saat kolaborasi tim: filter per anggota dan status, setujui atau kembalikan secara massal, tinjauan sampel</td></tr>
 <tr><td>Kolaborasi</td><td>Kolaborasi tim langsung: mulai berbagi (LAN / online), anggota, menugaskan pekerjaan, statistik progres</td></tr>
 <tr><td>Pengaturan</td><td>Instal lingkungan pelatihan, sumber unduhan, Xuntong AI</td></tr>
 </tbody></table></div>
@@ -562,7 +563,7 @@ Gambar hasil pra-anotasi massal (kotak putus-putus) yang sudah diperiksa dan dip
 </li></ul>
 <p>Setelah gambar terakhir selesai, muncul "Batch ini selesai" beserta jumlah gambar yang sudah dan belum dianotasi; Anda bisa klik <strong>Ke pelatihan</strong> atau <strong>Lanjut ke yang belum dianotasi</strong>.</p>
 <p>Pilih "Dilewati" di filter atas untuk menemukan gambar yang dilewati dan memeriksanya kembali.</p>
-<p>Alur peninjauan hanya ada saat kolaborasi tim (sudah menambahkan anggota atau mengaktifkan kolaborasi langsung). Saat itu panel ini menjadi "Tinjau", dengan tombol <strong>Setujui &amp; berikutnya</strong> dan <strong>Kembalikan</strong>; lihat Bab 9.</p>
+<p>Alur peninjauan hanya ada saat kolaborasi tim (sudah menambahkan anggota atau mengaktifkan kolaborasi langsung). Saat itu panel ini menjadi "Tinjau", dengan tombol <strong>Setujui &amp; berikutnya</strong> dan <strong>Kembalikan</strong>. Jika gambarnya banyak, meninjau secara massal di halaman <strong>Tinjau</strong> di kiri lebih cepat; lihat 9.4.</p>
 <h3 id="s5-9">5.9 Frame video: interpolasi keyframe, lacak ke depan</h3>
 <p>Berlaku untuk proyek deteksi dan keypoint. Frame hasil ekstraksi video (dalam satu folder, berurutan sesuai nama file) tidak perlu digambar satu per satu.</p>
 <p><strong>Interpolasi keyframe</strong> (untuk potongan di mana objek bergerak dengan kecepatan tetap):</p>
@@ -808,9 +809,9 @@ Di daftar anggota terlihat berapa gambar yang ditugaskan, dikirim, dan dikembali
 <ol><li>
 Buka alamat dari host dengan Chrome atau Edge, isi <strong>Nama</strong> dan <strong>Kata sandi</strong> untuk masuk. Di komputer sendiri bisa mencentang <strong>Ingat saya</strong>. Tidak perlu memasang aplikasi.
 </li><li>
-Setelah masuk, langsung tampil halaman anotasi yang hanya berisi gambar yang ditugaskan kepadanya. Cara pakainya sama dengan di Wulabel: menggambar kotak, pintasan, bantuan AI (jika diizinkan host). Di kanan atas tampil jumlah gambar yang dikirim hari ini.
+Anotator setelah masuk langsung melihat halaman anotasi yang hanya berisi gambar yang ditugaskan kepadanya; peninjau masuk ke halaman Tinjau (lihat 9.4) dan bisa beralih ke <strong>Anotasi</strong> di bagian atas. Cara pakainya sama dengan di Wulabel: menggambar kotak, pintasan, bantuan AI (jika diizinkan host). Di kanan atas tampil jumlah gambar yang dikirim hari ini.
 </li><li>
-Setelah selesai, klik <strong>Kirim &amp; berikutnya</strong> (<code>Enter</code>) dan tunggu peninjauan.
+Setelah selesai, klik <strong>Kirim &amp; berikutnya</strong> (<code>Enter</code>) dan tunggu peninjauan. Jika gambar memang tidak berisi objek, langsung kirim saja; gambar masuk ke Menunggu tinjauan sebagai sampel negatif (proyek klasifikasi harus memilih kelas dulu sebelum bisa mengirim).
 </li><li>
 Gambar yang dikembalikan ada di filter <strong>Dikembalikan</strong>, dengan alasan pengembalian tampil di atas gambar. Perbaiki lalu kirim lagi.
 </li><li>
@@ -820,18 +821,65 @@ Jika jaringan putus, di kanan atas muncul "Koneksi langsung terputus, menyambung
 </li></ol>
 <h3 id="s9-4">9.4 Peninjauan</h3>
 <p>Saat kolaborasi tim, status gambar terbagi menjadi: <strong>Belum dianotasi</strong> → setelah dikirim anotator menjadi <strong>Menunggu tinjauan</strong> → setelah disetujui peninjau menjadi <strong>Disetujui</strong>; gambar yang dikembalikan ada di "Dikembalikan". Filter dan label status di halaman Data, Anotasi, dan Cek data memakai nama-nama ini. Saat menganotasi sendiri tidak ada langkah peninjauan; yang tampil hanya "Sudah dianotasi".</p>
+<p>Peninjauan punya halaman <strong>Tinjau</strong> tersendiri, yang hanya muncul saat kolaborasi tim (sudah menambahkan anggota atau kolaborasi langsung sedang berjalan):</p>
+<ul><li>
+Anda (admin): navigasi kiri bertambah satu item <strong>Tinjau</strong>; angka di sebelahnya adalah jumlah gambar yang menunggu tinjauan. Setelah kolaborasi dihentikan dan semua anggota dihapus, item ini otomatis hilang.
+</li><li>
+Peninjau (browser): setelah masuk, yang terbuka secara bawaan adalah halaman Tinjau; di bagian atas bisa beralih antara <strong>Tinjau / Anotasi</strong>.
+</li><li>
+Anotator tidak melihat halaman Tinjau.
+</li></ul>
+<p><strong>Filter</strong></p>
 <ol><li>
-Peninjau (atau Anda sendiri) memfilter <strong>Menunggu tinjauan</strong> di halaman Anotasi dan melihatnya satu per satu.
+<strong>Anggota</strong>: baris paling atas berisi setiap anggota, dengan jumlah gambarnya yang menunggu tinjauan dan tingkat persetujuannya (berapa kali disetujui ÷ berapa kali ditinjau); yang di bawah 80% ditandai kuning. Klik satu orang untuk hanya melihat gambarnya, klik <strong>Semua anggota</strong> untuk melihat gambar semua orang.
 </li><li>
-Jika tidak ada masalah: klik <strong>Setujui &amp; berikutnya</strong> (<code>Enter</code>).
+<strong>Status</strong>: bisa memilih beberapa, secara bawaan hanya <strong>Menunggu tinjauan</strong>. Bisa juga melihat gambar yang disetujui, dikembalikan, belum dianotasi, atau dilewati.
 </li><li>
-Jika ada masalah: klik <strong>Kembalikan</strong>, centang alasan umum (objek terlewat, kotak tidak akurat, salah kelas, anotasi berlebih, keypoint salah), atau tulis dengan jelas apa yang harus diperbaiki, lalu klik <strong>Kembalikan</strong>.
+<strong>Cari nama file</strong>: ketik sebagian nama file.
 </li><li>
-Gambar yang dikembalikan masuk ke "Dikembalikan" milik anotator aslinya; ia memperbaikinya lalu mengirim lagi.
+<strong>Urutan</strong>: menurut waktu kirim (terbaru dulu) atau menurut nama file.
+</li><li>
+<strong>Filter lainnya</strong>: hanya yang berisi kelas tertentu, hanya yang tanpa objek (sampel negatif), hanya yang pernah dikembalikan; di sini juga bisa mengatur ukuran gambar di kisi. <strong>Hapus filter</strong> mengembalikan ke bawaan.
 </li></ol>
+<p><strong>Tinjauan massal (kisi)</strong></p>
+<ol><li>
+Setiap gambar di kisi sudah digambari kotak, kontur, atau keypoint-nya (proyek klasifikasi menampilkan nama kelas); di bawah gambar ada nama file, anotator, jumlah objek per kelas, dan waktu kirim; gambar yang pernah dikembalikan diberi tanda "Pernah dikembalikan".
+</li><li>
+Klik gambar untuk mencentangnya; tahan <code>Shift</code> lalu klik gambar lain untuk ikut memilih semua gambar di antaranya. Bisa juga klik <strong>Pilih semua di halaman ini</strong>, atau <strong>Pilih semua hasil filter</strong> (termasuk halaman-halaman berikutnya, cocok untuk "setujui semua gambar Budi yang menunggu tinjauan").
+</li><li>
+Klik <strong>Setujui</strong>: gambar yang dipilih menjadi "Disetujui".
+</li><li>
+Klik <strong>Kembalikan…</strong>: centang alasan umum (objek terlewat, kotak tidak akurat, salah kelas, anotasi berlebih, keypoint salah), atau tulis dengan jelas apa yang harus diperbaiki. Gambar-gambar ini memakai alasan yang sama, dan masing-masing kembali ke "Dikembalikan" milik anotator aslinya.
+</li><li>
+Gambar yang sedang diubah orang lain dan gambar yang tidak berstatus menunggu tinjauan otomatis dilewati; pesannya menyebutkan berapa yang dilewati.
+</li><li>
+Salah klik: tombol <strong>Urungkan</strong> di pesan berlaku selama 10 detik dan mengembalikan kumpulan gambar ini ke status semula (gambar yang setelah itu diubah orang lain tidak disentuh).
+</li><li>
+Ingin melihat satu gambar lebih jelas: pilih lalu tekan <span class="kbd">Spasi</span> untuk memperbesar, tombol kiri/kanan untuk berpindah gambar, tekan Spasi lagi untuk menutup.
+</li></ol>
+<p><strong>Tinjauan satu per satu</strong></p>
+<ol><li>
+Klik ganda sebuah gambar, atau klik <strong>Satu per satu</strong>, untuk melihat gambar besar satu per satu; di kanan ada anotator, waktu kirim, pernah dikembalikan atau tidak, serta jumlah objek tiap kelas.
+</li><li>
+Jika tidak ada masalah, klik <strong>Setujui</strong> (<code>A</code>) dan otomatis lanjut ke gambar berikutnya; jika ada masalah, klik <strong>Kembalikan</strong> (<code>R</code>).
+</li><li>
+Ingin memperbaiki sendiri: klik <strong>Perbaiki sendiri</strong> (<code>E</code>); kumpulan gambar ini dibawa ke halaman Anotasi. Setelah selesai, klik <strong>Kembali ke tinjauan</strong> di halaman Anotasi; filter dan posisi tetap seperti semula.
+</li><li>
+Klik <strong>Kembali ke kisi</strong> (<code>Esc</code>).
+</li></ol>
+<p><strong>Tinjauan sampel</strong></p>
+<p>Jika gambar seorang anggota sangat banyak, tidak perlu melihat semuanya:</p>
+<ol><li>
+Klik <strong>Tinjau sampel…</strong>, pilih anggota dan proporsinya (sampel 10% / 20% / 50%), lalu klik <strong>Mulai tinjauan sampel</strong>.
+</li><li>
+Aplikasi mengambil acak sejumlah itu dari gambarnya yang menunggu tinjauan, untuk ditinjau satu per satu (caranya sama seperti di atas).
+</li><li>
+Setelah selesai, tingkat lolos ditampilkan. Jika tinggi, klik <strong>Setujui semua N gambar sisanya</strong>; jika rendah, klik <strong>Kembalikan semua N gambar sisanya</strong> dengan alasan "Tidak lolos tinjauan sampel. Periksa kembali pekerjaan Anda lalu kirim ulang". Bisa juga dibiarkan dulu.
+</li></ol>
+<p>Cara lama juga tetap bisa: filter <strong>Menunggu tinjauan</strong> di halaman Anotasi, lihat satu per satu, lalu klik <strong>Setujui &amp; berikutnya</strong> (<code>Enter</code>) atau <strong>Kembalikan</strong>.</p>
 <h3 id="s9-5">9.5 Progres, beban kerja, dan log</h3>
 <ul><li>
-<strong>Online</strong>: daftar anggota menampilkan siapa yang online dan gambar mana yang sedang dilihat; klik untuk melompat ke sana. Titik hijau pada "Kolaborasi" di navigasi kiri menandakan kolaborasi sedang berjalan.
+<strong>Online</strong>: daftar anggota menampilkan siapa yang online dan gambar mana yang sedang dilihat; klik untuk melompat ke sana. Di baris anotator, klik <strong>Lihat gambarnya</strong> untuk langsung membuka halaman Tinjau berisi gambarnya yang menunggu tinjauan. Titik hijau pada "Kolaborasi" di navigasi kiri menandakan kolaborasi sedang berjalan.
 </li><li>
 <strong>Progres dan beban kerja</strong>: berdasarkan hari ini / 7 hari terakhir / 30 hari terakhir / semua, menghitung per orang jumlah gambar yang dikirim, jumlah objek yang dianotasi, berapa kali disetujui dan dikembalikan, tingkat persetujuan, jumlah peninjauan, dan durasi kerja (jeda antara dua tindakan yang tidak lebih dari 5 menit dijumlahkan). Klik <strong>Ekspor CSV</strong> dan buka di Excel, praktis untuk membayar outsourcing per gambar.
 </li><li>
@@ -861,7 +909,7 @@ Komputer Anda harus tetap menyala dan Wulabel harus tetap menjalankan kolaborasi
 <tr><td>Gambar yang terlihat</td><td>Semua</td><td>Semua</td><td>Hanya yang ditugaskan kepadanya</td></tr>
 <tr><td>Menggambar kotak, mengubah anotasi</td><td>✓</td><td>✓</td><td>✓ (hanya gambarnya sendiri)</td></tr>
 <tr><td>Mengirim</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Menyetujui, mengembalikan</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Halaman Tinjau: menyetujui, mengembalikan, tinjauan sampel</td><td>✓</td><td>✓</td><td></td></tr>
 <tr><td>Menambah dan mengedit kelas serta catatan pengenalan</td><td>✓</td><td>Tergantung sakelar "Anggota dapat menambah dan mengedit kelas"</td><td>Tergantung sakelar</td></tr>
 <tr><td>Menghapus kelas</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, pra-anotasi model, prompt teks</td><td>✓</td><td>Tergantung sakelar "Anggota dapat memakai bantuan AI" (dihitung di komputer Anda)</td><td>Tergantung sakelar</td></tr>
@@ -884,7 +932,7 @@ Komputer Anda harus tetap menyala dan Wulabel harus tetap menjalankan kolaborasi
 </li><li>
 <strong>Anotasi</strong>: anotator membuka alamat di browser dan masuk, hanya melihat gambarnya sendiri, dan menekan <code>Enter</code> untuk mengirim setiap gambar yang selesai.
 </li><li>
-<strong>Tinjau</strong>: Rina memfilter "Menunggu tinjauan" dan memeriksa satu per satu. Jika tidak ada masalah, tekan <code>Enter</code> untuk menyetujui; jika ada masalah, klik "Kembalikan", centang "Objek terlewat" dan tulis "masih ada satu botol di kanan bawah". Gambar yang dikembalikan masuk ke "Dikembalikan" milik anotator aslinya, yang memperbaikinya lalu mengirim lagi.
+<strong>Tinjau</strong>: Rina membuka halaman Tinjau, mengklik anggota "Budi", lalu memindai sekilas gambarnya yang menunggu tinjauan di kisi. Yang tidak bermasalah dipilih semua lalu klik "Setujui"; yang bermasalah dicentang, klik "Kembalikan", centang "Objek terlewat" dan tulis "masih ada satu botol di kanan bawah". Gambar yang dikembalikan masuk ke "Dikembalikan" milik anotator aslinya, yang memperbaikinya lalu mengirim lagi. Jika gambarnya terlalu banyak, gunakan "Tinjau sampel" untuk mengambil 20%; jika tingkat lolosnya tinggi, setujui sisanya sekaligus.
 </li><li>
 <strong>Pantau progres</strong>: di halaman "Kolaborasi", lihat siapa yang online, siapa yang cepat, dan siapa yang sering dikembalikan; jika seseorang tertinggal, gunakan "Tarik kembali tugas" untuk menarik gambar yang belum ia kerjakan, lalu tugaskan ke orang lain.
 </li><li>
@@ -915,6 +963,8 @@ Relay resmi: pastikan Anda sudah masuk ke akun Xuntong AI.
 <strong>Anggota mendapat pesan "gambar ini tidak ditugaskan kepada Anda"</strong>: anotator hanya bisa membuka gambar yang ditugaskan kepadanya. Minta admin menugaskan gambar itu kepadanya, atau biarkan orang lain yang menganotasinya.
 </li><li>
 <strong>Dua orang ingin mengubah gambar yang sama bersamaan</strong>: tidak bisa; orang yang membuka belakangan hanya bisa melihat. Tunggu orang pertama pindah ke gambar berikutnya, baru bisa diubah.
+</li><li>
+<strong>Saat menyetujui secara massal muncul pesan bahwa beberapa gambar dilewati</strong>: gambar yang sedang diubah orang lain dan gambar yang sudah tidak menunggu tinjauan tidak ikut diproses secara massal. Tunggu sampai ia selesai dan mengirimnya, baru tinjau.
 </li><li>
 <strong>Jika anggota terputus dari jaringan, apakah anotasinya hilang?</strong>: yang sudah tersimpan tidak hilang (setiap perubahan otomatis disimpan ke komputer Anda). Setelah jaringan pulih, halaman otomatis tersambung lagi.
 </li><li>
@@ -1521,6 +1571,20 @@ Anda juga bisa keluar lalu masuk lagi.
 <p><strong>Saat menandai keypoint</strong>: klik = terlihat, Shift+klik = terhalang, N lewati, Backspace kembali ke titik sebelumnya, Esc atau Enter selesai.</p>
 <p><strong>Saat memilih dengan SAM</strong>: klik untuk memilih, Shift+klik untuk mengecualikan, Backspace membatalkan titik terakhir, Enter menerima, Esc membatalkan.</p>
 <p><strong>Proyek klasifikasi</strong>: Del menghapus kelas.</p>
+<p><strong>Halaman Tinjau</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Tombol</th><th>Fungsi</th>
+</tr></thead><tbody>
+<tr><td>← → ↑ ↓</td><td>Bergerak di kisi</td></tr>
+<tr><td>X</td><td>Centang / hapus centang gambar ini</td></tr>
+<tr><td>Shift+klik</td><td>Pilih berurutan</td></tr>
+<tr><td>Ctrl+A</td><td>Pilih semua di halaman ini</td></tr>
+<tr><td>Spasi</td><td>Perbesar / tutup</td></tr>
+<tr><td>A</td><td>Setujui (gambar yang dipilih; jika tidak ada yang dipilih, gambar ini)</td></tr>
+<tr><td>R</td><td>Kembalikan</td></tr>
+<tr><td>E</td><td>Perbaiki di halaman Anotasi</td></tr>
+<tr><td>Esc</td><td>Batalkan pilihan; saat tinjauan satu per satu, kembali ke kisi</td></tr>
+</tbody></table></div>
 
     <hr>
     <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>

@@ -161,6 +161,7 @@ La primera vez que lo abras en Mac verás que «no se puede verificar el desarro
 <tr><td>Entrenar</td><td>Elegir modelo, ajustar parámetros, iniciar el entrenamiento y ver los entrenamientos</td></tr>
 <tr><td>Evaluar</td><td>Ver métricas, matriz de confusión, errores, umbral recomendado, prueba de falsos positivos y exportar el informe</td></tr>
 <tr><td>Desplegar</td><td>Prueba en vivo, exportar el modelo, generar el paquete de servicio de inferencia, importar el retorno de datos de campo</td></tr>
+<tr><td>Revisión</td><td>Solo en la colaboración en equipo: filtrar por miembro y estado, aprobar o rechazar en lote, muestreo</td></tr>
 <tr><td>Colaborar</td><td>Colaboración en tiempo real: compartir (LAN / en línea), miembros, asignar tareas, estadísticas de progreso</td></tr>
 <tr><td>Ajustes</td><td>Instalar el entorno de entrenamiento, origen de descarga, Xuntong AI</td></tr>
 </tbody></table></div>
@@ -562,7 +563,7 @@ Las imágenes preanotadas en lote (cuadros discontinuos), una vez revisadas y co
 </li></ul>
 <p>Al terminar la última imagen verás «Terminaste este lote», con el número de imágenes anotadas y las que faltan. Puedes hacer clic en <strong>Ir a entrenar</strong> o en <strong>Seguir con las sin anotar</strong>.</p>
 <p>Elige «Omitida» en el filtro de arriba para encontrar las imágenes omitidas y revisarlas de nuevo.</p>
-<p>El flujo de revisión solo existe en la colaboración en equipo (cuando has añadido miembros o activado la colaboración en tiempo real). Entonces este bloque pasa a llamarse «Revisión» y los botones son <strong>Aprobar y siguiente</strong> y <strong>Rechazar</strong>; ver el capítulo 9.</p>
+<p>El flujo de revisión solo existe en la colaboración en equipo (cuando has añadido miembros o activado la colaboración en tiempo real). Entonces este bloque pasa a llamarse «Revisión» y los botones son <strong>Aprobar y siguiente</strong> y <strong>Rechazar</strong>; con muchas imágenes es más rápido revisarlas en lote en la página <strong>Revisión</strong> de la izquierda; ver 9.4.</p>
 <h3 id="s5-9">5.9 Fotogramas de video: interpolación de fotogramas clave y seguir hacia adelante</h3>
 <p>Sirve para proyectos de detección y de puntos clave. Los fotogramas extraídos de un video (en la misma carpeta y ordenados por nombre de archivo) no tienes que dibujarlos uno a uno.</p>
 <p><strong>Interpolación de fotogramas clave</strong> (fragmentos en los que el objeto se mueve a velocidad constante):</p>
@@ -808,9 +809,9 @@ En la lista de miembros verás cuántas imágenes tiene asignadas cada uno, cuá
 <ol><li>
 Abre con Chrome o Edge la dirección que te dio el anfitrión y entra con tu <strong>Nombre</strong> y <strong>Contraseña</strong>. En tu propio equipo puedes marcar <strong>Mantener la sesión iniciada</strong>. No hay que instalar nada.
 </li><li>
-Entras directamente en la página de anotación, que solo muestra las imágenes que tienes asignadas. Se usa igual que en Wulabel: cuadros, atajos de teclado y asistencia de IA (si el anfitrión la habilitó). Arriba a la derecha ves cuántas imágenes has enviado hoy.
+Si eres anotador, entras directamente en la página de anotación, que solo muestra las imágenes que tienes asignadas; si eres revisor, entras en la página de revisión (ver 9.4) y arriba puedes cambiar a <strong>Anotar</strong>. Se usa igual que en Wulabel: cuadros, atajos de teclado y asistencia de IA (si el anfitrión la habilitó). Arriba a la derecha ves cuántas imágenes has enviado hoy.
 </li><li>
-Cuando termines, haz clic en <strong>Enviar y siguiente</strong> (<code>Enter</code>) y espera la revisión.
+Cuando termines, haz clic en <strong>Enviar y siguiente</strong> (<code>Enter</code>) y espera la revisión. Si la imagen de verdad no tiene objetos, envíala sin más: pasa a «Pendiente de revisión» como muestra negativa (en los proyectos de clasificación hay que elegir antes una clase para poder enviar).
 </li><li>
 Las imágenes rechazadas están en el filtro <strong>Rechazadas</strong>; encima de la imagen se muestra el motivo. Corrígelas y vuelve a enviarlas.
 </li><li>
@@ -820,18 +821,65 @@ Si se corta la red, arriba a la derecha verás «Se perdió la conexión en tiem
 </li></ol>
 <h3 id="s9-4">9.4 Revisión</h3>
 <p>En la colaboración en equipo, los estados de las imágenes son: <strong>Sin anotar</strong> → cuando el anotador la envía, <strong>Pendiente de revisión</strong> → cuando el revisor la aprueba, <strong>Aprobada</strong>; las imágenes rechazadas están en «Rechazadas». Los filtros y las etiquetas de estado de las páginas Datos, Anotar y Diagnóstico usan estos nombres. Si anotas tú solo, no hay paso de revisión y solo se muestra «Anotadas».</p>
+<p>La revisión tiene su propia página, <strong>Revisión</strong>, que solo aparece en la colaboración en equipo (cuando has añadido miembros o la colaboración en tiempo real está activa):</p>
+<ul><li>
+Tú (administrador): en la navegación izquierda aparece <strong>Revisión</strong>; el número de al lado es la cantidad de imágenes pendientes de revisión. Si detienes la colaboración y eliminas a todos los miembros, desaparece sola.
+</li><li>
+Revisor (navegador): al iniciar sesión entra directamente en la página de revisión; arriba puede cambiar entre <strong>Revisión / Anotar</strong>.
+</li><li>
+Los anotadores no ven la página de revisión.
+</li></ul>
+<p><strong>Filtros</strong></p>
 <ol><li>
-El revisor (o tú) filtra <strong>Pendiente de revisión</strong> en la página de anotación y las revisa una a una.
+<strong>Miembro</strong>: en la fila de arriba aparece cada miembro con sus imágenes pendientes de revisión y su tasa de aprobación (veces aprobadas ÷ veces revisadas); si baja del 80% se marca en amarillo. Haz clic en una persona para ver solo sus imágenes, o en <strong>Todos los miembros</strong> para ver las de todos.
 </li><li>
-Si está bien: haz clic en <strong>Aprobar y siguiente</strong> (<code>Enter</code>).
+<strong>Estado</strong>: admite selección múltiple; por defecto solo muestra <strong>Pendiente de revisión</strong>. También puedes ver las imágenes aprobadas, rechazadas, sin anotar u omitidas.
 </li><li>
-Si hay algún problema: haz clic en <strong>Rechazar</strong>, marca los motivos habituales (objetos sin anotar, cuadro impreciso, clase incorrecta, anotaciones de más, puntos clave incorrectos) o explica qué hay que corregir, y haz clic en <strong>Rechazar</strong>.
+<strong>Buscar nombre de archivo</strong>: escribe parte del nombre del archivo.
 </li><li>
-La imagen rechazada vuelve a «Rechazadas» del anotador original, que la corrige y la vuelve a enviar.
+<strong>Orden</strong>: por fecha de envío (más recientes primero) o por nombre de archivo.
+</li><li>
+<strong>Más filtros</strong>: solo las que contienen una clase concreta, solo sin objetos (muestras negativas), solo las rechazadas alguna vez; también puedes cambiar el tamaño de las imágenes de la cuadrícula. <strong>Borrar filtros</strong> vuelve a los valores por defecto.
 </li></ol>
+<p><strong>Revisión en lote (cuadrícula)</strong></p>
+<ol><li>
+En la cuadrícula, cada imagen muestra sus cuadros, contornos o puntos clave (en los proyectos de clasificación, el nombre de la clase); debajo aparecen el nombre del archivo, quién la anotó, cuántos objetos hay de cada clase y la fecha de envío. Las imágenes que ya fueron rechazadas llevan la marca «Rechazada antes».
+</li><li>
+Haz clic en una imagen para marcarla; con <code>Shift</code> pulsado, haz clic en otra para seleccionar también las de en medio. También puedes hacer clic en <strong>Seleccionar toda la página</strong> o en <strong>Seleccionar todos los resultados</strong> (incluye las páginas siguientes; útil para «aprobar todas las pendientes de Ana»).
+</li><li>
+Haz clic en <strong>Aprobar</strong>: las imágenes seleccionadas pasan a «Aprobada».
+</li><li>
+Haz clic en <strong>Rechazar…</strong>: marca los motivos habituales (objetos sin anotar, cuadro impreciso, clase incorrecta, anotaciones de más, puntos clave incorrectos) o explica qué hay que corregir. Todas usan el mismo motivo y cada una vuelve a «Rechazadas» de su anotador original.
+</li><li>
+Las imágenes que alguien está editando o que no están pendientes de revisión se omiten automáticamente; el aviso indica cuántas se omitieron.
+</li><li>
+Si te equivocaste: <strong>Deshacer</strong>, en el aviso, funciona durante 10 segundos y devuelve esas imágenes a su estado anterior (las que otra persona haya cambiado después no se tocan).
+</li><li>
+Para ver bien una imagen: selecciónala y pulsa <strong>Espacio</strong> para ampliarla, pasa de imagen con las flechas izquierda y derecha, y vuelve a pulsar Espacio para cerrarla.
+</li></ol>
+<p><strong>Revisión una a una</strong></p>
+<ol><li>
+Haz doble clic en una imagen, o en <strong>Una a una</strong>, para verlas en grande una por una. A la derecha ves quién la anotó, cuándo se envió, si ya fue rechazada antes y cuántos objetos hay de cada clase.
+</li><li>
+Si está bien, haz clic en <strong>Aprobar</strong> (<code>A</code>) y pasa sola a la siguiente; si hay algún problema, haz clic en <strong>Rechazar</strong> (<code>R</code>).
+</li><li>
+Si prefieres corregirla tú: haz clic en <strong>Corregir directamente</strong> (<code>E</code>), que te lleva a la página de anotación con este lote de imágenes. Al terminar, haz clic en <strong>Volver a revisión</strong> en la página de anotación y vuelves con los filtros y la posición tal como estaban.
+</li><li>
+Haz clic en <strong>Volver a la cuadrícula</strong> (<code>Esc</code>).
+</li></ol>
+<p><strong>Muestreo</strong></p>
+<p>Cuando un miembro tiene muchas imágenes, no hace falta revisarlas todas:</p>
+<ol><li>
+Haz clic en <strong>Muestreo…</strong>, elige el miembro y el porcentaje (10% / 20% / 50%) y haz clic en <strong>Iniciar muestreo</strong>.
+</li><li>
+El programa elige al azar ese número de imágenes entre sus pendientes de revisión, y las revisas una a una (igual que arriba).
+</li><li>
+Al terminar se muestra la tasa de aprobación. Si es alta, haz clic en <strong>Aprobar las N restantes</strong>; si es baja, haz clic en <strong>Rechazar las N restantes</strong>, con el motivo «No superó el muestreo. Revisa tus imágenes y vuelve a enviarlas». También puedes dejarlo para más tarde.
+</li></ol>
+<p>También puedes seguir como antes: en la página de anotación, filtra <strong>Pendiente de revisión</strong>, revísalas una a una y haz clic en <strong>Aprobar y siguiente</strong> (<code>Enter</code>) o <strong>Rechazar</strong>.</p>
 <h3 id="s9-5">9.5 Progreso, carga de trabajo e historial</h3>
 <ul><li>
-<strong>En línea</strong>: la lista de miembros muestra quién está conectado y qué imagen está viendo; haz clic para ir a verla. El punto verde sobre «Colaborar» en la navegación izquierda indica que la colaboración está activa.
+<strong>En línea</strong>: la lista de miembros muestra quién está conectado y qué imagen está viendo; haz clic para ir a verla. En la fila de un anotador, haz clic en <strong>Ver sus imágenes</strong> para ir directamente a la página de revisión con sus imágenes pendientes. El punto verde sobre «Colaborar» en la navegación izquierda indica que la colaboración está activa.
 </li><li>
 <strong>Progreso y carga de trabajo</strong>: por hoy / últimos 7 días / últimos 30 días / todo, muestra para cada persona las imágenes enviadas, los objetos anotados, las veces aprobadas y rechazadas, la tasa de aprobación, las revisiones y el tiempo de trabajo (suma de los intervalos de 5 minutos o menos entre dos acciones). Haz clic en <strong>Exportar CSV</strong> y ábrelo con Excel; viene bien para pagar a subcontratas por pieza.
 </li><li>
@@ -861,7 +909,7 @@ Tu equipo tiene que estar encendido y Wulabel con la colaboración activa para q
 <tr><td>Imágenes visibles</td><td>Todas</td><td>Todas</td><td>Solo las asignadas</td></tr>
 <tr><td>Dibujar cuadros, editar anotaciones</td><td>✓</td><td>✓</td><td>✓ (solo en sus imágenes)</td></tr>
 <tr><td>Enviar</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Aprobar, rechazar</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Página de revisión: aprobar, rechazar, muestreo</td><td>✓</td><td>✓</td><td></td></tr>
 <tr><td>Añadir y editar clases y notas de reconocimiento</td><td>✓</td><td>Según el interruptor «Los miembros pueden añadir y editar clases»</td><td>Según el interruptor</td></tr>
 <tr><td>Eliminar clases</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, preanotación con modelo, prompt de texto</td><td>✓</td><td>Según el interruptor «Los miembros pueden usar la asistencia de IA» (se calcula en tu equipo)</td><td>Según el interruptor</td></tr>
@@ -884,7 +932,7 @@ Tu equipo tiene que estar encendido y Wulabel con la colaboración activa para q
 </li><li>
 <strong>Anotar</strong>: los anotadores abren la dirección en el navegador, inician sesión y solo ven sus imágenes; al terminar cada una, pulsan <code>Enter</code> para enviarla.
 </li><li>
-<strong>Revisar</strong>: Carlos filtra «Pendiente de revisión» y las revisa una a una. Si está bien, pulsa <code>Enter</code> para aprobar; si no, hace clic en «Rechazar», marca «Objetos sin anotar» y escribe «hay otra botella abajo a la derecha». La imagen rechazada vuelve a «Rechazadas» del anotador original, que la corrige y la reenvía.
+<strong>Revisar</strong>: Carlos abre la página de revisión, hace clic en el miembro «Ana» y repasa de un vistazo en la cuadrícula sus imágenes pendientes. Selecciona las que están bien y hace clic en «Aprobar»; marca las que tienen problemas, hace clic en «Rechazar», marca «Objetos sin anotar» y escribe «hay otra botella abajo a la derecha». La imagen rechazada vuelve a «Rechazadas» del anotador original, que la corrige y la reenvía. Si hay demasiadas imágenes, usa «Muestreo» con el 20% y, si la tasa de aprobación es alta, aprueba el resto de una vez.
 </li><li>
 <strong>Seguir el progreso</strong>: en la página «Colaborar» ves quién está conectado, quién va más rápido y a quién le rechazan más. Si alguien se queda atrás, usa «Retirar tareas» para recuperar sus imágenes pendientes y asignárselas a otra persona.
 </li><li>
@@ -915,6 +963,8 @@ retransmisión oficial: comprueba que has iniciado sesión en Xuntong AI.
 <strong>Un miembro ve «Esta imagen no está asignada a ti»</strong>: los anotadores solo pueden abrir las imágenes que tienen asignadas. Pide al administrador que se la asigne o que la anote otra persona.
 </li><li>
 <strong>Dos personas quieren editar la misma imagen a la vez</strong>: no es posible; quien la abre después la ve en solo lectura. En cuanto la primera persona pase a la siguiente imagen, ya se podrá editar.
+</li><li>
+<strong>Al aprobar en lote, el aviso dice que se omitieron algunas</strong>: las imágenes que alguien está editando o que ya no están pendientes de revisión no se procesan en lote. Espera a que esa persona termine y la envíe, y revísala entonces.
 </li><li>
 <strong>Si un miembro pierde la conexión, ¿se pierde lo anotado?</strong>: lo guardado no se pierde (cada cambio se guarda automáticamente en tu equipo). Cuando vuelva la red, la página se reconecta sola.
 </li><li>
@@ -1521,6 +1571,20 @@ también puedes cerrar sesión y volver a iniciarla.
 <p><strong>Al colocar puntos clave</strong>: clic = visible, Shift+clic = oculto, N para omitir, Retroceso para volver al punto anterior, Esc o Enter para terminar.</p>
 <p><strong>Con la selección de SAM</strong>: clic para seleccionar, Shift+clic para excluir, Retroceso para quitar el último punto, Enter para aplicar, Esc para descartar.</p>
 <p><strong>Proyectos de clasificación</strong>: Del para borrar la clase.</p>
+<p><strong>Página Revisión</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Tecla</th><th>Función</th>
+</tr></thead><tbody>
+<tr><td>← → ↑ ↓</td><td>Moverse por la cuadrícula</td></tr>
+<tr><td>X</td><td>Marcar / desmarcar la imagen actual</td></tr>
+<tr><td>Shift+clic</td><td>Seleccionar un rango</td></tr>
+<tr><td>Ctrl+A</td><td>Seleccionar toda la página</td></tr>
+<tr><td>Espacio</td><td>Ampliar / cerrar</td></tr>
+<tr><td>A</td><td>Aprobar (las seleccionadas; si no hay ninguna, la actual)</td></tr>
+<tr><td>R</td><td>Rechazar</td></tr>
+<tr><td>E</td><td>Ir a la página de anotación para corregir</td></tr>
+<tr><td>Esc</td><td>Quitar la selección; en la revisión una a una, volver a la cuadrícula</td></tr>
+</tbody></table></div>
 
     <hr>
     <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>

@@ -71,6 +71,8 @@ for ($i = $start; $i -lt $lines.Length; $i++) {
     $l = $lines[$i]
     if ($l -match '^## 附录二') { break }
     if ($l -match '^\*\*【截图') { continue }
+    # 教程里的截图：中文界面，只放在简体中文页面
+    if ($l -match '^!\[([^\]]*)\]\(([^)]+)\)$') { FlushAll; Emit ("<!--zh-only--><figure class=`"fig`"><img src=`"$($Matches[2])`" alt=`"$($Matches[1])`"><figcaption>$($Matches[1])</figcaption></figure><!--/zh-only-->"); continue }
     if ($l -eq '---') { FlushAll; continue }
 
     if ($l -match '^(#{2,3}) (.+)$') {

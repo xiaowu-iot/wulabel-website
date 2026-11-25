@@ -161,6 +161,7 @@ Mac 第一次打开会提示「无法验证开发者」（软件没有苹果开�
 <tr><td>训练</td><td>选模型、调参数、开始训练，看训练记录</td></tr>
 <tr><td>评估</td><td>看指标、混淆矩阵、错例，推荐阈值，误报测试，导出报告</td></tr>
 <tr><td>部署</td><td>实时验证、导出模型、生成推理服务包、导入现场回流</td></tr>
+<tr><td>审核</td><td>团队协作时才有：按成员、状态筛选，批量通过或打回，抽检</td></tr>
 <tr><td>协作</td><td>实时多人协作：开启共享（局域网 / 在线）、成员、分配任务、进度统计</td></tr>
 <tr><td>设置</td><td>安装训练环境、下载源、巡瞳 AI</td></tr>
 </tbody></table></div>
@@ -562,7 +563,7 @@ uv（安装 Python 用的工具）、ffmpeg（视频抽帧用）一般会自动�
 </li></ul>
 <p>标完最后一张时，会提示「这一批标完了」，显示已标注和还没标的张数，可以点<strong>去训练</strong>，或者<strong>继续标未标注的</strong>。</p>
 <p>顶部筛选选「已跳过」可以把跳过的图找出来复查。</p>
-<p>团队协作（加了成员或开了实时协作）时才有审核流程，这一块会变成「审核」，按钮是<strong>通过并下一张</strong>、<strong>打回</strong>，见第 9 章。</p>
+<p>团队协作（加了成员或开了实时协作）时才有审核流程，这一块会变成「审核」，按钮是<strong>通过并下一张</strong>、<strong>打回</strong>；图多时用左侧的<strong>审核</strong>页批量审更快，见 9.4。</p>
 <h3 id="s5-9">5.9 视频帧：关键帧插值、往后跟踪</h3>
 <p>适用于检测和关键点项目。视频抽出来的帧（同一个文件夹里，按文件名排好顺序）可以不用一帧帧画。</p>
 <p><strong>关键帧插值</strong>（目标匀速移动的片段）：</p>
@@ -808,9 +809,9 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 <ol><li>
 用 Chrome 或 Edge 打开发起人给的地址，填<strong>名字</strong>和<strong>密码</strong>登录。自己的电脑可以勾<strong>记住登录</strong>。不用装软件。
 </li><li>
-进来就是标注页，只显示分给自己的图。操作和 Wulabel 里一样：画框、快捷键、AI 辅助（发起人开放了的话）。右上角显示今天提交了几张。
+标注员进来就是标注页，只显示分给自己的图；审核员进来是审核页（见 9.4），顶部可以切到<strong>标注</strong>。操作和 Wulabel 里一样：画框、快捷键、AI 辅助（发起人开放了的话）。右上角显示今天提交了几张。
 </li><li>
-标完点<strong>提交并下一张</strong>（<code>Enter</code>），等审核。
+标完点<strong>提交并下一张</strong>（<code>Enter</code>），等审核。图里确实没有目标的，直接点提交，作为负样本进待审核（分类项目要先选类别才能提交）。
 </li><li>
 被打回的图在筛选的<strong>被打回</strong>里，图上方显示打回原因，改好再提交。
 </li><li>
@@ -820,18 +821,69 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 </li></ol>
 <h3 id="s9-4">9.4 审核</h3>
 <p>团队协作时，图片状态分成：<strong>未标注</strong> → 标注员提交后是<strong>待审核</strong> → 审核员通过后是<strong>已通过</strong>；打回的图在「被打回」里。数据页、标注页、体检页的筛选和状态标签都用这几个名字。一个人标注时没有审核这一步，只显示「已标注」。</p>
+<p>审核有单独的<strong>审核</strong>页，只在团队协作时出现（加了成员或开着实时协作）：</p>
+<ul><li>
+你（管理员）：左侧导航多一个<strong>审核</strong>，旁边的数字是待审核的张数。停止协作并删掉全部成员后，这一项自动消失。
+</li><li>
+审核员（浏览器）：登录后默认就是审核页，顶部可以在<strong>审核 / 标注</strong>之间切换。
+</li><li>
+标注员看不到审核页。
+</li></ul>
+<p><strong>筛选</strong></p>
 <ol><li>
-审核员（或你自己）在标注页筛选<strong>待审核</strong>，逐张看。
+<strong>成员</strong>：最上面一排是每个成员，显示他的待审核张数和通过率（被通过 ÷ 被审核过的次数），通过率低于 80% 标黄色。点一个人只看他的图，点<strong>全部成员</strong>看所有人的。
 </li><li>
-没问题：点<strong>通过并下一张</strong>（<code>Enter</code>）。
+<strong>状态</strong>：可以多选，默认只看<strong>待审核</strong>。也可以看已通过、被打回、未标注、已跳过的图。
 </li><li>
-有问题：点<strong>打回</strong>，勾选常见原因（漏标、框不准、类别标错、多标了、关键点不对），或者写清楚哪里要改，点<strong>打回</strong>。
+<strong>搜文件名</strong>：输入文件名的一部分。
 </li><li>
-打回的图回到原标注员的「被打回」里，他改好再提交。
+<strong>排序</strong>：按提交时间（新的在前）或按文件名。
+</li><li>
+<strong>更多筛选</strong>：只看含某个类别的、只看没有目标的（负样本）、只看打回过的；还可以调宫格里图的大小。<strong>清空筛选</strong>恢复默认。
 </li></ol>
+<p><strong>批量审核（宫格）</strong></p>
+<ol><li>
+宫格里每张图都画出了框、轮廓或关键点（分类项目显示类别名），图下面是文件名、标注人、各类别个数和提交时间；打回过的图标着「打回过」。
+</li><li>
+点图勾选，按住 <code>Shift</code> 点另一张，连同中间的一起选上。也可以点<strong>全选本页</strong>，或者<strong>全选筛选结果</strong>（包括后面几页，适合「把张三的待审核全部通过」）。
+</li><li>
+点<strong>通过</strong>：选中的图变成「已通过」。
+</li><li>
+点<strong>打回…</strong>：勾选常见原因（漏标、框不准、类别标错、多标了、关键点不对），或者写清楚哪里要改，这几张用同一个原因，各自回到原来标注员的「被打回」里。
+</li><li>
+有人正在改的图、不是待审核的图会自动跳过，提示里写明跳过了几张。
+</li><li>
+点错了：提示里的<strong>撤销</strong>在 10 秒内有效，能把这批图恢复成原来的状态（之后又被别人改过的图不会动）。
+</li><li>
+想看清楚某张：选中后按<span class="kbd">空格</span>放大看，左右键翻图，再按空格关掉。
+</li></ol>
+<p><strong>逐张审核</strong></p>
+<ol><li>
+双击一张图，或点<strong>逐张</strong>，一张张看大图，右边是标注人、提交时间、有没有被打回过，以及每个类别标了几个。
+</li><li>
+没问题点<strong>通过</strong>（<code>A</code>），自动到下一张；有问题点<strong>打回</strong>（<code>R</code>）。
+</li><li>
+想自己动手改：点<strong>自己动手改</strong>（<code>E</code>），会带着这一批图去标注页，改完点标注页上的<strong>返回审核</strong>回来，筛选和位置都还在。
+</li><li>
+点<strong>回到宫格</strong>（<code>Esc</code>）。
+</li></ol>
+<p><strong>抽检</strong></p>
+<p>成员的图很多时不用每张都看：</p>
+<ol><li>
+点<strong>抽检…</strong>，选成员和比例（抽 10% / 20% / 50%），点<strong>开始抽检</strong>。
+</li><li>
+软件从他的待审核图里随机抽出这么多张，逐张审核（操作和上面一样）。
+</li><li>
+抽完显示合格率。合格率高，点<strong>其余 N 张全部通过</strong>；合格率低，点<strong>其余 N 张全部打回</strong>，原因是「抽检不合格，请自查后重新提交」。也可以先不处理。
+</li></ol>
+<p>也可以照旧在标注页筛选<strong>待审核</strong>，逐张看，点<strong>通过并下一张</strong>（<code>Enter</code>）或<strong>打回</strong>。</p>
+<!--zh-only--><figure class="fig"><img src="images/guide/review-grid.png" alt="审核页宫格：成员一排、状态筛选，选中几张后批量通过或打回"><figcaption>审核页宫格：成员一排、状态筛选，选中几张后批量通过或打回</figcaption></figure><!--/zh-only-->
+<!--zh-only--><figure class="fig"><img src="images/guide/review-single.png" alt="逐张审核：大图，右侧是标注人、打回记录和类别统计"><figcaption>逐张审核：大图，右侧是标注人、打回记录和类别统计</figcaption></figure><!--/zh-only-->
+<!--zh-only--><figure class="fig"><img src="images/guide/review-reject.png" alt="打回对话框：勾选常见原因，写上哪里要改"><figcaption>打回对话框：勾选常见原因，写上哪里要改</figcaption></figure><!--/zh-only-->
+<!--zh-only--><figure class="fig"><img src="images/guide/review-sample.png" alt="抽检结果：合格率，其余的图一起通过或打回"><figcaption>抽检结果：合格率，其余的图一起通过或打回</figcaption></figure><!--/zh-only-->
 <h3 id="s9-5">9.5 进度、工作量和记录</h3>
 <ul><li>
-<strong>在线</strong>：成员列表里显示谁在线、正在看哪张图，点一下跳过去看。左侧导航「协作」上的绿点表示协作开着。
+<strong>在线</strong>：成员列表里显示谁在线、正在看哪张图，点一下跳过去看。标注员那一行点<strong>看他的图</strong>，直接到审核页看他的待审核图。左侧导航「协作」上的绿点表示协作开着。
 </li><li>
 <strong>进度与工作量</strong>：按今天 / 近 7 天 / 近 30 天 / 全部，统计每个人的提交张数、标注对象数、被通过和被打回次数、通过率、审核次数、工作时长（两次操作间隔不超过 5 分钟的累加）。点<strong>导出 CSV</strong>，用 Excel 打开，方便外包计件结算。
 </li><li>
@@ -861,7 +913,7 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 <tr><td>看到的图</td><td>全部</td><td>全部</td><td>只有分给自己的</td></tr>
 <tr><td>画框、改标注</td><td>✓</td><td>✓</td><td>✓（只限自己的图）</td></tr>
 <tr><td>提交</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>审核通过、打回</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>审核页：通过、打回、抽检</td><td>✓</td><td>✓</td><td></td></tr>
 <tr><td>新增、修改类别和识别说明</td><td>✓</td><td>看「成员可以新增、修改类别」开关</td><td>看开关</td></tr>
 <tr><td>删除类别</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM、模型预标注、文本提示</td><td>✓</td><td>看「成员可以用 AI 辅助」开关（在你的电脑上算）</td><td>看开关</td></tr>
@@ -884,7 +936,7 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 </li><li>
 <strong>标注</strong>：标注员用浏览器打开地址登录，只看到自己的图，标完一张按 <code>Enter</code> 提交。
 </li><li>
-<strong>审核</strong>：小陈筛选「待审核」，逐张检查。没问题按 <code>Enter</code> 通过；有问题点「打回」，勾选「漏标」并写上「右下角还有一个瓶子」。打回的图回到原标注员的「被打回」里，改好再提交。
+<strong>审核</strong>：小陈打开审核页，点成员「张三」，宫格里一眼扫过他的待审核图。没问题的全选后点「通过」；有问题的勾上，点「打回」，勾选「漏标」并写上「右下角还有一个瓶子」。打回的图回到原标注员的「被打回」里，改好再提交。图太多时，用「抽检」抽 20%，合格率高就把其余的一起通过。
 </li><li>
 <strong>盯进度</strong>：你在「协作」页看谁在线、谁标得快、谁被打回多；某人掉队了，用「收回任务」把他没做的图收回，再分给别人。
 </li><li>
@@ -915,6 +967,8 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 <strong>成员说「这张图没有分给你」</strong>：标注员只能打开分给自己的图。让管理员把图分给他，或者换一个人标。
 </li><li>
 <strong>两个人想同时改同一张图</strong>：做不到，后打开的人是只读。等前一个人翻到下一张就能改。
+</li><li>
+<strong>批量通过时提示跳过了几张</strong>：有人正在改的图、已经不是待审核的图不会被批量处理。等他改完提交后再审。
 </li><li>
 <strong>成员断网了，标的会丢吗</strong>：已经保存的不会丢（每次改动都会自动保存到你的电脑）。网络恢复后，页面会自动重连。
 </li><li>
@@ -1521,6 +1575,20 @@ MQTT：服务器地址、主题、用户名、密码（不填则不推送）。
 <p><strong>点关键点时</strong>：单击可见，Shift+单击被遮挡，N 跳过，退格回到上一个点，Esc 或 Enter 结束。</p>
 <p><strong>SAM 选取时</strong>：单击选取，Shift+单击排除，退格撤掉最后一个点，Enter 采用，Esc 放弃。</p>
 <p><strong>分类项目</strong>：Del 清除类别。</p>
+<p><strong>审核页</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>按键</th><th>作用</th>
+</tr></thead><tbody>
+<tr><td>← → ↑ ↓</td><td>在宫格里移动</td></tr>
+<tr><td>X</td><td>勾选 / 取消勾选当前这张</td></tr>
+<tr><td>Shift+单击</td><td>连选</td></tr>
+<tr><td>Ctrl+A</td><td>全选本页</td></tr>
+<tr><td>空格</td><td>放大看 / 关掉</td></tr>
+<tr><td>A</td><td>通过（选中的图；没选就是当前这张）</td></tr>
+<tr><td>R</td><td>打回</td></tr>
+<tr><td>E</td><td>去标注页修改</td></tr>
+<tr><td>Esc</td><td>取消选择；逐张审核时回到宫格</td></tr>
+</tbody></table></div>
 
     <hr>
     <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>

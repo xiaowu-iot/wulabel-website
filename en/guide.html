@@ -161,6 +161,7 @@ On Mac, the first launch says the developer cannot be verified (the app isn't si
 <tr><td>Train</td><td>Choose a model, set parameters, start training, view training runs</td></tr>
 <tr><td>Evaluate</td><td>Metrics, confusion matrix, errors, recommended threshold, false-positive tests, reports</td></tr>
 <tr><td>Deploy</td><td>Live test, export models, build inference service packages, import field data</td></tr>
+<tr><td>Review</td><td>Only with team collaboration: filter by member and status, approve or reject in bulk, spot check</td></tr>
 <tr><td>Collaborate</td><td>Live team collaboration: start sharing (LAN / online), members, task assignment, progress stats</td></tr>
 <tr><td>Settings</td><td>Install the training environment, download sources, Xuntong AI</td></tr>
 </tbody></table></div>
@@ -562,7 +563,7 @@ For images from batch pre-labeling (dashed boxes), once you've checked and fixed
 </li></ul>
 <p>When you finish the last image, you'll see "This batch is done" with the number of labeled images and the number still to label. You can click <strong>Go to training</strong> or <strong>Keep labeling unlabeled</strong>.</p>
 <p>Choose "Skipped" in the filter at the top to find skipped images and check them again.</p>
-<p>The review workflow only exists with team collaboration (when you've added members or started live collaboration). Then this panel becomes "Review", and the buttons are <strong>Approve &amp; next</strong> and <strong>Reject</strong>; see Chapter 9.</p>
+<p>The review workflow only exists with team collaboration (when you've added members or started live collaboration). Then this panel becomes "Review", and the buttons are <strong>Approve &amp; next</strong> and <strong>Reject</strong>; when there are many images, the <strong>Review</strong> page on the left is faster for reviewing in bulk (see 9.4).</p>
 <h3 id="s5-9">5.9 Video frames: keyframe interpolation and track forward</h3>
 <p>This works in detection and keypoint projects. Frames extracted from a video (in the same folder, ordered by file name) don't have to be labeled one by one.</p>
 <p><strong>Keyframe interpolation</strong> (for segments where objects move at a steady pace):</p>
@@ -808,9 +809,9 @@ The member list shows how many images each person was assigned, has submitted, a
 <ol><li>
 Open the address from the host in Chrome or Edge, and sign in with your <strong>Name</strong> and <strong>Password</strong>. On your own computer, you can check <strong>Keep me signed in</strong>. No software install needed.
 </li><li>
-You land on the Annotate page, which only shows the images assigned to you. It works the same as in Wulabel: drawing boxes, shortcuts, AI assist (if the host has enabled it). The top-right corner shows how many images you submitted today.
+Annotators land on the Annotate page, which only shows the images assigned to them; reviewers land on the Review page (see 9.4) and can switch to <strong>Annotate</strong> at the top. It works the same as in Wulabel: drawing boxes, shortcuts, AI assist (if the host has enabled it). The top-right corner shows how many images you submitted today.
 </li><li>
-When you finish an image, click <strong>Submit &amp; next</strong> (<code>Enter</code>) and wait for review.
+When you finish an image, click <strong>Submit &amp; next</strong> (<code>Enter</code>) and wait for review. If an image really has no objects, just click Submit; it goes to pending review as a negative sample (in classification projects, you have to pick a class before you can submit).
 </li><li>
 Rejected images are under the <strong>Rejected</strong> filter, with the reason shown above the image. Fix them and submit again.
 </li><li>
@@ -820,18 +821,65 @@ If the network drops, the top-right corner shows "Live connection lost, reconnec
 </li></ol>
 <h3 id="s9-4">9.4 Review</h3>
 <p>With team collaboration, image statuses go like this: <strong>Unlabeled</strong> → <strong>Pending review</strong> once the annotator submits → <strong>Approved</strong> once a reviewer approves; rejected images are under "Rejected". The filters and status tags on the Data, Annotate and Health check pages all use these names. When you annotate on your own there is no review step, so images just show "Labeled".</p>
+<p>There's a separate <strong>Review</strong> page for this, which only appears with team collaboration (when you've added members or live collaboration is running):</p>
+<ul><li>
+You (admin): the left navigation gets a <strong>Review</strong> item, and the number next to it is how many images are pending review. Once you stop collaboration and remove all members, it disappears automatically.
+</li><li>
+Reviewers (in a browser): after signing in they land on the Review page by default, and can switch between <strong>Review / Annotate</strong> at the top.
+</li><li>
+Annotators don't see the Review page.
+</li></ul>
+<p><strong>Filters</strong></p>
 <ol><li>
-Reviewers (or you) filter by <strong>Pending review</strong> on the Annotate page and go through the images one by one.
+<strong>Members</strong>: the top row shows each member, with their pending review count and approval rate (approvals ÷ times reviewed); an approval rate below 80% is shown in yellow. Click a person to see only their images, or click <strong>All members</strong> to see everyone's.
 </li><li>
-If it's fine: click <strong>Approve &amp; next</strong> (<code>Enter</code>).
+<strong>Status</strong>: you can pick more than one; by default only <strong>Pending review</strong> is shown. You can also look at Approved, Rejected, Unlabeled and Skipped images.
 </li><li>
-If there's a problem: click <strong>Reject</strong>, check the common reasons (Missed objects, Inaccurate box, Wrong class, Extra annotations, Wrong keypoints), or describe what needs fixing, then click <strong>Reject</strong>.
+<strong>Search file name</strong>: type part of a file name.
 </li><li>
-Rejected images go back to "Rejected" for the original annotator, who fixes them and submits again.
+<strong>Sort</strong>: by submit time (newest first) or by file name.
+</li><li>
+<strong>More filters</strong>: only images with a certain class, only images with no objects (negative samples), only previously rejected images; you can also change the size of the images in the grid. <strong>Clear filters</strong> restores the defaults.
 </li></ol>
+<p><strong>Batch review (grid)</strong></p>
+<ol><li>
+Each image in the grid shows its boxes, polygons or keypoints (classification projects show the class name). Below each image are the file name, annotator, count per class and submit time; images that were rejected before are tagged "Rejected before".
+</li><li>
+Click an image to select it; hold <code>Shift</code> and click another to select both and everything in between. You can also click <strong>Select all on page</strong>, or <strong>Select all filtered</strong> (including later pages; handy for "approve all of Alice's pending images").
+</li><li>
+Click <strong>Approve</strong>: the selected images become "Approved".
+</li><li>
+Click <strong>Reject…</strong>: check the common reasons (Missed objects, Inaccurate box, Wrong class, Extra annotations, Wrong keypoints), or describe what needs fixing. These images all get the same reason, and each one goes back to "Rejected" for its original annotator.
+</li><li>
+Images someone is editing right now, and images that aren't pending review, are skipped automatically; the message tells you how many were skipped.
+</li><li>
+Clicked the wrong thing: <strong>Undo</strong> in the message works for 10 seconds and restores this batch of images to how they were (images someone else changed in the meantime are left alone).
+</li><li>
+To take a closer look at an image: select it and press <span class="kbd">Space</span> to enlarge it, use the left and right arrow keys to flip through images, and press Space again to close.
+</li></ol>
+<p><strong>One-by-one review</strong></p>
+<ol><li>
+Double-click an image, or click <strong>One by one</strong>, to go through large images one at a time. On the right are the annotator, submit time, whether it was rejected before, and how many objects of each class were annotated.
+</li><li>
+If it's fine, click <strong>Approve</strong> (<code>A</code>) and it moves to the next image automatically; if not, click <strong>Reject</strong> (<code>R</code>).
+</li><li>
+To fix it yourself: click <strong>Edit it yourself</strong> (<code>E</code>). This takes the current batch of images to the Annotate page; when you're done, click <strong>Back to review</strong> on the Annotate page to come back, with your filters and position kept.
+</li><li>
+Click <strong>Back to grid</strong> (<code>Esc</code>).
+</li></ol>
+<p><strong>Spot check</strong></p>
+<p>When a member has a lot of images, you don't have to look at every one:</p>
+<ol><li>
+Click <strong>Spot check…</strong>, choose the member and the ratio (Sample 10% / 20% / 50%), and click <strong>Start spot check</strong>.
+</li><li>
+Wulabel randomly picks that many of their pending images, and you review them one by one (same as above).
+</li><li>
+When you're done, it shows the pass rate. If the pass rate is high, click <strong>Approve the other N</strong>; if it's low, click <strong>Reject the other N</strong>, with the reason "Failed spot check. Please check your work and resubmit". You can also leave them for now.
+</li></ol>
+<p>You can still filter by <strong>Pending review</strong> on the Annotate page as before, go through the images one by one, and click <strong>Approve &amp; next</strong> (<code>Enter</code>) or <strong>Reject</strong>.</p>
 <h3 id="s9-5">9.5 Progress, workload and activity</h3>
 <ul><li>
-<strong>Online</strong>: the member list shows who's online and which image they're viewing; click to jump there. A green dot on "Collaborate" in the left navigation means collaboration is running.
+<strong>Online</strong>: the member list shows who's online and which image they're viewing; click to jump there. In an annotator's row, click <strong>View their images</strong> to go straight to their pending images on the Review page. A green dot on "Collaborate" in the left navigation means collaboration is running.
 </li><li>
 <strong>Progress and workload</strong>: for Today / Last 7 days / Last 30 days / All, it shows each person's submitted images, objects annotated, approvals and rejections, approval rate, reviews, and active time (adding up gaps of no more than 5 minutes between actions). Click <strong>Export CSV</strong> and open it in Excel, which makes per-piece billing for outsourcing easy.
 </li><li>
@@ -861,7 +909,7 @@ Your computer must stay on, with Wulabel collaboration running, for members to c
 <tr><td>Images visible</td><td>All</td><td>All</td><td>Only those assigned to them</td></tr>
 <tr><td>Draw boxes, edit annotations</td><td>✓</td><td>✓</td><td>✓ (own images only)</td></tr>
 <tr><td>Submit</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Approve, reject</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Review page: approve, reject, spot check</td><td>✓</td><td>✓</td><td></td></tr>
 <tr><td>Add and edit classes and recognition notes</td><td>✓</td><td>Depends on the "Members can add and edit classes" switch</td><td>Depends on the switch</td></tr>
 <tr><td>Delete classes</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, model pre-labeling, text prompt</td><td>✓</td><td>Depends on the "Members can use AI assistance" switch (runs on your computer)</td><td>Depends on the switch</td></tr>
@@ -884,7 +932,7 @@ Your computer must stay on, with Wulabel collaboration running, for members to c
 </li><li>
 <strong>Annotate</strong>: annotators open the address in a browser and sign in. They only see their own images, and press <code>Enter</code> to submit each one when done.
 </li><li>
-<strong>Review</strong>: Chris filters by "Pending review" and checks each image. If it's fine, press <code>Enter</code> to approve; if not, click "Reject", check "Missed objects" and write "There's another bottle in the bottom-right corner". The rejected image goes back to "Rejected" for the original annotator, who fixes it and submits again.
+<strong>Review</strong>: Chris opens the Review page and clicks the member "Alice" to scan all of Alice's pending images in the grid at a glance. Select all the good ones and click "Approve"; check the ones with problems, click "Reject", check "Missed objects" and write "There's another bottle in the bottom-right corner". The rejected images go back to "Rejected" for the original annotator, who fixes them and submits again. When there are too many images, use "Spot check" to sample 20%, and if the pass rate is high, approve the rest together.
 </li><li>
 <strong>Track progress</strong>: on the "Collaborate" page you can see who's online, who's fast and who gets rejected a lot. If someone falls behind, use "Take back tasks" to take back their unfinished images and assign them to someone else.
 </li><li>
@@ -915,6 +963,8 @@ Official relay: make sure you're signed in to your Xuntong AI account.
 <strong>A member sees "This image isn't assigned to you"</strong>: annotators can only open images assigned to them. Have the admin assign the image to them, or let someone else annotate it.
 </li><li>
 <strong>Two people want to edit the same image at once</strong>: not possible; whoever opens it second gets read-only access. Once the first person moves to the next image, it can be edited.
+</li><li>
+<strong>Batch approve says some images were skipped</strong>: images someone is editing right now, or that are no longer pending review, aren't included in batch actions. Wait until they've finished and submitted, then review them.
 </li><li>
 <strong>If a member loses their connection, is their work lost?</strong>: nothing saved is lost (every change is saved to your computer automatically). Once the network is back, the page reconnects automatically.
 </li><li>
@@ -1521,6 +1571,20 @@ You can also sign out and sign in again.
 <p><strong>While placing keypoints</strong>: click for visible, Shift+click for occluded, N to skip, Backspace to go back to the previous point, Esc or Enter to finish.</p>
 <p><strong>While using SAM</strong>: click to select, Shift+click to exclude, Backspace to undo the last point, Enter to accept, Esc to discard.</p>
 <p><strong>Classification projects</strong>: Del clears the class.</p>
+<p><strong>Review page</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Key</th><th>Action</th>
+</tr></thead><tbody>
+<tr><td>← → ↑ ↓</td><td>Move around the grid</td></tr>
+<tr><td>X</td><td>Check / uncheck the current image</td></tr>
+<tr><td>Shift+click</td><td>Select a range</td></tr>
+<tr><td>Ctrl+A</td><td>Select all on page</td></tr>
+<tr><td>Space</td><td>Enlarge / close</td></tr>
+<tr><td>A</td><td>Approve (the selected images; if none are selected, the current one)</td></tr>
+<tr><td>R</td><td>Reject</td></tr>
+<tr><td>E</td><td>Go to the Annotate page to edit</td></tr>
+<tr><td>Esc</td><td>Clear selection; in one-by-one review, back to the grid</td></tr>
+</tbody></table></div>
 
     <hr>
     <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>

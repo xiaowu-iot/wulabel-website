@@ -185,5 +185,11 @@
   "最新版 v0.6.2": "Latest version v0.6.2",
   "{svg1} 下载 Windows 版 v0.6.2": "{svg1} Download for Windows v0.6.2",
   "{svg1} 下载 Mac 版 v0.6.2": "{svg1} Download for Mac v0.6.2",
-  "{svg1} 下载 Linux 版 v0.6.2（.deb）": "{svg1} Download for Linux v0.6.2 (.deb)"
+  "{svg1} 下载 Linux 版 v0.6.2（.deb）": "{svg1} Download for Linux v0.6.2 (.deb)",
+  "最新版 v0.6.3": "Latest version v0.6.3",
+  "{svg1} 下载 Windows 版 v0.6.3": "{svg1} Download for Windows v0.6.3",
+  "{svg1} 下载 Mac 版 v0.6.3": "{svg1} Download for Mac v0.6.3",
+  "{svg1} 下载 Linux 版 v0.6.3（.deb）": "{svg1} Download for Linux v0.6.3 (.deb)",
+  "审核": "Review",
+  "空格": "Space"
 }

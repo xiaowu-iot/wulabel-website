@@ -161,6 +161,7 @@ Lần đầu mở trên Mac sẽ báo “không thể xác minh nhà phát tri�
 <tr><td>Huấn luyện</td><td>Chọn mô hình, chỉnh tham số, bắt đầu huấn luyện, xem lịch sử huấn luyện</td></tr>
 <tr><td>Đánh giá</td><td>Xem chỉ số, ma trận nhầm lẫn, ca sai, ngưỡng đề xuất, kiểm thử báo nhầm, xuất báo cáo</td></tr>
 <tr><td>Triển khai</td><td>Kiểm thử trực tiếp, xuất mô hình, tạo gói dịch vụ suy luận, nhập dữ liệu hồi lưu từ hiện trường</td></tr>
+<tr><td>Duyệt</td><td>Chỉ có khi cộng tác nhóm: lọc theo thành viên, trạng thái, duyệt hoặc trả lại hàng loạt, kiểm tra mẫu</td></tr>
 <tr><td>Cộng tác</td><td>Cộng tác nhiều người thời gian thực: bật chia sẻ (mạng LAN / trực tuyến), thành viên, giao nhiệm vụ, thống kê tiến độ</td></tr>
 <tr><td>Cài đặt</td><td>Cài môi trường huấn luyện, nguồn tải, Xuntong AI</td></tr>
 </tbody></table></div>
@@ -562,7 +563,7 @@ Khi ảnh này thật sự không có đối tượng, nhấn Enter sẽ ghi nó
 </li></ul>
 <p>Khi gán xong ảnh cuối cùng sẽ hiện thông báo “Đã gán nhãn xong đợt này”, cho biết số ảnh đã gán nhãn và chưa gán, có thể nhấn <strong>Đi huấn luyện</strong> hoặc <strong>Tiếp tục gán nhãn ảnh chưa gán</strong>.</p>
 <p>Chọn bộ lọc “Đã bỏ qua” ở phía trên để tìm lại các ảnh đã bỏ qua mà xem lại.</p>
-<p>Chỉ khi cộng tác nhóm (đã thêm thành viên hoặc bật cộng tác thời gian thực) mới có quy trình duyệt; khi đó khối này đổi thành “Duyệt”, các nút là <strong>Duyệt và ảnh sau</strong>, <strong>Trả lại</strong>, xem chương 9.</p>
+<p>Chỉ khi cộng tác nhóm (đã thêm thành viên hoặc bật cộng tác thời gian thực) mới có quy trình duyệt; khi đó khối này đổi thành “Duyệt”, các nút là <strong>Duyệt và ảnh sau</strong>, <strong>Trả lại</strong>; khi nhiều ảnh, dùng trang <strong>Duyệt</strong> ở bên trái để duyệt hàng loạt sẽ nhanh hơn, xem 9.4.</p>
 <h3 id="s5-9">5.9 Khung hình video: nội suy khung hình chính, theo dõi về sau</h3>
 <p>Dùng cho dự án phát hiện và điểm khóa. Khung hình trích từ video (cùng một thư mục, sắp theo tên tệp) không cần vẽ từng khung hình một.</p>
 <p><strong>Nội suy khung hình chính</strong> (đoạn đối tượng di chuyển đều):</p>
@@ -808,9 +809,9 @@ Trong danh sách thành viên có thể xem mỗi người được giao bao nhi
 <ol><li>
 Mở địa chỉ người chủ trì gửi bằng Chrome hoặc Edge, điền <strong>Tên</strong> và <strong>Mật khẩu</strong> để đăng nhập. Trên máy tính của mình thì có thể chọn <strong>Ghi nhớ đăng nhập</strong>. Không cần cài phần mềm.
 </li><li>
-Vào là thấy ngay trang Gán nhãn, chỉ hiện ảnh giao cho mình. Thao tác giống trong Wulabel: vẽ khung, phím tắt, hỗ trợ AI (nếu người chủ trì cho phép). Góc trên bên phải hiện hôm nay đã nộp bao nhiêu ảnh.
+Người gán nhãn vào là thấy ngay trang Gán nhãn, chỉ hiện ảnh giao cho mình; người duyệt vào là trang Duyệt (xem 9.4), ở trên cùng có thể chuyển sang <strong>Gán nhãn</strong>. Thao tác giống trong Wulabel: vẽ khung, phím tắt, hỗ trợ AI (nếu người chủ trì cho phép). Góc trên bên phải hiện hôm nay đã nộp bao nhiêu ảnh.
 </li><li>
-Gán xong nhấn <strong>Nộp và ảnh sau</strong> (<code>Enter</code>), chờ duyệt.
+Gán xong nhấn <strong>Nộp và ảnh sau</strong> (<code>Enter</code>), chờ duyệt. Ảnh thật sự không có đối tượng thì cứ nộp luôn, ảnh sẽ vào Chờ duyệt dưới dạng mẫu âm (dự án phân loại phải chọn lớp trước mới nộp được).
 </li><li>
 Ảnh bị trả lại nằm trong bộ lọc <strong>Bị trả lại</strong>, phía trên ảnh có hiện lý do trả lại; sửa xong thì nộp lại.
 </li><li>
@@ -820,18 +821,65 @@ Khi mất mạng, góc trên bên phải sẽ báo “Mất kết nối thời g
 </li></ol>
 <h3 id="s9-4">9.4 Duyệt</h3>
 <p>Khi cộng tác nhóm, trạng thái ảnh gồm: <strong>Chưa gán nhãn</strong> → người gán nhãn nộp xong thì thành <strong>Chờ duyệt</strong> → người duyệt duyệt xong thì thành <strong>Đã được duyệt</strong>; ảnh bị trả lại nằm trong “Bị trả lại”. Bộ lọc và nhãn trạng thái ở trang Dữ liệu, trang Gán nhãn và trang Kiểm tra dữ liệu đều dùng các tên này. Khi gán nhãn một mình thì không có bước duyệt, chỉ hiện “Đã gán nhãn”.</p>
+<p>Việc duyệt có trang <strong>Duyệt</strong> riêng, chỉ xuất hiện khi cộng tác nhóm (đã thêm thành viên hoặc đang bật cộng tác thời gian thực):</p>
+<ul><li>
+Bạn (quản trị viên): thanh điều hướng bên trái có thêm mục <strong>Duyệt</strong>, con số bên cạnh là số ảnh chờ duyệt. Sau khi dừng cộng tác và xóa hết thành viên, mục này tự biến mất.
+</li><li>
+Người duyệt (trình duyệt): đăng nhập xong mặc định là trang Duyệt, ở trên cùng có thể chuyển qua lại giữa <strong>Duyệt / Gán nhãn</strong>.
+</li><li>
+Người gán nhãn không thấy trang Duyệt.
+</li></ul>
+<p><strong>Lọc</strong></p>
 <ol><li>
-Người duyệt (hoặc chính bạn) lọc <strong>Chờ duyệt</strong> trong trang Gán nhãn, xem từng ảnh.
+<strong>Thành viên</strong>: hàng trên cùng là từng thành viên, hiện số ảnh chờ duyệt và tỉ lệ được duyệt của người đó (số lần được duyệt ÷ số lần đã được xem xét), tỉ lệ dưới 80% được tô vàng. Nhấp vào một người để chỉ xem ảnh của người đó, nhấp <strong>Tất cả thành viên</strong> để xem ảnh của mọi người.
 </li><li>
-Không có vấn đề: nhấn <strong>Duyệt và ảnh sau</strong> (<code>Enter</code>).
+<strong>Trạng thái</strong>: chọn được nhiều, mặc định chỉ xem <strong>Chờ duyệt</strong>. Cũng có thể xem ảnh đã được duyệt, bị trả lại, chưa gán nhãn, đã bỏ qua.
 </li><li>
-Có vấn đề: nhấn <strong>Trả lại</strong>, chọn các lý do thường gặp (gán thiếu, khung không chính xác, gán sai lớp, gán thừa, điểm khóa sai), hoặc ghi rõ chỗ cần sửa, rồi nhấn <strong>Trả lại</strong>.
+<strong>Tìm tên tệp</strong>: nhập một phần tên tệp.
 </li><li>
-Ảnh bị trả lại quay về mục “Bị trả lại” của người gán nhãn ban đầu, họ sửa xong thì nộp lại.
+<strong>Sắp xếp</strong>: theo thời gian nộp (mới nhất trước) hoặc theo tên tệp.
+</li><li>
+<strong>Thêm bộ lọc</strong>: chỉ ảnh có một lớp nào đó, chỉ ảnh không có đối tượng (mẫu âm), chỉ ảnh từng bị trả lại; còn chỉnh được cỡ ảnh trong lưới. <strong>Xóa bộ lọc</strong> để về mặc định.
 </li></ol>
+<p><strong>Duyệt hàng loạt (lưới)</strong></p>
+<ol><li>
+Mỗi ảnh trong lưới đều vẽ sẵn khung, đường viền hoặc điểm khóa (dự án phân loại thì hiện tên lớp); bên dưới ảnh là tên tệp, người gán nhãn, số đối tượng của từng lớp và thời gian nộp; ảnh từng bị trả lại có ghi “Từng bị trả lại”.
+</li><li>
+Nhấp vào ảnh để chọn, giữ <code>Shift</code> rồi nhấp ảnh khác để chọn luôn các ảnh ở giữa. Cũng có thể nhấn <strong>Chọn tất cả trên trang</strong>, hoặc <strong>Chọn tất cả kết quả lọc</strong> (gồm cả các trang sau, hợp khi muốn “duyệt hết ảnh chờ duyệt của An”).
+</li><li>
+Nhấn <strong>Duyệt</strong>: các ảnh đã chọn chuyển thành “Đã được duyệt”.
+</li><li>
+Nhấn <strong>Trả lại…</strong>: chọn các lý do thường gặp (gán thiếu, khung không chính xác, gán sai lớp, gán thừa, điểm khóa sai), hoặc ghi rõ chỗ cần sửa; các ảnh này dùng chung một lý do, ảnh nào cũng quay về mục “Bị trả lại” của người gán nhãn ban đầu của ảnh đó.
+</li><li>
+Ảnh đang có người sửa và ảnh không ở trạng thái chờ duyệt sẽ tự được bỏ qua, thông báo ghi rõ đã bỏ qua mấy ảnh.
+</li><li>
+Lỡ nhấn nhầm: nút <strong>Hoàn tác</strong> trong thông báo có hiệu lực trong 10 giây, đưa lô ảnh này về trạng thái cũ (ảnh nào sau đó đã bị người khác sửa thì giữ nguyên).
+</li><li>
+Muốn xem kỹ một ảnh: chọn ảnh rồi nhấn <strong>Phím cách</strong> để phóng to, phím trái phải để chuyển ảnh, nhấn phím cách lần nữa để đóng.
+</li></ol>
+<p><strong>Duyệt từng ảnh</strong></p>
+<ol><li>
+Nhấp đúp một ảnh, hoặc nhấn <strong>Từng ảnh</strong>, để xem ảnh lớn từng ảnh một; bên phải là người gán nhãn, thời gian nộp, đã từng bị trả lại chưa, và mỗi lớp được gán bao nhiêu đối tượng.
+</li><li>
+Không có vấn đề thì nhấn <strong>Duyệt</strong> (<code>A</code>), tự chuyển sang ảnh sau; có vấn đề thì nhấn <strong>Trả lại</strong> (<code>R</code>).
+</li><li>
+Muốn tự tay sửa: nhấn <strong>Tự sửa</strong> (<code>E</code>), lô ảnh này sẽ được mang sang trang Gán nhãn; sửa xong nhấn <strong>Quay lại duyệt</strong> trên trang Gán nhãn để quay về, bộ lọc và vị trí vẫn giữ nguyên.
+</li><li>
+Nhấn <strong>Về lưới</strong> (<code>Esc</code>).
+</li></ol>
+<p><strong>Kiểm tra mẫu</strong></p>
+<p>Khi một thành viên có rất nhiều ảnh thì không cần xem từng ảnh:</p>
+<ol><li>
+Nhấn <strong>Kiểm tra mẫu…</strong>, chọn thành viên và tỉ lệ (lấy 10% / 20% / 50%), nhấn <strong>Bắt đầu kiểm tra mẫu</strong>.
+</li><li>
+Phần mềm lấy ngẫu nhiên chừng ấy ảnh trong số ảnh chờ duyệt của người đó để bạn duyệt từng ảnh (thao tác như trên).
+</li><li>
+Xong sẽ hiện tỉ lệ đạt. Tỉ lệ đạt cao thì nhấn <strong>Duyệt toàn bộ N ảnh còn lại</strong>; tỉ lệ đạt thấp thì nhấn <strong>Trả lại toàn bộ N ảnh còn lại</strong>, lý do là “Kiểm tra mẫu không đạt, hãy tự kiểm tra rồi nộp lại”. Cũng có thể tạm chưa xử lý.
+</li></ol>
+<p>Vẫn có thể làm như cũ: lọc <strong>Chờ duyệt</strong> trong trang Gán nhãn, xem từng ảnh, nhấn <strong>Duyệt và ảnh sau</strong> (<code>Enter</code>) hoặc <strong>Trả lại</strong>.</p>
 <h3 id="s9-5">9.5 Tiến độ, khối lượng công việc và nhật ký</h3>
 <ul><li>
-<strong>Trực tuyến</strong>: danh sách thành viên hiện ai đang trực tuyến, đang xem ảnh nào; nhấp một lần để chuyển tới xem. Chấm xanh trên mục “Cộng tác” ở thanh điều hướng bên trái nghĩa là cộng tác đang bật.
+<strong>Trực tuyến</strong>: danh sách thành viên hiện ai đang trực tuyến, đang xem ảnh nào; nhấp một lần để chuyển tới xem. Ở hàng của người gán nhãn, nhấn <strong>Xem ảnh của người này</strong> để mở thẳng trang Duyệt với các ảnh chờ duyệt của họ. Chấm xanh trên mục “Cộng tác” ở thanh điều hướng bên trái nghĩa là cộng tác đang bật.
 </li><li>
 <strong>Tiến độ và khối lượng công việc</strong>: theo hôm nay / 7 ngày gần đây / 30 ngày gần đây / tất cả, thống kê của từng người số ảnh đã nộp, số đối tượng đã gán nhãn, số lần được duyệt và bị trả lại, tỉ lệ được duyệt, số lần duyệt, thời gian làm việc (cộng dồn các khoảng cách giữa hai thao tác không quá 5 phút). Nhấn <strong>Xuất CSV</strong> rồi mở bằng Excel, tiện tính công theo sản phẩm khi thuê ngoài.
 </li><li>
@@ -861,7 +909,7 @@ Máy tính của bạn phải luôn bật, Wulabel phải luôn bật cộng tá
 <tr><td>Ảnh xem được</td><td>Tất cả</td><td>Tất cả</td><td>Chỉ ảnh giao cho mình</td></tr>
 <tr><td>Vẽ khung, sửa nhãn</td><td>✓</td><td>✓</td><td>✓ (chỉ ảnh của mình)</td></tr>
 <tr><td>Nộp</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Duyệt, trả lại</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>Trang Duyệt: duyệt, trả lại, kiểm tra mẫu</td><td>✓</td><td>✓</td><td></td></tr>
 <tr><td>Thêm, sửa lớp và mô tả nhận diện</td><td>✓</td><td>Theo công tắc “Thành viên có thể thêm, sửa lớp”</td><td>Theo công tắc</td></tr>
 <tr><td>Xóa lớp</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, mô hình gán nhãn trước, gợi ý bằng văn bản</td><td>✓</td><td>Theo công tắc “Thành viên có thể dùng hỗ trợ AI” (chạy trên máy của bạn)</td><td>Theo công tắc</td></tr>
@@ -884,7 +932,7 @@ Máy tính của bạn phải luôn bật, Wulabel phải luôn bật cộng tá
 </li><li>
 <strong>Gán nhãn</strong>: người gán nhãn mở địa chỉ bằng trình duyệt và đăng nhập, chỉ thấy ảnh của mình, gán xong một ảnh thì nhấn <code>Enter</code> để nộp.
 </li><li>
-<strong>Duyệt</strong>: Dũng lọc “Chờ duyệt” và kiểm tra từng ảnh. Không có vấn đề thì nhấn <code>Enter</code> để duyệt; có vấn đề thì nhấn “Trả lại”, chọn “Gán thiếu” và ghi “góc dưới bên phải còn một cái chai”. Ảnh bị trả lại quay về mục “Bị trả lại” của người gán ban đầu, sửa xong thì nộp lại.
+<strong>Duyệt</strong>: Dũng mở trang Duyệt, nhấp thành viên “An”, lướt qua các ảnh chờ duyệt của An trong lưới. Ảnh không có vấn đề thì chọn hết rồi nhấn “Duyệt”; ảnh có vấn đề thì chọn, nhấn “Trả lại”, chọn “Gán thiếu” và ghi “góc dưới bên phải còn một cái chai”. Ảnh bị trả lại quay về mục “Bị trả lại” của người gán ban đầu, sửa xong thì nộp lại. Khi quá nhiều ảnh, dùng “Kiểm tra mẫu” lấy 20%, tỉ lệ đạt cao thì duyệt luôn phần còn lại.
 </li><li>
 <strong>Theo dõi tiến độ</strong>: ở trang “Cộng tác”, bạn xem ai đang trực tuyến, ai gán nhanh, ai bị trả lại nhiều; ai bị tụt lại thì dùng “Thu hồi nhiệm vụ” để thu hồi ảnh họ chưa làm rồi giao cho người khác.
 </li><li>
@@ -915,6 +963,8 @@ Trung chuyển chính thức: kiểm tra đã đăng nhập tài khoản Xuntong
 <strong>Thành viên báo “Ảnh này không được giao cho bạn”</strong>: người gán nhãn chỉ mở được ảnh giao cho mình. Nhờ quản trị viên giao ảnh cho họ, hoặc đổi người khác gán.
 </li><li>
 <strong>Hai người muốn cùng sửa một ảnh</strong>: không làm được, người mở sau chỉ xem được. Đợi người trước chuyển sang ảnh sau là sửa được.
+</li><li>
+<strong>Duyệt hàng loạt báo đã bỏ qua mấy ảnh</strong>: ảnh đang có người sửa và ảnh không còn ở trạng thái chờ duyệt sẽ không được xử lý hàng loạt. Đợi họ sửa xong và nộp rồi hãy duyệt.
 </li><li>
 <strong>Thành viên mất mạng, phần đã gán có mất không</strong>: phần đã lưu không mất (mỗi thay đổi đều tự động lưu vào máy tính của bạn). Có mạng lại, trang sẽ tự kết nối lại.
 </li><li>
@@ -1521,6 +1571,20 @@ Cũng có thể đăng xuất rồi đăng nhập lại.
 <p><strong>Khi chấm điểm khóa</strong>: nhấp là nhìn thấy, Shift+nhấp là bị che khuất, N để bỏ qua, Backspace để quay lại điểm trước, Esc hoặc Enter để kết thúc.</p>
 <p><strong>Khi chọn bằng SAM</strong>: nhấp để chọn, Shift+nhấp để loại trừ, Backspace để bỏ điểm cuối cùng, Enter để nhận, Esc để bỏ.</p>
 <p><strong>Dự án phân loại</strong>: Del để xóa lớp.</p>
+<p><strong>Trang Duyệt</strong></p>
+<div class="tbl"><table><thead><tr>
+<th>Phím</th><th>Tác dụng</th>
+</tr></thead><tbody>
+<tr><td>← → ↑ ↓</td><td>Di chuyển trong lưới</td></tr>
+<tr><td>X</td><td>Chọn / bỏ chọn ảnh hiện tại</td></tr>
+<tr><td>Shift+nhấp</td><td>Chọn liên tiếp</td></tr>
+<tr><td>Ctrl+A</td><td>Chọn tất cả trên trang</td></tr>
+<tr><td>Phím cách</td><td>Phóng to / đóng</td></tr>
+<tr><td>A</td><td>Duyệt (các ảnh đã chọn; chưa chọn thì là ảnh hiện tại)</td></tr>
+<tr><td>R</td><td>Trả lại</td></tr>
+<tr><td>E</td><td>Sửa ở trang Gán nhãn</td></tr>
+<tr><td>Esc</td><td>Bỏ chọn; khi duyệt từng ảnh thì về lưới</td></tr>
+</tbody></table></div>
 
     <hr>
     <p style="margin-top:20px">准备好了？<a href="index.html#download">下载 Wulabel</a>，开始标你的第一张图。</p>
