@@ -204,5 +204,10 @@
   "也能直接训 YOLO11、YOLO26、YOLOv8 等 Ultralytics 模型，或输入任意模型名、选本地 .pt 接着训；导入的外部模型各种任务都能部署。<span class=\"new\">v0.6.5</span>": "也能直接訓練 YOLO11、YOLO26、YOLOv8 等 Ultralytics 模型，或輸入任意模型名稱、選本機 .pt 接著訓；匯入的外部模型各種任務都能部署。<span class=\"new\">v0.6.5</span>",
   "训练用的是 YOLO 吗？能训 YOLOv8 / YOLO11 吗？": "訓練用的是 YOLO 嗎？能訓練 YOLOv8 / YOLO11 嗎？",
   "v0.6.5 起也能直接训 Ultralytics 的模型：YOLO11、YOLO26、YOLOv8、YOLO12、YOLOv10、YOLOv9、RT-DETR，检测、分割、关键点、分类都有，也可以输入任意模型名，或选自己以前训好的 .pt 接着训。第一次用自动安装组件、下载权重，训完自动转成 ONNX，评估、预标注、部署和内置模型一样。Ultralytics 模型是 AGPL-3.0 协议：自己用、公司内部用不受限制，训出的模型放进闭源产品对外销售要向 Ultralytics 购买授权；要完全放心商用就选 YOLOX（Apache-2.0）。另外也可以训 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。": "v0.6.5 起也能直接訓練 Ultralytics 的模型：YOLO11、YOLO26、YOLOv8、YOLO12、YOLOv10、YOLOv9、RT-DETR，偵測、分割、關鍵點、分類都有，也可以輸入任意模型名稱，或選自己以前訓練好的 .pt 接著訓。第一次用會自動安裝元件、下載權重，訓練完自動轉成 ONNX，評估、預標註、部署和內建模型一樣。Ultralytics 模型是 AGPL-3.0 授權：自己用、公司內部用不受限制，訓練出的模型放進閉源產品對外銷售要向 Ultralytics 購買授權；要完全放心商用就選 YOLOX（Apache-2.0）。另外也可以訓練 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。",
-  "导入和导出都支持 YOLO、COCO、VOC 三种主流格式，导入时会自动识别是哪种，也支持 YOLO-seg / pose、COCO 分割 / 关键点和分类文件夹。模型可导出 ONNX，并提供 OpenVINO、TensorRT、RKNN 的转换；也能导入别处训好的 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等，检测、分割、关键点、分类都行）来预标注、评估和部署。": "匯入和匯出都支援 YOLO、COCO、VOC 三種主流格式，匯入時會自動辨識是哪種，也支援 YOLO-seg / pose、COCO 分割 / 關鍵點和分類資料夾。模型可匯出 ONNX，並提供 OpenVINO、TensorRT、RKNN 的轉換；也能匯入別處訓練好的 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等，偵測、分割、關鍵點、分類都行）來預標註、評估和部署。"
+  "导入和导出都支持 YOLO、COCO、VOC 三种主流格式，导入时会自动识别是哪种，也支持 YOLO-seg / pose、COCO 分割 / 关键点和分类文件夹。模型可导出 ONNX，并提供 OpenVINO、TensorRT、RKNN 的转换；也能导入别处训好的 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等，检测、分割、关键点、分类都行）来预标注、评估和部署。": "匯入和匯出都支援 YOLO、COCO、VOC 三種主流格式，匯入時會自動辨識是哪種，也支援 YOLO-seg / pose、COCO 分割 / 關鍵點和分類資料夾。模型可匯出 ONNX，並提供 OpenVINO、TensorRT、RKNN 的轉換；也能匯入別處訓練好的 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等，偵測、分割、關鍵點、分類都行）來預標註、評估和部署。",
+  "最新版 v0.6.6": "最新版 v0.6.6",
+  "{svg1} 下载 Windows 版 v0.6.6": "{svg1} 下載 Windows 版 v0.6.6",
+  "{svg1} 下载 Mac 版 v0.6.6": "{svg1} 下載 Mac 版 v0.6.6",
+  "{svg1} 下载 Linux 版 v0.6.6（.deb）": "{svg1} 下載 Linux 版 v0.6.6（.deb）",
+  "批量识别一个文件夹的图片和视频：导出表格、按类别分文件夹，视频的截图按子文件夹（比如单号）放好。<span class=\"new\">v0.6.6</span>": "批次辨識一個資料夾的圖片和影片：匯出表格、按類別分資料夾，影片的截圖按子資料夾（例如單號）放好。<span class=\"new\">v0.6.6</span>"
 }

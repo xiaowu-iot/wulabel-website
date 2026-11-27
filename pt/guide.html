@@ -1389,7 +1389,14 @@ Escolha o local em <strong>Exportar para</strong> e o <strong>Nome da pasta</str
 <h3 id="s14-3">14.3 Pacote de serviço de inferência</h3>
 <p>Gera um serviço de inferência que roda assim que chega ao computador do local. Suporta modelos de detecção, segmentação, pontos-chave e classificação:</p>
 <ol><li>
-<strong>Streams de vídeo</strong>: preencha o nome e o endereço (<code>rtsp://…</code>, um endereço <code>http(s)://…</code> FLV / m3u8 / MP4 ou o caminho de um arquivo de vídeo); clique em <strong>Adicionar stream</strong> para incluir vários.
+<strong>Streams de vídeo</strong>: preencha o nome e o endereço; clique em <strong>Adicionar stream</strong> para incluir vários. O endereço pode ser:
+<ul><li>
+uma câmera RTSP: <code>rtsp://…</code>;
+</li><li>
+FLV / m3u8 / MP4 via http(s): <code>http(s)://…</code>;
+</li><li>
+um arquivo de vídeo local: informe o próprio arquivo, por exemplo <code>D:\test\video1.mp4</code>, e não só a pasta. Vídeos locais repetem em loop na velocidade original, e cada vídeo ocupa um stream.
+</li></ul>
 </li><li>
 <strong>Intervalo de detecção (s)</strong>: de quanto em quanto tempo detectar um quadro de cada vídeo.
 </li><li>
@@ -1468,6 +1475,27 @@ No final, aparece quantas imagens cada classe tem. O "resultados.csv" na pasta d
 </li><li>
 Se houver imagens "incertas" ("sem objetos" na detecção), clique em <strong>Adicionar as N imagens incertas ao projeto para anotar</strong> para importá-las para o projeto atual e depois em <strong>Anotar este lote</strong> para percorrer só essas imagens. Anote e treine de novo: o modelo melhora quanto mais você usa.
 </li></ol>
+<p><strong>Reconhecer vídeos</strong>: os vídeos da pasta (mp4, mov, mkv, avi etc.) também são reconhecidos. Isso serve bem para casos como "uma pasta por número de pedido, com um vídeo do produto devolvido dentro":</p>
+<ol><li>
+Em <strong>Vídeo</strong>, defina <strong>a cada quantos segundos um quadro é analisado</strong> (1 segundo por padrão) e <strong>em quantos quadros, no mínimo, uma classe precisa ser detectada para contar</strong> (1 quadro por padrão; se um quadro isolado erra com frequência, suba para 2–3).
+</li><li>
+Cada vídeo é visto uma única vez. Na planilha, cada vídeo ocupa uma linha; a coluna "Pasta" mostra a subpasta onde o vídeo está (por exemplo, o número do pedido), e o resultado aparece como "Pá do ventilador danificada (3 quadros)", ou seja, em quantos quadros a classe foi detectada.
+</li><li>
+Para cada classe encontrada é salva uma captura (o quadro com a maior pontuação; em modelos de detecção, com as caixas desenhadas). Ela vai para a pasta de resultados, numa subpasta com o mesmo nome da subpasta do vídeo, por exemplo <code>resultados/1367524416106/Pá do ventilador danificada_00m12s_0.93.jpg</code>. Para os vídeos que estão direto na pasta de nível mais alto, é criada uma pasta com o nome do arquivo de vídeo.
+</li><li>
+Na primeira vez que você reconhece vídeos, o ffmpeg (cerca de 90 MB) é baixado automaticamente.
+</li></ol>
+<h3 id="s14-7">14.7 Perguntas frequentes</h3>
+<ul><li>
+<strong>O log do pacote de serviço mostra sem parar "[Câmera 1] Falha na conexão, tentando novamente em 10 s"</strong>: o endereço desse stream não abre.
+<ul><li>
+Vídeo local: confira se você preencheu o caminho completo do arquivo de vídeo (com extensão, como <code>.mp4</code>); preencher só a pasta causa isso. Se o caminho tiver acentos ou outros caracteres especiais e ainda não conectar, mova o vídeo para um caminho sem esses caracteres e tente de novo, por exemplo <code>D:\test\1.mp4</code>.
+</li><li>
+Câmera: confira usuário, senha, IP e porta, e se o computador do local consegue dar ping na câmera; dá para testar antes o mesmo endereço no VLC.
+</li></ul>
+</li><li>
+<strong>Quero reconhecer todas as imagens ou vídeos de uma pasta</strong>: use o reconhecimento em lote (14.6). Cada vídeo é visto uma única vez e as capturas ficam organizadas por subpasta (por exemplo, por número de pedido). O pacote de serviço foi feito para monitorar câmeras de forma contínua, então os vídeos locais rodam em loop por padrão; para tocar um vídeo só uma vez, adicione <code>"loop": false</code> a esse stream no <code>config.json</code>. Para integrar ao seu próprio sistema, chame a API HTTP <code>POST /predict</code> do pacote de serviço e envie uma imagem por vez. Os detalhes estão no <code>README.md</code> do pacote de serviço.
+</li></ul>
 <h2 id="s15"><span class="num">15</span> Enviar feedback</h2>
 <ol><li>
 Clique em <strong>Feedback</strong> no canto superior direito.

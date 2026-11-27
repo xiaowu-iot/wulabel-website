@@ -1389,7 +1389,14 @@ Choose the <strong>Export to</strong> location and the <strong>Folder name</stro
 <h3 id="s14-3">14.3 Inference service package</h3>
 <p>Builds an inference service that runs as soon as you copy it to an on-site computer. Detection, segmentation, keypoint and classification models are all supported:</p>
 <ol><li>
-<strong>Video streams</strong>: enter a name and address (<code>rtsp://…</code>, an <code>http(s)://…</code> FLV / m3u8 / MP4 address, or a video file path). Click <strong>Add stream</strong> to add more streams.
+<strong>Video streams</strong>: enter a name and address. Click <strong>Add stream</strong> to add more streams. The address can be:
+<ul><li>
+an RTSP camera: <code>rtsp://…</code>;
+</li><li>
+FLV / m3u8 / MP4 over http(s): <code>http(s)://…</code>;
+</li><li>
+a local video file: enter the file itself, e.g. <code>D:\test\video1.mp4</code>, not just a folder. Local videos loop at their original speed, and each video takes up one stream.
+</li></ul>
 </li><li>
 <strong>Detection interval (s)</strong>: how often to run detection on one frame of each stream.
 </li><li>
@@ -1468,6 +1475,27 @@ When it's done, it shows how many images each class has. Open "results.csv" in t
 </li><li>
 If some images are "Unsure" ("No objects" for detection), click <strong>Add the N unsure images to the project to annotate</strong> to import them into the current project, then click <strong>Annotate this batch</strong> to go through just those images. Annotate them and retrain, and the model gets better the more you use it.
 </li></ol>
+<p><strong>Recognizing videos</strong>: videos in the folder (mp4, mov, mkv, avi and so on) are recognized too. This works well for setups like "one folder per order number, each holding a video of the returned item":</p>
+<ol><li>
+Under <strong>Video</strong>, set <strong>how many seconds between checked frames</strong> (1 second by default) and <strong>how many frames must match to count</strong> (1 frame by default; if a single frame often gets it wrong, raise it to 2–3).
+</li><li>
+Each video is watched only once. The spreadsheet has one row per video, the "Folder" column shows the subfolder the video is in (such as the order number), and the result reads like "Fan blade damaged (3 frames)", meaning the class was found in that many frames.
+</li><li>
+A screenshot is saved for each class found (the frame with the highest score, with boxes drawn for detection models). It goes into a subfolder of the results folder named after the video's subfolder, e.g. <code>results/1367524416106/Fan blade damaged_00m12s_0.93.jpg</code>. Videos at the top level of the folder get a folder named after the video file.
+</li><li>
+The first time you recognize videos, ffmpeg (about 90 MB) is downloaded automatically.
+</li></ol>
+<h3 id="s14-7">14.7 FAQ</h3>
+<ul><li>
+<strong>The service package log keeps showing "[Camera 1] Connection failed, retrying in 10 s"</strong>: the address of this stream can't be opened.
+<ul><li>
+Local video: check that you entered the full path of the video file (with an extension such as <code>.mp4</code>). Entering only a folder causes this. If the path contains non-English characters and it still won't connect, move the video to a plain English path and try again, e.g. <code>D:\test\1.mp4</code>.
+</li><li>
+Camera: check the username, password, IP and port, and whether the on-site computer can ping the camera. You can also try opening the same address in VLC first.
+</li></ul>
+</li><li>
+<strong>I want to recognize all the images or videos in a folder</strong>: use batch recognition (14.6). Each video is watched once, and the screenshots are sorted by subfolder (such as order number). The service package is meant for long-running camera monitoring, so local videos loop by default; to play one only once, add <code>"loop": false</code> to that stream in <code>config.json</code>. To connect it to your own system, call the service package's HTTP API <code>POST /predict</code> and send the images one at a time; see <code>README.md</code> in the service package.
+</li></ul>
 <h2 id="s15"><span class="num">15</span> Send feedback</h2>
 <ol><li>
 Click <strong>Feedback</strong> in the top-right corner.

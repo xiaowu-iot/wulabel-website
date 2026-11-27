@@ -1389,7 +1389,14 @@ Wähle unter <strong>Exportieren nach</strong> den Ort und den <strong>Ordnernam
 <h3 id="s14-3">14.3 Inferenz-Servicepaket</h3>
 <p>Erzeugt einen Inferenzdienst, der auf einem Rechner vor Ort sofort läuft. Erkennungs-, Segmentierungs-, Keypoint- und Klassifizierungsmodelle werden unterstützt:</p>
 <ol><li>
-<strong>Videostreams</strong>: Gib Name und Adresse ein (<code>rtsp://…</code>, eine <code>http(s)://…</code>-Adresse für FLV / m3u8 / MP4 oder Pfad einer Videodatei). Mit <strong>Stream hinzufügen</strong> fügst du weitere hinzu.
+<strong>Videostreams</strong>: Gib Name und Adresse ein. Mit <strong>Stream hinzufügen</strong> fügst du weitere hinzu. Als Adresse geht:
+<ul><li>
+eine RTSP-Kamera: <code>rtsp://…</code>;
+</li><li>
+FLV / m3u8 / MP4 über http(s): <code>http(s)://…</code>;
+</li><li>
+eine lokale Videodatei: Gib die Datei selbst an, z. B. <code>D:\test\video1.mp4</code>, nicht nur den Ordner. Lokale Videos laufen in Originalgeschwindigkeit in Schleife, jedes Video belegt einen Stream.
+</li></ul>
 </li><li>
 <strong>Erkennungsintervall (s)</strong>: Wie oft pro Videostream ein Frame erkannt wird.
 </li><li>
@@ -1468,6 +1475,27 @@ Am Ende siehst du, wie viele Bilder jede Klasse hat. Die Datei „Ergebnisse.csv
 </li><li>
 Gibt es „unsichere“ Bilder (bei Erkennung „Keine Objekte“), klicke auf <strong>Die N unsicheren Bilder zum Annotieren ins Projekt aufnehmen</strong>, um sie ins aktuelle Projekt zu importieren, und dann auf <strong>Diesen Batch annotieren</strong>, um nur diese Bilder durchzugehen. Annotieren und neu trainieren – das Modell wird mit der Zeit immer genauer.
 </li></ol>
+<p><strong>Videos erkennen</strong>: Videos im Ordner (mp4, mov, mkv, avi usw.) werden ebenfalls erkannt. Das passt gut zu Abläufen wie „ein Ordner pro Bestellnummer, darin ein Video der zurückgeschickten Ware“:</p>
+<ol><li>
+Stell unter <strong>Video</strong> ein, <strong>alle wie viele Sekunden ein Frame geprüft wird</strong> (Standard 1 Sekunde) und <strong>in mindestens wie vielen Frames eine Klasse gefunden werden muss</strong> (Standard 1 Frame; gibt es oft Fehltreffer in einzelnen Frames, stell 2–3 ein).
+</li><li>
+Jedes Video wird nur einmal angesehen. In der Tabelle steht pro Video eine Zeile, die Spalte „Ordner“ zeigt den Unterordner, in dem das Video liegt (z. B. die Bestellnummer), und das Ergebnis lautet etwa „Lüfterflügel beschädigt (3 Frames)“, also in wie vielen Frames die Klasse gefunden wurde.
+</li><li>
+Für jede gefundene Klasse wird ein Screenshot gespeichert (der Frame mit dem höchsten Score, bei Erkennungsmodellen mit eingezeichneten Boxen). Er landet im Ergebnisordner in einem Unterordner mit demselben Namen wie der Unterordner des Videos, z. B. <code>Ergebnisse/1367524416106/Lüfterflügel beschädigt_00m12s_0.93.jpg</code>. Für Videos, die direkt im obersten Ordner liegen, wird ein Ordner mit dem Namen der Videodatei angelegt.
+</li><li>
+Beim ersten Erkennen von Videos wird ffmpeg (etwa 90 MB) automatisch heruntergeladen.
+</li></ol>
+<h3 id="s14-7">14.7 Häufige Fragen</h3>
+<ul><li>
+<strong>Das Protokoll des Servicepakets zeigt ständig „[Kamera 1] Verbindung fehlgeschlagen, neuer Versuch in 10 s“</strong>: Die Adresse dieses Streams lässt sich nicht öffnen.
+<ul><li>
+Lokales Video: Prüfe, ob du den vollständigen Pfad der Videodatei angegeben hast (mit Endung wie <code>.mp4</code>). Steht dort nur ein Ordner, kommt genau diese Meldung. Enthält der Pfad Umlaute oder andere Sonderzeichen und klappt es trotzdem nicht, lege das Video in einen Pfad ohne Sonderzeichen, z. B. <code>D:\test\1.mp4</code>, und versuche es erneut.
+</li><li>
+Kamera: Prüfe Benutzername, Passwort, IP und Port und ob der Rechner vor Ort die Kamera per ping erreicht. Du kannst dieselbe Adresse vorher auch in VLC öffnen.
+</li></ul>
+</li><li>
+<strong>Ich möchte alle Bilder oder Videos in einem Ordner erkennen lassen</strong>: Nimm die Stapelerkennung (14.6). Jedes Video wird nur einmal angesehen, und die Screenshots werden nach Unterordnern (z. B. Bestellnummern) abgelegt. Das Servicepaket ist für die dauerhafte Überwachung mit Kameras gedacht, deshalb laufen lokale Videos standardmäßig in Schleife; soll ein Video nur einmal abgespielt werden, ergänze für diesen Stream in der <code>config.json</code> den Eintrag <code>"loop": false</code>. Willst du das in dein eigenes System einbinden, rufe die HTTP-API <code>POST /predict</code> des Servicepakets auf und schicke die Bilder einzeln; Details stehen in der <code>README.md</code> im Servicepaket.
+</li></ul>
 <h2 id="s15"><span class="num">15</span> Feedback senden</h2>
 <ol><li>
 Klicke oben rechts auf <strong>Feedback</strong>.

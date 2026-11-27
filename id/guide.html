@@ -1389,7 +1389,14 @@ Pilih lokasi <strong>Ekspor ke</strong> dan <strong>Nama folder</strong>, lalu k
 <h3 id="s14-3">14.3 Paket layanan inferensi</h3>
 <p>Membuat layanan inferensi yang langsung berjalan begitu disalin ke komputer di lapangan. Mendukung model deteksi, segmentasi, keypoint, dan klasifikasi:</p>
 <ol><li>
-<strong>Stream video</strong>: isi nama dan alamat (<code>rtsp://…</code>, alamat <code>http(s)://…</code> FLV / m3u8 / MP4, atau path file video); klik <strong>Tambah stream</strong> untuk menambah beberapa stream.
+<strong>Stream video</strong>: isi nama dan alamat; klik <strong>Tambah stream</strong> untuk menambah beberapa stream. Alamatnya bisa berupa:
+<ul><li>
+kamera RTSP: <code>rtsp://…</code>;
+</li><li>
+FLV / m3u8 / MP4 lewat http(s): <code>http(s)://…</code>;
+</li><li>
+file video lokal: isi sampai ke file-nya sendiri, misalnya <code>D:\test\video1.mp4</code>, jangan hanya foldernya. Video lokal diputar berulang dengan kecepatan aslinya, dan satu video memakai satu stream.
+</li></ul>
 </li><li>
 <strong>Interval deteksi (dtk)</strong>: seberapa sering satu frame dideteksi dari tiap stream video.
 </li><li>
@@ -1468,6 +1475,27 @@ Setelah selesai, jumlah gambar untuk tiap kelas ditampilkan. File "hasil.csv" di
 </li><li>
 Jika ada gambar "belum pasti" ("tanpa objek" untuk deteksi), klik <strong>Tambahkan N gambar yang belum pasti ke proyek untuk dianotasi</strong> untuk mengimpornya ke proyek saat ini, lalu klik <strong>Anotasi batch ini</strong> untuk melihat gambar-gambar itu saja. Anotasi lalu latih ulang, model akan makin akurat seiring dipakai.
 </li></ol>
+<p><strong>Mengenali video</strong>: video di dalam folder (mp4, mov, mkv, avi, dan lainnya) juga ikut dikenali. Cocok untuk pola seperti "satu folder per nomor pesanan, isinya satu video barang retur":</p>
+<ol><li>
+Di bagian <strong>Video</strong>, atur <strong>tiap berapa detik satu frame dilihat</strong> (bawaannya 1 detik) dan <strong>minimal berapa frame cocok agar kelas dihitung</strong> (bawaannya 1 frame; kalau sering ada salah deteksi di satu frame saja, naikkan ke 2–3).
+</li><li>
+Setiap video hanya dilihat sekali. Di tabel, satu video satu baris; kolom "Folder" berisi subfolder tempat video berada (misalnya nomor pesanan), dan hasilnya ditulis seperti "Bilah kipas rusak (3 frame)", artinya kelas itu terdeteksi di sekian frame.
+</li><li>
+Untuk setiap kelas yang ditemukan disimpan satu tangkapan layar (frame dengan skor tertinggi; untuk model deteksi, kotaknya ikut digambar). Tangkapan layar disimpan di folder hasil, di dalam subfolder yang namanya sama dengan subfolder video, misalnya <code>hasil/1367524416106/Bilah kipas rusak_00m12s_0.93.jpg</code>. Untuk video yang ada langsung di folder paling luar, dibuatkan folder sesuai nama file videonya.
+</li><li>
+Saat pertama kali mengenali video, ffmpeg (sekitar 90 MB) akan diunduh otomatis.
+</li></ol>
+<h3 id="s14-7">14.7 Pertanyaan umum</h3>
+<ul><li>
+<strong>Log paket layanan terus menampilkan "[Kamera 1] Gagal terhubung, mencoba lagi dalam 10 detik"</strong>: alamat stream ini tidak bisa dibuka.
+<ul><li>
+Video lokal: periksa apakah yang diisi adalah path lengkap file video (dengan ekstensi seperti <code>.mp4</code>); kalau hanya diisi folder, pesan ini akan muncul. Jika path mengandung karakter khusus atau non-Latin dan tetap tidak bisa terhubung, pindahkan video ke path yang hanya berisi huruf dan angka biasa, misalnya <code>D:\test\1.mp4</code>, lalu coba lagi.
+</li><li>
+Kamera: periksa nama pengguna, sandi, IP, dan port, serta apakah komputer di lapangan bisa ping ke kamera; bisa juga coba buka alamat yang sama di VLC terlebih dulu.
+</li></ul>
+</li><li>
+<strong>Ingin mengenali semua gambar atau video dalam satu folder</strong>: gunakan 14.6 Mengenali satu folder sekaligus. Setiap video hanya dilihat sekali, dan tangkapan layarnya disimpan per subfolder (misalnya nomor pesanan). Paket layanan dibuat untuk memantau kamera terus-menerus, jadi video lokal secara bawaan diputar berulang; kalau ingin diputar sekali saja, tambahkan <code>"loop": false</code> untuk stream tersebut di <code>config.json</code>. Untuk menyambungkannya ke sistem sendiri, panggil API HTTP paket layanan <code>POST /predict</code> dan kirim gambar satu per satu. Penjelasannya ada di <code>README.md</code> di dalam paket layanan.
+</li></ul>
 <h2 id="s15"><span class="num">15</span> Mengirim masukan</h2>
 <ol><li>
 Klik <strong>Masukan</strong> di kanan atas.

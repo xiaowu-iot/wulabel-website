@@ -1389,7 +1389,14 @@ Choisissez l'emplacement <strong>Exporter vers</strong> et le <strong>Nom du dos
 <h3 id="s14-3">14.3 Package de service d'inférence</h3>
 <p>Génère un service d'inférence prêt à tourner sur un ordinateur de terrain. Les modèles de détection, de segmentation, de points clés et de classification sont tous pris en charge :</p>
 <ol><li>
-<strong>Flux vidéo</strong> : saisissez un nom et une adresse (<code>rtsp://…</code>, une adresse <code>http(s)://…</code> FLV / m3u8 / MP4, ou chemin d'un fichier vidéo) ; cliquez sur <strong>Ajouter un flux</strong> pour en ajouter plusieurs.
+<strong>Flux vidéo</strong> : saisissez un nom et une adresse ; cliquez sur <strong>Ajouter un flux</strong> pour en ajouter plusieurs. L'adresse peut être :
+<ul><li>
+une caméra RTSP : <code>rtsp://…</code> ;
+</li><li>
+du FLV / m3u8 / MP4 via http(s) : <code>http(s)://…</code> ;
+</li><li>
+un fichier vidéo local : indiquez le fichier lui-même, par exemple <code>D:\test\video1.mp4</code>, pas seulement le dossier. Les vidéos locales sont lues en boucle à leur vitesse d'origine, et chaque vidéo occupe un flux.
+</li></ul>
 </li><li>
 <strong>Intervalle de détection (s)</strong> : fréquence à laquelle une image de chaque flux est analysée.
 </li><li>
@@ -1468,6 +1475,27 @@ Cliquez sur <strong>Démarrer</strong>. Vous pouvez cliquer sur <strong>Arrêter
 </li><li>
 S'il y a des images « incertaines » (« sans objet » en détection), cliquez sur <strong>Ajouter les N images incertaines au projet pour les annoter</strong> pour les importer dans le projet actuel, puis sur <strong>Annoter ce lot</strong> pour ne parcourir que ces images. Annotez-les puis réentraînez : le modèle s'améliore à l'usage.
 </li></ol>
+<p><strong>Reconnaître des vidéos</strong> : les vidéos du dossier (mp4, mov, mkv, avi, etc.) sont reconnues elles aussi. C'est pratique pour un usage du type « un dossier par numéro de commande, avec dedans une vidéo de l'article retourné » :</p>
+<ol><li>
+Dans <strong>Vidéo</strong>, réglez <strong>toutes les combien de secondes une image est analysée</strong> (1 seconde par défaut) et <strong>dans combien d'images au moins une classe doit être détectée pour compter</strong> (1 image par défaut ; si une image isolée se trompe souvent, passez à 2–3).
+</li><li>
+Chaque vidéo n'est regardée qu'une fois. Le tableau compte une ligne par vidéo, la colonne « Dossier » indique le sous-dossier où se trouve la vidéo (par exemple le numéro de commande), et le résultat s'écrit par exemple « Pale de ventilateur endommagée (3 images) », c'est-à-dire le nombre d'images où la classe a été détectée.
+</li><li>
+Une capture est enregistrée pour chaque classe trouvée (l'image avec le meilleur score, avec les boîtes dessinées pour les modèles de détection). Elle est rangée dans le dossier de résultats, dans un sous-dossier portant le même nom que le sous-dossier de la vidéo, par exemple <code>resultats/1367524416106/Pale de ventilateur endommagée_00m12s_0.93.jpg</code>. Pour les vidéos placées directement à la racine du dossier, un dossier est créé au nom du fichier vidéo.
+</li><li>
+La première fois que vous reconnaissez des vidéos, ffmpeg (environ 90 Mo) est téléchargé automatiquement.
+</li></ol>
+<h3 id="s14-7">14.7 Questions fréquentes</h3>
+<ul><li>
+<strong>Le journal du package de service affiche sans arrêt « [Caméra 1] Échec de la connexion, nouvelle tentative dans 10 s »</strong> : l'adresse de ce flux ne peut pas être ouverte.
+<ul><li>
+Vidéo locale : vérifiez que vous avez saisi le chemin complet du fichier vidéo (avec une extension comme <code>.mp4</code>) ; un simple dossier provoque ce message. Si le chemin contient des accents ou d'autres caractères spéciaux et que la connexion échoue toujours, déplacez la vidéo vers un chemin sans ces caractères, par exemple <code>D:\test\1.mp4</code>, puis réessayez.
+</li><li>
+Caméra : vérifiez l'identifiant, le mot de passe, l'IP et le port, et si l'ordinateur de terrain arrive à pinger la caméra ; vous pouvez aussi essayer d'abord d'ouvrir la même adresse dans VLC.
+</li></ul>
+</li><li>
+<strong>Je veux reconnaître toutes les images ou vidéos d'un dossier</strong> : utilisez la reconnaissance par lot (14.6). Chaque vidéo n'est regardée qu'une fois et les captures sont rangées par sous-dossier (par exemple par numéro de commande). Le package de service est fait pour surveiller des caméras en continu, donc les vidéos locales tournent en boucle par défaut ; pour ne lire une vidéo qu'une seule fois, ajoutez <code>"loop": false</code> à ce flux dans <code>config.json</code>. Pour l'intégrer à votre propre système, appelez l'API HTTP <code>POST /predict</code> du package de service en envoyant les images une par une. Les détails sont dans le <code>README.md</code> du package de service.
+</li></ul>
 <h2 id="s15"><span class="num">15</span> Signaler un problème</h2>
 <ol><li>
 Cliquez sur <strong>Commentaires</strong> en haut à droite.
