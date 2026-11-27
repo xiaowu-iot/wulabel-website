@@ -290,7 +290,7 @@
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>AI 輔助標註</h3><p>SAM 智慧選取：點一下就產生輪廓或貼齊邊緣的框；文字提示：依類別名稱自動尋找目標；巡瞳 AI 依你的類別辨識，只認你要的東西。還能直接和 AI 聊「戴了帽子沒繫帶也算未戴」，它會整理成辨識規則、當場試給你看。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>資料健檢</h3><p>規則檢查極小框、重複框、近似重複圖片、類別不平衡；模型檢查疑似漏標、類別錯誤、框不準、多餘框。一鍵加為標註、忽略，或跳到標註頁反白顯示問題。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>即時多人協作</h3><p>你的電腦當主機，成員用瀏覽器登入就能一起標，不用安裝軟體；區域網路或線上都可以。分配任務、逐張加鎖即時同步、審核退回、線上狀態、工作量統計（匯出計件）、浮水印防外流。沒有網路時也能離線分包、再合併回來；資料集還能存版本快照。</p></div></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>訓練</h3><p>YOLO 系列 YOLOX（Nano / Tiny / S / M / L，官方 Mosaic、MixUp 擴增和 COCO 預訓練權重）<span class="new">v0.3.0</span>；Faster R-CNN（MobileNetV3 / ResNet50），即時 loss 和 mAP 曲線、訓練日誌、中途停止、歷史訓練紀錄；單階段 RetinaNet / FCOS / SSDLite，Mask / Keypoint R-CNN，分類模型；資料擴增（預設組合 + 預覽）；接續現有模型訓練；匯入外部 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）；訓練比較。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>訓練</h3><p>YOLO 系列 YOLOX（Nano / Tiny / S / M / L，官方 Mosaic、MixUp 擴增和 COCO 預訓練權重）<span class="new">v0.3.0</span>；Faster R-CNN（MobileNetV3 / ResNet50），即時 loss 和 mAP 曲線、訓練日誌、中途停止、歷史訓練紀錄；單階段 RetinaNet / FCOS / SSDLite，Mask / Keypoint R-CNN，分類模型；資料擴增（預設組合 + 預覽）；接續現有模型訓練；匯入外部 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）；訓練比較。</p><p>也能直接訓練 YOLO11、YOLO26、YOLOv8 等 Ultralytics 模型，或輸入任意模型名稱、選本機 .pt 接著訓；匯入的外部模型各種任務都能部署。<span class="new">v0.6.5</span></p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>評估</h3><p>mAP50、mAP50-95、精確率、召回率、各類別指標、混淆矩陣；瀏覽錯誤案例，點一下直接跳回去修改標註；閾值建議；誤報測試（用沒有目標的影片跑，計算每小時誤報次數，誤報影格一鍵加為負樣本）；用目前資料重新評估；匯出交付報告。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>部署</h3><p>接上 RTSP 攝影機 / 本機影片即時驗證，截圖加回資料集；匯出 ONNX / OpenVINO、TensorRT / RKNN 轉換包；產生推論服務包（多路拉流、警報規則、Webhook / MQTT 推播、HTTP API、現場回流）；一鍵上傳到巡瞳 AI 平台，平台警報圖片再拉回來標註。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>隱私去識別化</h3><p>匯出資料集或分包時，替人臉、車牌等區域打馬賽克 / 模糊 / 塗黑：可以依你標的類別，也可以自動尋找。只修改匯出的副本，原圖不動。</p></div></div>
@@ -303,7 +303,7 @@
     <div class="wrap">
       <div class="dl-box">
         <div class="left">
-          <span class="pill">最新版 v0.6.4</span>
+          <span class="pill">最新版 v0.6.5</span>
           <h2 style="margin-top:14px">下載開始使用</h2>
           <p>下載安裝就能用，第一次會引導你一鍵安裝訓練環境。已安裝 v0.2.1 以後版本的，軟體中會提示升級，v0.4.1 起點「立即更新」後會自動下載、安裝、重新啟動，全程不用手動操作。</p>
           <table class="sys">
@@ -325,6 +325,7 @@
           <details class="history">
             <summary>歷史版本</summary>
             <ul>
+              <li><b>v0.6.4</b>　<a href="/download/Wulabel_0.6.4_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.4_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.4_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.4_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.4_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.3</b>　<a href="/download/Wulabel_0.6.3_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.3_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.3_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.3_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.3_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.2</b>　<a href="/download/Wulabel_0.6.2_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.2_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.2_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.2_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.2_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.1</b>　<a href="/download/Wulabel_0.6.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.1_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.1_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.1_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.1_arm64.deb">ARM64 .deb</a></li>
@@ -344,12 +345,12 @@
           </details>
         </div>
         <div class="dl-cta">
-          <a class="btn btn-primary" href="/download/Wulabel_0.6.4_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Windows 版 v0.6.4</a>
-          <a class="btn btn-primary" href="/download/Wulabel_0.6.4_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Mac 版 v0.6.4</a>
-          <a class="btn btn-primary" href="/download/Wulabel_0.6.4_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Linux 版 v0.6.4（.deb）</a>
-          <a class="dl-alt" href="/download/Wulabel_0.6.4_amd64.AppImage">Linux 免安裝版（.AppImage）</a>
-          <a class="dl-alt" href="/download/Wulabel_0.6.4_arm64.deb">ARM64 Linux 版（飛騰、鯤鵬 .deb）</a>
-          <a class="dl-alt" href="/download/Wulabel_0.6.4_aarch64.AppImage">ARM64 免安裝版（.AppImage）</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.6.5_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Windows 版 v0.6.5</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.6.5_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Mac 版 v0.6.5</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.6.5_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> 下載 Linux 版 v0.6.5（.deb）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.6.5_amd64.AppImage">Linux 免安裝版（.AppImage）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.6.5_arm64.deb">ARM64 Linux 版（飛騰、鯤鵬 .deb）</a>
+          <a class="dl-alt" href="/download/Wulabel_0.6.5_aarch64.AppImage">ARM64 免安裝版（.AppImage）</a>
           <a class="btn btn-ghost" href="https://gitee.com/xiaowu-iot/wulabel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg> Gitee 原始碼鏡像</a>
           <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> GitHub 下載</a>
         </div>
@@ -381,9 +382,9 @@
         <p>支援即時協作：你的電腦當主機，成員用瀏覽器開啟位址、登入就能標，不用安裝軟體。同一個區域網路直接連線；外部網路的外包人員可以透過你們自己的中繼伺服器，或巡瞳官方中繼。可以分配任務、審核退回、統計每個人的工作量。沒有網路時也能離線分包、標完再合併回來。</p>
       </details>
       <details>
-        <summary>訓練用的是 YOLO 嗎？是哪一版 YOLO？</summary>
+        <summary>訓練用的是 YOLO 嗎？能訓練 YOLOv8 / YOLO11 嗎？</summary>
         <p>v0.3.0 起可以訓練 YOLO 系列的 YOLOX，有 Nano、Tiny、S、M、L 五種規格：Nano、Tiny 適合 CPU 和 NPU 邊緣運算盒，S 速度和精度最平衡，M、L 適合有顯示卡、要求精度的場景。採用 YOLOX 官方的 Mosaic、MixUp 等資料擴增和 COCO 預訓練權重，訓練好後能評估、預標註、匯出 ONNX / OpenVINO / TensorRT / RKNN，也能直接上傳到巡瞳 AI 平台。</p>
-        <p>沒有採用 YOLOv5 / v8 / v11，是因為它們是 AGPL-3.0 授權，用在商業產品中有限制；YOLOX 是 Apache-2.0，訓練出來的模型可以放心商用。在其他地方訓練好的 YOLOv5 / v8 / v11 模型匯出 ONNX 後，也能匯入 Wulabel 做預標註和評估。另外也可以訓練 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。</p>
+        <p>v0.6.5 起也能直接訓練 Ultralytics 的模型：YOLO11、YOLO26、YOLOv8、YOLO12、YOLOv10、YOLOv9、RT-DETR，偵測、分割、關鍵點、分類都有，也可以輸入任意模型名稱，或選自己以前訓練好的 .pt 接著訓。第一次用會自動安裝元件、下載權重，訓練完自動轉成 ONNX，評估、預標註、部署和內建模型一樣。Ultralytics 模型是 AGPL-3.0 授權：自己用、公司內部用不受限制，訓練出的模型放進閉源產品對外銷售要向 Ultralytics 購買授權；要完全放心商用就選 YOLOX（Apache-2.0）。另外也可以訓練 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。</p>
       </details>
       <details>
         <summary>沒有顯示卡能用嗎？</summary>
@@ -391,7 +392,7 @@
       </details>
       <details>
         <summary>支援哪些資料集格式？</summary>
-        <p>匯入和匯出都支援 YOLO、COCO、VOC 三種主流格式，匯入時會自動辨識是哪一種，也支援 YOLO-seg / pose、COCO 分割 / 關鍵點和分類資料夾。模型可匯出 ONNX，並提供 OpenVINO、TensorRT、RKNN 的轉換；也能匯入在其他地方訓練好的 ONNX 偵測模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等）來預標註和評估。</p>
+        <p>匯入和匯出都支援 YOLO、COCO、VOC 三種主流格式，匯入時會自動辨識是哪種，也支援 YOLO-seg / pose、COCO 分割 / 關鍵點和分類資料夾。模型可匯出 ONNX，並提供 OpenVINO、TensorRT、RKNN 的轉換；也能匯入別處訓練好的 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等，偵測、分割、關鍵點、分類都行）來預標註、評估和部署。</p>
       </details>
       <details>
         <summary>和線上標註平台相比有什麼不同？</summary>

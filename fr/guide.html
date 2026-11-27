@@ -1061,10 +1061,10 @@ Cliquez sur <strong>Fusionner</strong> ; la progression de la fusion s'affiche e
 <th>Option</th><th>Description</th>
 </tr></thead><tbody>
 <tr><td>Point de départ</td><td>Par défaut, « Partir des poids pré-entraînés (entraînement de zéro) ». Après un ajout de données, vous pouvez choisir « Poursuivre l'entraînement de … » (un entraînement précédent) : c'est plus rapide et plus stable qu'un entraînement de zéro. Si les classes ont changé, la partie classification est réapprise.</td></tr>
-<tr><td>Modèle</td><td>Liste adaptée à la tâche du projet. Le modèle marqué « Recommandé » est conseillé pour cet ordinateur : pour un projet de détection, YOLOX-Tiny sans GPU dédié, YOLOX-S à partir de 4 Go de mémoire GPU, YOLOX-M à partir de 8 Go, YOLOX-S sur Mac. Un nouveau projet de détection utilise YOLOX-S par défaut. Pour poursuivre un entraînement, le modèle de cet entraînement est réutilisé.</td></tr>
+<tr><td>Modèle</td><td>La liste déroulante est adaptée à la tâche du projet : modèles intégrés, modèles Ultralytics comme YOLO11 / YOLO26 / YOLOv8 (voir 10.7), puis tout en bas « Saisir le nom du modèle » et « Fichier de modèle local ». Vous pouvez taper un nom pour chercher. Le modèle marqué « Recommandé » est conseillé pour cet ordinateur : pour un projet de détection, YOLOX-Tiny sans GPU dédié, YOLOX-S à partir de 4 Go de mémoire GPU, YOLOX-M à partir de 8 Go, YOLOX-S sur Mac ; pour un projet de segmentation, YOLO11 segmentation (S à partir de 4 Go de mémoire GPU ou sur Mac, sinon N). Un nouveau projet de détection utilise YOLOX-S par défaut, un nouveau projet de segmentation YOLO11-S segmentation. Pour poursuivre un entraînement, le modèle de cet entraînement est réutilisé.</td></tr>
 <tr><td>Époques</td><td>Moins il y a de données, plus il faut d'époques ; en général 20 à 50.</td></tr>
 <tr><td>Taille d'entrée</td><td>Pour de petits objets (personnes au loin, casques), prenez une grande taille, au prix de la vitesse. Pour la classification, 224 en général.</td></tr>
-<tr><td>Taille de lot</td><td>Réduisez-la en cas d'erreur de mémoire insuffisante.</td></tr>
+<tr><td>Taille de lot</td><td>Réduisez-la en cas d'erreur de mémoire insuffisante. Pour les modèles Ultralytics, vous pouvez mettre 0 : elle est alors choisie automatiquement selon la mémoire GPU.</td></tr>
 <tr><td>Données d'entraînement</td><td>« Données actuelles » ou une version du jeu de données.</td></tr>
 <tr><td>Appareil</td><td>« Auto (GPU si disponible) » ou « CPU uniquement ».</td></tr>
 <tr><td>Utiliser uniquement les images validées</td><td>Uniquement en travail d'équipe : si coché, seules les images « Validée » servent à l'entraînement ; celles en attente de vérification n'y participent pas cette fois.</td></tr>
@@ -1088,6 +1088,8 @@ Cliquez sur <strong>Fusionner</strong> ; la progression de la fusion s'affiche e
 <tr><td>Segmentation</td><td>Mask R-CNN</td><td>Segmentation d'instances ; 6 Go de mémoire GPU ou plus conseillés</td></tr>
 <tr><td>Points clés</td><td>Keypoint R-CNN</td><td>Profite du pré-entraînement COCO pour le corps humain à 17 points</td></tr>
 <tr><td>Classification</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>Du plus léger et rapide au plus précis</td></tr>
+<tr><td>Détection, segmentation, points clés, classification</td><td>YOLO11, YOLO26, YOLOv8 (N / S / M / L / X)</td><td>Modèles Ultralytics, disponibles pour les quatre tâches ; voir 10.7</td></tr>
+<tr><td>Détection</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Modèles Ultralytics (YOLOv9 existe aussi en segmentation) ; voir 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 Modèles YOLOX</h3>
 <p>YOLOX est une série de modèles de détection YOLO publiée en open source par Megvii (Apache-2.0, utilisable sans souci dans un produit commercial). C'est la même série que les modèles dédiés de la plateforme Xuntong AI.</p>
@@ -1102,7 +1104,7 @@ Cliquez sur <strong>Fusionner</strong> ; la progression de la fusion s'affiche e
 </li><li>
 <strong>Taille d'entrée</strong> : 416 par défaut pour Nano et Tiny, 640 pour S, M et L ; modifiable, arrondie à un multiple de 32.
 </li><li>
-<strong>Pourquoi pas YOLOv5 / v8 / v11 ?</strong> Ils sont sous licence AGPL-3.0, ce qui limite leur usage dans un produit commercial ; YOLOX est sous Apache-2.0, comme Wulabel. Des modèles YOLOv5 / v8 / v11 entraînés ailleurs peuvent toujours être importés via « Importer un modèle externe » pour la pré-annotation et l'évaluation.
+<strong>YOLOX ou YOLOv8 / 11 ?</strong> Les deux peuvent être entraînés. YOLOX est sous Apache-2.0, comme Wulabel : le modèle entraîné peut aller dans n'importe quel produit et peut aussi être envoyé vers Xuntong. YOLOv8 / 11 et les autres modèles Ultralytics sont sous AGPL-3.0 : aucune restriction pour un usage personnel ou interne à l'entreprise, mais pour intégrer le modèle dans un produit propriétaire vendu à des tiers, il faut acheter une licence à Ultralytics ; voir 10.7.
 </li></ul>
 <p>Un modèle YOLOX entraîné s'utilise comme les autres : évaluation, pré-annotation par modèle, test de faux positifs, test en direct, export pour le déploiement et envoi vers Xuntong sont tous pris en charge.</p>
 <h3 id="s10-3">10.3 Augmentation de données</h3>
@@ -1153,7 +1155,7 @@ En cas d'erreur d'entraînement, les erreurs courantes sont traduites en langage
 <h3 id="s10-5">10.5 Historique et comparaison des entraînements</h3>
 <p>Chaque entraînement est enregistré automatiquement dans les <strong>Entraînements</strong>, avec la date, le modèle, les données, les époques, les métriques et l'état (en cours / terminé / arrêté / échoué). Pour chaque entrée, vous pouvez :</p>
 <ul><li>
-<strong>Voir l'évaluation</strong> (ouvre l'évaluation de cet entraînement précis), <strong>Exporter en ONNX</strong> (la progression s'affiche pendant l'export), <strong>Ouvrir le dossier d'entraînement</strong>, supprimer. Un entraînement encore en cours ne peut être évalué ou déployé qu'une fois terminé.
+<strong>Voir l'évaluation</strong> (ouvre l'évaluation de cet entraînement précis), <strong>Exporter en ONNX</strong> (seulement pour les modèles intégrés, la progression s'affiche pendant l'export ; les modèles Ultralytics et les modèles externes sont déjà en ONNX), <strong>Ouvrir le dossier d'entraînement</strong>, supprimer. Un entraînement encore en cours ne peut être évalué ou déployé qu'une fois terminé.
 </li><li>
 Les entraînements arrêtés, interrompus ou en échec proposent <strong>Reprendre l'entraînement</strong> (voir 10.4).
 </li></ul>
@@ -1167,7 +1169,7 @@ Cliquez sur <strong>Comparer la sélection (N)</strong>.
 La fenêtre de comparaison affiche côte à côte les paramètres et les données (les différences en gras), les métriques et les courbes de perte superposées ; pour chaque classe, le meilleur entraînement est mis en évidence.
 </li></ol>
 <h3 id="s10-6">10.6 Importer un modèle externe</h3>
-<p>Un modèle de détection entraîné ailleurs (par exemple avec Ultralytics YOLO) et exporté en ONNX peut être importé pour la pré-annotation, le diagnostic, l'évaluation et le test de faux positifs (mais pas pour poursuivre l'entraînement ni pour le déploiement). Seuls les projets de détection sont pris en charge pour l'instant.</p>
+<p>Un modèle entraîné ailleurs (par exemple avec Ultralytics YOLO) et exporté en ONNX peut être importé et s'utilise alors comme un modèle entraîné ici : pré-annotation, diagnostic, évaluation, test de faux positifs, test en direct et déploiement (export, package de service d'inférence). Les projets de détection, de segmentation, de points clés et de classification sont pris en charge (depuis la v0.6.5 ; avant, seulement la détection et sans déploiement), et la tâche du modèle doit correspondre à celle du projet. On ne peut pas poursuivre son entraînement (pour cela, choisissez le .pt via « Fichier de modèle local », voir 10.7).</p>
 <ol><li>
 Au-dessus des entraînements, cliquez sur <strong>Importer un modèle externe</strong>.
 </li><li>
@@ -1175,7 +1177,7 @@ Cliquez sur <strong>Sélectionner un fichier .onnx</strong>.
 </li><li>
 Le logiciel reconnaît automatiquement :
 <ul><li>
-le <strong>Format</strong> : YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, modèles de bout en bout comme YOLOv10, YOLOX, RT-DETR, DETR / RF-DETR, modèles exportés par Wulabel. Vous pouvez le corriger à la main s'il est mal reconnu ;
+la <strong>Tâche</strong> et le <strong>Format</strong> : YOLOv8 / v11 (Ultralytics, y compris segmentation, points clés et classification), YOLOv5 / v7, modèles de bout en bout comme YOLOv10, YOLOX, RT-DETR, DETR / RF-DETR, modèles exportés par Wulabel. Vous pouvez corriger le format à la main s'il est mal reconnu ;
 </li><li>
 la <strong>Taille d'entrée</strong> ;
 </li><li>
@@ -1186,6 +1188,44 @@ les <strong>Noms de classe</strong> (un par ligne, dans le même ordre que le mo
 </li><li>
 Cliquez sur <strong>Importer</strong>. Une nouvelle entrée « … (externe) » apparaît dans les entraînements.
 </li></ol>
+<h3 id="s10-7">10.7 Entraîner YOLOv8 / YOLO11 et d'autres modèles Ultralytics</h3>
+<p>Depuis la v0.6.5, en plus des modèles intégrés, vous pouvez entraîner des modèles Ultralytics directement dans Wulabel, sans quitter le logiciel.</p>
+<p><strong>Modèles disponibles</strong></p>
+<ul><li>
+La liste déroulante des modèles est organisée par série : YOLO11, YOLO26, YOLOv8 (détection, segmentation, points clés et classification, en cinq tailles N / S / M / L / X), YOLO12, YOLOv10, YOLOv5u, RT-DETR (détection), YOLOv9 (détection ; les tailles C et E existent aussi en segmentation). Dans un projet de segmentation, les noms s'affichent directement sous la forme « YOLO11-S segmentation », et seuls les modèles adaptés à cette tâche sont listés.
+</li><li>
+<strong>Saisir le nom du modèle…</strong> : pour un modèle absent de la liste, tout nom reconnu par Ultralytics convient, par exemple <code>yolo11x-seg.pt</code>, <code>yolo12m.pt</code> ; vous pouvez aussi indiquer un fichier de structure pour entraîner de zéro, par exemple <code>yolo11s.yaml</code>. Les noms contenant -seg, -pose et -cls sont respectivement des modèles de segmentation, de points clés et de classification.
+</li><li>
+<strong>Fichier de modèle local…</strong> : choisissez un <code>.pt</code> que vous avez entraîné auparavant pour poursuivre son entraînement, ou un fichier de structure <code>.yaml</code> pour entraîner de zéro. Si la tâche ne correspond pas (par exemple un modèle de détection dans un projet de segmentation), un avertissement s'affiche après le lancement de l'entraînement.
+</li><li>
+Non disponible pour les projets de classification multi-étiquettes (les modèles de classification d'Ultralytics ne gèrent qu'une étiquette par image).
+</li></ul>
+<p><strong>Première utilisation</strong></p>
+<p>Quand vous cliquez sur <strong>Lancer l'entraînement</strong>, le logiciel installe d'abord automatiquement le composant Ultralytics (la progression « Installation du composant » s'affiche en bas à droite ; une seule fois), puis télécharge les poids pré-entraînés officiels (progression en bas à droite ; inutile de les retélécharger ensuite). Si le téléchargement échoue, téléchargez le fichier de poids vous-même et sélectionnez-le via « Fichier de modèle local ».</p>
+<p><strong>Paramètres</strong></p>
+<ul><li>
+Époques : environ 100 conseillées pour les modèles Ultralytics ; si vous passez d'un modèle intégré avec moins de 50 époques, la valeur passe automatiquement à 100.
+</li><li>
+Taille de lot : vous pouvez mettre 0 pour qu'elle soit choisie selon la mémoire GPU. En cas de mémoire GPU insuffisante, c'est comme pour les modèles intégrés : la taille de lot est divisée par deux et l'entraînement recommence.
+</li><li>
+Augmentation de données : Ultralytics utilise la sienne (Mosaic, mise à l'échelle et translation aléatoires, variation de couleur, retournement horizontal, etc.) ; le réglage « Augmentation de données » intégré ne s'affiche pas.
+</li><li>
+<strong>Autres paramètres</strong> (dans les paramètres avancés) : un <code>key=value</code> par ligne, transmis tel quel à l'entraînement Ultralytics, par exemple <code>cos_lr=True</code>, <code>patience=30</code>, <code>optimizer=AdamW</code>, <code>mosaic=0.5</code>. « Documentation des paramètres », à côté, ouvre la documentation officielle. L'emplacement des données et de la sortie est géré par le logiciel ; les indiquer ici n'a aucun effet.
+</li></ul>
+<p><strong>Pendant et après l'entraînement</strong></p>
+<ul><li>
+Progression, courbes de perte et de métriques, journal, arrêt et reprise depuis le point d'arrêt fonctionnent comme pour les modèles intégrés.
+</li><li>
+À la fin, le modèle est exporté automatiquement en ONNX, puis l'évaluation propre à Wulabel passe sur le jeu de validation et le jeu de test : les métriques, les erreurs et les seuils recommandés sont calculés avec le même algorithme que pour les modèles intégrés et peuvent être comparés directement. Pour les modèles de segmentation et de points clés, les métriques sont calculées sur les boîtes, comme pour les modèles intégrés.
+</li><li>
+Ensuite, pré-annotation, diagnostic, reconnaissance par lot, test de faux positifs, test en direct, export (ONNX, OpenVINO, package de conversion TensorRT / RKNN) et package de service d'inférence fonctionnent directement.
+</li><li>
+Comme point de départ, vous pouvez choisir « Poursuivre l'entraînement de … » : la liste montre les entraînements Ultralytics précédents de ce projet ; si les classes ont changé, la couche de sortie est remplacée automatiquement.
+</li><li>
+L'envoi vers la plateforme Xuntong n'est pas encore possible (Xuntong n'accepte pour l'instant que les modèles de détection entraînés avec les modèles intégrés).
+</li></ul>
+<p><strong>Licence</strong></p>
+<p>Les modèles Ultralytics sont sous licence AGPL-3.0 : aucune restriction pour un usage personnel ou interne à l'entreprise ; pour intégrer un modèle entraîné dans un <strong>produit propriétaire vendu à des tiers</strong>, Ultralytics exige l'achat d'une licence entreprise. Wulabel ne contient pas de code Ultralytics : il n'est installé depuis PyPI que si vous choisissez un de ces modèles, et Wulabel lui-même reste sous Apache-2.0. Pour un usage commercial sans aucune contrainte, choisissez un modèle intégré (YOLOX, etc.).</p>
 <h2 id="s11"><span class="num">11</span> Évaluation</h2>
 <p>Cliquez sur <strong>Évaluation</strong> à gauche, puis choisissez un entraînement (si vous arrivez depuis « Voir l'évaluation » dans la page Entraînement, c'est cet entraînement qui est déjà sélectionné). Un entraînement encore en cours s'affiche comme « Entraînement en cours » et ne peut être choisi qu'une fois terminé.</p>
 <h3 id="s11-1">11.1 Lire les métriques</h3>

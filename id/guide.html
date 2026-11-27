@@ -1061,10 +1061,10 @@ Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasiln
 <th>Opsi</th><th>Keterangan</th>
 </tr></thead><tbody>
 <tr><td>Titik awal</td><td>Bawaannya "Mulai dari bobot pralatih (latih dari awal)". Setelah menambah data baru, Anda bisa memilih "Lanjutkan pelatihan dari …" (salah satu pelatihan sebelumnya), lebih cepat dan lebih stabil daripada melatih dari awal; jika kelas berubah, bagian klasifikasi dipelajari ulang.</td></tr>
-<tr><td>Model</td><td>Didaftar sesuai tugas proyek; yang bertanda "Disarankan" dipilih berdasarkan komputer ini: untuk proyek deteksi, tanpa GPU terpisah disarankan YOLOX-Tiny, memori GPU 4 GB ke atas disarankan YOLOX-S, 8 GB ke atas disarankan YOLOX-M, dan Mac disarankan YOLOX-S. Proyek deteksi baru memakai YOLOX-S secara bawaan. Saat melanjutkan pelatihan, model dari pelatihan tersebut dipakai.</td></tr>
+<tr><td>Model</td><td>Daftar dropdown disusun sesuai tugas proyek: model bawaan, model Ultralytics seperti YOLO11 / YOLO26 / YOLOv8 (lihat 10.7), dan paling bawah "Masukkan nama model" serta "File model lokal". Anda bisa mengetik nama untuk mencari. Yang bertanda "Disarankan" dipilih berdasarkan komputer ini: untuk proyek deteksi, tanpa GPU terpisah disarankan YOLOX-Tiny, memori GPU 4 GB ke atas disarankan YOLOX-S, 8 GB ke atas disarankan YOLOX-M, dan Mac disarankan YOLOX-S; untuk proyek segmentasi disarankan YOLO11 segmentasi (S untuk memori GPU 4 GB ke atas atau Mac, selain itu N). Proyek deteksi baru memakai YOLOX-S secara bawaan, proyek segmentasi baru memakai YOLO11-S segmentasi. Saat melanjutkan pelatihan, model dari pelatihan tersebut dipakai.</td></tr>
 <tr><td>Jumlah epoch</td><td>Makin sedikit data, makin banyak epoch yang dibutuhkan; biasanya 20~50.</td></tr>
 <tr><td>Ukuran input</td><td>Untuk objek kecil (orang di kejauhan, helm), gunakan ukuran besar; kecepatan akan turun. Klasifikasi biasanya memakai 224.</td></tr>
-<tr><td>Ukuran batch</td><td>Turunkan jika muncul error memori tidak cukup.</td></tr>
+<tr><td>Ukuran batch</td><td>Turunkan jika muncul error memori tidak cukup. Untuk model Ultralytics bisa diisi 0 agar dipilih otomatis sesuai memori GPU.</td></tr>
 <tr><td>Data pelatihan</td><td>"Data saat ini" atau salah satu versi dataset.</td></tr>
 <tr><td>Perangkat</td><td>"Otomatis (pakai GPU jika ada)" atau "Hanya CPU".</td></tr>
 <tr><td>Pakai hanya gambar yang disetujui</td><td>Hanya ada saat kolaborasi tim: jika dicentang, hanya gambar "Disetujui" yang dipakai untuk pelatihan; gambar yang menunggu tinjauan tidak ikut kali ini.</td></tr>
@@ -1088,6 +1088,8 @@ Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasiln
 <tr><td>Segmentasi</td><td>Mask R-CNN</td><td>Segmentasi instans; disarankan memori GPU 6 GB ke atas</td></tr>
 <tr><td>Keypoint</td><td>Keypoint R-CNN</td><td>Untuk tubuh manusia 17 titik bisa memakai bobot pralatih COCO</td></tr>
 <tr><td>Klasifikasi</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>Dari ringan dan cepat hingga lebih akurat</td></tr>
+<tr><td>Deteksi, segmentasi, keypoint, klasifikasi</td><td>YOLO11, YOLO26, YOLOv8 (N / S / M / L / X)</td><td>Model Ultralytics, tersedia untuk keempat tugas; lihat 10.7</td></tr>
+<tr><td>Deteksi</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Model Ultralytics (YOLOv9 juga punya versi segmentasi); lihat 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 Model YOLOX</h3>
 <p>YOLOX adalah model deteksi seri YOLO yang dirilis open source oleh Megvii (Apache-2.0, aman untuk penggunaan komersial), satu seri dengan model khusus di platform Xuntong AI.</p>
@@ -1102,7 +1104,7 @@ Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasiln
 </li><li>
 <strong>Ukuran input</strong>: Nano dan Tiny bawaannya 416, S, M, L bawaannya 640. Bisa diubah, dan akan dibulatkan ke kelipatan 32.
 </li><li>
-<strong>Mengapa bukan YOLOv5 / v8 / v11</strong>: model tersebut berlisensi AGPL-3.0, yang membatasi pemakaian di produk komersial; YOLOX berlisensi Apache-2.0, sama seperti Wulabel. Model YOLOv5 / v8 / v11 yang dilatih di tempat lain tetap bisa dimasukkan lewat "Impor model eksternal" untuk pra-anotasi dan evaluasi.
+<strong>YOLOX atau YOLOv8 / 11</strong>: keduanya bisa dilatih. YOLOX berlisensi Apache-2.0, sama seperti Wulabel; model hasil pelatihannya boleh dipakai di produk apa pun dan juga bisa diunggah ke Xuntong. YOLOv8 / 11 dan model Ultralytics lain berlisensi AGPL-3.0: untuk dipakai sendiri atau di internal perusahaan tidak ada batasan, tetapi untuk dimasukkan ke produk sumber tertutup yang dijual, Anda perlu membeli lisensi dari Ultralytics; lihat 10.7.
 </li></ul>
 <p>Model YOLOX yang sudah dilatih dipakai sama seperti model lain: evaluasi, pra-anotasi model, uji positif palsu, uji langsung, ekspor untuk deploy, dan unggah ke Xuntong semuanya didukung.</p>
 <h3 id="s10-3">10.3 Augmentasi data</h3>
@@ -1153,7 +1155,7 @@ Saat pelatihan error, kesalahan umum dijelaskan dengan bahasa sederhana dan dise
 <h3 id="s10-5">10.5 Riwayat pelatihan dan perbandingan pelatihan</h3>
 <p>Setiap pelatihan otomatis disimpan sebagai satu entri <strong>Riwayat pelatihan</strong>, berisi waktu, model, data, jumlah epoch, metrik, dan status (Sedang dilatih / Selesai / Dihentikan / Gagal). Setiap entri bisa:</p>
 <ul><li>
-<strong>Lihat evaluasi</strong> (membuka evaluasi untuk pelatihan yang satu ini), <strong>Ekspor ONNX</strong> (progres ditampilkan saat mengekspor), <strong>Buka folder pelatihan</strong>, hapus. Entri yang masih dalam pelatihan baru bisa dievaluasi dan di-deploy setelah selesai.
+<strong>Lihat evaluasi</strong> (membuka evaluasi untuk pelatihan yang satu ini), <strong>Ekspor ONNX</strong> (hanya untuk model bawaan, progres ditampilkan saat mengekspor; model Ultralytics dan model eksternal sudah berupa ONNX), <strong>Buka folder pelatihan</strong>, hapus. Entri yang masih dalam pelatihan baru bisa dievaluasi dan di-deploy setelah selesai.
 </li><li>
 Entri yang dihentikan, terputus, atau gagal memiliki tombol <strong>Lanjutkan pelatihan</strong> (lihat 10.4).
 </li></ul>
@@ -1167,7 +1169,7 @@ Klik <strong>Bandingkan yang dipilih (N)</strong>.
 Di jendela perbandingan: parameter dan data berdampingan (yang berbeda dicetak tebal), setiap metrik, dan kurva loss yang ditumpuk; hasil per kelas menandai pelatihan terbaik.
 </li></ol>
 <h3 id="s10-6">10.6 Impor model eksternal</h3>
-<p>Model deteksi yang dilatih di tempat lain (misalnya Ultralytics YOLO) bisa diekspor ke ONNX lalu diimpor, untuk pra-anotasi, cek data, evaluasi, dan uji positif palsu (tidak bisa dilanjutkan pelatihannya atau di-deploy). Saat ini hanya untuk proyek deteksi.</p>
+<p>Model yang dilatih di tempat lain (misalnya Ultralytics YOLO) bisa diekspor ke ONNX lalu diimpor, dan dipakai seperti model hasil pelatihan di sini: pra-anotasi, cek data, evaluasi, uji positif palsu, uji langsung, dan deploy (ekspor, paket layanan inferensi). Proyek deteksi, segmentasi, keypoint, dan klasifikasi didukung (mulai v0.6.5; sebelumnya hanya deteksi dan tidak bisa di-deploy), dan tugas model harus sama dengan proyek. Pelatihannya tidak bisa dilanjutkan (untuk itu, pilih .pt lewat "File model lokal" di 10.7).</p>
 <ol><li>
 Di atas riwayat pelatihan, klik <strong>Impor model eksternal</strong>.
 </li><li>
@@ -1175,7 +1177,7 @@ Klik <strong>Pilih file .onnx</strong>.
 </li><li>
 Aplikasi otomatis mengenali:
 <ul><li>
-<strong>Format</strong>: YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, model end-to-end seperti YOLOv10, YOLOX, RT-DETR, DETR / RF-DETR, dan model yang diekspor Wulabel. Jika salah dikenali, bisa diubah manual;
+<strong>Tugas</strong> dan <strong>Format</strong>: YOLOv8 / v11 (Ultralytics, termasuk segmentasi, keypoint, dan klasifikasi), YOLOv5 / v7, model end-to-end seperti YOLOv10, YOLOX, RT-DETR, DETR / RF-DETR, dan model yang diekspor Wulabel. Jika format salah dikenali, bisa diubah manual;
 </li><li>
 <strong>Ukuran input</strong>;
 </li><li>
@@ -1186,6 +1188,44 @@ Aplikasi otomatis mengenali:
 </li><li>
 Klik <strong>Impor</strong>. Riwayat pelatihan akan bertambah satu entri "… (eksternal)".
 </li></ol>
+<h3 id="s10-7">10.7 Melatih dengan YOLOv8 / YOLO11 dan model Ultralytics lain</h3>
+<p>Mulai v0.6.5, selain model bawaan, Anda juga bisa melatih model Ultralytics langsung di Wulabel tanpa keluar dari aplikasi.</p>
+<p><strong>Model yang bisa dipilih</strong></p>
+<ul><li>
+Daftar dropdown model disusun per seri: YOLO11, YOLO26, YOLOv8 (deteksi, segmentasi, keypoint, dan klasifikasi, masing-masing lima ukuran N / S / M / L / X), YOLO12, YOLOv10, YOLOv5u, RT-DETR (deteksi), YOLOv9 (deteksi; ukuran C dan E juga punya versi segmentasi). Di proyek segmentasi, namanya langsung tampil seperti "YOLO11-S segmentasi", dan hanya model yang bisa dipakai untuk tugas itu yang ditampilkan.
+</li><li>
+<strong>Masukkan nama model…</strong>: untuk model yang tidak ada di daftar, nama apa saja yang dikenali Ultralytics bisa dipakai, misalnya <code>yolo11x-seg.pt</code>, <code>yolo12m.pt</code>; bisa juga menulis nama file struktur untuk melatih dari awal, misalnya <code>yolo11s.yaml</code>. Nama yang mengandung -seg, -pose, -cls masing-masing adalah model segmentasi, keypoint, dan klasifikasi.
+</li><li>
+<strong>File model lokal…</strong>: pilih <code>.pt</code> yang pernah Anda latih untuk melanjutkan pelatihan (pelatihan penguatan), atau file struktur <code>.yaml</code> untuk melatih dari awal. Jika tugasnya tidak cocok (misalnya model deteksi dipakai di proyek segmentasi), akan muncul peringatan setelah pelatihan dimulai.
+</li><li>
+Tidak bisa dipakai di proyek klasifikasi multi-label (model klasifikasi Ultralytics hanya mendukung satu label).
+</li></ul>
+<p><strong>Pemakaian pertama</strong></p>
+<p>Saat Anda mengklik <strong>Mulai pelatihan</strong>, aplikasi lebih dulu menginstal komponen Ultralytics secara otomatis (progres "Menginstal komponen" tampil di kanan bawah, hanya sekali), lalu mengunduh bobot pralatih resmi (progres juga di kanan bawah; setelah sekali diunduh tidak perlu mengunduh lagi). Jika tidak bisa mengunduh, unduh sendiri file bobotnya ke komputer, lalu pilih lewat "File model lokal".</p>
+<p><strong>Parameter</strong></p>
+<ul><li>
+Jumlah epoch: untuk model Ultralytics disarankan sekitar 100; saat beralih dari model bawaan dan jumlah epoch kurang dari 50, nilainya otomatis diubah menjadi 100.
+</li><li>
+Ukuran batch: bisa diisi 0 agar dipilih otomatis sesuai memori GPU. Jika memori GPU tidak cukup, sama seperti model bawaan: ukuran batch otomatis dibagi dua dan pelatihan diulang dari awal.
+</li><li>
+Augmentasi data: memakai augmentasi milik Ultralytics sendiri (Mosaic, skala dan geser acak, variasi warna, flip horizontal, dll.); pengaturan "Augmentasi data" bawaan tidak ditampilkan.
+</li><li>
+<strong>Parameter lain</strong> (di "Pengaturan lanjutan"): satu <code>key=value</code> per baris, diteruskan apa adanya ke pelatihan Ultralytics, misalnya <code>cos_lr=True</code>, <code>patience=30</code>, <code>optimizer=AdamW</code>, <code>mosaic=0.5</code>. "Penjelasan parameter" di sebelahnya membuka dokumentasi resmi. Lokasi data dan lokasi output diatur oleh aplikasi; jika ditulis pun tidak berpengaruh.
+</li></ul>
+<p><strong>Selama dan setelah pelatihan</strong></p>
+<ul><li>
+Progres, kurva loss dan metrik, log, menghentikan, dan melanjutkan dari titik simpan sama seperti model bawaan.
+</li><li>
+Setelah selesai, model otomatis diekspor ke ONNX, lalu evaluasi milik Wulabel sendiri dijalankan pada set validasi dan set uji. Jadi metrik, contoh kesalahan, dan ambang yang disarankan memakai algoritma yang sama dengan model bawaan dan bisa dibandingkan berdampingan. Metrik model segmentasi dan keypoint juga dihitung berdasarkan kotak, sama seperti model bawaan.
+</li><li>
+Setelah itu, pra-anotasi, cek data, pengenalan massal, uji positif palsu, uji langsung, ekspor (ONNX, OpenVINO, paket konversi TensorRT / RKNN), dan paket layanan inferensi bisa langsung dipakai.
+</li><li>
+Titik awal bisa diisi "Lanjutkan pelatihan dari …": daftarnya berisi pelatihan Ultralytics sebelumnya di proyek ini; jika kelas berubah, lapisan output diganti otomatis.
+</li><li>
+Untuk sementara belum bisa diunggah ke platform Xuntong (saat ini Xuntong hanya mendukung model deteksi yang dilatih dengan model bawaan).
+</li></ul>
+<p><strong>Lisensi</strong></p>
+<p>Model Ultralytics berlisensi AGPL-3.0: untuk dipakai sendiri atau di internal perusahaan tidak ada batasan; untuk memasukkan model hasil pelatihan ke <strong>produk sumber tertutup yang dijual</strong>, Ultralytics mewajibkan pembelian lisensi perusahaan. Wulabel tidak berisi kode Ultralytics; kode itu baru diinstal dari PyPI saat Anda memilih model tersebut, dan Wulabel sendiri tetap Apache-2.0. Jika perlu penggunaan komersial tanpa kekhawatiran sama sekali, pilih model bawaan (YOLOX, dll.).</p>
 <h2 id="s11"><span class="num">11</span> Evaluasi</h2>
 <p>Klik <strong>Evaluasi</strong> di kiri, lalu pilih satu entri riwayat pelatihan (jika masuk dari "Lihat evaluasi" di halaman Pelatihan, entri itu sudah terpilih). Entri yang masih dalam pelatihan menampilkan "Sedang dilatih" dan baru bisa dipilih setelah selesai.</p>
 <h3 id="s11-1">11.1 Melihat metrik</h3>

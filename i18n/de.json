@@ -196,5 +196,13 @@
   "{svg1} 下载 Windows 版 v0.6.4": "{svg1} Für Windows herunterladen v0.6.4",
   "{svg1} 下载 Mac 版 v0.6.4": "{svg1} Für Mac herunterladen v0.6.4",
   "{svg1} 下载 Linux 版 v0.6.4（.deb）": "{svg1} Für Linux herunterladen v0.6.4 (.deb)",
-  "场景": "Szenario"
+  "场景": "Szenario",
+  "最新版 v0.6.5": "Neueste Version v0.6.5",
+  "{svg1} 下载 Windows 版 v0.6.5": "{svg1} Für Windows herunterladen v0.6.5",
+  "{svg1} 下载 Mac 版 v0.6.5": "{svg1} Für Mac herunterladen v0.6.5",
+  "{svg1} 下载 Linux 版 v0.6.5（.deb）": "{svg1} Für Linux herunterladen v0.6.5 (.deb)",
+  "也能直接训 YOLO11、YOLO26、YOLOv8 等 Ultralytics 模型，或输入任意模型名、选本地 .pt 接着训；导入的外部模型各种任务都能部署。<span class=\"new\">v0.6.5</span>": "Auch Ultralytics-Modelle wie YOLO11, YOLO26 und YOLOv8 lassen sich direkt trainieren, beliebige Modellnamen eingeben oder eine lokale .pt weitertrainieren; importierte externe Modelle sind für jede Aufgabe einsetzbar.<span class=\"new\">v0.6.5</span>",
+  "训练用的是 YOLO 吗？能训 YOLOv8 / YOLO11 吗？": "Trainiert es YOLO? Kann es YOLOv8 / YOLO11 trainieren?",
+  "v0.6.5 起也能直接训 Ultralytics 的模型：YOLO11、YOLO26、YOLOv8、YOLO12、YOLOv10、YOLOv9、RT-DETR，检测、分割、关键点、分类都有，也可以输入任意模型名，或选自己以前训好的 .pt 接着训。第一次用自动安装组件、下载权重，训完自动转成 ONNX，评估、预标注、部署和内置模型一样。Ultralytics 模型是 AGPL-3.0 协议：自己用、公司内部用不受限制，训出的模型放进闭源产品对外销售要向 Ultralytics 购买授权；要完全放心商用就选 YOLOX（Apache-2.0）。另外也可以训 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。": "Seit v0.6.5 lassen sich auch Ultralytics-Modelle direkt trainieren: YOLO11, YOLO26, YOLOv8, YOLO12, YOLOv10, YOLOv9 und RT-DETR, für Detektion, Segmentierung, Keypoints und Klassifikation. Beliebige Modellnamen sind möglich, ebenso das Weitertrainieren einer früher trainierten .pt. Beim ersten Mal werden Komponente und Gewichte automatisch installiert und geladen; nach dem Training wird das Modell in ONNX umgewandelt und lässt sich wie die integrierten Modelle bewerten, zum Vorannotieren nutzen und bereitstellen. Ultralytics-Modelle stehen unter AGPL-3.0: Private und firmeninterne Nutzung ist uneingeschränkt, wer ein trainiertes Modell aber in ein verkauftes Closed-Source-Produkt einbaut, braucht eine Lizenz von Ultralytics. Für sorgenfreie kommerzielle Nutzung YOLOX (Apache-2.0) wählen. Außerdem lassen sich Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN und weitere trainieren.",
+  "导入和导出都支持 YOLO、COCO、VOC 三种主流格式，导入时会自动识别是哪种，也支持 YOLO-seg / pose、COCO 分割 / 关键点和分类文件夹。模型可导出 ONNX，并提供 OpenVINO、TensorRT、RKNN 的转换；也能导入别处训好的 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等，检测、分割、关键点、分类都行）来预标注、评估和部署。": "Import und Export unterstützen die drei gängigen Formate YOLO, COCO und VOC (beim Import automatisch erkannt) sowie YOLO-seg / pose, COCO-Segmentierung / -Keypoints und Klassifikationsordner. Modelle lassen sich als ONNX exportieren, mit Konvertierung für OpenVINO, TensorRT und RKNN; außerdem können anderswo trainierte ONNX-Modelle (YOLOv5/v8/v11, YOLOX, RT-DETR usw.; Detektion, Segmentierung, Keypoints oder Klassifikation) zum Vorannotieren, Bewerten und Bereitstellen importiert werden."
 }

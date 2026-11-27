@@ -196,5 +196,13 @@
   "{svg1} 下载 Windows 版 v0.6.4": "{svg1} Descargar para Windows v0.6.4",
   "{svg1} 下载 Mac 版 v0.6.4": "{svg1} Descargar para Mac v0.6.4",
   "{svg1} 下载 Linux 版 v0.6.4（.deb）": "{svg1} Descargar para Linux v0.6.4 (.deb)",
-  "场景": "Escenario"
+  "场景": "Escenario",
+  "最新版 v0.6.5": "Última versión v0.6.5",
+  "{svg1} 下载 Windows 版 v0.6.5": "{svg1} Descargar para Windows v0.6.5",
+  "{svg1} 下载 Mac 版 v0.6.5": "{svg1} Descargar para Mac v0.6.5",
+  "{svg1} 下载 Linux 版 v0.6.5（.deb）": "{svg1} Descargar para Linux v0.6.5 (.deb)",
+  "也能直接训 YOLO11、YOLO26、YOLOv8 等 Ultralytics 模型，或输入任意模型名、选本地 .pt 接着训；导入的外部模型各种任务都能部署。<span class=\"new\">v0.6.5</span>": "También puede entrenar modelos de Ultralytics como YOLO11, YOLO26 y YOLOv8, escribir cualquier nombre de modelo o continuar desde un .pt local; los modelos externos importados se pueden desplegar en cualquier tarea.<span class=\"new\">v0.6.5</span>",
+  "训练用的是 YOLO 吗？能训 YOLOv8 / YOLO11 吗？": "¿Entrena YOLO? ¿Puede entrenar YOLOv8 / YOLO11?",
+  "v0.6.5 起也能直接训 Ultralytics 的模型：YOLO11、YOLO26、YOLOv8、YOLO12、YOLOv10、YOLOv9、RT-DETR，检测、分割、关键点、分类都有，也可以输入任意模型名，或选自己以前训好的 .pt 接着训。第一次用自动安装组件、下载权重，训完自动转成 ONNX，评估、预标注、部署和内置模型一样。Ultralytics 模型是 AGPL-3.0 协议：自己用、公司内部用不受限制，训出的模型放进闭源产品对外销售要向 Ultralytics 购买授权；要完全放心商用就选 YOLOX（Apache-2.0）。另外也可以训 Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN 等模型。": "Desde la v0.6.5 también puede entrenar modelos de Ultralytics directamente: YOLO11, YOLO26, YOLOv8, YOLO12, YOLOv10, YOLOv9 y RT-DETR, para detección, segmentación, puntos clave y clasificación. Puede escribir cualquier nombre de modelo o continuar desde un .pt que haya entrenado antes. La primera vez el componente y los pesos se instalan y descargan automáticamente; tras entrenar, el modelo se convierte a ONNX y sirve para evaluar, preetiquetar y desplegar igual que los modelos integrados. Los modelos de Ultralytics son AGPL-3.0: sin restricciones para uso personal o interno, pero incluir un modelo entrenado en un producto de código cerrado que venda requiere una licencia de Ultralytics. Para un uso comercial sin preocupaciones, elija YOLOX (Apache-2.0). También puede entrenar Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN y otros.",
+  "导入和导出都支持 YOLO、COCO、VOC 三种主流格式，导入时会自动识别是哪种，也支持 YOLO-seg / pose、COCO 分割 / 关键点和分类文件夹。模型可导出 ONNX，并提供 OpenVINO、TensorRT、RKNN 的转换；也能导入别处训好的 ONNX 模型（YOLOv5/v8/v11、YOLOX、RT-DETR 等，检测、分割、关键点、分类都行）来预标注、评估和部署。": "La importación y exportación admiten los tres formatos principales YOLO, COCO y VOC (detectados automáticamente al importar), además de YOLO-seg / pose, COCO de segmentación / puntos clave y carpetas de clasificación. Los modelos se exportan a ONNX con conversiones para OpenVINO, TensorRT y RKNN; también puede importar modelos ONNX entrenados en otro lugar (YOLOv5/v8/v11, YOLOX, RT-DETR, etc.; detección, segmentación, puntos clave o clasificación) para preetiquetar, evaluar y desplegar."
 }

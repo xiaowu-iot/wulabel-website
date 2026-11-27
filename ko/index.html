@@ -290,7 +290,7 @@
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>AI 보조 라벨링</h3><p>SAM 스마트 선택: 한 번 클릭으로 윤곽이나 딱 맞는 박스 생성. 텍스트 프롬프트: 클래스 이름으로 객체 자동 찾기. Xuntong AI는 내 클래스대로 인식해 원하는 것만 찾습니다. '모자를 썼지만 끈을 매지 않았으면 미착용'처럼 AI와 직접 대화하면 인식 규칙으로 정리해 그 자리에서 시험해 보여 줍니다.</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>데이터 상태 점검</h3><p>규칙 검사로 극소 박스, 중복 박스, 거의 중복된 이미지, 클래스 불균형을, 모델 검사로 라벨 누락 의심, 클래스 오류, 박스 부정확, 과잉 박스를 찾습니다. 클릭 한 번으로 라벨로 추가하거나 무시하거나, 라벨링 페이지로 이동해 문제를 강조 표시합니다.</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>실시간 다중 사용자 협업</h3><p>내 컴퓨터가 호스트가 되고, 멤버는 브라우저로 로그인만 하면 함께 라벨링할 수 있으며 소프트웨어 설치가 필요 없습니다. LAN과 온라인 모두 됩니다. 작업 배정, 이미지별 잠금과 실시간 동기화, 검수와 반려, 온라인 상태, 작업량 통계(건별 정산용 내보내기), 유출 방지 워터마크. 네트워크가 없을 때는 오프라인 패키지 분할 후 다시 병합할 수 있고, 데이터셋 버전 스냅샷도 저장할 수 있습니다.</p></div></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>학습</h3><p>YOLO 계열 YOLOX(Nano / Tiny / S / M / L, 공식 Mosaic·MixUp 증강과 COCO 사전 학습 가중치)<span class="new">v0.3.0</span>. Faster R-CNN(MobileNetV3 / ResNet50), 실시간 loss와 mAP 곡선, 학습 로그, 중간 중지, 학습 기록. 1단계 RetinaNet / FCOS / SSDLite, Mask / Keypoint R-CNN, 분류 모델. 데이터 증강(프리셋 + 미리보기). 기존 모델에서 이어서 학습. 외부 ONNX 모델 가져오기(YOLOv5/v8/v11, YOLOX, RT-DETR 등). 학습 비교.</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>학습</h3><p>YOLO 계열 YOLOX(Nano / Tiny / S / M / L, 공식 Mosaic·MixUp 증강과 COCO 사전 학습 가중치)<span class="new">v0.3.0</span>. Faster R-CNN(MobileNetV3 / ResNet50), 실시간 loss와 mAP 곡선, 학습 로그, 중간 중지, 학습 기록. 1단계 RetinaNet / FCOS / SSDLite, Mask / Keypoint R-CNN, 분류 모델. 데이터 증강(프리셋 + 미리보기). 기존 모델에서 이어서 학습. 외부 ONNX 모델 가져오기(YOLOv5/v8/v11, YOLOX, RT-DETR 등). 학습 비교.</p><p>YOLO11, YOLO26, YOLOv8 등 Ultralytics 모델도 바로 학습할 수 있고, 아무 모델 이름이나 입력하거나 로컬 .pt로 이어서 학습할 수 있습니다. 가져온 외부 모델은 모든 작업에서 배포할 수 있습니다.<span class="new">v0.6.5</span></p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>평가</h3><p>mAP50, mAP50-95, 정밀도, 재현율, 클래스별 지표, 혼동 행렬. 오류 사례 보기(클릭 한 번으로 돌아가 라벨 수정). 임계값 추천. 오탐 테스트(객체가 없는 영상으로 돌려 시간당 오탐을 계산하고, 오탐 프레임은 클릭 한 번으로 네거티브 샘플로 추가). 현재 데이터로 다시 평가. 납품 보고서 내보내기.</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>배포</h3><p>RTSP 카메라 / 로컬 영상으로 실시간 검증하고 스냅샷을 데이터셋에 다시 추가. ONNX / OpenVINO 내보내기, TensorRT / RKNN 변환 패키지. 추론 서비스 패키지 생성(다중 스트림, 경보 규칙, Webhook / MQTT 푸시, HTTP API, 현장 데이터 회수). Xuntong AI 플랫폼에 원클릭 업로드, 플랫폼 경보 이미지는 다시 가져와 라벨링.</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>개인정보 익명화</h3><p>데이터셋을 내보내거나 패키지를 분할할 때 얼굴, 번호판 등의 영역을 모자이크 / 흐림 / 검게 칠하기로 처리합니다. 내가 라벨링한 클래스로 지정하거나 자동으로 찾을 수 있습니다. 내보낸 사본만 바꾸며 원본은 그대로입니다.</p></div></div>
@@ -303,7 +303,7 @@
     <div class="wrap">
       <div class="dl-box">
         <div class="left">
-          <span class="pill">최신 버전 v0.6.4</span>
+          <span class="pill">최신 버전 v0.6.5</span>
           <h2 style="margin-top:14px">다운로드해서 시작하기</h2>
           <p>다운로드해 설치하면 바로 쓸 수 있으며, 처음 실행할 때 원클릭 학습 환경 설치를 안내합니다. v0.2.1 이후 버전을 설치했다면 소프트웨어에서 업그레이드를 알려 주며, v0.4.1부터는 '지금 업데이트'를 클릭하면 다운로드, 설치, 재시작이 자동으로 진행되어 직접 할 일이 없습니다.</p>
           <table class="sys">
@@ -325,6 +325,7 @@
           <details class="history">
             <summary>이전 버전</summary>
             <ul>
+              <li><b>v0.6.4</b>　<a href="/download/Wulabel_0.6.4_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.4_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.4_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.4_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.4_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.3</b>　<a href="/download/Wulabel_0.6.3_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.3_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.3_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.3_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.3_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.2</b>　<a href="/download/Wulabel_0.6.2_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.2_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.2_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.2_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.2_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.1</b>　<a href="/download/Wulabel_0.6.1_x64-setup.exe">Windows</a> · <a href="/download/Wulabel_0.6.1_universal.dmg">Mac</a> · <a href="/download/Wulabel_0.6.1_amd64.deb">Linux .deb</a> · <a href="/download/Wulabel_0.6.1_amd64.AppImage">.AppImage</a> · <a href="/download/Wulabel_0.6.1_arm64.deb">ARM64 .deb</a></li>
@@ -344,12 +345,12 @@
           </details>
         </div>
         <div class="dl-cta">
-          <a class="btn btn-primary" href="/download/Wulabel_0.6.4_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Windows 버전 v0.6.4 다운로드</a>
-          <a class="btn btn-primary" href="/download/Wulabel_0.6.4_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Mac 버전 v0.6.4 다운로드</a>
-          <a class="btn btn-primary" href="/download/Wulabel_0.6.4_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Linux 버전 v0.6.4(.deb) 다운로드</a>
-          <a class="dl-alt" href="/download/Wulabel_0.6.4_amd64.AppImage">Linux 설치 불필요 버전(.AppImage)</a>
-          <a class="dl-alt" href="/download/Wulabel_0.6.4_arm64.deb">ARM64 Linux 버전(Phytium, Kunpeng용 .deb)</a>
-          <a class="dl-alt" href="/download/Wulabel_0.6.4_aarch64.AppImage">ARM64 설치 불필요 버전(.AppImage)</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.6.5_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Windows 버전 v0.6.5 다운로드</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.6.5_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Mac 버전 v0.6.5 다운로드</a>
+          <a class="btn btn-primary" href="/download/Wulabel_0.6.5_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Linux 버전 v0.6.5(.deb) 다운로드</a>
+          <a class="dl-alt" href="/download/Wulabel_0.6.5_amd64.AppImage">Linux 설치 불필요 버전(.AppImage)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.6.5_arm64.deb">ARM64 Linux 버전(Phytium, Kunpeng용 .deb)</a>
+          <a class="dl-alt" href="/download/Wulabel_0.6.5_aarch64.AppImage">ARM64 설치 불필요 버전(.AppImage)</a>
           <a class="btn btn-ghost" href="https://gitee.com/xiaowu-iot/wulabel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg> Gitee 소스 코드 미러</a>
           <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> GitHub에서 다운로드</a>
         </div>
@@ -381,9 +382,9 @@
         <p>실시간 협업을 지원합니다. 내 컴퓨터가 호스트가 되고, 멤버는 브라우저로 주소를 열어 로그인하면 바로 라벨링할 수 있으며 소프트웨어 설치가 필요 없습니다. 같은 LAN이면 바로 연결하고, 외부 네트워크의 외주 인력은 자체 릴레이 서버나 Xuntong 공식 릴레이를 거쳐 접속할 수 있습니다. 작업 배정, 검수와 반려, 사람별 작업량 집계를 할 수 있습니다. 네트워크가 없을 때는 오프라인으로 패키지를 나눠 라벨링한 뒤 다시 병합할 수 있습니다.</p>
       </details>
       <details>
-        <summary>학습에 YOLO를 쓰나요? 어떤 YOLO인가요?</summary>
+        <summary>학습에 YOLO를 쓰나요? YOLOv8 / YOLO11도 학습할 수 있나요?</summary>
         <p>v0.3.0부터 YOLO 계열의 YOLOX를 학습할 수 있으며, Nano, Tiny, S, M, L 다섯 가지 크기가 있습니다. Nano와 Tiny는 CPU와 NPU 엣지 박스에 적합하고, S는 속도와 정확도의 균형이 가장 좋으며, M과 L은 GPU가 있고 정확도가 중요한 경우에 적합합니다. YOLOX 공식 Mosaic, MixUp 등의 데이터 증강과 COCO 사전 학습 가중치를 사용하며, 학습한 뒤 평가, 사전 라벨링, ONNX / OpenVINO / TensorRT / RKNN 내보내기를 할 수 있고 Xuntong AI 플랫폼에 바로 업로드할 수도 있습니다.</p>
-        <p>YOLOv5 / v8 / v11을 쓰지 않는 이유는 AGPL-3.0 라이선스라 상용 제품에 쓰기에 제약이 있기 때문입니다. YOLOX는 Apache-2.0이므로 학습한 모델을 안심하고 상업적으로 쓸 수 있습니다. 다른 곳에서 학습한 YOLOv5 / v8 / v11 모델도 ONNX로 내보내면 Wulabel로 가져와 사전 라벨링과 평가에 쓸 수 있습니다. 그 밖에 Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN 등의 모델도 학습할 수 있습니다.</p>
+        <p>v0.6.5부터 Ultralytics 모델도 바로 학습할 수 있습니다: YOLO11, YOLO26, YOLOv8, YOLO12, YOLOv10, YOLOv9, RT-DETR(탐지, 분할, 키포인트, 분류). 아무 모델 이름이나 입력하거나 예전에 학습한 .pt로 이어서 학습할 수도 있습니다. 처음 쓸 때 구성 요소 설치와 가중치 다운로드가 자동으로 진행되고, 학습 후 자동으로 ONNX로 변환되어 평가, 사전 라벨링, 배포를 내장 모델처럼 쓸 수 있습니다. Ultralytics 모델은 AGPL-3.0 라이선스로 개인·회사 내부 사용은 제한이 없지만, 학습한 모델을 비공개 소스 제품에 넣어 판매하려면 Ultralytics 라이선스가 필요합니다. 상업적으로 마음 놓고 쓰려면 YOLOX(Apache-2.0)를 고르세요. 그 밖에 Faster R-CNN, RetinaNet, FCOS, SSDLite, Mask R-CNN 등도 학습할 수 있습니다.</p>
       </details>
       <details>
         <summary>GPU가 없어도 쓸 수 있나요?</summary>
@@ -391,7 +392,7 @@
       </details>
       <details>
         <summary>어떤 데이터셋 형식을 지원하나요?</summary>
-        <p>가져오기와 내보내기 모두 YOLO, COCO, VOC 세 가지 주요 형식을 지원하며, 가져올 때 어떤 형식인지 자동으로 인식합니다. YOLO-seg / pose, COCO 분할 / 키포인트, 클래스 폴더도 지원합니다. 모델은 ONNX로 내보낼 수 있고 OpenVINO, TensorRT, RKNN 변환도 제공합니다. 다른 곳에서 학습한 ONNX 탐지 모델(YOLOv5/v8/v11, YOLOX, RT-DETR 등)을 가져와 사전 라벨링과 평가에 쓸 수도 있습니다.</p>
+        <p>가져오기와 내보내기 모두 YOLO, COCO, VOC 세 가지 주요 형식을 지원하며 가져올 때 형식을 자동으로 알아냅니다. YOLO-seg / pose, COCO 분할 / 키포인트, 분류 폴더도 지원합니다. 모델은 ONNX로 내보낼 수 있고 OpenVINO, TensorRT, RKNN 변환도 제공합니다. 다른 곳에서 학습한 ONNX 모델(YOLOv5/v8/v11, YOLOX, RT-DETR 등, 탐지·분할·키포인트·분류 모두)을 가져와 사전 라벨링, 평가, 배포에 쓸 수도 있습니다.</p>
       </details>
       <details>
         <summary>온라인 라벨링 플랫폼과 무엇이 다른가요?</summary>

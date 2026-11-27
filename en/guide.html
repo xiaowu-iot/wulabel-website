@@ -1061,10 +1061,10 @@ Click <strong>Merge</strong>; the merge progress is shown below. The result show
 <th>Option</th><th>Description</th>
 </tr></thead><tbody>
 <tr><td>Starting point</td><td>Default is "Start from pretrained weights (from scratch)". After adding new data, you can choose "Continue from "&lt;run&gt;"", which is faster and more stable than training from scratch. If the classes have changed, the classification part is relearned.</td></tr>
-<tr><td>Model</td><td>Listed by project task. The one marked "Recommended" is based on this computer: for detection projects, YOLOX-Tiny without a dedicated GPU, YOLOX-S with 4 GB+ VRAM, YOLOX-M with 8 GB+, and YOLOX-S on Mac. New detection projects default to YOLOX-S. When continuing training, that run's model is reused.</td></tr>
+<tr><td>Model</td><td>The dropdown lists models by project task: built-in models, Ultralytics models such as YOLO11 / YOLO26 / YOLOv8 (see 10.7), and at the end "Enter a model name…" and "Local model file…". You can type a name to search. The one marked "Recommended" is based on this computer: for detection projects, YOLOX-Tiny without a dedicated GPU, YOLOX-S with 4 GB+ VRAM, YOLOX-M with 8 GB+, and YOLOX-S on Mac; for segmentation projects, YOLO11 Segmentation (S with 4 GB+ VRAM or on Mac, otherwise N). New detection projects default to YOLOX-S, and new segmentation projects to YOLO11-S Segmentation. When continuing training, that run's model is reused.</td></tr>
 <tr><td>Epochs</td><td>The less data you have, the more epochs you need; usually 20–50.</td></tr>
 <tr><td>Input size</td><td>Use a larger size for small objects (distant people, hard hats); it will be slower. Classification usually uses 224.</td></tr>
-<tr><td>Batch size</td><td>Lower it if you get out-of-memory errors.</td></tr>
+<tr><td>Batch size</td><td>Lower it if you get out-of-memory errors. For Ultralytics models you can enter 0 to pick it automatically based on GPU memory.</td></tr>
 <tr><td>Training data</td><td>"Current data" or a dataset version.</td></tr>
 <tr><td>Device</td><td>"Auto (use GPU if available)" or "CPU only".</td></tr>
 <tr><td>Use approved images only</td><td>Only with team collaboration: when checked, only "Approved" images are used for training; images pending review are left out this time.</td></tr>
@@ -1088,6 +1088,8 @@ Click <strong>Merge</strong>; the merge progress is shown below. The result show
 <tr><td>Segmentation</td><td>Mask R-CNN</td><td>Instance segmentation; 6 GB+ VRAM recommended</td></tr>
 <tr><td>Keypoints</td><td>Keypoint R-CNN</td><td>Uses COCO pretraining for 17-point human pose</td></tr>
 <tr><td>Classification</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>From light and fast to more accurate</td></tr>
+<tr><td>Detection, segmentation, keypoints, classification</td><td>YOLO11, YOLO26, YOLOv8 (N / S / M / L / X)</td><td>Ultralytics models, available for all four tasks; see 10.7</td></tr>
+<tr><td>Detection</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Ultralytics models (YOLOv9 also has segmentation); see 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 YOLOX models</h3>
 <p>YOLOX is a YOLO-family detection model open-sourced by Megvii (Apache-2.0, safe for commercial use), from the same family as the dedicated models on the Xuntong AI platform.</p>
@@ -1102,7 +1104,7 @@ Click <strong>Merge</strong>; the merge progress is shown below. The result show
 </li><li>
 <strong>Input size</strong>: Nano and Tiny default to 416; S, M and L default to 640. You can change it; it's rounded to a multiple of 32.
 </li><li>
-<strong>Why not YOLOv5 / v8 / v11</strong>: they're licensed under AGPL-3.0, which restricts use in commercial products. YOLOX is Apache-2.0, the same as Wulabel. YOLOv5 / v8 / v11 models trained elsewhere can still be brought in via "Import external model" for pre-labeling and evaluation.
+<strong>YOLOX or YOLOv8 / 11</strong>: you can train both. YOLOX is licensed under Apache-2.0, the same as Wulabel, so the models you train can go into any product and can be uploaded to Xuntong. YOLOv8 / 11 and other Ultralytics models are AGPL-3.0: personal and internal company use is unrestricted, but putting them into a closed-source product you sell requires buying a license from Ultralytics; see 10.7.
 </li></ul>
 <p>Trained YOLOX models work like any other model: evaluation, model pre-labeling, false-positive tests, live test, export for deployment, and uploading to Xuntong are all supported.</p>
 <h3 id="s10-3">10.3 Augmentation</h3>
@@ -1153,7 +1155,7 @@ When training fails, common errors are explained in plain words with a button to
 <h3 id="s10-5">10.5 Training runs and comparison</h3>
 <p>Each training run is saved automatically as an entry under <strong>Training runs</strong>, listing the time, model, data, epochs, metrics and status (Training / Done / Stopped / Failed). For each entry you can:</p>
 <ul><li>
-<strong>View evaluation</strong> (opens the evaluation of this particular run), <strong>Export ONNX</strong> (progress is shown while exporting), <strong>Open training folder</strong>, or delete it. Runs still in training can't be evaluated or deployed until they finish.
+<strong>View evaluation</strong> (opens the evaluation of this particular run), <strong>Export ONNX</strong> (built-in models only, with progress shown while exporting; Ultralytics models and external models are already ONNX), <strong>Open training folder</strong>, or delete it. Runs still in training can't be evaluated or deployed until they finish.
 </li><li>
 Runs that were stopped, interrupted or failed have <strong>Resume training</strong> (see 10.4).
 </li></ul>
@@ -1167,7 +1169,7 @@ Click <strong>Compare selected (N)</strong>.
 The comparison window shows the parameters and data side by side (differences in bold), each metric, and the loss curves overlaid, and marks the best run for each class.
 </li></ol>
 <h3 id="s10-6">10.6 Import an external model</h3>
-<p>Detection models trained elsewhere (e.g. Ultralytics YOLO) can be exported to ONNX and imported here for pre-labeling, health checks, evaluation and false-positive tests (they can't be trained further or deployed). Only detection projects are supported for now.</p>
+<p>Models trained elsewhere (e.g. Ultralytics YOLO) can be exported to ONNX and imported here, then used just like trained models for pre-labeling, health checks, evaluation, false-positive tests, live test and deployment (export, inference service package). Detection, segmentation, keypoint and classification projects are all supported (from v0.6.5; before that, only detection, without deployment). The model's task must match the project's. Imported models can't be trained further (to continue training, choose the .pt via "Local model file…" in 10.7).</p>
 <ol><li>
 Click <strong>Import external model</strong> above Training runs.
 </li><li>
@@ -1175,7 +1177,7 @@ Click <strong>Select .onnx file</strong>.
 </li><li>
 The app detects automatically:
 <ul><li>
-<strong>Format</strong>: YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, YOLOv10 and other end-to-end models, YOLOX, RT-DETR, DETR / RF-DETR, and models exported from Wulabel. If it's detected wrong, change it manually;
+<strong>Task</strong> and <strong>Format</strong>: YOLOv8 / v11 (Ultralytics, including segmentation, keypoint and classification), YOLOv5 / v7, YOLOv10 and other end-to-end models, YOLOX, RT-DETR, DETR / RF-DETR, and models exported from Wulabel. If the format is detected wrong, change it manually;
 </li><li>
 <strong>Input size</strong>;
 </li><li>
@@ -1186,6 +1188,44 @@ The app detects automatically:
 </li><li>
 Click <strong>Import</strong>. A new "… (external)" entry appears in Training runs.
 </li></ol>
+<h3 id="s10-7">10.7 Train with Ultralytics models such as YOLOv8 / YOLO11</h3>
+<p>From v0.6.5, besides the built-in models, you can train Ultralytics models right in Wulabel, without leaving the app.</p>
+<p><strong>Which models you can choose</strong></p>
+<ul><li>
+The model dropdown lists them by series: YOLO11, YOLO26, YOLOv8 (detection, segmentation, keypoints and classification, each in five sizes N / S / M / L / X); YOLO12, YOLOv10, YOLOv5u, RT-DETR (detection); YOLOv9 (detection; sizes C and E also have segmentation). In a segmentation project the names read like "YOLO11-S Segmentation", and only models for that task are listed.
+</li><li>
+<strong>Enter a model name…</strong>: for models not in the list, any name Ultralytics recognizes works, e.g. <code>yolo11x-seg.pt</code>, <code>yolo12m.pt</code>. You can also enter a structure file name to train from scratch, e.g. <code>yolo11s.yaml</code>. Names with -seg, -pose or -cls are segmentation, keypoint and classification models.
+</li><li>
+<strong>Local model file…</strong>: choose a <code>.pt</code> you trained before to keep training it (further training), or a <code>.yaml</code> structure file to train from scratch. If the task doesn't match (e.g. a detection model in a segmentation project), you'll be told after training starts.
+</li><li>
+Not available for multi-label classification projects (Ultralytics classification models only support single-label).
+</li></ul>
+<p><strong>First use</strong></p>
+<p>When you click <strong>Start training</strong>, the app first installs the Ultralytics component automatically (the bottom-right corner shows "Installing component" progress; this happens only once), then downloads the official pretrained weights (also with progress in the bottom-right corner; once downloaded, they don't need to be downloaded again). If the download fails, you can download the weights file yourself and choose it via "Local model file…".</p>
+<p><strong>Parameters</strong></p>
+<ul><li>
+Epochs: around 100 is recommended for Ultralytics models. When you switch from a built-in model and the epochs are below 50, they're changed to 100 automatically.
+</li><li>
+Batch size: you can enter 0 to pick it automatically based on GPU memory. If GPU memory runs out, it works like the built-in models: the batch size is halved and training restarts from the beginning.
+</li><li>
+Augmentation: Ultralytics' own augmentation is used (Mosaic, random scaling and translation, color jitter, horizontal flip, etc.), so the built-in "Augmentation" settings aren't shown.
+</li><li>
+<strong>More parameters</strong> (under Advanced settings): one <code>key=value</code> per line, passed to Ultralytics training as is, e.g. <code>cos_lr=True</code>, <code>patience=30</code>, <code>optimizer=AdamW</code>, <code>mosaic=0.5</code>. "Parameter docs" next to it opens the official documentation. Data and output locations are managed by the app; setting them here has no effect.
+</li></ul>
+<p><strong>During and after training</strong></p>
+<ul><li>
+Progress, loss and metric curves, the log, stopping, and resuming from a checkpoint all work the same as for built-in models.
+</li><li>
+When training finishes, the model is exported to ONNX automatically and Wulabel's own evaluation runs on the val and test sets, so metrics, errors and recommended thresholds use the same algorithms as for built-in models and can be compared side by side. As with built-in models, metrics for segmentation and keypoint models are computed on boxes.
+</li><li>
+After that, pre-labeling, health checks, batch recognition, false-positive tests, live test, export (ONNX, OpenVINO, TensorRT / RKNN conversion packages) and inference service packages all work directly.
+</li><li>
+Under Starting point you can choose "Continue from "&lt;run&gt;"": it lists earlier Ultralytics runs in this project. If the classes have changed, the output layer is replaced automatically.
+</li><li>
+They can't be uploaded to the Xuntong platform yet (Xuntong currently only supports detection models trained with the built-in models).
+</li></ul>
+<p><strong>License</strong></p>
+<p>Ultralytics models are licensed under AGPL-3.0: personal and internal company use is unrestricted; if you put a trained model into a <strong>closed-source product you sell</strong>, Ultralytics requires an enterprise license. Wulabel doesn't include any Ultralytics code; it's installed from PyPI only when you choose an Ultralytics model, and Wulabel itself remains Apache-2.0. For commercial use with no concerns at all, choose a built-in model (YOLOX, etc.).</p>
 <h2 id="s11"><span class="num">11</span> Evaluate</h2>
 <p>Click <strong>Evaluate</strong> on the left and choose a training run (if you came from "View evaluation" on the Train page, that run is already selected). Runs still in training show "Training" and can only be chosen once they finish.</p>
 <h3 id="s11-1">11.1 Metrics</h3>

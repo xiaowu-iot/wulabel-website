@@ -1061,10 +1061,10 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 <th>Tùy chọn</th><th>Mô tả</th>
 </tr></thead><tbody>
 <tr><td>Điểm bắt đầu</td><td>Mặc định là “Bắt đầu từ trọng số tiền huấn luyện (huấn luyện từ đầu)”. Sau khi bổ sung dữ liệu mới, có thể chọn “Huấn luyện tiếp từ “một lần huấn luyện””, nhanh hơn và ổn định hơn huấn luyện từ đầu; khi lớp có thay đổi, phần phân loại sẽ được học lại.</td></tr>
-<tr><td>Mô hình</td><td>Liệt kê theo nhiệm vụ của dự án, mô hình có nhãn “Khuyên dùng” là gợi ý theo máy tính này: dự án phát hiện không có GPU rời thì khuyên dùng YOLOX-Tiny, VRAM từ 4 GB khuyên dùng YOLOX-S, từ 8 GB khuyên dùng YOLOX-M, Mac khuyên dùng YOLOX-S. Dự án phát hiện mới tạo mặc định là YOLOX-S. Khi huấn luyện tiếp sẽ dùng lại mô hình của lần đó.</td></tr>
+<tr><td>Mô hình</td><td>Danh sách thả xuống liệt kê theo nhiệm vụ của dự án: các mô hình tích hợp sẵn, các mô hình Ultralytics như YOLO11 / YOLO26 / YOLOv8 (xem 10.7), cuối cùng là “Nhập tên mô hình” và “Tệp mô hình trên máy”. Có thể gõ tên để tìm. Mô hình có nhãn “Khuyên dùng” là gợi ý theo máy tính này: dự án phát hiện không có GPU rời thì khuyên dùng YOLOX-Tiny, VRAM từ 4 GB khuyên dùng YOLOX-S, từ 8 GB khuyên dùng YOLOX-M, Mac khuyên dùng YOLOX-S; dự án phân đoạn khuyên dùng YOLO11 phân đoạn (VRAM từ 4 GB hoặc Mac dùng S, còn lại dùng N). Dự án phát hiện mới tạo mặc định là YOLOX-S, dự án phân đoạn mới tạo mặc định là YOLO11-S phân đoạn. Khi huấn luyện tiếp sẽ dùng lại mô hình của lần đó.</td></tr>
 <tr><td>Số epoch</td><td>Dữ liệu càng ít thì càng cần nhiều epoch, thường là 20~50.</td></tr>
 <tr><td>Kích thước đầu vào</td><td>Đối tượng nhỏ (người ở xa, mũ bảo hộ) thì dùng kích thước lớn, tốc độ sẽ chậm hơn. Phân loại thường dùng 224.</td></tr>
-<tr><td>Kích thước batch</td><td>Giảm xuống nếu báo lỗi thiếu bộ nhớ GPU.</td></tr>
+<tr><td>Kích thước batch</td><td>Giảm xuống nếu báo lỗi thiếu bộ nhớ GPU. Với mô hình Ultralytics có thể điền 0 để tự chọn theo VRAM.</td></tr>
 <tr><td>Dữ liệu huấn luyện</td><td>“Dữ liệu hiện tại” hoặc một phiên bản tập dữ liệu.</td></tr>
 <tr><td>Thiết bị</td><td>“Tự động (có GPU thì dùng GPU)” hoặc “Chỉ dùng CPU”.</td></tr>
 <tr><td>Chỉ dùng ảnh đã được duyệt</td><td>Chỉ có khi cộng tác nhóm: chọn thì chỉ dùng ảnh “Đã được duyệt” để huấn luyện, ảnh chờ duyệt lần này không tham gia.</td></tr>
@@ -1088,6 +1088,8 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 <tr><td>Phân đoạn</td><td>Mask R-CNN</td><td>Phân đoạn đối tượng, nên có từ 6 GB VRAM trở lên</td></tr>
 <tr><td>Điểm khóa</td><td>Keypoint R-CNN</td><td>Tư thế người 17 điểm dùng được tiền huấn luyện COCO</td></tr>
 <tr><td>Phân loại</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>Từ nhẹ, nhanh đến chính xác hơn</td></tr>
+<tr><td>Phát hiện, phân đoạn, điểm khóa, phân loại</td><td>YOLO11, YOLO26, YOLOv8 (N / S / M / L / X)</td><td>Mô hình Ultralytics, có đủ cả bốn nhiệm vụ, xem 10.7</td></tr>
+<tr><td>Phát hiện</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Mô hình Ultralytics (YOLOv9 có thêm bản phân đoạn), xem 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 Mô hình YOLOX</h3>
 <p>YOLOX là mô hình phát hiện dòng YOLO do Megvii mở mã nguồn (Apache-2.0, yên tâm dùng cho mục đích thương mại), cùng dòng với các mô hình chuyên dụng của nền tảng Xuntong AI.</p>
@@ -1102,7 +1104,7 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 </li><li>
 <strong>Kích thước đầu vào</strong>: Nano, Tiny mặc định 416; S, M, L mặc định 640; có thể đổi, sẽ được làm tròn về bội số của 32.
 </li><li>
-<strong>Vì sao không phải YOLOv5 / v8 / v11</strong>: các mô hình này dùng giấy phép AGPL-3.0, có hạn chế khi dùng trong sản phẩm thương mại; YOLOX dùng Apache-2.0, giống Wulabel. Mô hình YOLOv5 / v8 / v11 đã huấn luyện ở nơi khác vẫn có thể nhập vào qua “Nhập mô hình bên ngoài” để gán nhãn trước và đánh giá.
+<strong>Chọn YOLOX hay YOLOv8 / 11</strong>: cả hai đều huấn luyện được. YOLOX dùng giấy phép Apache-2.0, giống Wulabel, mô hình huấn luyện ra đưa vào sản phẩm nào cũng được, còn tải lên Xuntong được; YOLOv8 / 11 và các mô hình Ultralytics khác dùng AGPL-3.0, tự dùng hoặc dùng nội bộ công ty thì không bị hạn chế, đưa vào sản phẩm mã nguồn đóng để bán ra ngoài thì phải mua giấy phép của Ultralytics, xem 10.7.
 </li></ul>
 <p>Mô hình YOLOX đã huấn luyện dùng giống như các mô hình khác: đều hỗ trợ đánh giá, gán nhãn trước bằng mô hình, kiểm thử báo nhầm, kiểm thử trực tiếp, xuất để triển khai, tải lên Xuntong.</p>
 <h3 id="s10-3">10.3 Tăng cường dữ liệu</h3>
@@ -1153,7 +1155,7 @@ Khi huấn luyện gặp lỗi, các lỗi thường gặp sẽ được diễn 
 <h3 id="s10-5">10.5 Lịch sử huấn luyện và so sánh huấn luyện</h3>
 <p>Mỗi lần huấn luyện được tự động lưu thành một dòng trong <strong>Lịch sử huấn luyện</strong>, liệt kê thời gian, mô hình, dữ liệu, số epoch, chỉ số, trạng thái (Đang huấn luyện / Xong / Đã dừng / Thất bại). Với mỗi dòng, bạn có thể:</p>
 <ul><li>
-<strong>Xem đánh giá</strong> (mở đúng đánh giá của lần huấn luyện này), <strong>Xuất ONNX</strong> (khi xuất có hiện tiến độ), <strong>Mở thư mục huấn luyện</strong>, xóa. Dòng vẫn đang huấn luyện thì phải đợi huấn luyện xong mới xem đánh giá, triển khai được.
+<strong>Xem đánh giá</strong> (mở đúng đánh giá của lần huấn luyện này), <strong>Xuất ONNX</strong> (chỉ mô hình tích hợp sẵn mới có, khi xuất có hiện tiến độ; mô hình Ultralytics và mô hình bên ngoài vốn đã là ONNX), <strong>Mở thư mục huấn luyện</strong>, xóa. Dòng vẫn đang huấn luyện thì phải đợi huấn luyện xong mới xem đánh giá, triển khai được.
 </li><li>
 Dòng đã dừng, bị gián đoạn hoặc thất bại có nút <strong>Tiếp tục huấn luyện</strong> (xem 10.4).
 </li></ul>
@@ -1167,7 +1169,7 @@ Nhấn <strong>So sánh mục đã chọn (N)</strong>.
 Trong cửa sổ so sánh: tham số và dữ liệu đặt cạnh nhau (chỗ khác nhau được in đậm), các chỉ số, đường cong mất mát chồng lên nhau; kết quả theo từng lớp đánh dấu lần tốt nhất.
 </li></ol>
 <h3 id="s10-6">10.6 Nhập mô hình bên ngoài</h3>
-<p>Mô hình phát hiện đã huấn luyện ở nơi khác (ví dụ Ultralytics YOLO), sau khi xuất ra ONNX có thể nhập vào để gán nhãn trước, kiểm tra dữ liệu, đánh giá và kiểm thử báo nhầm (không huấn luyện tiếp hay triển khai được). Hiện chỉ hỗ trợ dự án phát hiện.</p>
+<p>Mô hình đã huấn luyện ở nơi khác (ví dụ Ultralytics YOLO), sau khi xuất ra ONNX có thể nhập vào và dùng như mô hình huấn luyện trong phần mềm: gán nhãn trước, kiểm tra dữ liệu, đánh giá, kiểm thử báo nhầm, kiểm thử trực tiếp và triển khai (xuất, gói dịch vụ suy luận). Hỗ trợ dự án phát hiện, phân đoạn, điểm khóa, phân loại (từ v0.6.5; trước đó chỉ hỗ trợ phát hiện và không triển khai được), nhiệm vụ của mô hình phải khớp với dự án; không huấn luyện tiếp được (muốn huấn luyện tiếp thì dùng “Tệp mô hình trên máy” ở 10.7 để chọn .pt).</p>
 <ol><li>
 Nhấn <strong>Nhập mô hình bên ngoài</strong> phía trên lịch sử huấn luyện.
 </li><li>
@@ -1175,7 +1177,7 @@ Nhấn <strong>Chọn tệp .onnx</strong>.
 </li><li>
 Phần mềm tự nhận dạng:
 <ul><li>
-<strong>Định dạng</strong>: YOLOv8 / v11 (Ultralytics), YOLOv5 / v7, YOLOv10 và các mô hình end-to-end, YOLOX, RT-DETR, DETR / RF-DETR, mô hình xuất từ Wulabel. Nhận dạng sai thì có thể đổi thủ công;
+<strong>Nhiệm vụ</strong> và <strong>Định dạng</strong>: YOLOv8 / v11 (Ultralytics, gồm cả phân đoạn, điểm khóa, phân loại), YOLOv5 / v7, YOLOv10 và các mô hình end-to-end, YOLOX, RT-DETR, DETR / RF-DETR, mô hình xuất từ Wulabel. Nhận dạng sai định dạng thì có thể đổi thủ công;
 </li><li>
 <strong>Kích thước đầu vào</strong>;
 </li><li>
@@ -1186,6 +1188,44 @@ Phần mềm tự nhận dạng:
 </li><li>
 Nhấn <strong>Nhập</strong>. Lịch sử huấn luyện sẽ có thêm một dòng “… (bên ngoài)”.
 </li></ol>
+<h3 id="s10-7">10.7 Huấn luyện bằng YOLOv8 / YOLO11 và các mô hình Ultralytics khác</h3>
+<p>Từ v0.6.5, ngoài các mô hình tích hợp sẵn, còn có thể huấn luyện mô hình Ultralytics ngay trong Wulabel, cả quá trình không cần rời khỏi phần mềm.</p>
+<p><strong>Chọn được những mô hình nào</strong></p>
+<ul><li>
+Danh sách thả xuống của mô hình liệt kê theo dòng: YOLO11, YOLO26, YOLOv8 (có đủ phát hiện, phân đoạn, điểm khóa, phân loại, năm cỡ N / S / M / L / X), YOLO12, YOLOv10, YOLOv5u, RT-DETR (phát hiện), YOLOv9 (phát hiện, hai cỡ C, E có bản phân đoạn). Trong dự án phân đoạn, tên hiện thẳng dạng “YOLO11-S phân đoạn”, chỉ liệt kê mô hình dùng được cho nhiệm vụ đó.
+</li><li>
+<strong>Nhập tên mô hình…</strong>: mô hình không có trong danh sách thì tên nào Ultralytics nhận ra cũng được, ví dụ <code>yolo11x-seg.pt</code>, <code>yolo12m.pt</code>; cũng có thể ghi tên tệp cấu trúc để huấn luyện từ đầu, ví dụ <code>yolo11s.yaml</code>. Tên có -seg, -pose, -cls lần lượt là mô hình phân đoạn, điểm khóa, phân loại.
+</li><li>
+<strong>Tệp mô hình trên máy…</strong>: chọn tệp <code>.pt</code> mình đã huấn luyện trước đây để huấn luyện tiếp (huấn luyện tăng cường), hoặc chọn tệp cấu trúc <code>.yaml</code> để huấn luyện từ đầu. Nhiệm vụ không khớp (ví dụ mô hình phát hiện dùng cho dự án phân đoạn) thì sau khi bắt đầu huấn luyện sẽ có thông báo.
+</li><li>
+Dự án phân loại đa nhãn không dùng được (mô hình phân loại của Ultralytics chỉ hỗ trợ đơn nhãn).
+</li></ul>
+<p><strong>Lần đầu sử dụng</strong></p>
+<p>Khi nhấn <strong>Bắt đầu huấn luyện</strong>, phần mềm sẽ tự cài thành phần Ultralytics trước (góc dưới bên phải hiện tiến độ “Cài thành phần”, chỉ cài một lần), sau đó tải trọng số tiền huấn luyện chính thức (góc dưới bên phải có tiến độ, đã tải một lần thì không cần tải lại). Nếu không tải được, có thể tự tải tệp trọng số về máy rồi chọn bằng “Tệp mô hình trên máy”.</p>
+<p><strong>Tham số</strong></p>
+<ul><li>
+Số epoch: mô hình Ultralytics nên khoảng 100 epoch; khi chuyển từ mô hình tích hợp sẵn sang mà số epoch dưới 50 thì sẽ tự đổi thành 100.
+</li><li>
+Kích thước batch: có thể điền 0 để tự chọn theo VRAM. Thiếu VRAM thì giống mô hình tích hợp sẵn, tự giảm một nửa và huấn luyện lại từ đầu.
+</li><li>
+Tăng cường dữ liệu: dùng của chính Ultralytics (ghép ảnh Mosaic, co giãn và dịch chuyển ngẫu nhiên, nhiễu màu, lật ngang…), không hiện phần thiết lập “Tăng cường dữ liệu” tích hợp sẵn.
+</li><li>
+<strong>Tham số khác</strong> (trong “Cài đặt nâng cao”): mỗi dòng một <code>key=value</code>, chuyển nguyên văn cho Ultralytics khi huấn luyện, ví dụ <code>cos_lr=True</code>, <code>patience=30</code>, <code>optimizer=AdamW</code>, <code>mosaic=0.5</code>. Nút “Giải thích tham số” bên cạnh mở tài liệu chính thức. Vị trí dữ liệu và vị trí đầu ra do phần mềm quản lý, có ghi cũng không có tác dụng.
+</li></ul>
+<p><strong>Trong và sau khi huấn luyện</strong></p>
+<ul><li>
+Tiến độ, đường cong loss và chỉ số, nhật ký, dừng, chạy tiếp từ điểm lưu cuối đều giống mô hình tích hợp sẵn.
+</li><li>
+Huấn luyện xong sẽ tự xuất ra ONNX, rồi dùng chức năng đánh giá của chính Wulabel chạy trên tập kiểm định và tập kiểm tra, nên chỉ số, ca sai, ngưỡng đề xuất dùng cùng một thuật toán với mô hình tích hợp sẵn, có thể đặt cạnh nhau để so sánh. Chỉ số của mô hình phân đoạn, điểm khóa cũng tính theo khung giống mô hình tích hợp sẵn.
+</li><li>
+Sau đó dùng được ngay gán nhãn trước, kiểm tra dữ liệu, nhận diện hàng loạt, kiểm thử báo nhầm, kiểm thử trực tiếp, xuất (ONNX, OpenVINO, gói chuyển đổi TensorRT / RKNN), gói dịch vụ suy luận.
+</li><li>
+Điểm bắt đầu có thể chọn “Huấn luyện tiếp từ “một lần huấn luyện””: liệt kê các lần đã huấn luyện bằng Ultralytics trước đây trong dự án này; khi lớp có thay đổi, lớp đầu ra sẽ được tự thay.
+</li><li>
+Tạm thời chưa tải lên nền tảng Xuntong được (Xuntong hiện chỉ hỗ trợ mô hình phát hiện huấn luyện bằng mô hình tích hợp sẵn).
+</li></ul>
+<p><strong>Giấy phép</strong></p>
+<p>Mô hình Ultralytics dùng giấy phép AGPL-3.0: tự dùng hoặc dùng nội bộ công ty đều không bị hạn chế; đưa mô hình huấn luyện ra vào <strong>sản phẩm mã nguồn đóng để bán ra ngoài</strong> thì Ultralytics yêu cầu mua giấy phép doanh nghiệp. Wulabel không chứa mã của Ultralytics, chỉ khi chọn dùng mới cài từ PyPI, bản thân Wulabel vẫn là Apache-2.0. Cần dùng thương mại hoàn toàn không phải lo nghĩ thì chọn mô hình tích hợp sẵn (YOLOX…).</p>
 <h2 id="s11"><span class="num">11</span> Đánh giá</h2>
 <p>Nhấn <strong>Đánh giá</strong> ở bên trái, chọn một dòng trong lịch sử huấn luyện (khi vào từ nút “Xem đánh giá” ở trang Huấn luyện thì lần đó đã được chọn sẵn). Dòng vẫn đang huấn luyện sẽ hiện “Đang huấn luyện”, huấn luyện xong mới chọn được.</p>
 <h3 id="s11-1">11.1 Xem chỉ số</h3>

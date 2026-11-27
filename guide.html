@@ -1078,10 +1078,10 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 <th>选项</th><th>说明</th>
 </tr></thead><tbody>
 <tr><td>起点</td><td>默认「从预训练权重开始（从头训）」。补了新数据后可以选「接着『某次训练』继续训」，比从头训快也更稳；类别有变化时，分类部分会重新学。</td></tr>
-<tr><td>模型</td><td>按项目任务列出，标「推荐」的是按这台电脑推荐的：检测项目没有独立显卡推荐 YOLOX-Tiny，4GB 以上显存推荐 YOLOX-S，8GB 以上推荐 YOLOX-M，Mac 推荐 YOLOX-S。新建的检测项目默认 YOLOX-S。接着训练时沿用那次的模型。</td></tr>
+<tr><td>模型</td><td>下拉框按项目任务列出：内置模型、YOLO11 / YOLO26 / YOLOv8 等 Ultralytics 模型（见 10.7），最后是「输入模型名」和「本地模型文件」。可以输入名字搜索。标「推荐」的是按这台电脑推荐的：检测项目没有独立显卡推荐 YOLOX-Tiny，4GB 以上显存推荐 YOLOX-S，8GB 以上推荐 YOLOX-M，Mac 推荐 YOLOX-S；分割项目推荐 YOLO11 分割（4GB 以上显存或 Mac 用 S，否则 N）。新建的检测项目默认 YOLOX-S，分割项目默认 YOLO11-S 分割。接着训练时沿用那次的模型。</td></tr>
 <tr><td>训练轮数</td><td>数据越少需要的轮数越多，一般 20~50。</td></tr>
 <tr><td>输入尺寸</td><td>目标小（远处的人、安全帽）用大尺寸，速度会变慢。分类一般用 224。</td></tr>
-<tr><td>批大小</td><td>显存不够报错时调小。</td></tr>
+<tr><td>批大小</td><td>显存不够报错时调小。Ultralytics 模型可以填 0，按显存自动选。</td></tr>
 <tr><td>训练数据</td><td>「当前数据」或某个数据集版本。</td></tr>
 <tr><td>设备</td><td>「自动（有显卡用显卡）」或「只用 CPU」。</td></tr>
 <tr><td>只用审核通过的图片</td><td>团队协作时才有：勾上后只用「已通过」的图训练，待审核的这次不参与。</td></tr>
@@ -1105,6 +1105,8 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 <tr><td>分割</td><td>Mask R-CNN</td><td>实例分割，建议 6GB 以上显存</td></tr>
 <tr><td>关键点</td><td>Keypoint R-CNN</td><td>人体 17 点能用上 COCO 预训练</td></tr>
 <tr><td>分类</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>从轻快到更准</td></tr>
+<tr><td>检测、分割、关键点、分类</td><td>YOLO11、YOLO26、YOLOv8（N / S / M / L / X）</td><td>Ultralytics 模型，四种任务都有，见 10.7</td></tr>
+<tr><td>检测</td><td>YOLO12、YOLOv10、YOLOv9、YOLOv5u、RT-DETR</td><td>Ultralytics 模型（YOLOv9 另有分割），见 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 YOLOX 模型</h3>
 <p>YOLOX 是旷视开源的 YOLO 系列检测模型（Apache-2.0，可以放心商用），和巡瞳 AI 平台的专用模型是同一个系列。</p>
@@ -1119,7 +1121,7 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 </li><li>
 <strong>输入尺寸</strong>：Nano、Tiny 默认 416，S、M、L 默认 640，可以改，会取 32 的倍数。
 </li><li>
-<strong>为什么不是 YOLOv5 / v8 / v11</strong>：它们是 AGPL-3.0 协议，用在商业产品里有限制；YOLOX 是 Apache-2.0，和 Wulabel 一样。别处训好的 YOLOv5 / v8 / v11 模型仍然可以按「导入外部模型」导进来预标注和评估。
+<strong>YOLOX 和 YOLOv8 / 11 怎么选</strong>：两类都能训。YOLOX 是 Apache-2.0 协议，和 Wulabel 一样，训出的模型放进什么产品都行，还能上传巡瞳；YOLOv8 / 11 等 Ultralytics 模型是 AGPL-3.0，自己用、公司内部用不受限制，放进闭源产品对外销售要向 Ultralytics 购买授权，见 10.7。
 </li></ul>
 <p>训好的 YOLOX 模型和其他模型用法一样：评估、模型预标注、误报测试、实时验证、导出部署、上传巡瞳都支持。</p>
 <h3 id="s10-3">10.3 数据增强</h3>
@@ -1170,7 +1172,7 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 <h3 id="s10-5">10.5 训练记录和训练对比</h3>
 <p>每次训练自动存为一条<strong>训练记录</strong>，列出时间、模型、数据、轮数、指标、状态（训练中 / 完成 / 已停止 / 失败）。每一条可以：</p>
 <ul><li>
-<strong>看评估</strong>（打开的就是这一次训练的评估）、<strong>导出 ONNX</strong>（导出时显示进度）、<strong>打开训练文件夹</strong>、删除。还在训练中的记录要等训完才能看评估、部署。
+<strong>看评估</strong>（打开的就是这一次训练的评估）、<strong>导出 ONNX</strong>（内置模型才有，导出时显示进度；Ultralytics 模型和外部模型本身就是 ONNX）、<strong>打开训练文件夹</strong>、删除。还在训练中的记录要等训完才能看评估、部署。
 </li><li>
 停止、中断或失败的记录有<strong>继续训练</strong>（见 10.4）。
 </li></ul>
@@ -1184,7 +1186,7 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 对比窗口里：参数和数据并排（不同的地方加粗）、各项指标、损失曲线叠在一起，各类别结果标出最好的一次。
 </li></ol>
 <h3 id="s10-6">10.6 导入外部模型</h3>
-<p>别处（比如 Ultralytics YOLO）训好的检测模型，导出成 ONNX 后可以导进来，用来预标注、体检、评估和误报测试（不能接着训练或部署）。目前只支持检测项目。</p>
+<p>别处（比如 Ultralytics YOLO）训好的模型，导出成 ONNX 后可以导进来，像训练出的模型一样预标注、体检、评估、误报测试、实时验证和部署（导出、推理服务包）。检测、分割、关键点、分类项目都支持（v0.6.5 起，之前只支持检测、不能部署），模型的任务要和项目一致；不能接着训练（想接着训请用 10.7 的「本地模型文件」选 .pt）。</p>
 <ol><li>
 在训练记录上方点<strong>导入外部模型</strong>。
 </li><li>
@@ -1192,7 +1194,7 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 </li><li>
 软件自动识别：
 <ul><li>
-<strong>格式</strong>：YOLOv8 / v11（Ultralytics）、YOLOv5 / v7、YOLOv10 等端到端、YOLOX、RT-DETR、DETR / RF-DETR、Wulabel 导出的模型。识别不对可以手动改；
+<strong>任务</strong>和<strong>格式</strong>：YOLOv8 / v11（Ultralytics，含分割、关键点、分类）、YOLOv5 / v7、YOLOv10 等端到端、YOLOX、RT-DETR、DETR / RF-DETR、Wulabel 导出的模型。格式识别不对可以手动改；
 </li><li>
 <strong>输入尺寸</strong>；
 </li><li>
@@ -1203,6 +1205,44 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 </li><li>
 点<strong>导入</strong>。训练记录里会多一条「…（外部）」。
 </li></ol>
+<h3 id="s10-7">10.7 用 YOLOv8 / YOLO11 等 Ultralytics 模型训练</h3>
+<p>v0.6.5 起，除了内置模型，还可以直接在 Wulabel 里训 Ultralytics 的模型，整个过程不用离开软件。</p>
+<p><strong>能选哪些模型</strong></p>
+<ul><li>
+模型下拉框里按系列列出：YOLO11、YOLO26、YOLOv8（检测、分割、关键点、分类都有，N / S / M / L / X 五档），YOLO12、YOLOv10、YOLOv5u、RT-DETR（检测），YOLOv9（检测，C、E 两档有分割）。分割项目里名字直接是「YOLO11-S 分割」这样，只列这个任务能用的。
+</li><li>
+<strong>输入模型名…</strong>：列表里没有的，Ultralytics 认得的名字都可以，比如 <code>yolo11x-seg.pt</code>、<code>yolo12m.pt</code>；也可以写结构文件名从头训，比如 <code>yolo11s.yaml</code>。名字里带 -seg、-pose、-cls 的分别是分割、关键点、分类模型。
+</li><li>
+<strong>本地模型文件…</strong>：选自己以前训好的 <code>.pt</code> 接着训（加强训练），或者选 <code>.yaml</code> 结构文件从头训。任务对不上（比如检测模型用在分割项目）时，开始训练后会提示。
+</li><li>
+多标签分类项目不能用（Ultralytics 的分类模型只支持单标签）。
+</li></ul>
+<p><strong>第一次用</strong></p>
+<p>点<strong>开始训练</strong>时，软件会先自动安装 Ultralytics 组件（右下角显示「安装组件」进度，只装一次），再下载官方预训练权重（右下角有进度，下过一次不用再下）。下载不了时，可以把权重文件下载到本地，用「本地模型文件」选择。</p>
+<p><strong>参数</strong></p>
+<ul><li>
+训练轮数：Ultralytics 模型建议 100 轮左右，从内置模型换过来、轮数少于 50 时会自动改成 100。
+</li><li>
+批大小：可以填 0，按显存自动选。显存不够时和内置模型一样，自动减半从头重训。
+</li><li>
+数据增强：用 Ultralytics 自己的（Mosaic 拼图、随机缩放平移、颜色抖动、水平翻转等），不显示内置的「数据增强」设置。
+</li><li>
+<strong>更多参数</strong>（高级设置里）：一行一个 <code>key=value</code>，原样交给 Ultralytics 训练，比如 <code>cos_lr=True</code>、<code>patience=30</code>、<code>optimizer=AdamW</code>、<code>mosaic=0.5</code>。旁边的「参数说明」打开官方文档。数据位置、输出位置由软件管，写了也不生效。
+</li></ul>
+<p><strong>训练中和训完</strong></p>
+<ul><li>
+进度、loss 和指标曲线、日志、停止、从断点继续训练，都和内置模型一样。
+</li><li>
+训完自动导出成 ONNX，再用 Wulabel 自己的评估跑验证集、测试集，所以指标、错例、推荐阈值和内置模型是同一套算法，可以放在一起对比。分割、关键点模型的指标和内置模型一样按框算。
+</li><li>
+之后预标注、体检、批量识别、误报测试、实时验证、导出（ONNX、OpenVINO、TensorRT / RKNN 转换包）、推理服务包都能直接用。
+</li><li>
+起点可以选「接着『某次训练』继续训」：列出这个项目里之前用 Ultralytics 训的记录，类别有变化时输出层会自动换。
+</li><li>
+暂时不能上传到巡瞳平台（巡瞳目前只支持内置模型训练的检测模型）。
+</li></ul>
+<p><strong>协议</strong></p>
+<p>Ultralytics 模型是 AGPL-3.0 协议：自己用、公司内部用都不受限制；把训出的模型放进<strong>闭源产品对外销售</strong>，Ultralytics 要求购买企业授权。Wulabel 不包含 Ultralytics 的代码，选用时才从 PyPI 安装，Wulabel 本身仍是 Apache-2.0。需要完全没有顾虑地商用，选内置模型（YOLOX 等）。</p>
 <h2 id="s11"><span class="num">11</span> 评估</h2>
 <p>点左侧<strong>评估</strong>，选一条训练记录（从训练页点「看评估」进来时，选好的就是那一次）。还在训练中的记录显示「训练中」，训完才能选。</p>
 <h3 id="s11-1">11.1 看指标</h3>

@@ -1061,10 +1061,10 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 <th>選項</th><th>說明</th>
 </tr></thead><tbody>
 <tr><td>起點</td><td>預設「從預訓練權重開始（從頭訓練）」。補充新資料後可以選「接續『某次訓練』繼續訓練」，比從頭訓練更快也更穩；類別有變動時，分類部分會重新學習。</td></tr>
-<tr><td>模型</td><td>依專案任務列出，標示「推薦」的是依這台電腦推薦的：偵測專案沒有獨立顯示卡時推薦 YOLOX-Tiny，4GB 以上顯示記憶體推薦 YOLOX-S，8GB 以上推薦 YOLOX-M，Mac 推薦 YOLOX-S。新建立的偵測專案預設 YOLOX-S。接續訓練時沿用那次的模型。</td></tr>
+<tr><td>模型</td><td>下拉選單依專案任務列出：內建模型、YOLO11 / YOLO26 / YOLOv8 等 Ultralytics 模型（見 10.7），最後是「輸入模型名稱…」和「本機模型檔案…」。可以輸入名稱搜尋。標示「推薦」的是依這台電腦推薦的：偵測專案沒有獨立顯示卡時推薦 YOLOX-Tiny，4GB 以上顯示記憶體推薦 YOLOX-S，8GB 以上推薦 YOLOX-M，Mac 推薦 YOLOX-S；分割專案推薦 YOLO11 分割（4GB 以上顯示記憶體或 Mac 用 S，否則用 N）。新建立的偵測專案預設 YOLOX-S，分割專案預設 YOLO11-S 分割。接續訓練時沿用那次的模型。</td></tr>
 <tr><td>訓練輪數</td><td>資料越少需要的輪數越多，一般 20~50。</td></tr>
 <tr><td>輸入尺寸</td><td>目標小（遠處的人、安全帽）時用大尺寸，速度會變慢。分類一般用 224。</td></tr>
-<tr><td>批次大小</td><td>顯示記憶體不足而報錯時請調小。</td></tr>
+<tr><td>批次大小</td><td>顯示記憶體不足而報錯時請調小。Ultralytics 模型可以填 0，依顯示記憶體自動選擇。</td></tr>
 <tr><td>訓練資料</td><td>「目前資料」或某個資料集版本。</td></tr>
 <tr><td>裝置</td><td>「自動（有顯示卡就用顯示卡）」或「只用 CPU」。</td></tr>
 <tr><td>只用審核通過的圖片</td><td>團隊協作時才有：勾選後只用「已通過」的圖訓練，待審核的這次不參與。</td></tr>
@@ -1088,6 +1088,8 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 <tr><td>分割</td><td>Mask R-CNN</td><td>實例分割，建議 6GB 以上顯示記憶體</td></tr>
 <tr><td>關鍵點</td><td>Keypoint R-CNN</td><td>人體 17 點能用上 COCO 預訓練</td></tr>
 <tr><td>分類</td><td>MobileNetV3 / EfficientNet-B0 / ResNet50</td><td>從輕快到更準</td></tr>
+<tr><td>偵測、分割、關鍵點、分類</td><td>YOLO11、YOLO26、YOLOv8（N / S / M / L / X）</td><td>Ultralytics 模型，四種任務都有，見 10.7</td></tr>
+<tr><td>偵測</td><td>YOLO12、YOLOv10、YOLOv9、YOLOv5u、RT-DETR</td><td>Ultralytics 模型（YOLOv9 另有分割），見 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 YOLOX 模型</h3>
 <p>YOLOX 是曠視開源的 YOLO 系列偵測模型（Apache-2.0，可以放心商用），和巡瞳 AI 平台的專用模型是同一個系列。</p>
@@ -1102,7 +1104,7 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 </li><li>
 <strong>輸入尺寸</strong>：Nano、Tiny 預設 416，S、M、L 預設 640，可以修改，會取 32 的倍數。
 </li><li>
-<strong>為什麼不是 YOLOv5 / v8 / v11</strong>：它們採用 AGPL-3.0 授權，用在商業產品中有限制；YOLOX 是 Apache-2.0，和 Wulabel 一樣。在其他地方訓練好的 YOLOv5 / v8 / v11 模型仍然可以透過「匯入外部模型」匯入，用來預標註和評估。
+<strong>YOLOX 和 YOLOv8 / 11 怎麼選</strong>：兩類都能訓練。YOLOX 採用 Apache-2.0 授權，和 Wulabel 一樣，訓練出的模型放進什麼產品都可以，也能上傳巡瞳；YOLOv8 / 11 等 Ultralytics 模型是 AGPL-3.0，自己用、公司內部用不受限制，放進閉源產品對外銷售則要向 Ultralytics 購買授權，見 10.7。
 </li></ul>
 <p>訓練好的 YOLOX 模型和其他模型的用法一樣：評估、模型預標註、誤報測試、即時驗證、匯出部署、上傳巡瞳都支援。</p>
 <h3 id="s10-3">10.3 資料擴增</h3>
@@ -1153,7 +1155,7 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 <h3 id="s10-5">10.5 訓練紀錄和訓練比較</h3>
 <p>每次訓練都會自動存成一筆<strong>訓練紀錄</strong>，列出時間、模型、資料、輪數、指標、狀態（訓練中 / 完成 / 已停止 / 失敗）。每一筆可以：</p>
 <ul><li>
-<strong>查看評估</strong>（開啟的就是這一次訓練的評估）、<strong>匯出 ONNX</strong>（匯出時會顯示進度）、<strong>開啟訓練資料夾</strong>、刪除。還在訓練中的紀錄要等訓練完才能查看評估、部署。
+<strong>查看評估</strong>（開啟的就是這一次訓練的評估）、<strong>匯出 ONNX</strong>（內建模型才有，匯出時會顯示進度；Ultralytics 模型和外部模型本身就是 ONNX）、<strong>開啟訓練資料夾</strong>、刪除。還在訓練中的紀錄要等訓練完才能查看評估、部署。
 </li><li>
 已停止、中斷或失敗的紀錄有<strong>繼續訓練</strong>（見 10.4）。
 </li></ul>
@@ -1167,7 +1169,7 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 比較視窗中：參數和資料並排（不同的地方以粗體標示）、各項指標、損失曲線疊在一起，各類別結果會標出最好的一次。
 </li></ol>
 <h3 id="s10-6">10.6 匯入外部模型</h3>
-<p>在其他地方（例如 Ultralytics YOLO）訓練好的偵測模型，匯出成 ONNX 後可以匯入，用來預標註、健檢、評估和誤報測試（不能接續訓練或部署）。目前只支援偵測專案。</p>
+<p>在其他地方（例如 Ultralytics YOLO）訓練好的模型，匯出成 ONNX 後可以匯入，像訓練出的模型一樣用來預標註、健檢、評估、誤報測試、即時驗證和部署（匯出、推論服務包）。偵測、分割、關鍵點、分類專案都支援（v0.6.5 起，之前只支援偵測、不能部署），模型的任務要和專案一致；不能接續訓練（想接續訓練請用 10.7 的「本機模型檔案…」選擇 .pt）。</p>
 <ol><li>
 在訓練紀錄上方點<strong>匯入外部模型</strong>。
 </li><li>
@@ -1175,7 +1177,7 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 </li><li>
 軟體會自動辨識：
 <ul><li>
-<strong>格式</strong>：YOLOv8 / v11（Ultralytics）、YOLOv5 / v7、YOLOv10 等端到端模型、YOLOX、RT-DETR、DETR / RF-DETR、Wulabel 匯出的模型。辨識不對可以手動修改；
+<strong>任務</strong>和<strong>格式</strong>：YOLOv8 / v11（Ultralytics，含分割、關鍵點、分類）、YOLOv5 / v7、YOLOv10 等端到端模型、YOLOX、RT-DETR、DETR / RF-DETR、Wulabel 匯出的模型。格式辨識不對可以手動修改；
 </li><li>
 <strong>輸入尺寸</strong>；
 </li><li>
@@ -1186,6 +1188,44 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 </li><li>
 點<strong>匯入</strong>。訓練紀錄中會多一筆「…（外部）」。
 </li></ol>
+<h3 id="s10-7">10.7 用 YOLOv8 / YOLO11 等 Ultralytics 模型訓練</h3>
+<p>v0.6.5 起，除了內建模型，也可以直接在 Wulabel 中訓練 Ultralytics 的模型，整個過程不用離開軟體。</p>
+<p><strong>可以選哪些模型</strong></p>
+<ul><li>
+模型下拉選單依系列列出：YOLO11、YOLO26、YOLOv8（偵測、分割、關鍵點、分類都有，N / S / M / L / X 五級），YOLO12、YOLOv10、YOLOv5u、RT-DETR（偵測），YOLOv9（偵測，C、E 兩級有分割）。分割專案中名稱直接顯示為「YOLO11-S 分割」這樣，只列出這個任務能用的。
+</li><li>
+<strong>輸入模型名稱…</strong>：清單中沒有的，Ultralytics 認得的名稱都可以，例如 <code>yolo11x-seg.pt</code>、<code>yolo12m.pt</code>；也可以填結構檔名稱從頭訓練，例如 <code>yolo11s.yaml</code>。名稱帶 -seg、-pose、-cls 的分別是分割、關鍵點、分類模型。
+</li><li>
+<strong>本機模型檔案…</strong>：選擇自己以前訓練好的 <code>.pt</code> 接著訓練（加強訓練），或選擇 <code>.yaml</code> 結構檔從頭訓練。任務對不上（例如偵測模型用在分割專案）時，開始訓練後會提示。
+</li><li>
+多標籤分類專案不能使用（Ultralytics 的分類模型只支援單標籤）。
+</li></ul>
+<p><strong>第一次使用</strong></p>
+<p>點<strong>開始訓練</strong>時，軟體會先自動安裝 Ultralytics 元件（右下角顯示「安裝元件」進度，只裝一次），再下載官方預訓練權重（右下角有進度，下載過一次就不用再下載）。下載不了時，可以把權重檔下載到本機，用「本機模型檔案…」選擇。</p>
+<p><strong>參數</strong></p>
+<ul><li>
+訓練輪數：Ultralytics 模型建議 100 輪左右，從內建模型換過來、輪數少於 50 時會自動改成 100。
+</li><li>
+批次大小：可以填 0，依顯示記憶體自動選擇。顯示記憶體不足時和內建模型一樣，自動減半、從頭重新訓練。
+</li><li>
+資料擴增：使用 Ultralytics 自己的做法（Mosaic 拼接、隨機縮放平移、色彩抖動、水平翻轉等），不顯示內建的「資料擴增」設定。
+</li><li>
+<strong>更多參數</strong>（在進階設定中）：一行一個 <code>key=value</code>，原樣交給 Ultralytics 訓練，例如 <code>cos_lr=True</code>、<code>patience=30</code>、<code>optimizer=AdamW</code>、<code>mosaic=0.5</code>。旁邊的「參數說明」會開啟官方文件。資料位置、輸出位置由軟體管理，寫了也不會生效。
+</li></ul>
+<p><strong>訓練中和訓練完</strong></p>
+<ul><li>
+進度、loss 和指標曲線、日誌、停止、從中斷點繼續訓練，都和內建模型一樣。
+</li><li>
+訓練完會自動匯出成 ONNX，再用 Wulabel 自己的評估跑驗證集、測試集，所以指標、錯誤案例、建議閾值和內建模型是同一套演算法，可以放在一起比較。分割、關鍵點模型的指標和內建模型一樣按框計算。
+</li><li>
+之後預標註、健檢、批次辨識、誤報測試、即時驗證、匯出（ONNX、OpenVINO、TensorRT / RKNN 轉換包）、推論服務包都能直接使用。
+</li><li>
+起點可以選「接續『某次訓練』繼續訓練」：會列出這個專案中之前用 Ultralytics 訓練的紀錄，類別有變動時輸出層會自動更換。
+</li><li>
+暫時不能上傳到巡瞳平台（巡瞳目前只支援用內建模型訓練的偵測模型）。
+</li></ul>
+<p><strong>授權</strong></p>
+<p>Ultralytics 模型採用 AGPL-3.0 授權：自己用、公司內部用都不受限制；把訓練出的模型放進<strong>閉源產品對外銷售</strong>，Ultralytics 要求購買企業授權。Wulabel 不包含 Ultralytics 的程式碼，選用時才從 PyPI 安裝，Wulabel 本身仍是 Apache-2.0。需要完全沒有顧慮地商用，請選內建模型（YOLOX 等）。</p>
 <h2 id="s11"><span class="num">11</span> 評估</h2>
 <p>點左側的<strong>評估</strong>，選擇一筆訓練紀錄（從訓練頁點「查看評估」進來時，選好的就是那一次）。還在訓練中的紀錄會顯示「訓練中」，訓練完才能選。</p>
 <h3 id="s11-1">11.1 查看指標</h3>
