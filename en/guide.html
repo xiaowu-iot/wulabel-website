@@ -1456,7 +1456,7 @@ Alert images generated on the platform can be fetched back for annotation (see 4
 <h3 id="s14-6">14.6 Batch-recognize a folder</h3>
 <p>Without deploying a service, you can run the model over a whole folder of images right on your computer. For example, drop each day's return photos into one folder and have them sorted by class:</p>
 <ol><li>
-In <strong>Deploy → Batch recognition</strong>, choose the <strong>Folder to recognize</strong> (images in subfolders are included) and where to <strong>Save results to</strong>. The results folder can't be inside the folder being recognized.
+In <strong>Deploy → Batch recognition</strong>, choose the <strong>Folder to recognize</strong> (images in subfolders are included) and where to <strong>Save results to</strong>. The results folder can be inside the folder being recognized (just not the same folder); the app marks the results folder and skips it automatically next time.
 </li><li>
 Adjust the <strong>Confidence threshold</strong>. It defaults to the recommended threshold from the Evaluate page:
 <ul><li>
@@ -1481,7 +1481,12 @@ Under <strong>Video</strong>, set <strong>how many seconds between checked frame
 </li><li>
 Each video is watched only once. The spreadsheet has one row per video, the "Folder" column shows the subfolder the video is in (such as the order number), and the result reads like "Fan blade damaged (3 frames)", meaning the class was found in that many frames.
 </li><li>
-A screenshot is saved for each class found (the frame with the highest score, with boxes drawn for detection models). It goes into a subfolder of the results folder named after the video's subfolder, e.g. <code>results/1367524416106/Fan blade damaged_00m12s_0.93.jpg</code>. Videos at the top level of the folder get a folder named after the video file.
+A screenshot is saved for each class found (the frame with the highest score). Boxes are drawn the same way as on the Annotate page (outlines for segmentation models), with the class and score at the top-left of each box; for classification models, the classes found are written in the top-left corner. Screenshots go into a subfolder of the results folder named after the video's subfolder, e.g. <code>results/1367524416106/Fan blade damaged_00m12s_0.93.jpg</code>; videos at the top level of the folder get a folder named after the video file.
+<ul><li>
+If you check <strong>Save video screenshots next to each video</strong>, the screenshots go into a "Recognition screenshots" folder next to each video, e.g. <code>1367524416106/Recognition screenshots/Fan blade damaged_00m12s_0.93.jpg</code>, so you don't have to copy them back by hand. These folders are skipped automatically next time.
+</li><li>
+With <strong>Copy into a folder per class</strong> checked, videos copy the screenshot of each class, with the order number added to the front of the file name, e.g. <code>results/Fan blade damaged/1367524416106_Fan blade damaged_00m12s_0.93.jpg</code>. The video itself isn't copied.
+</li></ul>
 </li><li>
 The first time you recognize videos, ffmpeg (about 90 MB) is downloaded automatically.
 </li></ol>

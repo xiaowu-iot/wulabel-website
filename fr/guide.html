@@ -1456,7 +1456,7 @@ Les images d'alerte produites sur la plateforme peuvent ensuite être récupér�
 <h3 id="s14-6">14.6 Reconnaître tout un dossier par lot</h3>
 <p>Sans déployer de service, vous pouvez passer toutes les images d'un dossier au modèle directement sur votre ordinateur. Par exemple, déposez chaque jour les photos de retours dans un dossier, puis laissez-les trier par classe :</p>
 <ol><li>
-Dans <strong>Déploiement → Reconnaissance par lot</strong>, choisissez le <strong>Dossier à reconnaître</strong> (les images des sous-dossiers sont aussi traitées) et le dossier de destination dans <strong>Enregistrer les résultats dans</strong>. Le dossier de résultats ne peut pas se trouver à l'intérieur du dossier à reconnaître.
+Dans <strong>Déploiement → Reconnaissance par lot</strong>, choisissez le <strong>Dossier à reconnaître</strong> (les images des sous-dossiers sont aussi traitées) et le dossier de destination dans <strong>Enregistrer les résultats dans</strong>. Le dossier de résultats peut se trouver à l'intérieur du dossier à reconnaître (sans être ce dossier lui-même) ; le logiciel marque le dossier de résultats et l'ignore automatiquement la fois suivante.
 </li><li>
 Réglez le <strong>Seuil de confiance</strong> ; par défaut, c'est le seuil recommandé de la page Évaluation :
 <ul><li>
@@ -1481,7 +1481,12 @@ Dans <strong>Vidéo</strong>, réglez <strong>toutes les combien de secondes une
 </li><li>
 Chaque vidéo n'est regardée qu'une fois. Le tableau compte une ligne par vidéo, la colonne « Dossier » indique le sous-dossier où se trouve la vidéo (par exemple le numéro de commande), et le résultat s'écrit par exemple « Pale de ventilateur endommagée (3 images) », c'est-à-dire le nombre d'images où la classe a été détectée.
 </li><li>
-Une capture est enregistrée pour chaque classe trouvée (l'image avec le meilleur score, avec les boîtes dessinées pour les modèles de détection). Elle est rangée dans le dossier de résultats, dans un sous-dossier portant le même nom que le sous-dossier de la vidéo, par exemple <code>resultats/1367524416106/Pale de ventilateur endommagée_00m12s_0.93.jpg</code>. Pour les vidéos placées directement à la racine du dossier, un dossier est créé au nom du fichier vidéo.
+Une capture est enregistrée pour chaque classe trouvée (l'image avec le meilleur score). Les boîtes y sont dessinées comme dans la page Annotation (le contour pour les modèles de segmentation), avec la classe et le score en haut à gauche de chaque boîte ; pour les modèles de classification, les classes trouvées sont écrites en haut à gauche. La capture est rangée dans le dossier de résultats, dans un sous-dossier portant le même nom que le sous-dossier de la vidéo, par exemple <code>resultats/1367524416106/Pale de ventilateur endommagée_00m12s_0.93.jpg</code> ; pour les vidéos placées directement à la racine du dossier, un dossier est créé au nom du fichier vidéo.
+<ul><li>
+Si vous cochez <strong>Enregistrer les captures vidéo à côté de chaque vidéo</strong>, les captures sont rangées dans un dossier « Captures de reconnaissance » à côté de chaque vidéo, par exemple <code>1367524416106/Captures de reconnaissance/Pale de ventilateur endommagée_00m12s_0.93.jpg</code>, sans avoir à les recopier à la main. Ces dossiers sont ignorés automatiquement la fois suivante.
+</li><li>
+Si <strong>Copier dans un dossier par classe</strong> est coché, pour les vidéos, c'est la capture de chaque classe qui est copiée, avec le numéro de commande devant le nom du fichier, par exemple <code>resultats/Pale de ventilateur endommagée/1367524416106_Pale de ventilateur endommagée_00m12s_0.93.jpg</code> ; la vidéo elle-même n'est pas copiée.
+</li></ul>
 </li><li>
 La première fois que vous reconnaissez des vidéos, ffmpeg (environ 90 Mo) est téléchargé automatiquement.
 </li></ol>

@@ -1456,7 +1456,7 @@ Gambar alarm yang dihasilkan platform bisa diambil kembali untuk dianotasi (liha
 <h3 id="s14-6">14.6 Mengenali satu folder sekaligus</h3>
 <p>Tanpa men-deploy layanan, Anda bisa langsung mengenali semua gambar dalam satu folder di komputer. Misalnya, setiap hari foto barang retur dimasukkan ke satu folder, lalu setelah dikenali langsung terpilah per kelas:</p>
 <ol><li>
-Di <strong>Deploy → Pengenalan massal</strong>, pilih <strong>Folder yang akan dikenali</strong> (gambar di subfolder juga ikut dikenali) dan folder tujuan di <strong>Simpan hasil ke</strong>. Folder hasil tidak boleh berada di dalam folder yang akan dikenali.
+Di <strong>Deploy → Pengenalan massal</strong>, pilih <strong>Folder yang akan dikenali</strong> (gambar di subfolder juga ikut dikenali) dan folder tujuan di <strong>Simpan hasil ke</strong>. Folder hasil boleh berada di dalam folder yang akan dikenali (asal bukan folder itu sendiri); aplikasi menandai folder hasil dan otomatis melewatinya saat pengenalan berikutnya.
 </li><li>
 Atur <strong>Ambang keyakinan</strong>; bawaannya memakai ambang yang disarankan dari halaman Evaluasi:
 <ul><li>
@@ -1481,7 +1481,12 @@ Di bagian <strong>Video</strong>, atur <strong>tiap berapa detik satu frame dili
 </li><li>
 Setiap video hanya dilihat sekali. Di tabel, satu video satu baris; kolom "Folder" berisi subfolder tempat video berada (misalnya nomor pesanan), dan hasilnya ditulis seperti "Bilah kipas rusak (3 frame)", artinya kelas itu terdeteksi di sekian frame.
 </li><li>
-Untuk setiap kelas yang ditemukan disimpan satu tangkapan layar (frame dengan skor tertinggi; untuk model deteksi, kotaknya ikut digambar). Tangkapan layar disimpan di folder hasil, di dalam subfolder yang namanya sama dengan subfolder video, misalnya <code>hasil/1367524416106/Bilah kipas rusak_00m12s_0.93.jpg</code>. Untuk video yang ada langsung di folder paling luar, dibuatkan folder sesuai nama file videonya.
+Untuk setiap kelas yang ditemukan disimpan satu tangkapan layar (frame dengan skor tertinggi). Kotaknya digambar seperti di halaman Anotasi (untuk model segmentasi, garis tepinya), dengan kelas dan skor di pojok kiri atas tiap kotak; untuk model klasifikasi, kelas yang ditemukan ditulis di pojok kiri atas. Tangkapan layar disimpan di folder hasil, di dalam subfolder yang namanya sama dengan subfolder video, misalnya <code>hasil/1367524416106/Bilah kipas rusak_00m12s_0.93.jpg</code>; untuk video yang ada langsung di folder paling luar, dibuatkan folder sesuai nama file videonya.
+<ul><li>
+Jika <strong>Simpan tangkapan layar video di samping tiap video</strong> dicentang, tangkapan layar disimpan di folder "Tangkapan pengenalan" di samping tiap video, misalnya <code>1367524416106/Tangkapan pengenalan/Bilah kipas rusak_00m12s_0.93.jpg</code>, jadi tidak perlu disalin balik secara manual. Folder-folder ini otomatis dilewati saat pengenalan berikutnya.
+</li><li>
+Jika <strong>Salin ke folder per kelas</strong> dicentang, untuk video yang disalin adalah tangkapan layar tiap kelas, dengan nomor pesanan di depan nama filenya, misalnya <code>hasil/Bilah kipas rusak/1367524416106_Bilah kipas rusak_00m12s_0.93.jpg</code>; videonya sendiri tidak disalin.
+</li></ul>
 </li><li>
 Saat pertama kali mengenali video, ffmpeg (sekitar 90 MB) akan diunduh otomatis.
 </li></ol>

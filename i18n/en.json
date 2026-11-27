@@ -209,5 +209,9 @@
   "{svg1} 下载 Windows 版 v0.6.6": "{svg1} Download for Windows v0.6.6",
   "{svg1} 下载 Mac 版 v0.6.6": "{svg1} Download for Mac v0.6.6",
   "{svg1} 下载 Linux 版 v0.6.6（.deb）": "{svg1} Download for Linux v0.6.6 (.deb)",
-  "批量识别一个文件夹的图片和视频：导出表格、按类别分文件夹，视频的截图按子文件夹（比如单号）放好。<span class=\"new\">v0.6.6</span>": "Batch-recognize a folder of images and videos: export a table, sort files by class, and get video screenshots grouped by subfolder (such as order number).<span class=\"new\">v0.6.6</span>"
+  "批量识别一个文件夹的图片和视频：导出表格、按类别分文件夹，视频的截图按子文件夹（比如单号）放好。<span class=\"new\">v0.6.6</span>": "Batch-recognize a folder of images and videos: export a table, sort files by class, and get video screenshots grouped by subfolder (such as order number).<span class=\"new\">v0.6.6</span>",
+  "最新版 v0.6.7": "Latest version v0.6.7",
+  "{svg1} 下载 Windows 版 v0.6.7": "{svg1} Download for Windows v0.6.7",
+  "{svg1} 下载 Mac 版 v0.6.7": "{svg1} Download for Mac v0.6.7",
+  "{svg1} 下载 Linux 版 v0.6.7（.deb）": "{svg1} Download for Linux v0.6.7 (.deb)"
 }

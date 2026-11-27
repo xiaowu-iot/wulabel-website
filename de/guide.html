@@ -1456,7 +1456,7 @@ Alarmbilder von der Plattform kannst du wieder abrufen und annotieren (siehe 4.7
 <h3 id="s14-6">14.6 Einen ganzen Ordner per Stapelerkennung auswerten</h3>
 <p>Ohne einen Dienst bereitzustellen, kannst du alle Bilder eines Ordners direkt auf deinem Rechner erkennen lassen. Zum Beispiel legst du die Retourenfotos jedes Tages in einen Ordner und lässt sie danach nach Klassen sortieren:</p>
 <ol><li>
-Wähle unter <strong>Bereitstellen → Stapelerkennung</strong> bei <strong>Zu erkennender Ordner</strong> den Quellordner (Bilder in Unterordnern werden mit erkannt) und bei <strong>Ergebnisse speichern in</strong> den Zielordner. Der Ergebnisordner darf nicht im zu erkennenden Ordner liegen.
+Wähle unter <strong>Bereitstellen → Stapelerkennung</strong> bei <strong>Zu erkennender Ordner</strong> den Quellordner (Bilder in Unterordnern werden mit erkannt) und bei <strong>Ergebnisse speichern in</strong> den Zielordner. Der Ergebnisordner darf im zu erkennenden Ordner liegen (nur nicht derselbe Ordner sein); die App markiert den Ergebnisordner und überspringt ihn beim nächsten Mal automatisch.
 </li><li>
 Stell den <strong>Konfidenzschwellenwert</strong> ein. Standard ist der empfohlene Schwellenwert von der Seite „Evaluieren“:
 <ul><li>
@@ -1481,7 +1481,12 @@ Stell unter <strong>Video</strong> ein, <strong>alle wie viele Sekunden ein Fram
 </li><li>
 Jedes Video wird nur einmal angesehen. In der Tabelle steht pro Video eine Zeile, die Spalte „Ordner“ zeigt den Unterordner, in dem das Video liegt (z. B. die Bestellnummer), und das Ergebnis lautet etwa „Lüfterflügel beschädigt (3 Frames)“, also in wie vielen Frames die Klasse gefunden wurde.
 </li><li>
-Für jede gefundene Klasse wird ein Screenshot gespeichert (der Frame mit dem höchsten Score, bei Erkennungsmodellen mit eingezeichneten Boxen). Er landet im Ergebnisordner in einem Unterordner mit demselben Namen wie der Unterordner des Videos, z. B. <code>Ergebnisse/1367524416106/Lüfterflügel beschädigt_00m12s_0.93.jpg</code>. Für Videos, die direkt im obersten Ordner liegen, wird ein Ordner mit dem Namen der Videodatei angelegt.
+Für jede gefundene Klasse wird ein Screenshot gespeichert (der Frame mit dem höchsten Score). Die Boxen werden wie auf der Seite „Annotieren“ eingezeichnet (bei Segmentierungsmodellen die Umrisse), oben links an jeder Box stehen Klasse und Score; bei Klassifizierungsmodellen stehen die gefundenen Klassen oben links im Bild. Der Screenshot landet im Ergebnisordner in einem Unterordner mit demselben Namen wie der Unterordner des Videos, z. B. <code>Ergebnisse/1367524416106/Lüfterflügel beschädigt_00m12s_0.93.jpg</code>; für Videos, die direkt im obersten Ordner liegen, wird ein Ordner mit dem Namen der Videodatei angelegt.
+<ul><li>
+Aktivierst du <strong>Video-Screenshots neben dem jeweiligen Video speichern</strong>, landen die Screenshots im Ordner „Erkennungs-Screenshots“ neben jedem Video, z. B. <code>1367524416106/Erkennungs-Screenshots/Lüfterflügel beschädigt_00m12s_0.93.jpg</code>, und du musst sie nicht mehr von Hand zurückkopieren. Diese Ordner werden beim nächsten Erkennen automatisch übersprungen.
+</li><li>
+Ist <strong>In einen Ordner je Klasse kopieren</strong> aktiviert, wird bei Videos der Screenshot der jeweiligen Klasse kopiert, mit der Bestellnummer vor dem Dateinamen, z. B. <code>Ergebnisse/Lüfterflügel beschädigt/1367524416106_Lüfterflügel beschädigt_00m12s_0.93.jpg</code>. Das Video selbst wird nicht kopiert.
+</li></ul>
 </li><li>
 Beim ersten Erkennen von Videos wird ffmpeg (etwa 90 MB) automatisch heruntergeladen.
 </li></ol>

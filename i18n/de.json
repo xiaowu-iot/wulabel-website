@@ -209,5 +209,9 @@
   "{svg1} 下载 Windows 版 v0.6.6": "{svg1} Für Windows herunterladen v0.6.6",
   "{svg1} 下载 Mac 版 v0.6.6": "{svg1} Für Mac herunterladen v0.6.6",
   "{svg1} 下载 Linux 版 v0.6.6（.deb）": "{svg1} Für Linux herunterladen v0.6.6 (.deb)",
-  "批量识别一个文件夹的图片和视频：导出表格、按类别分文件夹，视频的截图按子文件夹（比如单号）放好。<span class=\"new\">v0.6.6</span>": "Stapelerkennung für einen Ordner mit Bildern und Videos: Tabelle exportieren, Dateien nach Klasse sortieren, Video-Screenshots nach Unterordner (z. B. Bestellnummer) ablegen.<span class=\"new\">v0.6.6</span>"
+  "批量识别一个文件夹的图片和视频：导出表格、按类别分文件夹，视频的截图按子文件夹（比如单号）放好。<span class=\"new\">v0.6.6</span>": "Stapelerkennung für einen Ordner mit Bildern und Videos: Tabelle exportieren, Dateien nach Klasse sortieren, Video-Screenshots nach Unterordner (z. B. Bestellnummer) ablegen.<span class=\"new\">v0.6.6</span>",
+  "最新版 v0.6.7": "Neueste Version v0.6.7",
+  "{svg1} 下载 Windows 版 v0.6.7": "{svg1} Für Windows herunterladen v0.6.7",
+  "{svg1} 下载 Mac 版 v0.6.7": "{svg1} Für Mac herunterladen v0.6.7",
+  "{svg1} 下载 Linux 版 v0.6.7（.deb）": "{svg1} Für Linux herunterladen v0.6.7 (.deb)"
 }

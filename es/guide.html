@@ -1456,7 +1456,7 @@ Las imágenes de alarmas que genere la plataforma se pueden traer de vuelta para
 <h3 id="s14-6">14.6 Reconocer una carpeta entera por lotes</h3>
 <p>Sin desplegar ningún servicio, puedes pasar el modelo por todas las imágenes de una carpeta directamente en tu equipo. Por ejemplo, metes cada día las fotos de devoluciones en una carpeta y, al terminar, quedan separadas por clase:</p>
 <ol><li>
-En <strong>Desplegar → Reconocimiento por lotes</strong>, elige la <strong>Carpeta que reconocer</strong> (también se reconocen las imágenes de las subcarpetas) y la carpeta en <strong>Guardar resultados en</strong>. La carpeta de resultados no puede estar dentro de la carpeta que se reconoce.
+En <strong>Desplegar → Reconocimiento por lotes</strong>, elige la <strong>Carpeta que reconocer</strong> (también se reconocen las imágenes de las subcarpetas) y la carpeta en <strong>Guardar resultados en</strong>. La carpeta de resultados puede estar dentro de la carpeta que se reconoce (pero no ser esa misma carpeta); el programa marca la carpeta de resultados y la omite automáticamente la próxima vez.
 </li><li>
 Ajusta el <strong>Umbral de confianza</strong>; por defecto usa el umbral recomendado de la página Evaluar:
 <ul><li>
@@ -1481,7 +1481,12 @@ En <strong>Video</strong>, indica <strong>cada cuántos segundos se revisa un fo
 </li><li>
 Cada video se revisa una sola vez. En la tabla, cada video ocupa una fila; la columna «Carpeta» indica la subcarpeta donde está el video (por ejemplo, el número de pedido), y el resultado aparece como «Aspa del ventilador dañada (3 fotogramas)», es decir, en cuántos fotogramas se detectó.
 </li><li>
-Por cada clase encontrada se guarda una captura (el fotograma con la puntuación más alta; en modelos de detección, con los cuadros dibujados). Se guarda dentro de la carpeta de resultados, en una subcarpeta con el mismo nombre que la subcarpeta del video, por ejemplo <code>resultados/1367524416106/Aspa del ventilador dañada_00m12s_0.93.jpg</code>. Para los videos que están en el nivel superior de la carpeta se crea una carpeta con el nombre del archivo de video.
+Por cada clase encontrada se guarda una captura (el fotograma con la puntuación más alta), con los cuadros dibujados como en la página Anotar (en modelos de segmentación, el contorno) y la clase y la puntuación en la esquina superior izquierda de cada cuadro; en modelos de clasificación, las clases encontradas se escriben en la esquina superior izquierda. Se guarda dentro de la carpeta de resultados, en una subcarpeta con el mismo nombre que la subcarpeta del video, por ejemplo <code>resultados/1367524416106/Aspa del ventilador dañada_00m12s_0.93.jpg</code>; para los videos que están en el nivel superior de la carpeta se crea una carpeta con el nombre del archivo de video.
+<ul><li>
+Si marcas <strong>Guardar las capturas de video junto a cada video</strong>, las capturas se guardan en una carpeta «Capturas de reconocimiento» junto a cada video, por ejemplo <code>1367524416106/Capturas de reconocimiento/Aspa del ventilador dañada_00m12s_0.93.jpg</code>, y no hace falta copiarlas a mano. La próxima vez estas carpetas se omiten automáticamente.
+</li><li>
+Con <strong>Copiar a una carpeta por clase</strong> marcado, de los videos se copia la captura de cada clase, con el número de pedido delante del nombre del archivo, por ejemplo <code>resultados/Aspa del ventilador dañada/1367524416106_Aspa del ventilador dañada_00m12s_0.93.jpg</code>; el video en sí no se copia.
+</li></ul>
 </li><li>
 La primera vez que reconoces videos se descarga ffmpeg automáticamente (unos 90 MB).
 </li></ol>
