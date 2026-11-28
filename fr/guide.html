@@ -417,6 +417,7 @@ Choisissez le dossier racine du jeu de données ; le format est reconnu automati
 </li></ol>
 <h3 id="s4-5">4.5 Actions groupées, annuler, supprimer, vider</h3>
 <p>Les cartes de statistiques en haut de la page Données (Non annotées, Annotées, Ignorées) sont cliquables : un clic n'affiche que ces images, un second clic revient à toutes les images. Les boutons de filtre en dessous fonctionnent de la même façon.</p>
+<p>La liste déroulante <strong>Classe</strong>, à côté des boutons de filtre, filtre par classe : choisissez une classe pour ne voir que les images annotées avec elle (pré-annotations du modèle comprises). Vous pouvez aussi choisir <strong>Avec pré-annotations non validées</strong> ou <strong>Sans aucune annotation</strong>. Cliquez ensuite sur <strong>Annoter ce lot (N images)</strong> : la page Annotation ne parcourt que ces images, et vous vérifiez classe par classe, bien plus vite qu'en passant toutes les images une à une. La liste <strong>Lot d'import</strong>, juste à côté, n'affiche que les images d'un import donné (les 50 derniers imports, classés par date), par exemple le lot que vous venez d'ajouter depuis la reconnaissance par lot.</p>
 <p>Tout se trouve dans le menu <strong>Gérer</strong> :</p>
 <ul><li>
 <strong>Sélection multiple</strong> : passe en mode sélection ; cliquez sur les images pour les cocher. Maintenez <span class="kbd">Shift</span> et cliquez sur une autre image pour sélectionner toute la plage entre les deux ; « Tout sélectionner sur la page » sélectionne la page, « Sélectionner les N images » sélectionne toutes les images du filtre actuel. Vous pouvez ensuite :
@@ -426,6 +427,8 @@ Choisissez le dossier racine du jeu de données ; le format est reconnu automati
 <strong>Rétablir en non annotées</strong> : les images qui ont déjà des annotations redeviennent « Annotées » ;
 </li><li>
 <strong>Aller à l'annotation</strong> : n'envoie que les images sélectionnées à la page Annotation, pour les annoter une par une ;
+</li><li>
+<strong>Exporter les images</strong> : copie les originaux des images sélectionnées dans un dossier (sans les annotations). Par exemple, choisissez d'abord « Sans aucune annotation » dans le filtre de classe, sélectionnez tout et exportez, pour les envoyer à quelqu'un qui les annotera ou en garder une copie à part ;
 </li><li>
 <strong>Découpage</strong> : les déplacer vers le jeu d'entraînement, de validation ou de test (uniquement pour les images annotées, voir 10.1) ;
 </li><li>
@@ -520,6 +523,8 @@ Supprimer : sélectionnez une boîte et appuyez sur <span class="kbd">Del</span>
 Changer de classe : sélectionnez la boîte et appuyez sur une touche numérique, ou changez-la dans « Objets de l'image » à droite.
 </li><li>
 Appuyez sur <span class="kbd">H</span> pour masquer / afficher les noms de classe sur les boîtes, pratique quand elles sont très serrées.
+</li><li>
+Dans la liste déroulante au-dessus de « Objets de l'image », à droite, choisissez <strong>Seulement « classe »</strong> : seules les boîtes de cette classe restent visibles sur l'image, les autres classes sont masquées pour l'instant, ce qui évite d'être gêné par les autres boîtes quand vous vérifiez classe par classe. Videz la liste pour tout réafficher.
 </li></ol>
 <figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Exemple d'annotation : dessiner des boîtes et leur attribuer une classe"><figcaption>Exemple d'annotation : dessinez des boîtes sur l'image et attribuez une classe à chacune. Sur cette photo de chantier, deux classes sont annotées en même temps : « sans casque » (rouge) et « casque » (vert).</figcaption></figure>
 <h3 id="s5-4">5.4 Segmentation d'instances : dessiner des polygones</h3>
@@ -1424,6 +1429,8 @@ MQTT : adresse du serveur, sujet, identifiant, mot de passe (laissez vide pour n
 </li><li>
 <strong>Retour du terrain</strong> : les images sur lesquelles le modèle hésite (confiance dans l'intervalle défini) sont enregistrées dans le dossier <code>reflux/</code> du package.
 </li><li>
+<strong>Mode dossier (facultatif)</strong> : indiquez un dossier de l'ordinateur de terrain. Le service le surveille et reconnaît automatiquement les nouvelles images et vidéos qu'on y dépose (une fois le fichier en place et qu'il ne change plus). Les captures sont rangées par sous-dossier (par exemple le numéro de commande) dans le dossier <code>watch_results/</code> du package, une ligne est ajoutée à <code>resultats.csv</code>, et ce qui passe les règles d'alerte est envoyé comme d'habitude. C'est pratique si vous copiez chaque jour les vidéos des nouvelles commandes dans le même dossier, sans ouvrir Wulabel pour lancer la reconnaissance par lot à chaque fois. Vous pouvez utiliser le mode dossier seul, sans caméra.
+</li><li>
 Choisissez l'emplacement <strong>Générer dans</strong>, puis cliquez sur <strong>Générer le package de service d'inférence</strong> ; « Étape N / M » s'affiche pendant la génération.
 </li><li>
 Copiez le dossier entier sur l'ordinateur de terrain : sous Windows, double-cliquez sur <code>run.bat</code> ; sous Linux, exécutez <code>sh run.sh</code>. La configuration se trouve dans <code>config.json</code> et la documentation dans <code>README.md</code>. L'ordinateur de terrain n'a besoin ni de PyTorch ni de GPU : il suffit d'onnxruntime, OpenCV et numpy. Au premier lancement, Python 3.9 ou plus récent doit être installé, et ces dépendances s'installent depuis Internet ; si l'installation échoue à mi-chemin, elle est relancée automatiquement au lancement suivant.
@@ -1471,7 +1478,15 @@ Si vous cochez <strong>Copier dans un dossier par classe</strong>, les images so
 </li><li>
 Cliquez sur <strong>Démarrer</strong>. Vous pouvez cliquer sur <strong>Arrêter</strong> à tout moment : ce qui a déjà été reconnu est quand même écrit dans le tableau.
 </li><li>
-À la fin, le nombre d'images par classe s'affiche. Le fichier « resultats.csv » du dossier de résultats s'ouvre directement dans Excel : une ligne par image, avec le fichier, le résultat et le score max, puis une colonne par classe (le score pour la classification, le nombre d'objets trouvés pour la détection). Les images illisibles sont marquées « Erreur ».
+À la fin, le nombre d'images par classe s'affiche. Le dossier de résultats contient trois fichiers :
+<ul><li>
+« resultats.csv » s'ouvre directement dans Excel : une ligne par fichier, avec le fichier, son dossier, le résultat et le score max, puis une colonne par classe (le score pour la classification, le nombre d'objets trouvés pour la détection). Les fichiers illisibles sont marqués « Erreur ».
+</li><li>
+« Synthèse par commande.csv » : une ligne par sous-dossier (par exemple le numéro de commande), avec les classes reconnues dans cette commande, le nombre de fichiers pour chacune, et combien de fichiers n'ont rien donné.
+</li><li>
+« Rapport de reconnaissance.html » : cliquez sur <strong>Ouvrir le rapport HTML</strong> pour le voir dans le navigateur. Il est groupé par numéro de commande, avec une ligne par fichier et une miniature (la capture pour les vidéos) ; vous pouvez l'envoyer aux collègues qui n'utilisent pas le logiciel (les images doivent être sur le même ordinateur que le rapport).
+<p>Si vous cochez <strong>Ignorer les fichiers déjà reconnus</strong>, le dossier de résultats garde la liste des fichiers déjà traités : ceux qui n'ont pas changé ne sont pas reconnus à nouveau, et les tableaux et le rapport reprennent le résultat précédent. Pratique si vous ajoutez chaque jour de nouvelles commandes dans le même dossier : seules les nouvelles sont reconnues.</p>
+</li></ul>
 </li><li>
 S'il y a des images « incertaines » (« sans objet » en détection), cliquez sur <strong>Ajouter les N images incertaines au projet pour les annoter</strong> pour les importer dans le projet actuel, puis sur <strong>Annoter ce lot</strong> pour ne parcourir que ces images. Annotez-les puis réentraînez : le modèle s'améliore à l'usage.
 </li></ol>
@@ -1486,9 +1501,19 @@ Une capture est enregistrée pour chaque classe trouvée (l'image avec le meille
 Si vous cochez <strong>Enregistrer les captures vidéo à côté de chaque vidéo</strong>, les captures sont rangées dans un dossier « Captures de reconnaissance » à côté de chaque vidéo, par exemple <code>1367524416106/Captures de reconnaissance/Pale de ventilateur endommagée_00m12s_0.93.jpg</code>, sans avoir à les recopier à la main. Ces dossiers sont ignorés automatiquement la fois suivante.
 </li><li>
 Si <strong>Copier dans un dossier par classe</strong> est coché, pour les vidéos, c'est la capture de chaque classe qui est copiée, avec le numéro de commande devant le nom du fichier, par exemple <code>resultats/Pale de ventilateur endommagée/1367524416106_Pale de ventilateur endommagée_00m12s_0.93.jpg</code> ; la vidéo elle-même n'est pas copiée.
+</li><li>
+Pour ne pas dessiner de boîtes sur les captures, décochez <strong>Dessiner les cadres et les classes sur les captures</strong> : l'image est enregistrée telle quelle.
 </li></ul>
 </li><li>
 La première fois que vous reconnaissez des vidéos, ffmpeg (environ 90 Mo) est téléchargé automatiquement.
+</li><li>
+<strong>Les captures peuvent être glissées à nouveau dans le projet pour être corrigées</strong> : chaque fichier de capture contient l'image d'origine sans boîtes et les résultats de cette reconnaissance. Repérez dans le dossier les captures mal reconnues et glissez-les sur la page Données (ou utilisez « Importer des images ») : c'est l'image d'origine qui est importée, et les résultats deviennent des pré-annotations (en pointillés). Il ne reste qu'à les corriger, sans tout annoter depuis zéro. Vous pouvez aussi cliquer sur <strong>Ajouter les N captures vidéo au projet pour les annoter</strong> dans les résultats pour tout importer d'un coup. Si une capture a été envoyée par une messagerie ou réenregistrée dans un logiciel de retouche, l'image d'origine qu'elle contenait est perdue : c'est alors l'image avec les boîtes dessinées qui est importée ; ne l'utilisez pas pour l'entraînement.
+</li><li>
+<strong>Vérifier dans l'application</strong> : cliquez sur <strong>Vérifier N captures dans l'application</strong> pour ouvrir une grille, cliquez sur les captures mal reconnues pour les marquer, puis sur <strong>Ajouter les N erronées au projet pour les annoter</strong>. Ce sont les images d'origine qui sont importées, avec les résultats en pré-annotations. Plus besoin de les trier dans le dossier.
+</li><li>
+<strong>Les scores faibles sont listés à part</strong> : les résultats dont le score max dépasse à peine le seuil (de moins de 0,15) sont ceux qui se trompent le plus souvent. Cliquez sur <strong>Ajouter les N images à score faible au projet pour les vérifier</strong> pour examiner ce lot en premier ; c'est le moyen le plus rapide de gagner en précision.
+</li><li>
+<strong>Les vidéos où rien n'a été reconnu</strong> sont listées à part. Elles montrent souvent des cas nouveaux que le modèle n'a pas appris. Quelques images d'origine de chacune sont enregistrées dans le dossier « Sans objet » (« Incertaine » pour les modèles de classification) du dossier de résultats ; cliquez sur <strong>Ajouter N images de ces vidéos au projet pour les annoter</strong> pour les importer. S'il y a une nouvelle classe, ajoutez-la dans la page Annotation, annotez, puis réentraînez.
 </li></ol>
 <h3 id="s14-7">14.7 Questions fréquentes</h3>
 <ul><li>

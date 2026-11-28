@@ -417,6 +417,7 @@ Setelah selesai muncul pesan seperti "Dataset YOLO diimpor", beserta kelas baru 
 </li></ol>
 <h3 id="s4-5">4.5 Operasi massal, urungkan, hapus, kosongkan</h3>
 <p>Kartu statistik di bagian atas halaman Data (Belum dianotasi, Sudah dianotasi, Dilewati) bisa diklik: klik sekali untuk hanya menampilkan jenis gambar itu, klik lagi untuk kembali ke semua. Tombol filter di bawahnya juga sama.</p>
+<p>Dropdown <strong>Kelas</strong> di samping tombol filter bisa menyaring per kelas: pilih satu kelas untuk hanya melihat gambar yang diberi kelas itu (termasuk pra-anotasi dari model). Anda juga bisa memilih <strong>Ada pra-anotasi belum dikonfirmasi</strong> atau <strong>Tanpa anotasi sama sekali</strong>. Setelah itu klik <strong>Anotasi batch ini (N gambar)</strong>; halaman Anotasi hanya menampilkan gambar-gambar itu, jadi Anda bisa memeriksa satu kelas demi satu kelas, jauh lebih cepat daripada membuka semua gambar satu per satu. Dropdown <strong>Batch impor</strong> di sebelahnya hanya menampilkan gambar dari satu kali impor (50 impor terakhir, diurutkan menurut waktu impor), misalnya batch yang baru saja ditambahkan dari pengenalan massal.</p>
 <p>Semuanya ada di menu <strong>Kelola</strong>:</p>
 <ul><li>
 <strong>Pilih banyak</strong>: masuk mode pilih, klik gambar untuk mencentangnya; tahan <span class="kbd">Shift</span> dan klik gambar lain untuk memilih semua gambar di antaranya. "Pilih semua di halaman ini" memilih halaman ini, "Pilih semua N gambar" memilih semua gambar di filter saat ini. Setelah dipilih, Anda bisa:
@@ -426,6 +427,8 @@ Setelah selesai muncul pesan seperti "Dataset YOLO diimpor", beserta kelas baru 
 <strong>Pulihkan ke belum dianotasi</strong>: gambar yang sudah punya anotasi akan kembali menjadi Sudah dianotasi;
 </li><li>
 <strong>Ke anotasi</strong>: hanya gambar yang dipilih yang dikirim ke halaman Anotasi untuk dianotasi satu per satu;
+</li><li>
+<strong>Ekspor gambar</strong>: menyalin file asli gambar yang dipilih ke sebuah folder (tanpa anotasi). Misalnya, pilih dulu "Tanpa anotasi sama sekali" di filter kelas, pilih semua, lalu ekspor untuk dikirim ke orang lain agar dianotasi atau disimpan terpisah;
 </li><li>
 <strong>Bagi</strong>: pindahkan ke set pelatihan, set validasi, atau set uji (hanya berlaku untuk gambar yang sudah dianotasi; lihat 10.1);
 </li><li>
@@ -520,6 +523,8 @@ Menghapus: pilih kotak lalu tekan <span class="kbd">Del</span> atau <span class=
 Mengganti kelas: pilih kotak lalu tekan tombol angka, atau ubah di "Objek di gambar ini" sebelah kanan.
 </li><li>
 Tekan <span class="kbd">H</span> untuk menyembunyikan / menampilkan nama kelas di kotak; berguna saat kotak sangat rapat.
+</li><li>
+Di dropdown di atas "Objek di gambar ini" sebelah kanan, Anda bisa memilih <strong>Hanya "kelas"</strong>: di gambar hanya tampil kotak kelas itu, kelas lain disembunyikan dulu, jadi kotak lain tidak mengganggu saat memeriksa satu kelas demi satu kelas. Kosongkan pilihan untuk menampilkan semuanya lagi.
 </li></ol>
 <figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Ilustrasi anotasi: menggambar kotak dan memilih kelas untuk kotak"><figcaption>Ilustrasi anotasi: gambar kotak di gambar dan pilih kelas untuk tiap kotak. Foto proyek konstruksi ini dianotasi dengan dua kelas sekaligus: "tidak memakai helm" (merah) dan "helm" (hijau).</figcaption></figure>
 <h3 id="s5-4">5.4 Segmentasi instans: menggambar kontur</h3>
@@ -1424,6 +1429,8 @@ MQTT: alamat server, topik, nama pengguna, kata sandi (jika tidak diisi, tidak d
 </li><li>
 <strong>Data balik dari lapangan</strong>: frame yang membuat model ragu (keyakinan dalam rentang yang diatur) disimpan ke folder <code>reflux/</code> di paket layanan.
 </li><li>
+<strong>Mode folder (opsional)</strong>: isi sebuah folder di komputer di lapangan. Layanan akan memantaunya dan otomatis mengenali gambar dan video baru yang dimasukkan ke sana (setelah file selesai disalin dan tidak berubah lagi). Tangkapan layar disimpan per subfolder (misalnya nomor pesanan) di folder <code>watch_results/</code> paket layanan, satu baris ditambahkan ke <code>hasil.csv</code>, dan yang memenuhi aturan alarm tetap dikirim seperti biasa. Cocok kalau setiap hari Anda menyalin video nomor pesanan baru ke folder yang sama, tanpa harus membuka Wulabel dan menjalankan pengenalan massal setiap kali. Mode folder juga bisa dipakai sendiri tanpa kamera.
+</li><li>
 Pilih lokasi <strong>Hasilkan ke</strong>, lalu klik <strong>Buat paket layanan inferensi</strong>; selama pembuatan tampil "Langkah N / M".
 </li><li>
 Salin seluruh folder ke komputer di lapangan: di Windows klik dua kali <code>run.bat</code>, di Linux jalankan <code>sh run.sh</code>. Konfigurasi ada di <code>config.json</code>, penjelasan di <code>README.md</code>. Komputer di lapangan tidak memerlukan PyTorch maupun GPU; hanya bergantung pada onnxruntime, OpenCV, dan numpy. Saat pertama dijalankan, perlu Python 3.9 ke atas dan koneksi internet untuk memasang dependensi tersebut; jika pemasangan gagal di tengah jalan, dependensi akan dipasang ulang otomatis saat dijalankan berikutnya.
@@ -1471,7 +1478,15 @@ Jika <strong>Salin ke folder per kelas</strong> dicentang, gambar disalin ke fol
 </li><li>
 Klik <strong>Mulai</strong>. Anda bisa klik <strong>Hentikan</strong> kapan saja; gambar yang sudah dikenali tetap ditulis ke tabel.
 </li><li>
-Setelah selesai, jumlah gambar untuk tiap kelas ditampilkan. File "hasil.csv" di folder hasil bisa langsung dibuka dengan Excel: satu baris per gambar, berisi file, hasil, dan skor tertinggi, lalu satu kolom untuk tiap kelas (skor untuk klasifikasi, jumlah yang ditemukan untuk deteksi). Gambar yang tidak bisa dibaca ditandai "Galat".
+Setelah selesai, jumlah gambar untuk tiap kelas ditampilkan. Di folder hasil ada tiga file:
+<ul><li>
+"hasil.csv" bisa langsung dibuka dengan Excel: satu baris per file, berisi file, folder tempatnya, hasil, dan skor tertinggi, lalu satu kolom untuk tiap kelas (skor untuk klasifikasi, jumlah yang ditemukan untuk deteksi). File yang tidak bisa dibaca ditandai "Galat".
+</li><li>
+"Ringkasan per pesanan.csv": satu baris per subfolder (misalnya nomor pesanan), berisi kelas apa saja yang dikenali di pesanan itu, masing-masing di berapa file, dan berapa file yang tidak dikenali apa pun.
+</li><li>
+"Laporan pengenalan.html": klik <strong>Buka laporan HTML</strong> untuk melihatnya di browser. Laporan dikelompokkan per nomor pesanan, satu baris per file dengan gambar kecil (untuk video berupa tangkapan layar), jadi rekan yang tidak memakai aplikasi ini pun bisa langsung melihatnya (gambarnya harus ada di komputer yang sama dengan laporan).
+<p>Jika Anda mencentang <strong>Lewati file yang sudah dikenali</strong>, folder hasil mencatat file mana saja yang sudah dikenali. File yang tidak berubah tidak dikenali lagi, dan tabel serta laporan memakai hasil sebelumnya. Cocok kalau setiap hari Anda menambahkan nomor pesanan baru ke folder yang sama: setiap kali hanya yang baru yang dikenali.</p>
+</li></ul>
 </li><li>
 Jika ada gambar "belum pasti" ("tanpa objek" untuk deteksi), klik <strong>Tambahkan N gambar yang belum pasti ke proyek untuk dianotasi</strong> untuk mengimpornya ke proyek saat ini, lalu klik <strong>Anotasi batch ini</strong> untuk melihat gambar-gambar itu saja. Anotasi lalu latih ulang, model akan makin akurat seiring dipakai.
 </li></ol>
@@ -1486,9 +1501,19 @@ Untuk setiap kelas yang ditemukan disimpan satu tangkapan layar (frame dengan sk
 Jika <strong>Simpan tangkapan layar video di samping tiap video</strong> dicentang, tangkapan layar disimpan di folder "Tangkapan pengenalan" di samping tiap video, misalnya <code>1367524416106/Tangkapan pengenalan/Bilah kipas rusak_00m12s_0.93.jpg</code>, jadi tidak perlu disalin balik secara manual. Folder-folder ini otomatis dilewati saat pengenalan berikutnya.
 </li><li>
 Jika <strong>Salin ke folder per kelas</strong> dicentang, untuk video yang disalin adalah tangkapan layar tiap kelas, dengan nomor pesanan di depan nama filenya, misalnya <code>hasil/Bilah kipas rusak/1367524416106_Bilah kipas rusak_00m12s_0.93.jpg</code>; videonya sendiri tidak disalin.
+</li><li>
+Kalau tidak ingin ada kotak di tangkapan layar, hapus centang <strong>Gambar kotak dan kelas di tangkapan layar</strong>; yang disimpan adalah gambar aslinya.
 </li></ul>
 </li><li>
 Saat pertama kali mengenali video, ffmpeg (sekitar 90 MB) akan diunduh otomatis.
+</li><li>
+<strong>Tangkapan layar bisa diseret kembali untuk diperbaiki</strong>: setiap file tangkapan layar menyimpan gambar asli tanpa kotak beserta hasil pengenalan kali ini. Pilih tangkapan layar yang salah dikenali di folder, lalu seret ke halaman Data (atau gunakan "Impor gambar"). Yang diimpor adalah gambar aslinya, dan hasil pengenalan otomatis menjadi pra-anotasi (garis putus-putus), jadi Anda cukup memperbaikinya tanpa menganotasi dari awal. Anda juga bisa mengklik <strong>Tambahkan N tangkapan layar video ke proyek untuk dianotasi</strong> di hasil pengenalan untuk mengimpor semuanya sekaligus. Jika tangkapan layar pernah dikirim lewat aplikasi chat atau disimpan ulang dengan aplikasi edit foto, gambar asli di dalamnya hilang dan yang diimpor adalah gambar yang sudah ada kotaknya; jangan dipakai untuk pelatihan.
+</li><li>
+<strong>Tinjau di aplikasi</strong>: klik <strong>Tinjau N tangkapan layar di aplikasi</strong> untuk membuka tampilan petak, klik yang salah dikenali untuk menandainya, lalu klik <strong>Tambahkan N yang salah dikenali ke proyek untuk dianotasi</strong>. Yang diimpor adalah gambar aslinya, dengan hasil pengenalan sebagai pra-anotasi. Tidak perlu memilihnya satu per satu di folder.
+</li><li>
+<strong>Skor rendah dicantumkan tersendiri</strong>: hasil yang skor tertingginya hanya sedikit di atas ambang (selisih 0.15 atau kurang) paling sering salah. Klik <strong>Tambahkan N gambar berskor rendah ke proyek untuk ditinjau</strong> untuk memeriksa batch ini lebih dulu; ini cara tercepat meningkatkan akurasi.
+</li><li>
+<strong>Video yang sama sekali tidak dikenali apa pun</strong> dicantumkan tersendiri. Video seperti ini sering berisi kondisi baru yang belum dipelajari model. Dari tiap video diambil beberapa frame asli dan disimpan di folder "Tanpa objek" (untuk model klasifikasi, "Belum pasti") di folder hasil; klik <strong>Tambahkan N frame dari video-video ini ke proyek untuk dianotasi</strong> untuk mengimpornya. Jika ada kelas baru, tambahkan kelasnya di halaman Anotasi, anotasi, lalu latih ulang.
 </li></ol>
 <h3 id="s14-7">14.7 Pertanyaan umum</h3>
 <ul><li>

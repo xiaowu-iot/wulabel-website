@@ -417,6 +417,7 @@ Xong sẽ báo “Đã nhập tập dữ liệu YOLO” hoặc tương tự, kè
 </li></ol>
 <h3 id="s4-5">4.5 Thao tác hàng loạt, hoàn tác, xóa, xóa sạch</h3>
 <p>Các thẻ thống kê ở phía trên trang Dữ liệu (Chưa gán nhãn, Đã gán nhãn, Đã bỏ qua) có thể nhấp vào: nhấp một lần để chỉ xem loại ảnh đó, nhấp lần nữa để trở về tất cả; các nút lọc bên dưới cũng vậy.</p>
+<p>Danh sách thả xuống <strong>Lớp</strong> bên cạnh các nút lọc cho phép lọc theo lớp: chọn một lớp để chỉ xem các ảnh có lớp đó (kể cả nhãn gán trước của mô hình); cũng có thể chọn <strong>Có nhãn gán trước chưa xác nhận</strong> hoặc <strong>Không có nhãn nào</strong>. Lọc xong, nhấp <strong>Gán nhãn lô này (N ảnh)</strong>, trang Gán nhãn sẽ chỉ lật qua lô ảnh này, kiểm tra từng lớp một, nhanh hơn nhiều so với lật từng ảnh. Danh sách thả xuống <strong>Đợt nhập</strong> bên cạnh cho phép chỉ xem ảnh của một lần nhập (liệt kê 50 lần nhập gần nhất theo thời gian nhập), ví dụ lô vừa thêm vào từ nhận diện hàng loạt.</p>
 <p>Tất cả nằm trong menu <strong>Quản lý</strong>:</p>
 <ul><li>
 <strong>Chọn hàng loạt</strong>: vào chế độ chọn, nhấp vào ảnh để chọn; giữ <span class="kbd">Shift</span> rồi nhấp vào một ảnh khác để chọn liền một đoạn; “Chọn tất cả trên trang” chọn trang này, “Chọn tất cả N ảnh” chọn mọi ảnh theo bộ lọc hiện tại. Chọn xong có thể:
@@ -426,6 +427,8 @@ Xong sẽ báo “Đã nhập tập dữ liệu YOLO” hoặc tương tự, kè
 <strong>Khôi phục về chưa gán nhãn</strong>: ảnh đã có nhãn sẽ được khôi phục về đã gán nhãn;
 </li><li>
 <strong>Đi gán nhãn</strong>: chỉ đưa các ảnh đã chọn sang trang Gán nhãn để gán từng ảnh;
+</li><li>
+<strong>Xuất ảnh</strong>: sao chép ảnh gốc của các ảnh đã chọn vào một thư mục (không kèm nhãn). Ví dụ, chọn “Không có nhãn nào” ở bộ lọc lớp trước, chọn tất cả rồi xuất ra để gửi cho người khác gán nhãn hoặc lưu riêng một bản;
 </li><li>
 <strong>Chia tập</strong>: chuyển sang tập huấn luyện, tập kiểm định hoặc tập kiểm tra (chỉ có tác dụng với ảnh đã gán nhãn, xem 10.1);
 </li><li>
@@ -520,6 +523,8 @@ Xóa: chọn khung rồi nhấn <span class="kbd">Del</span> hoặc <span class=
 Đổi lớp: chọn khung rồi nhấn phím số, hoặc đổi trong “Đối tượng trong ảnh” bên phải.
 </li><li>
 Nhấn <span class="kbd">H</span> để ẩn / hiện tên lớp trên khung, tiện khi khung dày đặc.
+</li><li>
+Danh sách thả xuống phía trên “Đối tượng trong ảnh” bên phải cho phép chọn <strong>Chỉ hiện “lớp”</strong>: trên ảnh chỉ hiện khung của lớp đó, các lớp khác tạm ẩn đi, khi kiểm tra từng lớp một sẽ không bị khung khác làm rối; xóa lựa chọn là hiện lại tất cả.
 </li></ol>
 <figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Minh họa gán nhãn: vẽ khung và chọn lớp cho khung"><figcaption>Minh họa gán nhãn: vẽ khung trên ảnh, chọn lớp cho từng khung. Trong ảnh, một bức ảnh công trường được gán cùng lúc hai lớp “không đội mũ bảo hộ” (đỏ) và “mũ bảo hộ” (xanh lá).</figcaption></figure>
 <h3 id="s5-4">5.4 Phân đoạn đối tượng: vẽ đa giác</h3>
@@ -1424,6 +1429,8 @@ MQTT: địa chỉ máy chủ, chủ đề (topic), tên người dùng, mật k
 </li><li>
 <strong>Dữ liệu hồi lưu từ hiện trường</strong>: khung hình mà mô hình chưa chắc chắn (độ tin cậy nằm trong khoảng đã đặt) sẽ được lưu vào thư mục <code>reflux/</code> của gói dịch vụ.
 </li><li>
+<strong>Chế độ thư mục (không bắt buộc)</strong>: điền một thư mục trên máy tính ở hiện trường, dịch vụ sẽ theo dõi thư mục đó, ảnh và video mới bỏ vào sẽ tự động được nhận diện (đợi tệp chép xong, không còn thay đổi mới nhận diện). Ảnh chụp được xếp theo thư mục con (ví dụ mã đơn hàng) trong thư mục <code>watch_results/</code> của gói dịch vụ, <code>ket-qua.csv</code> được thêm một dòng, cái nào đạt quy tắc cảnh báo vẫn được đẩy như bình thường. Hợp với việc mỗi ngày chép video của các mã đơn mới vào cùng một thư mục, không cần lần nào cũng mở Wulabel để nhận diện hàng loạt. Có thể chỉ dùng chế độ thư mục, không cần nối camera.
+</li><li>
 Chọn vị trí <strong>Xuất ra</strong>, nhấn <strong>Tạo gói dịch vụ suy luận</strong>, trong lúc tạo sẽ hiện “Bước N / tổng M”.
 </li><li>
 Chép cả thư mục sang máy tính ở hiện trường: Windows nhấp đúp <code>run.bat</code>, Linux chạy <code>sh run.sh</code>. Cấu hình nằm trong <code>config.json</code>, hướng dẫn xem <code>README.md</code>. Máy tính ở hiện trường không cần PyTorch và GPU, chỉ cần onnxruntime, OpenCV, numpy; lần chạy đầu tiên cần cài sẵn Python 3.9 trở lên và kết nối mạng để cài các thư viện phụ thuộc này, nếu cài giữa chừng bị lỗi thì lần chạy sau sẽ tự cài lại.
@@ -1471,7 +1478,15 @@ Nếu chọn <strong>Sao chép vào thư mục theo lớp</strong>, ảnh sẽ �
 </li><li>
 Nhấn <strong>Bắt đầu nhận diện</strong>, có thể nhấn <strong>Dừng</strong> bất cứ lúc nào, những ảnh đã nhận diện vẫn được ghi vào bảng.
 </li><li>
-Nhận diện xong sẽ hiện số ảnh của từng lớp. Tệp “ket-qua.csv” trong thư mục kết quả mở thẳng bằng Excel được: mỗi ảnh một dòng, gồm tệp, kết quả, điểm cao nhất, sau đó mỗi lớp một cột (phân loại là điểm, phát hiện là số lượng tìm thấy). Ảnh không đọc được sẽ ghi là “Lỗi”.
+Nhận diện xong sẽ hiện số ảnh của từng lớp. Trong thư mục kết quả có ba tệp:
+<ul><li>
+“ket-qua.csv” mở thẳng bằng Excel được: mỗi tệp một dòng, gồm tệp, thư mục chứa tệp, kết quả, điểm cao nhất, sau đó mỗi lớp một cột (phân loại là điểm, phát hiện là số lượng tìm thấy). Tệp không đọc được sẽ ghi là “Lỗi”.
+</li><li>
+“Tổng hợp theo mã đơn hàng.csv”: mỗi thư mục con (ví dụ mã đơn hàng) một dòng, đơn này nhận diện ra những lớp nào, mỗi lớp mấy tệp, mấy tệp không nhận diện ra gì.
+</li><li>
+“Báo cáo nhận diện.html”: nhấp <strong>Mở báo cáo dạng web</strong> để xem bằng trình duyệt, nhóm theo mã đơn hàng, mỗi tệp một dòng kèm ảnh thu nhỏ (video là ảnh chụp), gửi cho đồng nghiệp không dùng phần mềm cũng xem được ngay (ảnh phải nằm cùng máy tính với báo cáo).
+<p>Nếu chọn <strong>Bỏ qua tệp đã nhận diện</strong>, thư mục kết quả sẽ ghi lại những tệp đã nhận diện, tệp chưa thay đổi thì không nhận diện lại, bảng và báo cáo dùng lại kết quả lần trước. Hợp với việc mỗi ngày thêm mã đơn mới vào cùng một thư mục: mỗi lần chỉ nhận diện phần mới thêm.</p>
+</li></ul>
 </li><li>
 Khi có ảnh "chưa chắc chắn" (phát hiện là "không có đối tượng"), nhấp <strong>Thêm N ảnh chưa chắc chắn vào dự án để gán nhãn</strong> để nhập các ảnh này vào dự án hiện tại, rồi nhấp <strong>Gán nhãn lô này</strong> để chỉ xem lần lượt các ảnh đó. Gán nhãn xong rồi huấn luyện lại, mô hình sẽ ngày càng chính xác.
 </li></ol>
@@ -1486,9 +1501,19 @@ Mỗi lớp nhận diện được sẽ lưu một ảnh chụp (khung hình có
 Nếu chọn <strong>Lưu ảnh chụp video cạnh từng video</strong>, ảnh chụp sẽ nằm trong thư mục "Ảnh chụp nhận diện" cạnh từng video, ví dụ <code>1367524416106/Ảnh chụp nhận diện/Cánh quạt hỏng_00m12s_0.93.jpg</code>, không cần tự chép lại. Lần nhận diện sau, các thư mục này sẽ được tự động bỏ qua.
 </li><li>
 Khi chọn <strong>Sao chép vào thư mục theo lớp</strong>, với video thì sao chép ảnh chụp của từng lớp chứ không sao chép bản thân video, tên tệp thêm mã đơn hàng ở trước, ví dụ <code>ket-qua/Cánh quạt hỏng/1367524416106_Cánh quạt hỏng_00m12s_0.93.jpg</code>.
+</li><li>
+Không muốn vẽ khung lên ảnh chụp thì bỏ chọn <strong>Vẽ khung và lớp lên ảnh chụp</strong>, ảnh lưu lại sẽ là khung hình gốc.
 </li></ul>
 </li><li>
 Lần đầu nhận diện video sẽ tự động tải ffmpeg (khoảng 90MB).
+</li><li>
+<strong>Ảnh chụp có thể kéo ngược vào để sửa</strong>: mỗi tệp ảnh chụp đều chứa sẵn khung hình gốc chưa vẽ khung và kết quả nhận diện lần này. Trong thư mục, chọn ra những ảnh chụp nhận diện sai rồi kéo vào trang Dữ liệu (hoặc dùng "Nhập ảnh"): ảnh được nhập là khung hình gốc, kết quả nhận diện tự động thành nhãn gán trước (nét đứt), chỉ cần sửa lại cho đúng, không phải gán nhãn từ đầu. Cũng có thể nhấp <strong>Thêm N ảnh chụp video vào dự án để gán nhãn</strong> trong kết quả nhận diện để nhập cả lô. Ảnh chụp đã gửi qua ứng dụng nhắn tin hoặc lưu lại bằng phần mềm chỉnh ảnh sẽ mất khung hình gốc bên trong, khi đó ảnh được nhập là ảnh đã vẽ khung, đừng dùng để huấn luyện.
+</li><li>
+<strong>Rà soát ngay trong phần mềm</strong>: nhấp <strong>Rà soát N ảnh chụp trong phần mềm</strong> để mở dạng lưới, nhấp vào những ảnh nhận sai để đánh dấu, rồi nhấp <strong>Thêm N ảnh nhận diện sai vào dự án để gán nhãn</strong>; ảnh được nhập là khung hình gốc, kết quả nhận diện làm nhãn gán trước. Không cần vào thư mục để chọn.
+</li><li>
+<strong>Kết quả điểm thấp được liệt kê riêng</strong>: những kết quả có điểm cao nhất chỉ nhỉnh hơn ngưỡng một chút (trong vòng 0.15) là dễ nhận sai nhất; nhấp <strong>Thêm N ảnh điểm thấp vào dự án để rà soát</strong> để ưu tiên xem lô này, đây là cách nâng độ chính xác nhanh nhất.
+</li><li>
+<strong>Các video không nhận diện được gì</strong> được liệt kê riêng: những video này thường có tình huống mới mà mô hình chưa học. Mỗi video lấy vài khung hình gốc, đặt trong thư mục "Không có đối tượng" (mô hình phân loại là "Chưa chắc") trong thư mục kết quả; nhấp <strong>Thêm N khung hình của các video này vào dự án để gán nhãn</strong> để nhập vào. Nếu có lớp mới thì thêm lớp ở trang Gán nhãn rồi gán nhãn, sau đó huấn luyện lại.
 </li></ol>
 <h3 id="s14-7">14.7 Câu hỏi thường gặp</h3>
 <ul><li>

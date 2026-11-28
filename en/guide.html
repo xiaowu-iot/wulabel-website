@@ -417,6 +417,7 @@ When it's done, you'll see "Imported YOLO dataset" or similar, plus which classe
 </li></ol>
 <h3 id="s4-5">4.5 Bulk actions, undo, delete, clear</h3>
 <p>The stat cards at the top of the Data page (Unlabeled, Labeled, Skipped) are clickable: click one to show only that kind of image, and click it again to go back to all images. The filter buttons below work the same way.</p>
+<p>The <strong>Class</strong> dropdown next to the filter buttons filters by class: pick a class to see only images labeled with it (model pre-labels included). You can also pick <strong>With unconfirmed pre-labels</strong> or <strong>No annotations at all</strong>. Then click <strong>Annotate this batch (N images)</strong>, and the Annotate page only goes through those images, so you can check one class at a time. That's much faster than going through every image. The <strong>Import batch</strong> dropdown next to it shows only the images from one import (the latest 50 imports, listed by import time), such as the batch you just added from batch recognition.</p>
 <p>These are all in the <strong>Manage</strong> menu:</p>
 <ul><li>
 <strong>Select multiple</strong>: enters selection mode. Click images to select them; hold <span class="kbd">Shift</span> and click another image to select everything in between. "Select all on page" selects this page, and "Select all N images" selects every image under the current filter. Then you can:
@@ -426,6 +427,8 @@ When it's done, you'll see "Imported YOLO dataset" or similar, plus which classe
 <strong>Restore to unlabeled</strong>: images that already have annotations go back to Labeled;
 </li><li>
 <strong>Go to annotation</strong>: sends only the selected images to the Annotate page to label one by one;
+</li><li>
+<strong>Export images</strong>: copies the original files of the selected images into a folder (without annotations). For example, pick "No annotations at all" in the class filter, select all, and export them to send to someone else for labeling or to keep a separate copy;
 </li><li>
 <strong>Split</strong>: move them to the training, validation or test set (only works on labeled images; see 10.1);
 </li><li>
@@ -520,6 +523,8 @@ Delete: select a box and press <span class="kbd">Del</span> or <span class="kbd"
 Change the class: select a box and press a number key, or change it under "Objects in this image" on the right.
 </li><li>
 Press <span class="kbd">H</span> to hide / show the class names on boxes, which helps when boxes are crowded.
+</li><li>
+The dropdown above "Objects in this image" on the right lets you choose <strong>Show only "class"</strong>: only that class's boxes are shown on the image and the other classes are hidden for now, so other boxes don't get in the way while you check one class at a time. Clear it to show everything again.
 </li></ol>
 <figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Annotation example: draw boxes and pick a class for each box"><figcaption>Annotation example: draw boxes on the image and pick a class for each box. This construction site photo is labeled with two classes, "No helmet" (red) and "Helmet" (green).</figcaption></figure>
 <h3 id="s5-4">5.4 Instance segmentation: draw polygons</h3>
@@ -1424,6 +1429,8 @@ MQTT: server address, topic, username, password (leave empty to disable).
 </li><li>
 <strong>Field data loop</strong>: frames the model is unsure about (confidence within the set range) are saved to the service package's <code>reflux/</code> folder.
 </li><li>
+<strong>Folder mode (optional)</strong>: enter a folder on the on-site computer. The service watches it and recognizes new images and videos put into it (once a file is in place and no longer changing). Screenshots are saved by subfolder (such as order number) in the service package's <code>watch_results/</code> folder, a row is added to <code>results.csv</code>, and anything that passes the alert rules is sent as usual. This suits copying each day's new order videos into the same folder, without opening Wulabel and running batch recognition every time. You can use folder mode on its own, without any cameras.
+</li><li>
 Choose the <strong>Output to</strong> location and click <strong>Build inference service package</strong>. It shows "Step N / M" while building.
 </li><li>
 Copy the whole folder to the on-site computer: on Windows, double-click <code>run.bat</code>; on Linux, run <code>sh run.sh</code>. The configuration is in <code>config.json</code>, and instructions are in <code>README.md</code>. The on-site computer doesn't need PyTorch or a GPU; it only depends on onnxruntime, OpenCV and numpy. The first run needs Python 3.9 or later and a network connection to install these dependencies; if the installation fails halfway, it's reinstalled automatically on the next run.
@@ -1471,7 +1478,15 @@ If you check <strong>Copy into a folder per class</strong>, images are copied in
 </li><li>
 Click <strong>Start</strong>. You can click <strong>Stop</strong> at any time; images already recognized are still written to the spreadsheet.
 </li><li>
-When it's done, it shows how many images each class has. Open "results.csv" in the results folder directly in Excel: one row per image, with the file, the result and the top score, followed by one column per class (a score for classification, the number found for detection). Images that can't be read are marked "Error".
+When it's done, it shows how many images each class has. The results folder holds three files:
+<ul><li>
+"results.csv" opens directly in Excel: one row per file, with the file, the folder it's in, the result and the top score, followed by one column per class (a score for classification, the number found for detection). Files that can't be read are marked "Error".
+</li><li>
+"Summary by order.csv": one row per subfolder (such as order number), with the classes found in that order, how many files each, and how many files had nothing recognized.
+</li><li>
+"Recognition report.html": click <strong>Open HTML report</strong> to view it in a browser. It's grouped by order number, with one row per file and a thumbnail (a screenshot for videos), so colleagues who don't use the app can read it too (the images need to be on the same computer as the report).
+<p>If you check <strong>Skip files already recognized</strong>, the results folder keeps track of which files were recognized. Files that haven't changed aren't recognized again, and the spreadsheets and report reuse the previous results. This suits adding new order numbers to the same folder every day: each run only recognizes the new ones.</p>
+</li></ul>
 </li><li>
 If some images are "Unsure" ("No objects" for detection), click <strong>Add the N unsure images to the project to annotate</strong> to import them into the current project, then click <strong>Annotate this batch</strong> to go through just those images. Annotate them and retrain, and the model gets better the more you use it.
 </li></ol>
@@ -1486,9 +1501,19 @@ A screenshot is saved for each class found (the frame with the highest score). B
 If you check <strong>Save video screenshots next to each video</strong>, the screenshots go into a "Recognition screenshots" folder next to each video, e.g. <code>1367524416106/Recognition screenshots/Fan blade damaged_00m12s_0.93.jpg</code>, so you don't have to copy them back by hand. These folders are skipped automatically next time.
 </li><li>
 With <strong>Copy into a folder per class</strong> checked, videos copy the screenshot of each class, with the order number added to the front of the file name, e.g. <code>results/Fan blade damaged/1367524416106_Fan blade damaged_00m12s_0.93.jpg</code>. The video itself isn't copied.
+</li><li>
+If you don't want boxes on the screenshots, uncheck <strong>Draw boxes and classes on screenshots</strong> to save the plain frame.
 </li></ul>
 </li><li>
 The first time you recognize videos, ffmpeg (about 90 MB) is downloaded automatically.
+</li><li>
+<strong>Screenshots can be dragged back in and fixed</strong>: each screenshot file carries the original frame without boxes and the results of this run. Pick out the wrong screenshots in the folder and drag them onto the Data page (or use "Import images"). The original frame is imported and the results become pre-labels (dashed), so you only fix them instead of labeling from scratch. You can also click <strong>Add the N video screenshots to the project to annotate</strong> in the recognition results to import the whole batch. If a screenshot has been sent through a chat app or re-saved in a photo editor, the original frame inside it is lost and what gets imported is the image with the boxes drawn on it. Don't use those for training.
+</li><li>
+<strong>Review in the app</strong>: click <strong>Review N screenshots in the app</strong> to open a grid, click the wrong ones to mark them, then click <strong>Add the N wrong ones to the project to annotate</strong>. The original frames are imported, with the results as pre-labels. No need to pick them out in the folder.
+</li><li>
+<strong>Low scores are listed separately</strong>: results whose top score is only just above the threshold (within 0.15) are the most likely to be wrong. Click <strong>Add the N low-score images to the project for review</strong> to check this batch first; it's the quickest way to improve accuracy.
+</li><li>
+<strong>Videos where nothing was recognized</strong> are listed separately. They often show new situations the model hasn't learned yet. A few plain frames from each are saved in the "No objects" folder ("Unsure" for classification models) in the results folder; click <strong>Add N frames from these videos to the project to annotate</strong> to import them. If there's a new class, add it on the Annotate page, label the frames, and retrain.
 </li></ol>
 <h3 id="s14-7">14.7 FAQ</h3>
 <ul><li>

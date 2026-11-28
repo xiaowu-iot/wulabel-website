@@ -417,6 +417,7 @@ Am Ende steht z. B. „YOLO-Datensatz importiert“ und welche Klassen neu hinzu
 </li></ol>
 <h3 id="s4-5">4.5 Sammelaktionen, rückgängig machen, löschen, leeren</h3>
 <p>Die Statistikkarten oben auf der Seite „Daten“ (Nicht annotiert, Annotiert, Übersprungen) lassen sich anklicken: Ein Klick zeigt nur diese Bilder, ein zweiter Klick wieder alle. Die Filter darunter funktionieren genauso.</p>
+<p>Mit dem Dropdown <strong>Klasse</strong> neben den Filtern filterst du nach Klasse: Wähle eine Klasse, dann siehst du nur Bilder, die mit dieser Klasse annotiert sind (Vorannotationen des Modells eingeschlossen). Du kannst auch <strong>Mit unbestätigter Vorannotation</strong> oder <strong>Ganz ohne Annotationen</strong> wählen. Klicke danach auf <strong>Diesen Batch annotieren (N Bilder)</strong>: Die Seite „Annotieren“ blättert dann nur durch diese Bilder, und du prüfst Klasse für Klasse. Das geht viel schneller, als jedes Bild einzeln durchzugehen. Mit dem Dropdown <strong>Importbatch</strong> daneben siehst du nur die Bilder eines bestimmten Imports (die letzten 50 Importe, nach Importzeit aufgelistet), zum Beispiel den Batch, den du gerade aus der Stapelerkennung hinzugefügt hast.</p>
 <p>Alles im Menü <strong>Verwalten</strong>:</p>
 <ul><li>
 <strong>Mehrfachauswahl</strong>: Öffnet den Auswahlmodus. Klicke Bilder an, um sie auszuwählen; hältst du <span class="kbd">Shift</span> gedrückt und klickst ein anderes Bild an, wählst du den ganzen Bereich dazwischen. „Alle auf dieser Seite auswählen“ wählt diese Seite, „Alle N Bilder auswählen“ alle Bilder im aktuellen Filter. Danach kannst du:
@@ -426,6 +427,8 @@ Am Ende steht z. B. „YOLO-Datensatz importiert“ und welche Klassen neu hinzu
 <strong>Auf nicht annotiert zurücksetzen</strong>: Bilder, die schon Annotationen haben, werden wieder zu „Annotiert“;
 </li><li>
 <strong>Zum Annotieren</strong>: Schickt nur die ausgewählten Bilder zur Seite „Annotieren“, wo du sie einzeln annotierst;
+</li><li>
+<strong>Bilder exportieren</strong>: Kopiert die Originalbilder der Auswahl in einen Ordner (ohne Annotationen). Wähle z. B. im Klassenfilter zuerst „Ganz ohne Annotationen“, markiere alle und exportiere sie, um sie jemand anderem zum Annotieren zu schicken oder separat aufzubewahren;
 </li><li>
 <strong>Aufteilen</strong>: Ins Trainings-, Validierungs- oder Testset verschieben (gilt nur für annotierte Bilder, siehe 10.1);
 </li><li>
@@ -520,6 +523,8 @@ Löschen: Box auswählen und <span class="kbd">Del</span> oder <span class="kbd"
 Klasse ändern: Box auswählen und eine Zifferntaste drücken, oder rechts unter „Objekte in diesem Bild“ ändern.
 </li><li>
 Mit <span class="kbd">H</span> blendest du die Klassennamen an den Boxen aus / ein. Das hilft, wenn die Boxen dicht beieinander liegen.
+</li><li>
+Im Dropdown über „Objekte in diesem Bild“ rechts kannst du <strong>Nur „Klasse“</strong> wählen: Im Bild werden nur die Boxen dieser Klasse angezeigt, die anderen Klassen sind vorerst ausgeblendet. So stören dich beim Prüfen Klasse für Klasse keine anderen Boxen. Leerst du die Auswahl, wird wieder alles angezeigt.
 </li></ol>
 <figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Annotationsbeispiel: Boxen zeichnen und jeder Box eine Klasse geben"><figcaption>Annotationsbeispiel: Boxen auf das Bild zeichnen und jeder Box eine Klasse geben. Auf diesem Baustellenfoto sind zwei Klassen annotiert: „Kein Schutzhelm“ (rot) und „Schutzhelm“ (grün).</figcaption></figure>
 <h3 id="s5-4">5.4 Instanzsegmentierung: Polygone zeichnen</h3>
@@ -1424,6 +1429,8 @@ MQTT: Serveradresse, Topic, Benutzername, Passwort (leer = keine Weiterleitung).
 </li><li>
 <strong>Felddaten-Rückfluss</strong>: Bilder, bei denen das Modell unsicher ist (Konfidenz im eingestellten Bereich), werden im Ordner <code>reflux/</code> des Servicepakets gespeichert.
 </li><li>
+<strong>Ordnermodus (optional)</strong>: Gib einen Ordner auf dem Rechner vor Ort an. Der Dienst überwacht ihn und erkennt neu hineingelegte Bilder und Videos automatisch (erst wenn eine Datei fertig abgelegt ist und sich nicht mehr ändert). Die Screenshots landen nach Unterordner (z. B. Bestellnummer) im Ordner <code>watch_results/</code> des Servicepakets, in <code>Ergebnisse.csv</code> kommt eine Zeile dazu, und was die Alarmregeln erfüllt, wird wie gewohnt gesendet. Das passt, wenn du jeden Tag die Videos neuer Bestellnummern in denselben Ordner kopierst und nicht jedes Mal Wulabel öffnen und die Stapelerkennung starten willst. Der Ordnermodus funktioniert auch ganz ohne Kameras.
+</li><li>
 Wähle unter <strong>Ausgabe nach</strong> den Ort und klicke auf <strong>Inferenz-Servicepaket erstellen</strong>; beim Erstellen wird „Schritt N / M“ angezeigt.
 </li><li>
 Kopiere den ganzen Ordner auf den Rechner vor Ort: Unter Windows doppelklickst du <code>run.bat</code>, unter Linux führst du <code>sh run.sh</code> aus. Die Konfiguration steht in <code>config.json</code>, die Erklärung in <code>README.md</code>. Der Rechner vor Ort braucht weder PyTorch noch Grafikkarte, nur onnxruntime, OpenCV und numpy. Beim ersten Start muss Python 3.9 oder neuer installiert sein, und diese Abhängigkeiten werden online installiert; bricht die Installation mittendrin ab, wird sie beim nächsten Start automatisch neu ausgeführt.
@@ -1471,7 +1478,15 @@ Aktivierst du <strong>In einen Ordner je Klasse kopieren</strong>, werden die Bi
 </li><li>
 Klicke auf <strong>Starten</strong>. Du kannst jederzeit auf <strong>Stoppen</strong> klicken; bereits erkannte Bilder werden trotzdem in die Tabelle geschrieben.
 </li><li>
-Am Ende siehst du, wie viele Bilder jede Klasse hat. Die Datei „Ergebnisse.csv“ im Ergebnisordner öffnest du direkt in Excel: eine Zeile pro Bild mit Datei, Ergebnis und höchstem Score, danach eine Spalte pro Klasse (bei Klassifizierung der Score, bei Erkennung die Anzahl der Funde). Bilder, die sich nicht lesen lassen, werden als „Fehler“ markiert.
+Am Ende siehst du, wie viele Bilder jede Klasse hat. Im Ergebnisordner liegen drei Dateien:
+<ul><li>
+„Ergebnisse.csv“ öffnest du direkt in Excel: eine Zeile pro Datei mit Datei, Ordner, Ergebnis und höchstem Score, danach eine Spalte pro Klasse (bei Klassifizierung der Score, bei Erkennung die Anzahl der Funde). Dateien, die sich nicht lesen lassen, werden als „Fehler“ markiert.
+</li><li>
+„Übersicht nach Bestellnummer.csv“: eine Zeile pro Unterordner (z. B. Bestellnummer) mit den Klassen, die in dieser Bestellung erkannt wurden, wie viele Dateien jeweils, und in wie vielen Dateien gar nichts erkannt wurde.
+</li><li>
+„Erkennungsbericht.html“: Mit <strong>HTML-Bericht öffnen</strong> siehst du ihn im Browser, nach Bestellnummer gruppiert, eine Zeile pro Datei mit Vorschaubild (bei Videos der Screenshot). So können auch Kollegen ohne die Software direkt hineinschauen (die Bilder müssen auf demselben Rechner liegen wie der Bericht).
+<p>Hakst du <strong>Bereits erkannte Dateien überspringen</strong> an, merkt sich der Ergebnisordner, welche Dateien schon erkannt wurden. Unveränderte Dateien werden nicht noch einmal erkannt, Tabellen und Bericht übernehmen das letzte Ergebnis. Das passt, wenn du jeden Tag neue Bestellnummern in denselben Ordner legst: Erkannt wird jedes Mal nur das Neue.</p>
+</li></ul>
 </li><li>
 Gibt es „unsichere“ Bilder (bei Erkennung „Keine Objekte“), klicke auf <strong>Die N unsicheren Bilder zum Annotieren ins Projekt aufnehmen</strong>, um sie ins aktuelle Projekt zu importieren, und dann auf <strong>Diesen Batch annotieren</strong>, um nur diese Bilder durchzugehen. Annotieren und neu trainieren – das Modell wird mit der Zeit immer genauer.
 </li></ol>
@@ -1486,9 +1501,19 @@ Für jede gefundene Klasse wird ein Screenshot gespeichert (der Frame mit dem h�
 Aktivierst du <strong>Video-Screenshots neben dem jeweiligen Video speichern</strong>, landen die Screenshots im Ordner „Erkennungs-Screenshots“ neben jedem Video, z. B. <code>1367524416106/Erkennungs-Screenshots/Lüfterflügel beschädigt_00m12s_0.93.jpg</code>, und du musst sie nicht mehr von Hand zurückkopieren. Diese Ordner werden beim nächsten Erkennen automatisch übersprungen.
 </li><li>
 Ist <strong>In einen Ordner je Klasse kopieren</strong> aktiviert, wird bei Videos der Screenshot der jeweiligen Klasse kopiert, mit der Bestellnummer vor dem Dateinamen, z. B. <code>Ergebnisse/Lüfterflügel beschädigt/1367524416106_Lüfterflügel beschädigt_00m12s_0.93.jpg</code>. Das Video selbst wird nicht kopiert.
+</li><li>
+Willst du keine Boxen in den Screenshots, deaktiviere <strong>Rahmen und Klassen in die Screenshots zeichnen</strong>; dann wird das unveränderte Bild gespeichert.
 </li></ul>
 </li><li>
 Beim ersten Erkennen von Videos wird ffmpeg (etwa 90 MB) automatisch heruntergeladen.
+</li><li>
+<strong>Screenshots lassen sich zurückziehen und korrigieren</strong>: Jede Screenshot-Datei enthält das Originalbild ohne Boxen und die Ergebnisse dieser Erkennung. Such im Ordner die falsch erkannten Screenshots heraus und zieh sie auf die Seite „Daten“ (oder nimm „Bilder importieren“). Importiert wird das Originalbild, und die Ergebnisse werden automatisch zu Vorannotationen (gestrichelt). Du musst sie nur noch korrigieren, statt von vorn zu annotieren. Du kannst in den Erkennungsergebnissen auch auf <strong>Die N Video-Screenshots zum Annotieren ins Projekt aufnehmen</strong> klicken und alle auf einmal importieren. Wurde ein Screenshot über einen Messenger verschickt oder in einem Bildbearbeitungsprogramm neu gespeichert, geht das enthaltene Originalbild verloren. Dann wird das Bild mit den eingezeichneten Boxen importiert; nimm es nicht zum Training.
+</li><li>
+<strong>In der App prüfen</strong>: Klicke auf <strong>N Screenshots in der App prüfen</strong>. Es öffnet sich ein Raster; klick die falsch erkannten an, um sie zu markieren, und dann auf <strong>Die N falsch erkannten zum Annotieren ins Projekt aufnehmen</strong>. Importiert werden die Originalbilder, die Ergebnisse dienen als Vorannotationen. Du musst nichts im Ordner heraussuchen.
+</li><li>
+<strong>Niedrige Scores werden extra aufgelistet</strong>: Ergebnisse, deren höchster Score nur knapp über dem Schwellenwert liegt (höchstens 0.15 darüber), sind am häufigsten falsch. Mit <strong>Die N Bilder mit niedrigem Score zur Prüfung ins Projekt aufnehmen</strong> schaust du dir diese zuerst an – so wird das Modell am schnellsten genauer.
+</li><li>
+<strong>Videos, in denen gar nichts erkannt wurde</strong>, werden extra aufgelistet. In solchen Videos stecken oft neue Fälle, die das Modell noch nicht gelernt hat. Von jedem dieser Videos landen ein paar unveränderte Frames im Ordner „Keine Objekte“ (bei Klassifizierungsmodellen „Unsicher“) im Ergebnisordner. Mit <strong>N Frames aus diesen Videos zum Annotieren ins Projekt aufnehmen</strong> importierst du sie. Gibt es eine neue Klasse, leg sie auf der Seite „Annotieren“ an, annotiere die Bilder und trainiere neu.
 </li></ol>
 <h3 id="s14-7">14.7 Häufige Fragen</h3>
 <ul><li>

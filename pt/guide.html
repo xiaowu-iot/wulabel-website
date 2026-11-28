@@ -417,6 +417,7 @@ No final, aparece uma mensagem como "Conjunto de dados YOLO importado", com as c
 </li></ol>
 <h3 id="s4-5">4.5 Ações em lote, desfazer, excluir, limpar</h3>
 <p>Os cartões de estatística no topo da página Dados (Sem anotação, Anotadas, Ignoradas) são clicáveis: clique em um para ver só esse tipo de imagem e clique de novo para voltar a ver todas. Os botões de filtro logo abaixo funcionam da mesma forma.</p>
+<p>A lista suspensa <strong>Classe</strong>, ao lado dos botões de filtro, filtra por classe: escolha uma classe para ver só as imagens anotadas com ela (incluindo as pré-anotações do modelo). Também dá para escolher <strong>Com pré-anotações não confirmadas</strong> ou <strong>Sem nenhuma anotação</strong>. Depois clique em <strong>Anotar este lote (N imagens)</strong>: a página Anotar passa só por essas imagens e você confere classe por classe, bem mais rápido do que ver imagem por imagem. A lista <strong>Lote de importação</strong>, ao lado, mostra só as imagens de uma importação específica (as 50 últimas, em ordem de importação), por exemplo o lote que você acabou de adicionar pelo reconhecimento em lote.</p>
 <p>Tudo isso fica no menu <strong>Gerenciar</strong>:</p>
 <ul><li>
 <strong>Seleção em lote</strong>: entra no modo de seleção. Clique nas imagens para marcá-las; segure <span class="kbd">Shift</span> e clique em outra imagem para selecionar todo o intervalo entre elas. "Selecionar tudo nesta página" seleciona a página atual, e "Selecionar todas as N imagens" seleciona todas as imagens do filtro atual. Depois você pode:
@@ -426,6 +427,8 @@ No final, aparece uma mensagem como "Conjunto de dados YOLO importado", com as c
 <strong>Restaurar para sem anotação</strong>: as imagens que já têm anotações voltam a ficar como anotadas;
 </li><li>
 <strong>Ir para anotação</strong>: manda só as imagens selecionadas para a página Anotar, para anotar uma a uma;
+</li><li>
+<strong>Exportar imagens</strong>: copia os originais das imagens selecionadas para uma pasta (sem as anotações). Por exemplo, escolha antes "Sem nenhuma anotação" no filtro de classe, selecione todas e exporte para mandar para outra pessoa anotar ou guardar uma cópia à parte;
 </li><li>
 <strong>Dividir</strong>: mover para o conjunto de treino, de validação ou de teste (só vale para imagens anotadas; veja 10.1);
 </li><li>
@@ -520,6 +523,8 @@ Excluir: selecione a caixa e pressione <span class="kbd">Del</span> ou <span cla
 Mudar a classe: selecione a caixa e pressione uma tecla numérica, ou mude em "Objetos nesta imagem" à direita.
 </li><li>
 Pressione <span class="kbd">H</span> para ocultar / mostrar os nomes das classes nas caixas, o que ajuda quando há muitas caixas juntas.
+</li><li>
+Na lista suspensa acima de "Objetos nesta imagem", à direita, dá para escolher <strong>Mostrar só "classe"</strong>: na imagem aparecem só as caixas dessa classe e as outras classes ficam ocultas por enquanto, então as outras caixas não atrapalham quando você confere classe por classe. Limpe a seleção para mostrar tudo de novo.
 </li></ol>
 <figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Exemplo de anotação: desenhar caixas e escolher a classe"><figcaption>Exemplo de anotação: desenhe caixas na imagem e escolha a classe de cada uma. Nesta foto de obra foram anotadas duas classes: "sem capacete" (vermelho) e "capacete" (verde).</figcaption></figure>
 <h3 id="s5-4">5.4 Segmentação de instâncias: desenhar contornos</h3>
@@ -1424,6 +1429,8 @@ MQTT: endereço do servidor, tópico, usuário e senha (em branco, nada é envia
 </li><li>
 <strong>Retorno do campo</strong>: os quadros em que o modelo está inseguro (confiança dentro do intervalo definido) são salvos na pasta <code>reflux/</code> do pacote de serviço.
 </li><li>
+<strong>Modo pasta (opcional)</strong>: informe uma pasta do computador do local. O serviço fica de olho nela e reconhece automaticamente as imagens e vídeos novos colocados ali (só depois que o arquivo terminou de chegar e parou de mudar). As capturas são salvas por subpasta (por exemplo, número do pedido) na pasta <code>watch_results/</code> do pacote de serviço, uma linha é acrescentada a <code>resultados.csv</code> e o que passar nas regras de alarme é enviado normalmente. Serve bem para quem copia todo dia os vídeos dos pedidos novos para a mesma pasta, sem precisar abrir o Wulabel e rodar o reconhecimento em lote toda vez. Dá para usar só o modo pasta, sem câmeras.
+</li><li>
 Escolha o local em <strong>Gerar em</strong> e clique em <strong>Gerar pacote de serviço de inferência</strong>; durante a geração aparece "Etapa N / M".
 </li><li>
 Copie a pasta inteira para o computador do local: no Windows, dê um duplo clique em <code>run.bat</code>; no Linux, execute <code>sh run.sh</code>. A configuração fica em <code>config.json</code>, e as instruções, em <code>README.md</code>. O computador do local não precisa de PyTorch nem de GPU; só depende de onnxruntime, OpenCV e numpy. Na primeira execução é preciso ter o Python 3.9 ou mais novo instalado e conexão com a internet para instalar essas dependências; se a instalação falhar no meio, ela é refeita automaticamente na próxima execução.
@@ -1471,7 +1478,15 @@ Se marcar <strong>Copiar para uma pasta por classe</strong>, as imagens são cop
 </li><li>
 Clique em <strong>Iniciar</strong>. Dá para clicar em <strong>Parar</strong> a qualquer momento; o que já foi reconhecido é gravado na planilha do mesmo jeito.
 </li><li>
-No final, aparece quantas imagens cada classe tem. O "resultados.csv" na pasta de resultados abre direto no Excel: uma linha por imagem, com o arquivo, o resultado e a pontuação máxima, seguidos de uma coluna por classe (pontuação na classificação, quantidade encontrada na detecção). Imagens que não puderam ser lidas aparecem como "Erro".
+No final, aparece quantas imagens cada classe tem. Na pasta de resultados ficam três arquivos:
+<ul><li>
+"resultados.csv" abre direto no Excel: uma linha por arquivo, com o arquivo, a pasta em que ele está, o resultado e a pontuação máxima, seguidos de uma coluna por classe (pontuação na classificação, quantidade encontrada na detecção). Arquivos que não puderam ser lidos aparecem como "Erro".
+</li><li>
+"Resumo por pedido.csv": uma linha por subpasta (por exemplo, número do pedido), com as classes reconhecidas naquele pedido, em quantos arquivos cada uma e em quantos arquivos nada foi reconhecido.
+</li><li>
+"Relatório de reconhecimento.html": clique em <strong>Abrir relatório HTML</strong> para ver no navegador. Ele é agrupado por número do pedido, com uma linha por arquivo e uma miniatura (nos vídeos, a captura), então colegas que não usam o programa também conseguem ver direto (as imagens precisam estar no mesmo computador que o relatório).
+<p>Se você marcar <strong>Pular arquivos já reconhecidos</strong>, a pasta de resultados guarda quais arquivos já foram reconhecidos: os que não mudaram não são reconhecidos de novo, e as planilhas e o relatório reaproveitam o resultado anterior. Serve bem para quem acrescenta pedidos novos à mesma pasta todo dia: a cada vez só o que é novo é reconhecido.</p>
+</li></ul>
 </li><li>
 Se houver imagens "incertas" ("sem objetos" na detecção), clique em <strong>Adicionar as N imagens incertas ao projeto para anotar</strong> para importá-las para o projeto atual e depois em <strong>Anotar este lote</strong> para percorrer só essas imagens. Anote e treine de novo: o modelo melhora quanto mais você usa.
 </li></ol>
@@ -1486,9 +1501,19 @@ Para cada classe encontrada é salva uma captura (o quadro com a maior pontuaç�
 Se marcar <strong>Salvar as capturas dos vídeos junto de cada vídeo</strong>, as capturas vão para uma pasta "Capturas do reconhecimento" ao lado de cada vídeo, por exemplo <code>1367524416106/Capturas do reconhecimento/Pá do ventilador danificada_00m12s_0.93.jpg</code>, sem precisar copiá-las de volta à mão. Da próxima vez, essas pastas são puladas automaticamente.
 </li><li>
 Com <strong>Copiar para uma pasta por classe</strong> marcado, dos vídeos é copiada a captura de cada classe, com o número do pedido na frente do nome do arquivo, por exemplo <code>resultados/Pá do ventilador danificada/1367524416106_Pá do ventilador danificada_00m12s_0.93.jpg</code>; o vídeo em si não é copiado.
+</li><li>
+Se não quiser caixas nas capturas, desmarque <strong>Desenhar caixas e classes nas capturas</strong>; o quadro é salvo do jeito que está.
 </li></ul>
 </li><li>
 Na primeira vez que você reconhece vídeos, o ffmpeg (cerca de 90 MB) é baixado automaticamente.
+</li><li>
+<strong>As capturas podem ser arrastadas de volta para corrigir</strong>: cada arquivo de captura guarda o quadro original sem caixas e os resultados deste reconhecimento. Separe na pasta as capturas com erro e arraste-as para a página Dados (ou use "Importar imagens"): é importado o quadro original, e os resultados viram pré-anotações (tracejadas), então basta corrigir em vez de anotar do zero. Você também pode clicar em <strong>Adicionar as N capturas dos vídeos ao projeto para anotar</strong> nos resultados para importar o lote inteiro. Se uma captura foi enviada por um aplicativo de mensagens ou salva de novo num editor de fotos, o quadro original que ela trazia se perde e o que é importado é a imagem com as caixas desenhadas; não a use para treinar.
+</li><li>
+<strong>Revisar no aplicativo</strong>: clique em <strong>Revisar N capturas no aplicativo</strong> para abrir uma grade, clique nas que estão erradas para marcá-las e depois em <strong>Adicionar as N erradas ao projeto para anotar</strong>. São importados os quadros originais, com os resultados como pré-anotações. Não precisa separá-las na pasta.
+</li><li>
+<strong>Pontuações baixas aparecem à parte</strong>: resultados cuja pontuação máxima fica só um pouco acima do limiar (até 0.15) são os que mais erram. Clique em <strong>Adicionar as N imagens com pontuação baixa ao projeto para revisar</strong> para ver esse lote primeiro; é o jeito mais rápido de melhorar a precisão.
+</li><li>
+<strong>Os vídeos em que nada foi reconhecido</strong> aparecem numa lista à parte. Eles costumam mostrar situações novas que o modelo não aprendeu. De cada um, alguns quadros originais vão para a pasta "Sem objetos" (nos modelos de classificação, "Incerta") dentro da pasta de resultados; clique em <strong>Adicionar N quadros destes vídeos ao projeto para anotar</strong> para importá-los. Se houver uma classe nova, adicione-a na página Anotar, anote e treine de novo.
 </li></ol>
 <h3 id="s14-7">14.7 Perguntas frequentes</h3>
 <ul><li>

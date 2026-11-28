@@ -417,6 +417,7 @@ Al terminar verás, por ejemplo, «Conjunto de datos YOLO importado» y qué cla
 </li></ol>
 <h3 id="s4-5">4.5 Acciones en lote, deshacer, eliminar, vaciar</h3>
 <p>Las tarjetas de estadísticas de la parte superior de la página Datos (Sin anotar, Anotadas, Omitida) se pueden pulsar: un clic muestra solo ese tipo de imágenes y otro clic vuelve a mostrar todas. Los botones de filtro de debajo funcionan igual.</p>
+<p>El desplegable <strong>Clase</strong>, junto a los botones de filtro, filtra por clase: elige una clase para ver solo las imágenes anotadas con ella (incluidas las preanotaciones del modelo). También puedes elegir <strong>Con preanotaciones sin confirmar</strong> o <strong>Sin ninguna anotación</strong>. Después haz clic en <strong>Anotar este lote (N imágenes)</strong>: la página Anotar solo recorre esas imágenes y puedes revisar clase por clase, mucho más rápido que ir imagen por imagen. El desplegable <strong>Lote de importación</strong>, a su lado, muestra solo las imágenes de una importación concreta (las últimas 50, ordenadas por fecha de importación), por ejemplo el lote que acabas de añadir desde el reconocimiento por lotes.</p>
 <p>Todo está en el menú <strong>Gestionar</strong>:</p>
 <ul><li>
 <strong>Selección múltiple</strong>: entra en el modo de selección; haz clic en las imágenes para marcarlas. Mantén pulsado <span class="kbd">Shift</span> y haz clic en otra imagen para seleccionar todo el tramo intermedio. «Seleccionar toda la página» selecciona esta página y «Seleccionar las N imágenes» selecciona todas las imágenes del filtro actual. Después puedes:
@@ -426,6 +427,8 @@ Al terminar verás, por ejemplo, «Conjunto de datos YOLO importado» y qué cla
 <strong>Restaurar a sin anotar</strong>: las imágenes que ya tienen anotaciones vuelven a «Anotadas»;
 </li><li>
 <strong>Ir a anotar</strong>: envía solo las imágenes seleccionadas a la página Anotar para anotarlas una a una;
+</li><li>
+<strong>Exportar imágenes</strong>: copia los originales de las imágenes seleccionadas a una carpeta (sin anotaciones). Por ejemplo, elige primero «Sin ninguna anotación» en el filtro de clase, selecciona todas y expórtalas para mandárselas a otra persona para que las anote o para guardar una copia aparte;
 </li><li>
 <strong>Dividir</strong>: moverlas al conjunto de entrenamiento, de validación o de prueba (solo afecta a las imágenes anotadas; ver 10.1);
 </li><li>
@@ -520,6 +523,8 @@ Eliminar: selecciona el cuadro y pulsa <span class="kbd">Del</span> o <span clas
 Cambiar la clase: selecciona el cuadro y pulsa una tecla numérica, o cámbiala en «Objetos de esta imagen», a la derecha.
 </li><li>
 Pulsa <span class="kbd">H</span> para ocultar / mostrar el nombre de la clase sobre los cuadros; viene bien cuando hay muchos cuadros juntos.
+</li><li>
+En el desplegable que hay encima de «Objetos de esta imagen», a la derecha, puedes elegir <strong>Solo «clase»</strong>: en la imagen solo se ven los cuadros de esa clase y las demás quedan ocultas por ahora, así los otros cuadros no molestan mientras revisas clase por clase. Si lo vacías, se vuelve a mostrar todo.
 </li></ol>
 <figure class="fig"><img src="../images/guide/label-annotate.jpg" alt="Ejemplo de anotación: dibujar cuadros y elegir su clase"><figcaption>Ejemplo de anotación: dibuja cuadros en la imagen y elige una clase para cada uno. En esta foto de una obra se han anotado dos clases a la vez: «Sin casco» (rojo) y «Casco» (verde).</figcaption></figure>
 <h3 id="s5-4">5.4 Segmentación de instancias: dibujar contornos</h3>
@@ -1424,6 +1429,8 @@ MQTT: dirección del servidor, tema, usuario y contraseña (si lo dejas vacío, 
 </li><li>
 <strong>Retorno de datos de campo</strong>: los fotogramas en los que el modelo tiene dudas (confianza dentro del rango configurado) se guardan en la carpeta <code>reflux/</code> del paquete de servicio.
 </li><li>
+<strong>Modo carpeta (opcional)</strong>: indica una carpeta del equipo de destino. El servicio la vigila y reconoce automáticamente las imágenes y videos nuevos que se pongan en ella (cuando el archivo ya está copiado y no cambia). Las capturas se guardan por subcarpeta (por ejemplo, número de pedido) en la carpeta <code>watch_results/</code> del paquete de servicio, se añade una fila a <code>resultados.csv</code> y lo que cumpla las reglas de alarma se envía como siempre. Viene bien si cada día copias los videos de los pedidos nuevos a la misma carpeta y no quieres abrir Wulabel y lanzar el reconocimiento por lotes cada vez. Puedes usar solo el modo carpeta, sin conectar cámaras.
+</li><li>
 Elige la ubicación en <strong>Generar en</strong> y haz clic en <strong>Generar paquete de servicio de inferencia</strong>; durante la generación verás «Paso N / M».
 </li><li>
 Copia la carpeta entera al equipo de destino: en Windows, haz doble clic en <code>run.bat</code>; en Linux, ejecuta <code>sh run.sh</code>. La configuración está en <code>config.json</code> y las instrucciones en <code>README.md</code>. El equipo de destino no necesita PyTorch ni GPU; solo depende de onnxruntime, OpenCV y numpy. La primera ejecución necesita Python 3.9 o superior y conexión a internet para instalar estas dependencias; si la instalación falla a medias, se reinstalan automáticamente en la siguiente ejecución.
@@ -1471,7 +1478,15 @@ Si marcas <strong>Copiar a una carpeta por clase</strong>, las imágenes se copi
 </li><li>
 Haz clic en <strong>Empezar</strong>. Puedes hacer clic en <strong>Detener</strong> en cualquier momento; lo ya reconocido se escribe igualmente en la tabla.
 </li><li>
-Al terminar verás cuántas imágenes tiene cada clase. El archivo «resultados.csv» de la carpeta de resultados se abre directamente en Excel: una fila por imagen, con el archivo, el resultado y la puntuación máxima, y después una columna por clase (la puntuación en clasificación, el número de objetos encontrados en detección). Las imágenes que no se pueden leer se marcan como «Error».
+Al terminar verás cuántas imágenes tiene cada clase. En la carpeta de resultados hay tres archivos:
+<ul><li>
+«resultados.csv» se abre directamente en Excel: una fila por archivo, con el archivo, la carpeta donde está, el resultado y la puntuación máxima, y después una columna por clase (la puntuación en clasificación, el número de objetos encontrados en detección). Los archivos que no se pueden leer se marcan como «Error».
+</li><li>
+«Resumen por pedido.csv»: una fila por subcarpeta (por ejemplo, número de pedido), con las clases reconocidas en ese pedido, en cuántos archivos cada una y en cuántos no se reconoció nada.
+</li><li>
+«Informe de reconocimiento.html»: haz clic en <strong>Abrir informe web</strong> para verlo en el navegador. Está agrupado por número de pedido, con una fila por archivo y una miniatura (en los videos, la captura), así que los compañeros que no usan el programa también pueden verlo directamente (las imágenes tienen que estar en el mismo equipo que el informe).
+<p>Si marcas <strong>Omitir archivos ya reconocidos</strong>, la carpeta de resultados recuerda qué archivos se han reconocido: los que no han cambiado no se vuelven a reconocer y las tablas y el informe reutilizan el resultado anterior. Viene bien si cada día añades pedidos nuevos a la misma carpeta: cada vez solo se reconoce lo nuevo.</p>
+</li></ul>
 </li><li>
 Si hay imágenes «dudosas» («sin objetos» en detección), haz clic en <strong>Añadir las N imágenes dudosas al proyecto para anotarlas</strong> para importarlas al proyecto actual y luego en <strong>Anotar este lote</strong> para recorrer solo esas imágenes. Anótalas y vuelve a entrenar: el modelo mejora cuanto más lo usas.
 </li></ol>
@@ -1486,9 +1501,19 @@ Por cada clase encontrada se guarda una captura (el fotograma con la puntuación
 Si marcas <strong>Guardar las capturas de video junto a cada video</strong>, las capturas se guardan en una carpeta «Capturas de reconocimiento» junto a cada video, por ejemplo <code>1367524416106/Capturas de reconocimiento/Aspa del ventilador dañada_00m12s_0.93.jpg</code>, y no hace falta copiarlas a mano. La próxima vez estas carpetas se omiten automáticamente.
 </li><li>
 Con <strong>Copiar a una carpeta por clase</strong> marcado, de los videos se copia la captura de cada clase, con el número de pedido delante del nombre del archivo, por ejemplo <code>resultados/Aspa del ventilador dañada/1367524416106_Aspa del ventilador dañada_00m12s_0.93.jpg</code>; el video en sí no se copia.
+</li><li>
+Si no quieres cuadros en las capturas, desmarca <strong>Dibujar cuadros y clases en las capturas</strong> y se guarda el fotograma tal cual.
 </li></ul>
 </li><li>
 La primera vez que reconoces videos se descarga ffmpeg automáticamente (unos 90 MB).
+</li><li>
+<strong>Las capturas se pueden volver a arrastrar para corregirlas</strong>: cada archivo de captura lleva dentro el fotograma original sin cuadros y los resultados de este reconocimiento. Busca en la carpeta las capturas mal reconocidas y arrástralas a la página Datos (o usa «Importar imágenes»): se importa el fotograma original y los resultados pasan a ser preanotaciones (línea discontinua), así que solo tienes que corregirlas en vez de anotar desde cero. También puedes hacer clic en <strong>Añadir las N capturas de video al proyecto para anotarlas</strong> en los resultados para importar todo el lote. Si una captura se envió por una aplicación de mensajería o se volvió a guardar con un editor de fotos, pierde el fotograma original y lo que se importa es la imagen con los cuadros dibujados; no la uses para entrenar.
+</li><li>
+<strong>Revisar en la aplicación</strong>: haz clic en <strong>Revisar N capturas en la aplicación</strong> para abrir una cuadrícula, haz clic en las mal reconocidas para marcarlas y luego en <strong>Añadir las N erróneas al proyecto para anotarlas</strong>. Se importan los fotogramas originales, con los resultados como preanotaciones. No hace falta buscarlas en la carpeta.
+</li><li>
+<strong>Las puntuaciones bajas aparecen aparte</strong>: los resultados cuya puntuación máxima apenas supera el umbral (por menos de 0.15) son los que más fallan. Haz clic en <strong>Añadir las N imágenes con puntuación baja al proyecto para revisarlas</strong> para ver primero ese lote; es la forma más rápida de mejorar la precisión.
+</li><li>
+<strong>Los videos en los que no se reconoció nada</strong> aparecen aparte. Suelen mostrar situaciones nuevas que el modelo no ha aprendido. De cada uno se guardan unos cuantos fotogramas originales en la carpeta «Sin objetos» (en modelos de clasificación, «Dudosa») de la carpeta de resultados; haz clic en <strong>Añadir N fotogramas de estos videos al proyecto para anotarlos</strong> para importarlos. Si hay una clase nueva, añádela en la página Anotar, anota y vuelve a entrenar.
 </li></ol>
 <h3 id="s14-7">14.7 Preguntas frecuentes</h3>
 <ul><li>
