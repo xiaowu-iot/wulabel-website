@@ -138,7 +138,7 @@ Windows: tải <code>Wulabel_&lt;phiên-bản&gt;_x64-setup.exe</code>, nhấp �
 </li><li>
 Mac: tải <code>Wulabel_&lt;phiên-bản&gt;_universal.dmg</code>, nhấp đúp để mở, rồi kéo Wulabel vào thư mục “Ứng dụng” (Applications).
 </li><li>
-Linux (từ v0.4.0): tải <code>Wulabel_&lt;phiên-bản&gt;_amd64.deb</code>, chạy <code>sudo apt install ./Wulabel_&lt;phiên-bản&gt;_amd64.deb</code> trong terminal, cài xong thì mở <strong>Wulabel</strong> từ menu ứng dụng. Bạn cũng có thể tải <code>.AppImage</code>, chạy <code>chmod +x Wulabel_&lt;phiên-bản&gt;_amd64.AppImage</code> rồi nhấp đúp để chạy, không cần cài. Máy ARM (Phytium, Kunpeng) thì tải <code>Wulabel_&lt;phiên-bản&gt;_arm64.deb</code> hoặc <code>Wulabel_&lt;phiên-bản&gt;_aarch64.AppImage</code> (từ v0.4.2), cách dùng giống hệt.
+Linux (từ v0.4.0): tải <code>Wulabel_&lt;phiên-bản&gt;_amd64.deb</code>, chạy <code>sudo apt install ./Wulabel_&lt;phiên-bản&gt;_amd64.deb</code> trong terminal, cài xong thì mở <strong>Wulabel</strong> từ menu ứng dụng. Bạn cũng có thể tải <code>.AppImage</code>, chạy <code>chmod +x Wulabel_&lt;phiên-bản&gt;_amd64.AppImage</code> rồi nhấp đúp để chạy, không cần cài (trên Ubuntu 24.04 nếu AppImage không mở được, hãy chạy <code>sudo apt install libfuse2t64</code> trước, hoặc dùng luôn bản .deb). Máy ARM (Phytium, Kunpeng) thì tải <code>Wulabel_&lt;phiên-bản&gt;_arm64.deb</code> hoặc <code>Wulabel_&lt;phiên-bản&gt;_aarch64.AppImage</code> (từ v0.4.2), cách dùng giống hệt.
 </li></ol>
 <ul><li>
 Yêu cầu hệ thống: Windows 10 / 11 (64 bit); macOS 11 trở lên (chạy được cả trên chip Apple và Intel); Linux x86_64 (Ubuntu 22.04 trở lên, Debian 12, UOS, Kylin trên máy x86…); Linux ARM64 (từ v0.4.2, Kylin, UOS… trên máy Phytium, Kunpeng; tải tệp có <code>arm64</code> hoặc <code>aarch64</code> trong tên).
@@ -188,7 +188,7 @@ Bản CPU: không có GPU NVIDIA.
 </li></ul>
 </li></ul>
 </li><li>
-(Không bắt buộc) <strong>Vị trí cài đặt</strong>: mặc định cài vào thư mục dữ liệu cục bộ trên ổ C. Nếu ổ C sắp đầy, nhấn chọn để chuyển sang ổ còn nhiều dung lượng, rồi nhấn <strong>Lưu</strong>.
+(Không bắt buộc) <strong>Vị trí cài đặt</strong>: mặc định cài vào thư mục dữ liệu cục bộ trên ổ C. Nếu ổ C sắp đầy, nhấn chọn để chuyển sang ổ còn nhiều dung lượng (chọn xong là tự động lưu).
 </li><li>
 Nhấn <strong>Cài đặt một chạm</strong>. Bản GPU khoảng 3 GB, sẽ tự tải uv, Python 3.11, PyTorch, trên giao diện hiện “Bước N/5” cùng tiến độ tải và thời gian còn lại. Chỉ cần cài một lần.
 <ul><li>
@@ -206,7 +206,7 @@ Khi thiếu các thành phần như numpy, onnx, opencv, phần mềm sẽ liệ
 Đã cài bản GPU nhưng GPU không dùng được thì sẽ hiện thông báo màu vàng “GPU không dùng được, hiện đang huấn luyện bằng CPU”.
 </li></ul>
 </li><li>
-Khi cài đặt thất bại, có thể nhấn ngay <strong>Phản hồi lỗi này</strong> trong hộp thoại báo lỗi, nhật ký cài đặt sẽ được tự động đính kèm.
+Khi cài đặt thất bại, hộp thoại sẽ đưa ra cách xử lý theo nguyên nhân lỗi: mạng kém thì nhấn <strong>Đo tốc độ và đề xuất</strong> để đổi nguồn tải rồi cài lại; ổ đĩa không đủ dung lượng thì đổi vị trí cài đặt sang ổ còn nhiều chỗ trống. Không giải quyết được thì nhấn <strong>Phản hồi lỗi này</strong>, nhật ký cài đặt sẽ được tự động đính kèm. Khi huấn luyện bị lỗi mà phần mềm không nhận ra nguyên nhân, thông báo lỗi cũng có nút <strong>Phản hồi lỗi này</strong>.
 </li></ol>
 <div class="note">
 <p>Môi trường huấn luyện là độc lập, không ảnh hưởng đến các bản Python khác trong hệ thống.</p>
@@ -307,6 +307,7 @@ Nhấn <strong>Tạo</strong>, sẽ hiện thông báo “Đã tạo dự án �
 <tr><td>Phân loại cảnh: ban ngày / ban đêm, trong nhà / ngoài trời</td><td>Phân loại ảnh</td><td>Như trên</td></tr>
 <tr><td>Hàng trả lại trên sàn thương mại điện tử, xác định loại hư hỏng (cánh quạt hỏng, bụi bẩn, thiếu phụ kiện…)</td><td>Phân loại đa nhãn</td><td>Mỗi ảnh chọn hết các hư hỏng nhìn thấy, ảnh không có vấn đề thì chọn “Mới nguyên”</td></tr>
 <tr><td>Gắn thuộc tính cho ảnh sản phẩm (màu sắc, kiểu dáng, có bao bì hay không)</td><td>Phân loại đa nhãn</td><td>Mỗi ảnh chọn hết các thuộc tính phù hợp</td></tr>
+<tr><td>Ảnh chụp các công đoạn thi công: là công đoạn nào, chụp có đúng yêu cầu không</td><td>Phân loại đa nhãn</td><td>Mỗi ảnh chọn nó thuộc hạng mục nào (số đo của máy đo điện trở đất, chiều dài hố móng…), ảnh chụp có vấn đề thì chọn thêm vấn đề (số đo không rõ, không chụp được điểm đầu…)</td></tr>
 </tbody></table></div>
 <p>Những trường hợp dễ chọn nhầm:</p>
 <ul><li>
@@ -321,11 +322,27 @@ Nhấn <strong>Tạo</strong>, sẽ hiện thông báo “Đã tạo dự án �
 <strong>Ảnh dùng để huấn luyện</strong>: đừng đưa thẳng ảnh so sánh ghép lại, ảnh có vẽ vòng đỏ hoặc chữ đánh dấu vào huấn luyện, mô hình có thể học thành “có vòng đỏ là có vấn đề”. Cố gắng dùng ảnh gốc.
 </li></ul>
 <p>Nếu chưa chắc, hãy tạo một dự án nhỏ, gán nhãn vài chục ảnh, thử huấn luyện một lần rồi xem kết quả đánh giá mới quyết định.</p>
+<h3>Cần gán nhãn bao nhiêu ảnh, ảnh đạt và không đạt theo tỷ lệ nào</h3>
+<ul><li>
+<strong>Không có tỷ lệ cố định</strong>. Trước tiên mỗi lớp gán nhãn 50~100 ảnh rồi huấn luyện một lần, sang trang Đánh giá xem lớp nào kém thì bổ sung ảnh cho lớp đó; muốn ổn định thì mỗi lớp từ 200 ảnh trở lên.
+</li><li>
+<strong>Số ảnh giữa các lớp đừng chênh nhau quá nhiều</strong>, lớp nhiều nhất đừng gấp quá 5~10 lần lớp ít nhất. Ảnh không đạt thường ít, cố gắng gom đủ ít nhất một phần ba số ảnh đạt; thật sự không đủ thì thà dùng ít ảnh đạt đi một chút, cũng đừng để mô hình gần như chỉ thấy ảnh đạt.
+</li><li>
+<strong>Kiểu ảnh không đạt nào cũng phải có</strong>: số đo không rõ, không chụp được điểm đầu, chụp lệch, chụp mờ… mỗi kiểu gom một ít. Mô hình chỉ thấy một loại vấn đề thì sẽ không nhận ra các vấn đề khác.
+</li><li>
+<strong>Dùng ảnh thật</strong>: cùng điện thoại, khoảng cách, ánh sáng như ảnh sau này cần nhận diện. Đừng trộn ảnh lấy trên mạng hay ảnh đã vẽ dấu vào.
+</li></ul>
+<p>Có hai loại kiểm tra mà mô hình nhận diện không làm được, đừng trông vào việc gán nhãn để giải quyết:</p>
+<ul><li>
+<strong>Đọc số rồi xét có đạt chuẩn không</strong>: giá trị điện trở, đường kính cốt thép, chiều dài, rộng, sâu của hố móng trong ảnh có đạt giá trị thiết kế không, phải đọc được con số trước rồi mới so với tiêu chuẩn. Mô hình nhận diện nhìn ra được “đã chụp số đo của thiết bị”, “số đo có rõ không”, nhưng không đọc được giá trị cụ thể. Loại kiểm tra này cần làm thêm nhận dạng chữ (OCR), hoặc để người xem.
+</li><li>
+<strong>Quy tắc về thời lượng, số ảnh</strong>: video có dài quá 30 giây không, mỗi hạng mục đã chụp đủ chưa, dùng chương trình kiểm tra trực tiếp là được, không cần huấn luyện mô hình.
+</li></ul>
 <h3 id="s3-2">3.2 Mở dự án</h3>
 <ul><li>
 Nhấp một lần vào dự án trong danh sách <strong>Dự án gần đây</strong> để mở; danh sách hiện thời gian mở gần nhất của từng dự án.
 </li><li>
-Dự án không có trong danh sách thì nhấn <strong>Mở dự án…</strong> rồi chọn thư mục dự án.
+Dự án không có trong danh sách thì nhấn <strong>Mở dự án…</strong> rồi chọn thư mục dự án. Nếu thư mục chọn là một thư mục ảnh (không phải dự án), phần mềm sẽ hỏi có muốn tạo dự án mới từ các ảnh trong đó không; nhấn đồng ý sẽ mở hộp thoại “Dự án mới”, tạo xong sẽ tự động nhập các ảnh này.
 </li><li>
 Nếu thư mục dự án đã bị di chuyển, danh sách sẽ báo “Không tìm thấy thư mục”: nhấn <strong>Định vị lại…</strong> và chọn vị trí mới của nó là dùng tiếp được; nếu thư mục đã bị xóa thì nhấn “Gỡ khỏi danh sách” (không xóa tệp).
 </li></ul>
@@ -333,25 +350,25 @@ Nếu thư mục dự án đã bị di chuyển, danh sách sẽ báo “Không 
 <p>Nhấn <strong>Dữ liệu</strong> ở bên trái.</p>
 <h3 id="s4-1">4.1 Nhập ảnh hoặc thư mục</h3>
 <ol><li>
-Trước tiên, chọn cách nhập ở đầu trang:
-<ul><li>
-<strong>Sao chép vào dự án</strong>: ảnh được chép vào thư mục dự án, có thể mang cả dự án đi nơi khác (khuyên dùng);
+Cách nhập mặc định là <strong>Sao chép vào dự án</strong>: ảnh được chép vào thư mục dự án, có thể mang cả dự án đi nơi khác (khuyên dùng). Nếu không muốn tốn thêm dung lượng, nhấn <strong>Thiết lập nhập</strong> rồi đổi sang <strong>Chỉ tham chiếu đường dẫn gốc</strong>: chỉ ghi lại vị trí gốc của ảnh, nhưng không được di chuyển ảnh gốc (khi đó trên nút sẽ ghi “Thiết lập nhập (chỉ tham chiếu đường dẫn gốc)”).
 </li><li>
-<strong>Chỉ tham chiếu đường dẫn gốc</strong>: chỉ ghi lại vị trí gốc của ảnh, không tốn thêm dung lượng, nhưng không được di chuyển ảnh gốc.
-</li></ul>
-</li><li>
-Nhập:
+Nhập (khi dự án chưa có ảnh, giữa trang là một thẻ nhập, các cách nhập dưới đây đều có trên thẻ đó):
 <ul><li>
 Nhấn <strong>Nhập thư mục</strong>, chọn một thư mục (sẽ tự tìm ảnh trong các thư mục con);
+</li><li>
+Dự án phân loại, đa nhãn: nếu thư mục đã chọn có từ hai thư mục con chứa ảnh trở lên (ví dụ <code>dat/</code>, <code>loi/</code>), phần mềm sẽ hỏi <strong>Dùng tên thư mục làm lớp để gán nhãn luôn?</strong>, nhấn <strong>Đã chia lớp theo thư mục</strong> là không cần gán nhãn từng ảnh nữa; nhấn <strong>Chỉ nhập ảnh</strong> để nhập như bình thường;
 </li><li>
 Hoặc nhấn <strong>Thêm cách nhập → Nhập tệp ảnh</strong>, chọn vài ảnh;
 </li><li>
 Hoặc <strong>kéo thả</strong> thẳng ảnh, thư mục <strong>vào cửa sổ</strong>, khi thấy “Thả chuột để nhập ảnh hoặc video” thì thả ra. Nếu kéo vào là tệp video, hộp thoại “Trích khung hình từ video” sẽ mở ra ngay (xem 4.2).
 </li></ul>
 </li><li>
+Ảnh HEIC của iPhone, ảnh RAW của máy ảnh (DNG, CR2, NEF…) và GIF hiện chưa được hỗ trợ, khi nhập sẽ bị bỏ qua và phần mềm cho biết đã bỏ qua bao nhiêu ảnh; với HEIC, có thể vào “Cài đặt → Camera → Định dạng” trên iPhone và chọn “Tương thích nhất”, hoặc chuyển sang JPG trước.
+</li><li>
 Trong lúc nhập, tiến độ hiện theo hai giai đoạn: trước là “Đã xử lý N / M ảnh (tính dấu vân tay, tạo ảnh thu nhỏ)”, sau là “Đang sao chép và ghi N / M ảnh” (khi chỉ tham chiếu đường dẫn gốc thì là “Đang ghi vào dự án”). Nhập một lần vài chục nghìn ảnh cũng không bị treo, trong lúc nhập vẫn xem ảnh thu nhỏ như thường. Chọn nhầm thì có thể nhấn <strong>Dừng</strong>, các ảnh đã xử lý vẫn được đưa vào dự án như thường. Xong sẽ báo đã thêm bao nhiêu ảnh, bỏ qua bao nhiêu ảnh trùng; nhấn <strong>Bắt đầu gán nhãn</strong> trong thông báo để chuyển thẳng sang trang Gán nhãn.
 </li></ol>
 <p>Khi nhập, phần mềm tự <strong>loại trùng theo nội dung</strong> (cùng một ảnh không bị nhập hai lần) và <strong>xoay đúng chiều</strong> theo thông tin EXIF của ảnh.</p>
+<p>Sau khi nhập, mục “Bước tiếp theo” ở phía trên trang sẽ hướng dẫn cách gán nhãn theo loại dự án: chưa có lớp thì thêm lớp trước; khi lớp nào cũng đã gán đủ số lượng (phân loại mỗi lớp 20 ảnh, phát hiện mỗi lớp 30 khung), nút sẽ đổi thành <strong>Đi huấn luyện</strong>.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Ảnh mẫu cảnh tuần tra"><figcaption>Ví dụ: ảnh cảnh tuần tra đã nhập — xe đỗ chắn lối thoát hiểm, xe điện vào thang máy, không đội mũ bảo hộ, thú cưng đi vào, hút thuốc, khói và lửa…</figcaption></figure>
 <h3 id="s4-2">4.2 Nhập video (trích khung hình)</h3>
 <ol><li>
@@ -359,9 +376,9 @@ Nhấn <strong>Thêm cách nhập → Nhập video (trích khung hình)</strong>
 </li><li>
 Trong hộp thoại “Trích khung hình từ video”, thiết lập:
 <ul><li>
-<strong>Mỗi N giây trích 1 khung hình</strong>: đối tượng thay đổi chậm thì đặt khoảng cách dài hơn, tránh ra một loạt ảnh gần như giống nhau;
+<strong>Mỗi N giây trích 1 khung hình</strong> (mặc định 2 giây): đối tượng thay đổi chậm thì đặt khoảng cách dài hơn, tránh ra một loạt ảnh gần như giống nhau, cùng một cảnh trích quá nhiều thì gán nhãn cũng không có ích mấy;
 </li><li>
-<strong>Tối đa mỗi video N khung hình</strong> (0 = không giới hạn).
+<strong>Tối đa mỗi video N khung hình</strong> (mặc định 200, 0 = không giới hạn). Nếu đã tải ffmpeg rồi, bên dưới sẽ hiện “Dự kiến khoảng N ảnh”.
 </li></ul>
 </li><li>
 Nhấn <strong>Bắt đầu trích khung hình</strong>. Lần đầu dùng sẽ tự tải ffmpeg (khoảng 90 MB), sau đó không cần tải lại. Đặt sai tham số thì có thể nhấn <strong>Dừng</strong>, các khung hình đã trích ra vẫn được nhập như thường.
@@ -495,7 +512,7 @@ Vào trang Gán nhãn để kiểm tra: xóa khung báo nhầm (ảnh không có
 <p>Mọi thay đổi đều được <strong>tự động lưu</strong>, không cần lưu thủ công.</p>
 <h3 id="s5-2">5.2 Thêm và quản lý lớp</h3>
 <ol><li>
-Trong khối “Lớp” bên phải, gõ vào ô “Tên lớp mới, nhấn Enter để thêm”, ví dụ “mũ bảo hộ”, rồi nhấn Enter.
+Trong khối “Lớp” bên phải, gõ vào ô “Tên lớp mới, nhấn Enter để thêm”, ví dụ “mũ bảo hộ”, rồi nhấn Enter. Khi dự án chưa có lớp nào, giữa màn hình sẽ hiện thẻ “Bước 1: thêm thứ cần tìm (lớp)”, gõ thẳng vào thẻ đó cũng được. Dự án phân loại cần ít nhất hai lớp (ví dụ “đạt”, “lỗi”), ảnh đạt cũng phải gán nhãn; dự án đa nhãn cần thêm một lớp như “bình thường” cho các ảnh không có vấn đề.
 </li><li>
 9 lớp đầu có thể đổi nhanh bằng phím số <span class="kbd">1–9</span>, lớp hiện tại được tô sáng.
 </li><li>
@@ -516,11 +533,11 @@ Nhấn <span class="kbd">1–9</span> để chọn lớp.
 </li><li>
 Nhấn <span class="kbd">R</span> (hoặc nhấn công cụ vẽ khung bên trái), rồi <strong>giữ chuột và kéo ra một khung</strong> trên đối tượng.
 </li><li>
-Điều chỉnh: nhấn <span class="kbd">V</span> để chuyển sang công cụ chọn, nhấp vào khung rồi kéo để di chuyển, kéo cạnh và góc để đổi kích thước.
+Điều chỉnh: khung vừa vẽ xong đang được chọn sẵn, kéo các tay nắm ở cạnh và góc là đổi được kích thước; nhấn giữ kéo ở trong hay ngoài khung đều là vẽ khung mới, nên các đối tượng lồng nhau cũng dễ vẽ. Muốn di chuyển hoặc chỉnh khung khác thì nhấn <span class="kbd">V</span> để chuyển sang công cụ chọn rồi nhấp vào khung đó.
 </li><li>
 Xóa: chọn khung rồi nhấn <span class="kbd">Del</span> hoặc <span class="kbd">Backspace</span>; nhấn <span class="kbd">Esc</span> để bỏ chọn.
 </li><li>
-Đổi lớp: chọn khung rồi nhấn phím số, hoặc đổi trong “Đối tượng trong ảnh” bên phải.
+Đổi lớp: nhấn <span class="kbd">V</span> chọn khung rồi nhấn phím số, hoặc đổi trong “Đối tượng trong ảnh” bên phải. Khi đang ở công cụ vẽ khung, nhấn phím số chỉ đổi lớp cho khung sẽ vẽ tiếp theo, không đổi lớp của khung vừa vẽ.
 </li><li>
 Nhấn <span class="kbd">H</span> để ẩn / hiện tên lớp trên khung, tiện khi khung dày đặc.
 </li><li>
@@ -543,7 +560,7 @@ Cách nhanh hơn là nhấn <span class="kbd">S</span> để dùng chọn thông
 <ol><li>
 Xem ảnh, nhấn phím số <span class="kbd">1–9</span> để chọn lớp. Góc trên bên trái khung hình hiện lớp hiện tại.
 </li><li>
-Bật công tắc <strong>Chọn xong sang ảnh sau</strong> ở bên phải, nhấn phím số xong là tự chuyển sang ảnh sau, một phím một ảnh.
+Công tắc <strong>Chọn xong sang ảnh sau</strong> ở bên phải mặc định được bật, nhấn phím số xong là tự chuyển sang ảnh sau, một phím một ảnh; muốn xem kỹ rồi mới đi tiếp thì tắt nó đi.
 </li><li>
 Nhấn <span class="kbd">Del</span> để xóa lớp của ảnh này; nhấn <span class="kbd">Ctrl+D</span> để dùng lại lớp của ảnh trước.
 </li></ol>
@@ -590,22 +607,23 @@ Chọn đối tượng rồi nhấn <strong>Đặt lại điểm khóa</strong> 
 </li><li>
 <span class="kbd">Ctrl+Z</span> để hoàn tác, <span class="kbd">Ctrl+Y</span> để làm lại.
 </li></ul>
-<h3 id="s5-8">5.8 Xong, bỏ qua</h3>
+<h3 id="s5-8">5.8 Xong, bỏ ảnh này</h3>
 <p>Khi gán nhãn một mình thì không cần duyệt, ảnh đã gán đối tượng tự động tính là “Đã gán nhãn” và được dùng ngay để huấn luyện. Khối “Xong” bên phải:</p>
 <ul><li>
 <strong>Xong và ảnh sau</strong> (phím tắt <span class="kbd">Enter</span>): chuyển tới ảnh chưa gán nhãn đầu tiên phía sau.
 <ul><li>
-Khi ảnh này thật sự không có đối tượng, nhấn Enter sẽ ghi nó là “Không có đối tượng”, dùng làm <strong>mẫu âm</strong> để huấn luyện (dạy mô hình không báo nhầm trên những cảnh như vậy). Lỡ nhấn nhầm thì nhấn <strong>Hoàn tác trạng thái</strong> trong thông báo.
+Khi ảnh này thật sự không có đối tượng (ví dụ hàng đạt), nút sẽ đổi thành <strong>Ảnh này không có đối tượng (đạt), sang ảnh sau</strong>, nhấn nút này hoặc nhấn Enter sẽ ghi ảnh là “Không có đối tượng”, dùng làm <strong>mẫu âm</strong> để huấn luyện (dạy mô hình không báo nhầm trên những cảnh như vậy). Ảnh đạt cũng phải đánh dấu như vậy, đừng bỏ qua. Lỡ nhấn nhầm thì nhấn <strong>Hoàn tác trạng thái</strong> trong thông báo.
 </li><li>
 Ảnh đã gán nhãn trước hàng loạt (khung nét đứt) sau khi xem và sửa xong thì nhấn Enter là tính đã gán nhãn.
 </li></ul>
 </li><li>
-<strong>Bỏ qua</strong> (phím tắt <span class="kbd">X</span>): đánh dấu “Đã bỏ qua”, ảnh này không dùng để huấn luyện. Phù hợp với ảnh mờ, không liên quan.
+<strong>Bỏ ảnh này (mờ, không liên quan)</strong> (phím tắt <span class="kbd">X</span>): đánh dấu “Đã bỏ qua”, ảnh này không dùng để huấn luyện. Chỉ dùng cho ảnh mờ, không liên quan.
 </li><li>
 <strong>Hoàn tác trạng thái</strong>: đưa “Không có đối tượng” hoặc “Đã bỏ qua” về trạng thái ban đầu.
 </li><li>
 <strong>Shift+D</strong>: nhảy thẳng tới ảnh chưa gán nhãn tiếp theo.
 </li></ul>
+<p>Con số sau mỗi lớp ở bên phải có dạng “12/30”: đã gán bao nhiêu / cần ít nhất bao nhiêu (phân loại tính theo số ảnh, phát hiện, phân đoạn, điểm khóa tính theo số đối tượng), đủ thì chuyển màu xanh lá. Khi tất cả các lớp đều đủ, khối “Xong” sẽ hiện <strong>Có thể huấn luyện thử một bản rồi</strong> và nút <strong>Đi huấn luyện</strong>: huấn luyện trước một mô hình rồi để nó giúp gán nhãn các ảnh còn lại.</p>
 <p>Khi gán xong ảnh cuối cùng sẽ hiện thông báo “Đã gán nhãn xong đợt này”, cho biết số ảnh đã gán nhãn và chưa gán, có thể nhấn <strong>Đi huấn luyện</strong> hoặc <strong>Tiếp tục gán nhãn ảnh chưa gán</strong>.</p>
 <p>Chọn bộ lọc “Đã bỏ qua” ở phía trên để tìm lại các ảnh đã bỏ qua mà xem lại.</p>
 <p>Chỉ khi cộng tác nhóm (đã thêm thành viên hoặc bật cộng tác thời gian thực) mới có quy trình duyệt; khi đó khối này đổi thành “Duyệt”, các nút là <strong>Duyệt và ảnh sau</strong>, <strong>Trả lại</strong>; khi nhiều ảnh, dùng trang <strong>Duyệt</strong> ở bên trái để duyệt hàng loạt sẽ nhanh hơn, xem 9.4.</p>
@@ -722,9 +740,11 @@ Muốn nhận diện của chính nền tảng Xuntong (trợ lý chụp ảnh, 
 <ol><li>
 Chọn cách kiểm tra:
 <ul><li>
-Đã có mô hình huấn luyện xong: chọn “Kiểm tra bằng mô hình: tên mô hình · mAP50 …”, kiểm tra theo quy tắc kết hợp với mô hình;
+Đã có mô hình huấn luyện xong: chọn “Kiểm tra bằng mô hình: tên mô hình · mAP50 …” (dự án phân loại hiện độ chính xác, kèm theo kém / tạm được / dùng được), kiểm tra theo quy tắc kết hợp với mô hình;
 </li><li>
-Chưa có mô hình: chọn “Chỉ kiểm tra theo quy tắc (không dùng mô hình)”.
+Chưa có mô hình: chọn “Chỉ kiểm tra theo quy tắc (không dùng mô hình)”. Các mục cần mô hình sẽ không kiểm tra được, trong kết quả được gom thành một dòng “Sau khi huấn luyện còn kiểm tra được: Nghi là gán thiếu, Nghi là sai lớp…”, bên cạnh có nút <strong>Đi huấn luyện</strong>.
+</li><li>
+Khi chưa có ảnh nào gán nhãn xong, trang sẽ nhắc hãy gán nhãn vài chục ảnh trước rồi mới kiểm tra dữ liệu.
 </li></ul>
 </li><li>
 Nhấn <strong>Bắt đầu kiểm tra dữ liệu</strong>. Tiến độ hiện theo từng giai đoạn: “Kiểm tra trùng lặp: tính dấu vân tay” → “Kiểm tra trùng lặp: so sánh từng cặp” → “Kiểm tra bằng mô hình”. Nhiều ảnh thì mất vài phút, có thể nhấn <strong>Dừng</strong> (lần bị dừng sẽ không lưu kết quả); rời trang Kiểm tra dữ liệu rồi quay lại vẫn thấy tiến độ của lần đang chạy. Dấu vân tay của các ảnh đã kiểm tra được lưu đệm, lần sau chỉ tính các ảnh mới thêm.
@@ -764,7 +784,7 @@ Phía dưới trang còn có <strong>Phân bố lớp</strong> (số khung · s�
 <ol><li>
 Ở trang <strong>Dữ liệu</strong>, nhấn <strong>Quản lý → Phiên bản tập dữ liệu (lưu ảnh chụp nhanh, so sánh, khôi phục)</strong>.
 </li><li>
-Điền <strong>tên phiên bản</strong> (ví dụ v1, bổ sung ảnh ban đêm) và <strong>Ghi chú</strong> (không bắt buộc), nhấn <strong>Lưu dữ liệu hiện tại thành phiên bản mới</strong>.
+Điền <strong>tên phiên bản</strong> (để trống thì tự đặt là v1, v2…) và <strong>Ghi chú</strong> (không bắt buộc), nhấn <strong>Lưu dữ liệu hiện tại thành phiên bản mới</strong>. Ảnh chưa phân chia sẽ được chia vào tập huấn luyện / kiểm định / kiểm tra theo tỉ lệ đặt trong “Xem và điều chỉnh” ở trang Huấn luyện, hộp thoại sẽ ghi rõ điều này.
 <ul><li>
 Phiên bản lưu các ảnh đã gán nhãn hiện tại (khi cộng tác nhóm là ảnh chờ duyệt và đã được duyệt) cùng nhãn, và cách chia huấn luyện / kiểm định / kiểm tra.
 </li></ul>
@@ -1061,13 +1081,13 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 </li><li>
 <strong>Tập kiểm tra</strong>: hoàn toàn không dùng khi huấn luyện, huấn luyện xong mới chấm điểm riêng ở trang “Đánh giá”, gần nhất với hiệu quả thực tế khi mô hình đưa vào sử dụng.
 </li></ul>
-<p>Trong hộp thoại, nhấp vào ảnh để chọn (nhấp đúp để mở gán nhãn), nhấn <strong>Chuyển sang tập huấn luyện / Chuyển sang tập kiểm định / Chuyển sang tập kiểm thử</strong> để điều chỉnh thủ công; bên dưới có thể đổi tỉ lệ huấn luyện / kiểm định / kiểm tra, nhấn <strong>Phân chia ngay N ảnh chưa phân chia</strong> hoặc <strong>Chia lại toàn bộ</strong> (cách chia trước đó sẽ bị xáo trộn, các lần huấn luyện trước sau không so sánh trực tiếp được nữa). Nếu tập huấn luyện bị chuyển hết ảnh sẽ có cảnh báo và không thể bắt đầu huấn luyện.</p>
+<p>Trong hộp thoại, nhấp vào ảnh để chọn (nhấp đúp để mở gán nhãn), nhấn <strong>Chuyển sang tập huấn luyện / Chuyển sang tập kiểm định / Chuyển sang tập kiểm thử</strong> để điều chỉnh thủ công; bên dưới có thể đổi tỉ lệ huấn luyện / kiểm định / kiểm tra (khi đổi tỉ lệ kiểm định hoặc kiểm tra, tỉ lệ huấn luyện sẽ tự bù cho đủ, tổng ba phần luôn là 100%), nhấn <strong>Phân chia ngay N ảnh chưa phân chia</strong> hoặc <strong>Chia lại toàn bộ</strong> (cách chia trước đó sẽ bị xáo trộn, các lần huấn luyện trước sau không so sánh trực tiếp được nữa). Nếu tập huấn luyện bị chuyển hết ảnh sẽ có cảnh báo và không thể bắt đầu huấn luyện.</p>
 <div class="tbl"><table><thead><tr>
 <th>Tùy chọn</th><th>Mô tả</th>
 </tr></thead><tbody>
 <tr><td>Điểm bắt đầu</td><td>Mặc định là “Bắt đầu từ trọng số tiền huấn luyện (huấn luyện từ đầu)”. Sau khi bổ sung dữ liệu mới, có thể chọn “Huấn luyện tiếp từ “một lần huấn luyện””, nhanh hơn và ổn định hơn huấn luyện từ đầu; khi lớp có thay đổi, phần phân loại sẽ được học lại.</td></tr>
-<tr><td>Mô hình</td><td>Danh sách thả xuống liệt kê theo nhiệm vụ của dự án: các mô hình tích hợp sẵn, các mô hình Ultralytics như YOLO11 / YOLO26 / YOLOv8 (xem 10.7), cuối cùng là “Nhập tên mô hình” và “Tệp mô hình trên máy”. Có thể gõ tên để tìm. Mô hình có nhãn “Khuyên dùng” là gợi ý theo máy tính này: dự án phát hiện không có GPU rời thì khuyên dùng YOLOX-Tiny, VRAM từ 4 GB khuyên dùng YOLOX-S, từ 8 GB khuyên dùng YOLOX-M, Mac khuyên dùng YOLOX-S; dự án phân đoạn khuyên dùng YOLO11 phân đoạn (VRAM từ 4 GB hoặc Mac dùng S, còn lại dùng N). Dự án phát hiện mới tạo mặc định là YOLOX-S, dự án phân đoạn mới tạo mặc định là YOLO11-S phân đoạn. Khi huấn luyện tiếp sẽ dùng lại mô hình của lần đó.</td></tr>
-<tr><td>Số epoch</td><td>Dữ liệu càng ít thì càng cần nhiều epoch, thường là 20~50.</td></tr>
+<tr><td>Mô hình</td><td>Danh sách thả xuống liệt kê theo nhiệm vụ của dự án: các mô hình tích hợp sẵn, các mô hình Ultralytics như YOLO11 / YOLO26 / YOLOv8 (xem 10.7), cuối cùng là “Nhập tên mô hình” và “Tệp mô hình trên máy”. Có thể gõ tên để tìm. Mô hình có nhãn “Khuyên dùng” là gợi ý theo máy tính này: dự án phát hiện không có GPU rời thì khuyên dùng YOLOX-Tiny, VRAM từ 4 GB khuyên dùng YOLOX-S, từ 8 GB khuyên dùng YOLOX-M, Mac khuyên dùng YOLOX-S; dự án phân đoạn khuyên dùng YOLO11 phân đoạn (VRAM từ 4 GB hoặc Mac dùng S, còn lại dùng N). Lần huấn luyện đầu tiên mặc định chọn sẵn mô hình có nhãn “Khuyên dùng”; nếu không có GPU NVIDIA, phía trên nút “Bắt đầu huấn luyện” sẽ nhắc huấn luyện bằng CPU rất chậm, nên thử trước một lần với mô hình khuyên dùng và ít epoch hơn. Khi huấn luyện tiếp sẽ dùng lại mô hình của lần đó.</td></tr>
+<tr><td>Số epoch</td><td>Mặc định phân loại 30 epoch, phát hiện 50 epoch, điểm khóa 40 epoch, mô hình Ultralytics 100 epoch. Dữ liệu càng ít thì càng cần nhiều epoch.</td></tr>
 <tr><td>Kích thước đầu vào</td><td>Đối tượng nhỏ (người ở xa, mũ bảo hộ) thì dùng kích thước lớn, tốc độ sẽ chậm hơn. Phân loại thường dùng 224.</td></tr>
 <tr><td>Kích thước batch</td><td>Giảm xuống nếu báo lỗi thiếu bộ nhớ GPU. Với mô hình Ultralytics có thể điền 0 để tự chọn theo VRAM.</td></tr>
 <tr><td>Dữ liệu huấn luyện</td><td>“Dữ liệu hiện tại” hoặc một phiên bản tập dữ liệu.</td></tr>
@@ -1237,7 +1257,9 @@ Tạm thời chưa tải lên nền tảng Xuntong được (Xuntong hiện ch�
 <ul><li>
 Phía trên cho biết lần đánh giá này dùng mô hình tốt nhất ở epoch nào, có thể chuyển giữa <strong>Tập kiểm định</strong> và <strong>Tập kiểm tra</strong>.
 </li><li>
-Dòng trên cùng là <strong>Kết luận</strong>: dựa vào chỉ số chính để đưa ra “kém / tạm được / dùng được” (nhóm phát hiện xét mAP50: dưới 0.3 là kém, 0.3~0.6 là tạm được, trên 0.6 là dùng được; phân loại xét độ chính xác: dưới 0.6 là kém, 0.6~0.85 là tạm được, trên 0.85 là dùng được), đồng thời chỉ ra <strong>lớp kém nhất</strong>. Bên cạnh là các nút bước tiếp theo: xem các ca lỗi bỏ sót, đưa ca lỗi đi gán nhãn, bổ sung dữ liệu rồi huấn luyện lại / đổi mô hình lớn hơn; khi kết quả dùng được sẽ có <strong>Đi triển khai</strong>. Khi số ảnh đánh giá dưới 10 sẽ nhắc “chỉ số dao động lớn”.
+Dòng trên cùng là <strong>Kết luận</strong>: dựa vào chỉ số chính để đưa ra “kém / tạm được / dùng được” (nhóm phát hiện xét mAP50: dưới 0.3 là kém, 0.3~0.6 là tạm được, trên 0.6 là dùng được; phân loại xét độ chính xác: dưới 0.6 là kém, 0.6~0.85 là tạm được, trên 0.85 là dùng được), đồng thời chỉ ra <strong>lớp kém nhất</strong>. Bên cạnh là các nút bước tiếp theo: xem các ca lỗi bỏ sót, đưa ca lỗi đi gán nhãn, bổ sung dữ liệu rồi huấn luyện lại / đổi mô hình lớn hơn; khi kết quả dùng được sẽ có <strong>Đi triển khai</strong>. Bên dưới kết luận có tối đa hai <strong>gợi ý</strong>: lớp nào gán nhãn quá ít (nhấn <strong>Đi gán nhãn</strong>), ảnh dùng để đánh giá quá ít (nhấn <strong>Điều chỉnh phân chia</strong>), mô hình phát hiện bỏ sót nhiều hay báo nhầm nhiều (xem các ca bỏ sót, hoặc làm kiểm thử báo nhầm).
+</li><li>
+Nếu lúc huấn luyện không có tập kiểm định và tập kiểm tra, trang Đánh giá sẽ ghi “Lần huấn luyện này không có tập kiểm định và tập kiểm tra, không thể đánh giá”; nhấn <strong>Chia tập kiểm định</strong> để sang trang Huấn luyện tách ra một ít ảnh rồi đánh giá lại. Biểu đồ của lần huấn luyện như vậy có tiêu đề “Tập huấn luyện (không có tập kiểm định, điểm cao hơn thực tế)”, thông báo huấn luyện xong cũng không đưa ra nhận xét kiểu “dùng được”.
 </li><li>
 Dự án phát hiện, phân đoạn, điểm khóa: <strong>mAP50</strong> (chỉ số phát hiện thông dụng nhất), <strong>mAP50-95</strong> (đòi hỏi khung chính xác hơn), <strong>Độ chuẩn xác (Precision)</strong> (tỉ lệ khung đúng trong số khung được báo ra; thấp nghĩa là báo nhầm nhiều), <strong>Độ phủ (Recall)</strong> (tỉ lệ đối tượng thực được tìm thấy; thấp nghĩa là bỏ sót nhiều). Phân đoạn và điểm khóa được tính theo khung đối tượng.
 </li><li>
@@ -1281,7 +1303,7 @@ Nhấn <strong>Bắt đầu kiểm thử</strong>, có thể nhấn <strong>Kế
 </li><li>
 Kết quả: đã kiểm thử bao lâu, cảnh báo bao nhiêu lần, <strong>quy đổi mỗi giờ</strong> bao nhiêu lần, thống kê theo lớp; bên dưới là <strong>khung hình báo nhầm</strong> (khung đỏ là do mô hình báo, chỉ giữ 60 ảnh gần nhất).
 </li><li>
-Nhấn <strong>Thêm các khung hình này vào tập dữ liệu làm mẫu âm</strong>: các ảnh được thêm vào với trạng thái “không có đối tượng”, lần huấn luyện sau mô hình sẽ học cách không cảnh báo với những cảnh như vậy. Nếu trong đó có đối tượng thật, hãy bổ sung nhãn ở trang Gán nhãn sau khi thêm.
+Các khung hình báo nhầm mặc định được chọn hết, khung hình nào thật sự có đối tượng thì nhấp một lần để bỏ chọn. Nhấn <strong>Thêm N ảnh đã chọn làm mẫu âm</strong>: các ảnh được thêm vào với trạng thái “không có đối tượng”, lần huấn luyện sau mô hình sẽ học cách không cảnh báo với những cảnh như vậy. Thêm xong có thể nhấn <strong>Gán nhãn lô này</strong> để xem lại một lượt.
 </li></ol>
 <h3 id="s11-7">11.7 Xuất báo cáo bàn giao</h3>
 <ol><li>
@@ -1296,11 +1318,11 @@ Vào trang <strong>Gán nhãn</strong>, trong “Hỗ trợ AI” bên phải ch
 </li><li>
 Chỉnh <strong>Độ tin cậy</strong>.
 </li><li>
-Một ảnh: nhấn <span class="kbd">P</span> hoặc nhấn <strong>Dự đoán ảnh này (P)</strong>.
+Một ảnh: nhấn <span class="kbd">P</span> hoặc nhấn <strong>Gán nhãn ảnh này (P)</strong> (dự án phân loại là <strong>Dự đoán ảnh này (P)</strong>).
 </li><li>
-Hàng loạt: nhấn <strong>Gán nhãn trước hàng loạt</strong> để gán nhãn cho một loạt ảnh chưa gán nhãn. Hộp thoại sẽ đóng ngay, thanh tiến độ nằm ở bên phải, có thể vừa chạy vừa gán nhãn; muốn dừng giữa chừng thì nhấn <strong>Dừng</strong> cạnh thanh tiến độ, những ảnh đã gán xong được giữ lại.
+Hàng loạt: nhấn <strong>Gán nhãn trước hàng loạt</strong> để gán nhãn cho một loạt ảnh chưa gán nhãn. Hộp thoại sẽ đóng ngay, thanh tiến độ nằm ở bên phải, có thể vừa chạy vừa gán nhãn; muốn dừng giữa chừng thì nhấn <strong>Dừng</strong> cạnh thanh tiến độ, những ảnh đã gán xong được giữ lại. Chạy xong sẽ hỏi “Đã gán nhãn trước N ảnh, kiểm tra từng ảnh ngay bây giờ?”, nhấn <strong>Kiểm tra từng ảnh</strong> để chỉ duyệt qua lô này.
 </li><li>
-Khung gán nhãn trước là nét đứt; kiểm tra, sửa xong thì nhấn <span class="kbd">Enter</span> (Xong và ảnh sau), ảnh này sẽ tính là đã gán nhãn. Dự án phân loại sẽ hiện “Đề xuất của mô hình”, nhấp vào một trong 3 lớp đầu là áp dụng được.
+Khung gán nhãn trước là nét đứt, ảnh vẫn tính là chưa gán nhãn (ảnh thu nhỏ có chấm vàng, bộ lọc phía trên có thể chọn <strong>Nhãn gán trước chờ xác nhận</strong>). Kiểm tra, sửa xong thì nhấn <span class="kbd">Enter</span> (Xong và ảnh sau), lúc đó ảnh này mới tính là đã gán nhãn và được dùng để huấn luyện. Nhấn P cho từng ảnh cũng vậy. Dự án phân loại sẽ hiện “Đề xuất của mô hình”, nhấp vào một trong 3 lớp đầu là áp dụng được.
 </li></ol>
 <p>Gán nhãn càng nhiều → mô hình càng chính xác → gán nhãn trước càng đỡ công.</p>
 <figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Minh họa gán nhãn trước bằng mô hình"><figcaption>Minh họa gán nhãn trước: mô hình tự khoanh khung các đối tượng, bạn chỉ cần duyệt và sửa vài chỗ sai. Ảnh là kết quả phát hiện “xe đỗ sai quy định”.</figcaption></figure>
@@ -1333,7 +1355,7 @@ Phân loại: thư mục theo lớp (train/&lt;lớp&gt;/&lt;ảnh&gt;.jpg).
 </li><li>
 <strong>Phạm vi</strong>: ảnh chưa gán nhãn và ảnh đã bỏ qua không được xuất; ảnh được đánh dấu “Không có đối tượng” sẽ được xuất làm mẫu âm. Khi cộng tác nhóm còn có thể chọn <strong>Chỉ xuất ảnh đã được duyệt</strong>.
 </li><li>
-<strong>Tỉ lệ huấn luyện / kiểm định / kiểm tra (%)</strong>: ảnh chưa chia sẽ được phân bổ theo tỉ lệ này. Muốn chia lại tất cả thì nhấn <strong>Chia lại toàn bộ</strong> (kết quả huấn luyện trước đó sẽ không so sánh trực tiếp được với cách chia mới).
+<strong>Tỉ lệ huấn luyện / kiểm định / kiểm tra (%)</strong>: mặc định dùng tỉ lệ đặt ở trang Huấn luyện, ảnh chưa chia sẽ được phân bổ theo tỉ lệ này. Muốn chia lại tất cả thì nhấn <strong>Chia lại toàn bộ</strong> (kết quả huấn luyện trước đó sẽ không so sánh trực tiếp được với cách chia mới).
 </li><li>
 <strong>Xuất đến</strong>: nhấn <strong>Duyệt tệp</strong> để chọn vị trí, <strong>Tên thư mục</strong> được tạo tự động, có thể đổi (đã đổi rồi thì đổi định dạng cũng không bị ghi đè).
 </li><li>
@@ -1433,7 +1455,9 @@ MQTT: địa chỉ máy chủ, chủ đề (topic), tên người dùng, mật k
 </li><li>
 Chọn vị trí <strong>Xuất ra</strong>, nhấn <strong>Tạo gói dịch vụ suy luận</strong>, trong lúc tạo sẽ hiện “Bước N / tổng M”.
 </li><li>
-Chép cả thư mục sang máy tính ở hiện trường: Windows nhấp đúp <code>run.bat</code>, Linux chạy <code>sh run.sh</code>. Cấu hình nằm trong <code>config.json</code>, hướng dẫn xem <code>README.md</code>. Máy tính ở hiện trường không cần PyTorch và GPU, chỉ cần onnxruntime, OpenCV, numpy; lần chạy đầu tiên cần cài sẵn Python 3.9 trở lên và kết nối mạng để cài các thư viện phụ thuộc này, nếu cài giữa chừng bị lỗi thì lần chạy sau sẽ tự cài lại.
+Chép cả thư mục sang máy tính ở hiện trường: Windows nhấp đúp <code>run.bat</code>, Linux chạy <code>sh run.sh</code> (trên Ubuntu 24 nếu báo lỗi tạo môi trường Python, hãy chạy <code>sudo apt install python3-venv</code> trước). Cấu hình nằm trong <code>config.json</code>, hướng dẫn xem <code>README.md</code>. Máy tính ở hiện trường không cần PyTorch và GPU, chỉ cần onnxruntime, OpenCV, numpy; lần chạy đầu tiên cần cài sẵn Python 3.9 trở lên và kết nối mạng để cài các thư viện phụ thuộc này, nếu cài giữa chừng bị lỗi thì lần chạy sau sẽ tự cài lại. Mặc định tải từ mirror Thanh Hoa (Tsinghua); ở ngoài Trung Quốc thì dùng biến môi trường <code>PIP_INDEX_URL</code> để đổi sang nguồn khác.
+</li><li>
+<strong>Kết nối vào hệ thống, mini program, App của bạn</strong>: trên thẻ dịch vụ, nhấn “Cho nhà phát triển: POST http://IP:cổng/predict” để sao chép rồi gửi cho nhà phát triển. Nếu chỉ dùng làm API thì có thể không điền luồng video. API hỗ trợ gửi ảnh trực tiếp, JSON (base64) và tải lên qua form (tên trường <code>image</code> hoặc <code>file</code>); không gửi <code>conf</code> thì dùng ngưỡng tin cậy đã đặt ở trên; trang web có thể gọi trực tiếp (cho phép gọi khác nguồn). Mini program không kết nối thẳng tới gói dịch vụ được (WeChat chỉ cho gọi các tên miền https đã cấu hình), phải chuyển tiếp qua máy chủ của chính bạn; API không có mật khẩu, đừng mở thẳng ra Internet. Định dạng trả về và ví dụ Python, JS xem <code>README.md</code> trong gói dịch vụ.
 </li></ol>
 <h3 id="s14-4">14.4 Dữ liệu hồi lưu từ hiện trường</h3>
 <ol><li>
@@ -1463,7 +1487,7 @@ Mục “Mô hình tùy chỉnh trên nền tảng” bên dưới liệt kê c�
 <h3 id="s14-6">14.6 Nhận diện hàng loạt một thư mục</h3>
 <p>Không cần triển khai dịch vụ, bạn có thể nhận diện toàn bộ ảnh trong một thư mục ngay trên máy tính, ví dụ mỗi ngày bỏ ảnh hàng trả về vào một thư mục, nhận diện xong thì chia sẵn theo lớp:</p>
 <ol><li>
-Ở <strong>Triển khai → Nhận diện hàng loạt</strong>, chọn <strong>Thư mục cần nhận diện</strong> (ảnh trong thư mục con cũng được nhận diện) và thư mục ở <strong>Lưu kết quả vào</strong>. Thư mục kết quả có thể nằm bên trong thư mục cần nhận diện (nhưng không được chính là thư mục đó); phần mềm sẽ đánh dấu thư mục kết quả và tự bỏ qua ở lần nhận diện sau.
+Ở <strong>Triển khai → Nhận diện hàng loạt</strong>, chọn <strong>Thư mục cần nhận diện</strong> (ảnh trong thư mục con cũng được nhận diện) và thư mục ở <strong>Lưu kết quả vào</strong> (không chọn thì tự điền thành “Thư mục cần nhận diện/Kết quả”). Thư mục kết quả có thể nằm bên trong thư mục cần nhận diện (nhưng không được chính là thư mục đó); phần mềm sẽ đánh dấu thư mục kết quả và tự bỏ qua ở lần nhận diện sau.
 </li><li>
 Chỉnh <strong>Ngưỡng tin cậy</strong>, mặc định dùng ngưỡng đề xuất của trang Đánh giá:
 <ul><li>
@@ -1524,7 +1548,7 @@ Video cục bộ: kiểm tra xem đã điền đường dẫn đầy đủ của
 Camera: kiểm tra tài khoản, mật khẩu, IP, cổng, xem máy tính ở hiện trường có ping được tới camera không; có thể mở thử cùng địa chỉ đó bằng VLC trước.
 </li></ul>
 </li><li>
-<strong>Muốn nhận diện toàn bộ ảnh hoặc video trong một thư mục</strong>: dùng nhận diện hàng loạt ở 14.6, mỗi video chỉ xem một lần, ảnh chụp được xếp theo thư mục con (ví dụ mã đơn hàng). Gói dịch vụ dành cho việc giám sát camera lâu dài, nên video cục bộ mặc định phát lặp lại; nếu chỉ muốn phát một lần, hãy thêm <code>"loop": false</code> cho luồng đó trong <code>config.json</code>. Muốn tích hợp vào hệ thống của mình thì gọi API HTTP <code>POST /predict</code> của gói dịch vụ để gửi từng ảnh một, hướng dẫn xem <code>README.md</code> trong gói dịch vụ.
+<strong>Muốn nhận diện toàn bộ ảnh hoặc video trong một thư mục</strong>: dùng nhận diện hàng loạt ở 14.6, mỗi video chỉ xem một lần, ảnh chụp được xếp theo thư mục con (ví dụ mã đơn hàng). Gói dịch vụ dành cho việc giám sát camera lâu dài, nên video cục bộ mặc định phát lặp lại; nếu chỉ muốn phát một lần, hãy thêm <code>"loop": false</code> cho luồng đó trong <code>config.json</code>. Muốn tích hợp vào hệ thống của mình thì gọi API HTTP <code>POST /predict</code> của gói dịch vụ để gửi từng ảnh một, xem bước 10 ở 14.3.
 </li></ul>
 <h2 id="s15"><span class="num">15</span> Gửi phản hồi</h2>
 <ol><li>
@@ -1706,7 +1730,7 @@ Cũng có thể đăng xuất rồi đăng nhập lại.
 <tr><td>1–9</td><td>Đổi lớp (dự án phân loại: chọn lớp trực tiếp)</td></tr>
 <tr><td>A / D hoặc ← / →</td><td>Ảnh trước / ảnh sau</td></tr>
 <tr><td>Enter</td><td>Xong và ảnh sau (ảnh không có đối tượng được ghi là mẫu âm); khi cộng tác nhóm là duyệt và chuyển sang ảnh sau</td></tr>
-<tr><td>X</td><td>Bỏ qua (không dùng để huấn luyện)</td></tr>
+<tr><td>X</td><td>Bỏ ảnh này (mờ, không liên quan, không dùng để huấn luyện)</td></tr>
 <tr><td>Shift+D hoặc Shift+→</td><td>Ảnh chưa gán nhãn tiếp theo</td></tr>
 <tr><td>Ctrl+Z / Ctrl+Y</td><td>Hoàn tác / làm lại</td></tr>
 <tr><td>?</td><td>Mở bảng mô tả phím tắt</td></tr>

@@ -138,7 +138,7 @@ Windows: Lade <code>Wulabel_x.y.z_x64-setup.exe</code> herunter, doppelklicke da
 </li><li>
 Mac: Lade <code>Wulabel_x.y.z_universal.dmg</code> herunter, öffne die Datei per Doppelklick und zieh Wulabel in den Ordner „Programme“.
 </li><li>
-Linux (ab v0.4.0): Lade <code>Wulabel_x.y.z_amd64.deb</code> herunter und führe im Terminal <code>sudo apt install ./Wulabel_x.y.z_amd64.deb</code> aus. Danach öffnest du <strong>Wulabel</strong> im Anwendungsmenü. Alternativ lädst du die <code>.AppImage</code> herunter, führst <code>chmod +x Wulabel_x.y.z_amd64.AppImage</code> aus und startest sie per Doppelklick, ganz ohne Installation. Auf ARM-Rechnern (Phytium, Kunpeng) lädst du <code>Wulabel_x.y.z_arm64.deb</code> oder <code>Wulabel_x.y.z_aarch64.AppImage</code> herunter (ab v0.4.2). Die Bedienung ist gleich.
+Linux (ab v0.4.0): Lade <code>Wulabel_x.y.z_amd64.deb</code> herunter und führe im Terminal <code>sudo apt install ./Wulabel_x.y.z_amd64.deb</code> aus. Danach öffnest du <strong>Wulabel</strong> im Anwendungsmenü. Alternativ lädst du die <code>.AppImage</code> herunter, führst <code>chmod +x Wulabel_x.y.z_amd64.AppImage</code> aus und startest sie per Doppelklick, ganz ohne Installation (startet die AppImage unter Ubuntu 24.04 nicht, führe zuerst <code>sudo apt install libfuse2t64</code> aus oder nimm gleich die .deb). Auf ARM-Rechnern (Phytium, Kunpeng) lädst du <code>Wulabel_x.y.z_arm64.deb</code> oder <code>Wulabel_x.y.z_aarch64.AppImage</code> herunter (ab v0.4.2). Die Bedienung ist gleich.
 </li></ol>
 <ul><li>
 Systemanforderungen: Windows 10 / 11 (64 Bit); macOS 11 oder neuer (Apple Silicon und Intel); Linux x86_64 (Ubuntu 22.04 oder neuer, Debian 12, UOS, Kylin auf x86-Rechnern usw.); Linux ARM64 (ab v0.4.2: Kylin, UOS usw. auf Phytium- und Kunpeng-Rechnern; nimm die Datei mit <code>arm64</code> oder <code>aarch64</code> im Namen).
@@ -188,7 +188,7 @@ CPU-Version: keine NVIDIA-Grafikkarte.
 </li></ul>
 </li></ul>
 </li><li>
-(Optional) <strong>Installationsort</strong>: Standard ist der lokale Anwendungsdatenordner auf Laufwerk C. Ist dort wenig Platz, wähle ein Laufwerk mit mehr Speicher und klicke auf <strong>Speichern</strong>.
+(Optional) <strong>Installationsort</strong>: Standard ist der lokale Anwendungsdatenordner auf Laufwerk C. Ist dort wenig Platz, wähle ein Laufwerk mit mehr Speicher (die Auswahl wird automatisch gespeichert).
 </li><li>
 Klicke auf <strong>Installieren</strong>. Die GPU-Version ist ca. 3 GB groß. uv, Python 3.11 und PyTorch werden automatisch heruntergeladen; angezeigt werden „Schritt N / 5“, der Download-Fortschritt und die Restzeit. Das ist nur einmal nötig.
 <ul><li>
@@ -206,7 +206,7 @@ Fehlen Komponenten wie numpy, onnx oder opencv, werden sie aufgelistet. <strong>
 Ist die GPU-Version installiert, die Grafikkarte aber nicht nutzbar, erscheint der gelbe Hinweis „Grafikkarte nicht nutzbar, Training derzeit auf der CPU“.
 </li></ul>
 </li><li>
-Schlägt die Installation fehl, kannst du im Fehlerdialog direkt auf <strong>Dieses Problem melden</strong> klicken; das Installationsprotokoll wird automatisch angehängt.
+Schlägt die Installation fehl, zeigt der Dialog je nach Fehlerursache, was zu tun ist: Bei schlechtem Netz klickst du auf <strong>Geschwindigkeit testen und empfehlen</strong>, wechselst die Downloadquelle und installierst erneut; bei zu wenig Speicherplatz verlegst du den Installationsort auf ein Laufwerk mit mehr Platz. Hilft das nicht, klicke auf <strong>Dieses Problem melden</strong>; das Installationsprotokoll wird automatisch angehängt. Schlägt ein Training fehl und erkennt die Software die Ursache nicht, steht <strong>Dieses Problem melden</strong> auch in der Fehlermeldung.
 </li></ol>
 <div class="note">
 <p>Die Trainingsumgebung ist eigenständig und beeinflusst kein anderes Python auf deinem System.</p>
@@ -307,6 +307,7 @@ Klicke auf <strong>Erstellen</strong>. Es erscheint „Projekt „…“ erstell
 <tr><td>Szenen einordnen: Tag / Nacht, innen / außen</td><td>Bildklassifizierung</td><td>Wie oben</td></tr>
 <tr><td>E-Commerce-Retouren: Schadensart bestimmen (Lüfterflügel beschädigt, Staub/Flecken, Zubehör fehlt …)</td><td>Multi-Label-Klassifizierung</td><td>Pro Bild alle sichtbaren Schäden ankreuzen, bei einwandfreien Artikeln „Neu“ ankreuzen</td></tr>
 <tr><td>Attribute für Produktfotos (Farbe, Modell, mit oder ohne Verpackung)</td><td>Multi-Label-Klassifizierung</td><td>Pro Bild alle zutreffenden Attribute ankreuzen</td></tr>
+<tr><td>Fotos von Arbeitsschritten auf der Baustelle: welcher Schritt es ist und ob das Foto den Vorgaben entspricht</td><td>Multi-Label-Klassifizierung</td><td>Pro Bild ankreuzen, welcher Punkt es ist (Anzeige des Erdungsmessgeräts, Länge der Baugrube …); bei mangelhaften Fotos zusätzlich das Problem ankreuzen (Anzeige unleserlich, Startpunkt nicht im Bild …)</td></tr>
 </tbody></table></div>
 <p>Häufige Fehlgriffe:</p>
 <ul><li>
@@ -321,11 +322,27 @@ Klicke auf <strong>Erstellen</strong>. Es erscheint „Projekt „…“ erstell
 <strong>Trainingsbilder</strong>: Trainiere nicht direkt mit zusammengesetzten Vergleichsbildern oder Bildern mit eingezeichneten roten Kreisen oder Text. Das Modell lernt sonst womöglich „roter Kreis = Problem“. Nimm möglichst die Originalbilder.
 </li></ul>
 <p>Wenn du unsicher bist, leg zuerst ein kleines Projekt an, annotiere ein paar Dutzend Bilder, trainiere einmal und entscheide anhand der Evaluierungsergebnisse.</p>
+<h3>Wie viele Bilder annotieren, und in welchem Verhältnis gute und mangelhafte</h3>
+<ul><li>
+<strong>Es gibt kein festes Verhältnis</strong>. Annotiere zuerst 50–100 Bilder pro Klasse und trainiere einmal. Schau auf der Seite Evaluieren, welche Klasse schwach ist, und liefere für diese Klasse Bilder nach. Für stabile Ergebnisse 200 Bilder oder mehr pro Klasse.
+</li><li>
+<strong>Die Klassen sollten nicht zu unterschiedlich groß sein</strong>: Die größte sollte höchstens 5- bis 10-mal so viele Bilder haben wie die kleinste. Mangelhafte Bilder sind meist seltener; sammle möglichst so viele, dass es mindestens ein Drittel der guten sind. Reicht es wirklich nicht, nimm lieber weniger gute Bilder, statt das Modell fast nur gute sehen zu lassen.
+</li><li>
+<strong>Jede Art von Mangel muss vorkommen</strong>: Anzeige unleserlich, Startpunkt nicht im Bild, schief aufgenommen, verwackelt … Sammle von jeder Art einige. Kennt das Modell nur eine Art von Problem, erkennt es die anderen nicht.
+</li><li>
+<strong>Echte Fotos verwenden</strong>: dasselbe Handy, derselbe Abstand, dasselbe Licht wie bei den Fotos, die später erkannt werden sollen. Bilder aus dem Internet oder Bilder mit eingezeichneten Markierungen gehören nicht dazu.
+</li></ul>
+<p>Zwei Arten von Prüfungen kann ein Erkennungsmodell nicht leisten; erwarte nicht, sie durch Annotieren zu lösen:</p>
+<ul><li>
+<strong>Zahlen ablesen und dann bewerten</strong>: Ob Widerstandswert, Bewehrungsdurchmesser oder Länge, Breite und Tiefe der Baugrube auf dem Foto den Planwerten entsprechen, lässt sich erst prüfen, wenn die Zahl abgelesen und mit dem Sollwert verglichen ist. Ein Erkennungsmodell sieht, ob „die Geräteanzeige im Bild ist“ und ob „die Anzeige lesbar ist“, kann den konkreten Wert aber nicht ablesen. Dafür brauchst du zusätzlich Texterkennung (OCR) oder einen Menschen, der hinschaut.
+</li><li>
+<strong>Regeln wie Dauer oder Bildanzahl</strong>: Ob ein Video länger als 30 Sekunden ist oder ob für jeden Punkt genug Fotos da sind, prüfst du einfach per Programm; dafür musst du kein Modell trainieren.
+</li></ul>
 <h3 id="s3-2">3.2 Projekt öffnen</h3>
 <ul><li>
 In der Liste <strong>Zuletzt verwendete Projekte</strong> genügt ein Klick. Die Liste zeigt, wann du jedes Projekt zuletzt geöffnet hast.
 </li><li>
-Steht ein Projekt nicht in der Liste, klicke auf <strong>Projekt öffnen…</strong> und wähle den Projektordner.
+Steht ein Projekt nicht in der Liste, klicke auf <strong>Projekt öffnen…</strong> und wähle den Projektordner. Wählst du einen Fotoordner (kein Projekt), fragt die App, ob du mit diesen Bildern ein neues Projekt anlegen möchtest. Bestätigst du, öffnet sich der Dialog für ein neues Projekt, und nach dem Anlegen werden die Bilder automatisch importiert.
 </li><li>
 Wurde ein Projektordner verschoben, zeigt die Liste „Ordner nicht gefunden“: Klicke auf <strong>Ordner suchen…</strong> und wähle den neuen Ort, dann kannst du weiterarbeiten. Wurde der Ordner gelöscht, klicke auf „Aus der Liste entfernen“ (es werden keine Dateien gelöscht).
 </li></ul>
@@ -333,25 +350,25 @@ Wurde ein Projektordner verschoben, zeigt die Liste „Ordner nicht gefunden“:
 <p>Klicke links auf <strong>Daten</strong>.</p>
 <h3 id="s4-1">4.1 Bilder oder Ordner importieren</h3>
 <ol><li>
-Wähle oben auf der Seite die Importart:
-<ul><li>
-<strong>In das Projekt kopieren</strong>: Die Bilder werden in den Projektordner kopiert, und du kannst das ganze Projekt mitnehmen (empfohlen);
+Standardmäßig ist die Importart <strong>In das Projekt kopieren</strong>: Die Bilder werden in den Projektordner kopiert, und du kannst das ganze Projekt mitnehmen (empfohlen). Willst du keinen zusätzlichen Platz belegen, klicke auf <strong>Importeinstellungen</strong> und stelle auf <strong>Nur Originalpfade referenzieren</strong> um: Es wird nur der ursprüngliche Speicherort vermerkt, aber die Originale dürfen nicht verschoben werden (auf der Schaltfläche steht dann „Importeinstellungen (nur Originalpfade referenzieren)“).
 </li><li>
-<strong>Nur Originalpfade referenzieren</strong>: Es wird nur der ursprüngliche Speicherort vermerkt. Das spart Platz, aber die Originale dürfen nicht verschoben werden.
-</li></ul>
-</li><li>
-Importieren:
+Importieren (solange das Projekt noch keine Bilder hat, steht in der Seitenmitte eine Importkarte mit allen folgenden Importwegen):
 <ul><li>
 Klicke auf <strong>Ordner importieren</strong> und wähle einen Ordner (Bilder in Unterordnern werden automatisch gefunden);
+</li><li>
+Klassifizierungs- und Multi-Label-Projekte: Enthält der gewählte Ordner zwei oder mehr Unterordner mit Bildern (z. B. <code>ok/</code> und <code>nicht_ok/</code>), fragt die App <strong>Ordnernamen als Klassen verwenden und direkt annotieren?</strong>. Mit <strong>Nach Ordnern klassifizieren</strong> musst du die Bilder nicht mehr einzeln annotieren; mit <strong>Nur Bilder importieren</strong> wird ganz normal importiert;
 </li><li>
 oder klicke auf <strong>Weitere Importoptionen → Bilddateien importieren</strong> und wähle einzelne Bilder;
 </li><li>
 oder zieh Bilder und Ordner direkt <strong>ins Fenster</strong> und lass los, sobald „Loslassen, um Bilder oder Videos zu importieren“ erscheint. Ziehst du eine Videodatei hinein, öffnet sich direkt der Dialog „Frames aus Video extrahieren“ (siehe 4.2).
 </li></ul>
 </li><li>
+HEIC vom iPhone, RAW von Kameras (DNG, CR2, NEF usw.) und GIF werden noch nicht unterstützt; sie werden beim Import übersprungen, und du siehst, wie viele übersprungen wurden. Für HEIC stellst du am iPhone unter „Einstellungen → Kamera → Formate“ auf „Maximale Kompatibilität“ um, oder du wandelst die Bilder vorher in JPG um.
+</li><li>
 Beim Import wird der Fortschritt in zwei Phasen angezeigt: zuerst „N / M Bilder verarbeitet (Fingerabdrücke berechnen, Miniaturen erzeugen)“, dann „Kopieren und Schreiben: N / M Bilder“ (bei „Nur Originalpfade referenzieren“ heißt es „Wird ins Projekt geschrieben“). Auch zehntausende Bilder auf einmal bringen die Software nicht zum Stocken, und die Miniaturen bleiben während des Imports sichtbar. Hast du das Falsche gewählt, klicke auf <strong>Stoppen</strong>; bereits verarbeitete Bilder werden trotzdem übernommen. Am Ende steht, wie viele Bilder neu sind und wie viele Duplikate übersprungen wurden. Mit <strong>Annotieren starten</strong> im Hinweis geht es direkt zur Seite „Annotieren“.
 </li></ol>
 <p>Beim Import werden Bilder automatisch <strong>nach Inhalt dedupliziert</strong> (dasselbe Bild wird nicht zweimal importiert) und anhand der EXIF-Daten <strong>richtig gedreht</strong>.</p>
+<p>Nach dem Import zeigt der Hinweis „Weiter“ oben auf der Seite je nach Projekttyp, wie du annotierst: Gibt es noch keine Klassen, legst du zuerst Klassen an; hat jede Klasse genug Annotationen (Klassifizierung 20 Bilder pro Klasse, Erkennung 30 Boxen pro Klasse), wird die Schaltfläche zu <strong>Zum Training</strong>.</p>
 <figure class="fig"><img src="../images/guide/data-examples.jpg" alt="Beispielbilder aus Inspektionsszenen"><figcaption>Beispiel: importierte Bilder aus Inspektionsszenen – falsch parkende Autos in Feuerwehrzufahrten, E-Roller im Aufzug, fehlende Schutzhelme, Haustiere, Rauchen, Rauch und Feuer usw.</figcaption></figure>
 <h3 id="s4-2">4.2 Videos importieren (Frames extrahieren)</h3>
 <ol><li>
@@ -359,9 +376,9 @@ Klicke auf <strong>Weitere Importoptionen → Videos importieren (Frames extrahi
 </li><li>
 Stell im Dialog „Frames aus Video extrahieren“ ein:
 <ul><li>
-<strong>Alle N Sekunden 1 Frame</strong>: Ändert sich das Bild langsam, wähl einen größeren Abstand, damit du nicht lauter fast gleiche Bilder bekommst;
+<strong>Alle N Sekunden 1 Frame</strong> (Standard: 2 Sekunden): Ändert sich das Bild langsam, wähl einen größeren Abstand, damit du nicht lauter fast gleiche Bilder bekommst; viele Frames derselben Szene bringen auch annotiert wenig;
 </li><li>
-<strong>Max. pro Video N Frames</strong> (0 = unbegrenzt).
+<strong>Max. pro Video N Frames</strong> (Standard: 200, 0 = unbegrenzt). Ist ffmpeg schon heruntergeladen, steht darunter „Ca. N Bilder“.
 </li></ul>
 </li><li>
 Klicke auf <strong>Extraktion starten</strong>. Beim ersten Mal wird ffmpeg automatisch heruntergeladen (ca. 90 MB), danach nicht mehr. Hast du falsche Parameter eingestellt, klicke auf <strong>Stoppen</strong>; bereits extrahierte Frames werden trotzdem importiert.
@@ -495,7 +512,7 @@ Prüfe sie auf der Seite „Annotieren“: Lösche Boxen von Fehlalarmen (Bilder
 <p>Änderungen werden <strong>automatisch gespeichert</strong>. Du musst nicht von Hand speichern.</p>
 <h3 id="s5-2">5.2 Klassen hinzufügen und verwalten</h3>
 <ol><li>
-Gib rechts unter „Klasse“ im Feld „Neuer Klassenname, Enter zum Hinzufügen“ einen Namen ein, z. B. „Schutzhelm“, und drücke Enter.
+Gib rechts unter „Klasse“ im Feld „Neuer Klassenname, Enter zum Hinzufügen“ einen Namen ein, z. B. „Schutzhelm“, und drücke Enter. Hat das Projekt noch keine Klassen, erscheint in der Bildmitte die Karte „Schritt 1: hinzufügen, was gefunden werden soll (Klassen)“; du kannst die Namen auch direkt dort eingeben. Klassifizierungsprojekte brauchen mindestens zwei Klassen (z. B. „OK“ und „Nicht OK“), und auch die guten Bilder müssen annotiert werden; in Multi-Label-Projekten legst du für einwandfreie Bilder eine Klasse wie „Normal“ an.
 </li><li>
 Die ersten 9 Klassen wechselst du schnell mit den Zifferntasten <span class="kbd">1–9</span>. Die aktuelle Klasse ist hervorgehoben.
 </li><li>
@@ -516,11 +533,11 @@ Wähle mit <span class="kbd">1–9</span> eine Klasse.
 </li><li>
 Drücke <span class="kbd">R</span> (oder klicke links auf das Box-Werkzeug) und <strong>zieh mit gedrückter Maustaste eine Box</strong> um das Objekt.
 </li><li>
-Anpassen: Mit <span class="kbd">V</span> wechselst du zum Auswahlwerkzeug. Klicke eine Box an, um sie zu verschieben oder an Kanten und Ecken die Größe zu ändern.
+Anpassen: Eine gerade gezeichnete Box ist schon ausgewählt; an den Griffen an Kanten und Ecken änderst du direkt die Größe. Ziehst du innerhalb oder außerhalb einer Box, zeichnest du immer eine neue, so lassen sich auch verschachtelte Objekte leicht zeichnen. Um eine Box zu verschieben oder eine andere anzupassen, wechselst du mit <span class="kbd">V</span> zum Auswahlwerkzeug und klickst sie an.
 </li><li>
 Löschen: Box auswählen und <span class="kbd">Del</span> oder <span class="kbd">Rücktaste</span> drücken; mit <span class="kbd">Esc</span> hebst du die Auswahl auf.
 </li><li>
-Klasse ändern: Box auswählen und eine Zifferntaste drücken, oder rechts unter „Objekte in diesem Bild“ ändern.
+Klasse ändern: Mit <span class="kbd">V</span> die Box auswählen und eine Zifferntaste drücken, oder rechts unter „Objekte in diesem Bild“ ändern. Im Box-Werkzeug wählt eine Zifferntaste nur die Klasse für die nächste Box; die gerade gezeichnete Box ändert sich dabei nicht.
 </li><li>
 Mit <span class="kbd">H</span> blendest du die Klassennamen an den Boxen aus / ein. Das hilft, wenn die Boxen dicht beieinander liegen.
 </li><li>
@@ -543,7 +560,7 @@ Schneller geht es mit <span class="kbd">S</span> für die SAM Smart-Auswahl: ein
 <ol><li>
 Sieh dir das Bild an und wähle mit den Zifferntasten <span class="kbd">1–9</span> die Klasse. Oben links im Bild steht die aktuelle Klasse.
 </li><li>
-Schaltest du rechts <strong>Automatisch weiter</strong> ein, springst du nach dem Tastendruck direkt zum nächsten Bild: ein Tastendruck pro Bild.
+Der Schalter <strong>Automatisch weiter</strong> rechts ist standardmäßig an: Nach dem Tastendruck springst du direkt zum nächsten Bild, ein Tastendruck pro Bild. Willst du dir ein Bild erst genauer ansehen, schalte ihn aus.
 </li><li>
 Mit <span class="kbd">Del</span> entfernst du die Klasse dieses Bildes; mit <span class="kbd">Ctrl+D</span> übernimmst du die Klasse des vorherigen Bildes.
 </li></ol>
@@ -590,22 +607,23 @@ Mit <strong>Keypoints neu setzen</strong> (bei ausgewähltem Objekt) beginnst du
 </li><li>
 <span class="kbd">Ctrl+Z</span> macht rückgängig, <span class="kbd">Ctrl+Y</span> wiederholt.
 </li></ul>
-<h3 id="s5-8">5.8 Fertig und überspringen</h3>
+<h3 id="s5-8">5.8 Fertig und verwerfen</h3>
 <p>Annotierst du allein, brauchst du keine Prüfung: Bilder mit Objekten zählen automatisch als „Annotiert“ und werden direkt trainiert. Im Bereich „Fertig“ rechts:</p>
 <ul><li>
 <strong>Fertig und weiter</strong> (Tastenkürzel <span class="kbd">Enter</span>): springt zum nächsten nicht annotierten Bild weiter hinten.
 <ul><li>
-Hat das Bild wirklich keine Objekte, markiert Enter es als „Keine Objekte“. Es wird dann als <strong>Negativbeispiel</strong> trainiert (das Modell lernt, bei solchen Bildern keinen Fehlalarm auszulösen). Aus Versehen gedrückt? Klicke im Hinweis auf <strong>Status zurücksetzen</strong>.
+Hat das Bild wirklich keine Objekte (z. B. ein einwandfreies Teil), heißt die Schaltfläche <strong>Kein Objekt (OK), weiter</strong>. Ein Klick darauf oder Enter markiert das Bild als „Keine Objekte“. Es wird dann als <strong>Negativbeispiel</strong> trainiert (das Modell lernt, bei solchen Bildern keinen Fehlalarm auszulösen). Auch einwandfreie Bilder markierst du so, statt sie zu verwerfen. Aus Versehen gedrückt? Klicke im Hinweis auf <strong>Status zurücksetzen</strong>.
 </li><li>
 Per Batch vorannotierte Bilder (gestrichelte Boxen) zählen als annotiert, sobald du sie durchgesehen, korrigiert und Enter gedrückt hast.
 </li></ul>
 </li><li>
-<strong>Überspringen</strong> (Tastenkürzel <span class="kbd">X</span>): markiert das Bild als „Übersprungen“, es wird nicht trainiert. Gut für unscharfe oder irrelevante Bilder.
+<strong>Bild verwerfen (unscharf, irrelevant)</strong> (Tastenkürzel <span class="kbd">X</span>): markiert das Bild als „Übersprungen“, es wird nicht trainiert. Nur für unscharfe oder irrelevante Bilder.
 </li><li>
 <strong>Status zurücksetzen</strong>: setzt „Keine Objekte“ oder „Übersprungen“ wieder auf den vorherigen Status zurück.
 </li><li>
 <strong>Shift+D</strong>: springt direkt zum nächsten nicht annotierten Bild.
 </li></ul>
+<p>Rechts steht hinter jeder Klasse eine Zahl wie „12/30“: bereits annotiert / mindestens nötig (bei Klassifizierung Bilder, bei Erkennung, Segmentierung und Keypoints Objekte); ist das Minimum erreicht, wird sie grün. Haben alle Klassen genug, erscheinen im Bereich „Fertig“ <strong>Sie können jetzt eine erste Version trainieren</strong> und die Schaltfläche <strong>Zum Training</strong>: Trainiere zuerst ein Modell und lass es beim Annotieren der restlichen Bilder helfen.</p>
 <p>Nach dem letzten Bild erscheint „Dieser Stapel ist fertig“ mit der Zahl der annotierten und der noch offenen Bilder. Du kannst auf <strong>Zum Training</strong> oder <strong>Mit nicht annotierten weitermachen</strong> klicken.</p>
 <p>Mit dem Filter „Übersprungen“ oben findest du die übersprungenen Bilder wieder und kannst sie noch einmal prüfen.</p>
 <p>Einen Prüfablauf gibt es nur bei Teamarbeit (wenn Mitglieder hinzugefügt sind oder die Echtzeit-Zusammenarbeit läuft). Dann heißt dieser Bereich „Prüfen“, und die Schaltflächen sind <strong>Annehmen und weiter</strong> und <strong>Zurückweisen</strong>. Bei vielen Bildern geht es auf der Seite <strong>Prüfen</strong> links im Stapel schneller, siehe 9.4.</p>
@@ -722,9 +740,11 @@ Soll auch die eigene Erkennung der Xuntong-Plattform (Schnappschuss-Assistent, A
 <ol><li>
 Wähle die Prüfart:
 <ul><li>
-Mit trainiertem Modell: „Prüfung mit Modell: Modellname · mAP50 …“; Regeln und Modell prüfen gemeinsam;
+Mit trainiertem Modell: „Prüfung mit Modell: Modellname · mAP50 …“ (bei Klassifizierungsprojekten steht dort die Genauigkeit, gefolgt von schwach / mittel / brauchbar); Regeln und Modell prüfen gemeinsam;
 </li><li>
-ohne Modell: „Nur Regelprüfung (ohne Modell)“.
+ohne Modell: „Nur Regelprüfung (ohne Modell)“. Die Prüfungen, die ein Modell brauchen, entfallen; im Ergebnis stehen sie gesammelt in einer Zeile „Nach dem Training zusätzlich prüfbar: Vermutlich fehlende Annotation, Vermutlich falsche Klasse …“, daneben <strong>Zum Training</strong>.
+</li><li>
+Gibt es noch keine annotierten Bilder, weist die Seite darauf hin, erst ein paar Dutzend zu annotieren und dann den Datencheck zu starten.
 </li></ul>
 </li><li>
 Klicke auf <strong>Datencheck starten</strong>. Der Fortschritt wird in Phasen angezeigt: „Duplikatsuche: Fingerabdrücke berechnen“ → „Duplikatsuche: paarweiser Vergleich“ → „Prüfung mit Modell“. Bei vielen Bildern dauert das einige Minuten; du kannst auf <strong>Stoppen</strong> klicken (das Ergebnis dieses abgebrochenen Laufs wird nicht gespeichert). Verlässt du die Seite „Datencheck“ und kommst zurück, siehst du den Fortschritt des laufenden Checks. Die Fingerabdrücke geprüfter Bilder werden zwischengespeichert, beim nächsten Mal werden nur neu hinzugekommene Bilder berechnet.
@@ -764,7 +784,7 @@ Weiter unten stehen die <strong>Klassenverteilung</strong> (Boxen · Bilder) und
 <ol><li>
 Klicke auf der Seite <strong>Daten</strong> auf <strong>Verwalten → Datensatzversionen (Snapshot, Vergleich, Wiederherstellung)</strong>.
 </li><li>
-Gib einen <strong>Versionsnamen</strong> ein (z. B. v1, Nachtbilder ergänzt) und eine <strong>Notiz</strong> (optional), und klicke auf <strong>Aktuelle Daten als neue Version speichern</strong>.
+Gib einen <strong>Versionsnamen</strong> ein (leer gelassen heißt die Version automatisch v1, v2 …) und eine <strong>Notiz</strong> (optional), und klicke auf <strong>Aktuelle Daten als neue Version speichern</strong>. Noch nicht aufgeteilte Bilder werden nach den Anteilen, die auf der Trainingsseite unter „Ansehen und anpassen“ eingestellt sind, auf Trainings-, Validierungs- und Testset verteilt; das steht auch im Dialog.
 <ul><li>
 Eine Version enthält die aktuell annotierten Bilder (bei Teamarbeit die mit „Wartet auf Prüfung“ und „Freigegeben“) samt Annotationen sowie die Aufteilung in Training / Validierung / Test.
 </li></ul>
@@ -1061,13 +1081,13 @@ Klicke auf <strong>Zusammenführen</strong>; darunter wird der Fortschritt angez
 </li><li>
 <strong>Testset</strong>: wird beim Training gar nicht verwendet. Nach dem Training wird damit auf der Seite „Evaluieren“ separat bewertet; das kommt der echten Leistung des Modells im Einsatz am nächsten.
 </li></ul>
-<p>Im Dialog wählst du Bilder per Klick aus (ein Doppelklick öffnet sie zum Annotieren) und verschiebst sie mit <strong>Ins Trainingsset verschieben / Ins Validierungsset verschieben / Ins Testset verschieben</strong> von Hand. Darunter kannst du die Anteile für Training / Validierung / Test ändern und auf <strong>Die N nicht zugewiesenen Bilder jetzt zuweisen</strong> oder <strong>Alles neu aufteilen</strong> klicken (die bisherige Aufteilung wird neu gemischt, frühere und neue Trainingsläufe sind dann nicht direkt vergleichbar). Ist das Trainingsset leer, erscheint ein Hinweis, und das Training lässt sich nicht starten.</p>
+<p>Im Dialog wählst du Bilder per Klick aus (ein Doppelklick öffnet sie zum Annotieren) und verschiebst sie mit <strong>Ins Trainingsset verschieben / Ins Validierungsset verschieben / Ins Testset verschieben</strong> von Hand. Darunter kannst du die Anteile für Training / Validierung / Test ändern (änderst du Validierung oder Test, passt sich Training automatisch an, sodass die drei zusammen immer 100 % ergeben) und auf <strong>Die N nicht zugewiesenen Bilder jetzt zuweisen</strong> oder <strong>Alles neu aufteilen</strong> klicken (die bisherige Aufteilung wird neu gemischt, frühere und neue Trainingsläufe sind dann nicht direkt vergleichbar). Ist das Trainingsset leer, erscheint ein Hinweis, und das Training lässt sich nicht starten.</p>
 <div class="tbl"><table><thead><tr>
 <th>Option</th><th>Erklärung</th>
 </tr></thead><tbody>
 <tr><td>Ausgangspunkt</td><td>Standard ist „Mit vortrainierten Gewichten beginnen (von Grund auf)“. Hast du neue Daten ergänzt, kannst du „Von „Trainingslauf“ weitertrainieren“ wählen. Das ist schneller und stabiler als von Grund auf; haben sich die Klassen geändert, wird der Klassifizierungsteil neu gelernt.</td></tr>
-<tr><td>Modell</td><td>Die Dropdown-Liste zeigt je nach Projektaufgabe die integrierten Modelle, Ultralytics-Modelle wie YOLO11 / YOLO26 / YOLOv8 (siehe 10.7) und ganz unten „Modellnamen eingeben“ und „Lokale Modelldatei“. Du kannst einen Namen eintippen, um zu suchen. „Empfohlen“ ist auf diesen Computer abgestimmt: Für Erkennungsprojekte ohne dedizierte Grafikkarte YOLOX-Tiny, ab 4 GB Grafikspeicher YOLOX-S, ab 8 GB YOLOX-M, auf dem Mac YOLOX-S; für Segmentierungsprojekte YOLO11 Segmentierung (S ab 4 GB Grafikspeicher oder auf dem Mac, sonst N). Neue Erkennungsprojekte starten mit YOLOX-S, neue Segmentierungsprojekte mit YOLO11-S Segmentierung. Beim Weitertrainieren wird das Modell jenes Laufs verwendet.</td></tr>
-<tr><td>Epochen</td><td>Je weniger Daten, desto mehr Epochen. Meist 20~50.</td></tr>
+<tr><td>Modell</td><td>Die Dropdown-Liste zeigt je nach Projektaufgabe die integrierten Modelle, Ultralytics-Modelle wie YOLO11 / YOLO26 / YOLOv8 (siehe 10.7) und ganz unten „Modellnamen eingeben“ und „Lokale Modelldatei“. Du kannst einen Namen eintippen, um zu suchen. „Empfohlen“ ist auf diesen Computer abgestimmt: Für Erkennungsprojekte ohne dedizierte Grafikkarte YOLOX-Tiny, ab 4 GB Grafikspeicher YOLOX-S, ab 8 GB YOLOX-M, auf dem Mac YOLOX-S; für Segmentierungsprojekte YOLO11 Segmentierung (S ab 4 GB Grafikspeicher oder auf dem Mac, sonst N). Beim ersten Training ist das als „Empfohlen“ markierte Modell vorausgewählt; ohne NVIDIA-Grafikkarte weist ein Hinweis über „Training starten“ darauf hin, dass Training auf der CPU sehr langsam ist, und rät, es zuerst mit dem empfohlenen Modell und weniger Epochen zu versuchen. Beim Weitertrainieren wird das Modell jenes Laufs verwendet.</td></tr>
+<tr><td>Epochen</td><td>Standard: 30 Epochen bei Klassifizierung, 50 bei Objekterkennung, 40 bei Keypoints, 100 bei Ultralytics-Modellen. Je weniger Daten, desto mehr Epochen.</td></tr>
 <tr><td>Eingabegröße</td><td>Für kleine Objekte (entfernte Personen, Schutzhelme) eine große Eingabegröße, das macht es langsamer. Klassifizierung meist 224.</td></tr>
 <tr><td>Batchgröße</td><td>Verringern, wenn ein Speicherfehler auftritt. Bei Ultralytics-Modellen kannst du 0 eintragen, dann wird sie passend zum Grafikspeicher automatisch gewählt.</td></tr>
 <tr><td>Trainingsdaten</td><td>„Aktuelle Daten“ oder eine Datensatzversion.</td></tr>
@@ -1237,7 +1257,9 @@ Hochladen zur Xuntong-Plattform geht vorerst nicht (Xuntong unterstützt derzeit
 <ul><li>
 Oben steht, aus welcher Epoche das beste Modell für diese Evaluierung stammt. Du kannst zwischen <strong>Validierungsset</strong> und <strong>Testset</strong> wechseln.
 </li><li>
-Ganz oben steht das <strong>Fazit</strong>: anhand der Hauptmetrik „schwach / mittel / brauchbar“ (bei Erkennung zählt mAP50: unter 0.3 schwach, 0.3~0.6 mittel, über 0.6 brauchbar; bei Klassifizierung die Genauigkeit: unter 0.6 schwach, 0.6~0.85 mittel, über 0.85 brauchbar), dazu die <strong>schwächste Klasse</strong>. Daneben stehen Schaltflächen für den nächsten Schritt: übersehene Objekte ansehen, Fehlerbeispiele annotieren, Daten ergänzen und neu trainieren / größeres Modell; ist das Ergebnis brauchbar, gibt es <strong>Zum Bereitstellen</strong>. Hat die Evaluierung weniger als 10 Bilder, erscheint der Hinweis, dass die Metriken stark schwanken.
+Ganz oben steht das <strong>Fazit</strong>: anhand der Hauptmetrik „schwach / mittel / brauchbar“ (bei Erkennung zählt mAP50: unter 0.3 schwach, 0.3~0.6 mittel, über 0.6 brauchbar; bei Klassifizierung die Genauigkeit: unter 0.6 schwach, 0.6~0.85 mittel, über 0.85 brauchbar), dazu die <strong>schwächste Klasse</strong>. Daneben stehen Schaltflächen für den nächsten Schritt: übersehene Objekte ansehen, Fehlerbeispiele annotieren, Daten ergänzen und neu trainieren / größeres Modell; ist das Ergebnis brauchbar, gibt es <strong>Zum Bereitstellen</strong>. Hat die Evaluierung weniger als 10 Bilder, erscheint der Hinweis, dass die Metriken stark schwanken. Unter dem Fazit stehen höchstens zwei <strong>Empfehlungen</strong>: welche Klasse zu wenig annotiert ist (klicke auf <strong>Zum Annotieren</strong>), ob zu wenige Bilder für die Evaluierung da sind (klicke auf <strong>Aufteilung anpassen</strong>) und bei Erkennungsmodellen, ob eher Objekte übersehen werden oder eher Fehlalarme auftreten (übersehene Objekte ansehen oder einen Fehlalarmtest machen).
+</li><li>
+Hatte das Training kein Validierungs- und kein Testset, steht auf der Seite „Evaluieren“ „Dieser Trainingslauf hat weder Validierungs- noch Testset, eine Evaluierung ist nicht möglich“. Klicke auf <strong>Validierungsset zuweisen</strong>, um auf der Trainingsseite einige Bilder abzutrennen, und evaluiere danach. Bei solchen Trainings heißt die Kurve „Trainingsset (kein Validierungsset, Wert zu hoch)“, und die Benachrichtigung nach dem Training gibt keine Bewertung wie „brauchbar“ ab.
 </li><li>
 Erkennungs-, Segmentierungs- und Keypoint-Projekte: <strong>mAP50</strong> (die gängigste Erkennungsmetrik), <strong>mAP50-95</strong> (verlangt genauere Boxen), <strong>Präzision</strong> (Anteil der richtigen unter den gemeldeten Boxen; niedrig = viele Fehlalarme), <strong>Recall</strong> (Anteil der echten Objekte, die gefunden wurden; niedrig = viel übersehen). Segmentierung und Keypoints werden anhand der Objektboxen berechnet.
 </li><li>
@@ -1281,7 +1303,7 @@ Klicke auf <strong>Test starten</strong>. Mit <strong>Vorzeitig beenden</strong>
 </li><li>
 Ergebnis: Testdauer, Zahl der Alarme, <strong>pro Stunde</strong> umgerechnet, nach Klasse aufgeschlüsselt; darunter die <strong>Fehlalarm-Frames</strong> (rote Boxen sind die Meldungen des Modells; nur die letzten 60 werden behalten).
 </li><li>
-Klicke auf <strong>Diese Frames als Negativbeispiele zum Datensatz hinzufügen</strong>: Sie werden als „Keine Objekte“ hinzugefügt, und beim nächsten Training lernt das Modell, bei solchen Bildern keinen Alarm auszulösen. Ist darunter doch ein echtes Objekt, ergänze nach dem Hinzufügen die Annotation auf der Seite „Annotieren“.
+Alle Fehlalarm-Frames sind standardmäßig angehakt; zeigt ein Frame doch ein echtes Objekt, klicke ihn an, um den Haken zu entfernen. Klicke auf <strong>N ausgewählte Bilder als Negativbeispiele hinzufügen</strong>: Sie werden als „Keine Objekte“ hinzugefügt, und beim nächsten Training lernt das Modell, bei solchen Bildern keinen Alarm auszulösen. Danach kannst du mit <strong>Diesen Batch annotieren</strong> noch einmal drüberschauen.
 </li></ol>
 <h3 id="s11-7">11.7 Abnahmebericht exportieren</h3>
 <ol><li>
@@ -1296,11 +1318,11 @@ Wähle auf der Seite <strong>Annotieren</strong> rechts unter „KI-Unterstützu
 </li><li>
 Stell die <strong>Konfidenz</strong> ein.
 </li><li>
-Einzelbild: Drücke <span class="kbd">P</span> oder klicke auf <strong>Dieses Bild vorhersagen (P)</strong>.
+Einzelbild: Drücke <span class="kbd">P</span> oder klicke auf <strong>Dieses Bild annotieren (P)</strong> (in Klassifizierungsprojekten heißt es <strong>Dieses Bild vorhersagen (P)</strong>).
 </li><li>
-Batch: Klicke auf <strong>Batch-Vorannotation</strong>, um viele nicht annotierte Bilder auf einmal zu annotieren. Der Dialog schließt sich sofort, der Fortschrittsbalken steht rechts, und du kannst nebenher weiter annotieren. Willst du unterwegs abbrechen, klicke neben dem Fortschrittsbalken auf <strong>Stoppen</strong>; bereits annotierte Bilder bleiben erhalten.
+Batch: Klicke auf <strong>Batch-Vorannotation</strong>, um viele nicht annotierte Bilder auf einmal zu annotieren. Der Dialog schließt sich sofort, der Fortschrittsbalken steht rechts, und du kannst nebenher weiter annotieren. Willst du unterwegs abbrechen, klicke neben dem Fortschrittsbalken auf <strong>Stoppen</strong>; bereits annotierte Bilder bleiben erhalten. Am Ende kommt die Frage „N Bilder vorannotiert. Jetzt einzeln prüfen?“; mit <strong>Einzeln prüfen</strong> gehst du nur diesen Batch durch.
 </li><li>
-Vorannotierte Boxen sind gestrichelt. Prüfe und korrigiere sie, dann drücke <span class="kbd">Enter</span> (Fertig und weiter); das Bild zählt dann als annotiert. In Klassifizierungsprojekten erscheinen „Vorschläge des Modells“; die ersten 3 Klassen übernimmst du mit einem Klick.
+Vorannotierte Boxen sind gestrichelt, und das Bild gilt weiter als nicht annotiert (gelber Punkt auf der Miniatur; im Filter oben kannst du <strong>Vorannotation zu prüfen</strong> wählen). Prüfe und korrigiere sie, dann drücke <span class="kbd">Enter</span> (Fertig und weiter); erst dann zählt das Bild als annotiert und wird fürs Training verwendet. Mit <span class="kbd">P</span> beim Einzelbild ist es genauso. In Klassifizierungsprojekten erscheinen „Vorschläge des Modells“; die ersten 3 Klassen übernimmst du mit einem Klick.
 </li></ol>
 <p>Je mehr du annotierst → desto genauer das Modell → desto weniger Arbeit macht die Vorannotation.</p>
 <figure class="fig"><img src="../images/guide/prelabel.jpg" alt="Beispiel für die Vorannotation per Modell"><figcaption>Vorannotationsbeispiel: Das Modell rahmt die Objekte automatisch ein, du prüfst nur und korrigierst die wenigen Fehler. Im Bild das Erkennungsergebnis für „falsch parkende Fahrzeuge“.</figcaption></figure>
@@ -1333,7 +1355,7 @@ Klassifizierung: Klassenordner (train/Klasse/Bild.jpg).
 </li><li>
 <strong>Bereich</strong>: Nicht annotierte und übersprungene Bilder werden nicht exportiert; als „Keine Objekte“ markierte Bilder werden als Negativbeispiele exportiert. Bei Teamarbeit kannst du zusätzlich <strong>Nur freigegebene Bilder exportieren</strong> aktivieren.
 </li><li>
-<strong>Anteile Training / Validierung / Test (%)</strong>: Noch nicht aufgeteilte Bilder werden nach diesen Anteilen verteilt. Willst du alles neu verteilen, klicke auf <strong>Alles neu aufteilen</strong> (frühere Trainingsergebnisse sind dann nicht mehr direkt mit der neuen Aufteilung vergleichbar).
+<strong>Anteile Training / Validierung / Test (%)</strong>: Standardmäßig gelten die Anteile von der Trainingsseite; noch nicht aufgeteilte Bilder werden nach diesen Anteilen verteilt. Willst du alles neu verteilen, klicke auf <strong>Alles neu aufteilen</strong> (frühere Trainingsergebnisse sind dann nicht mehr direkt mit der neuen Aufteilung vergleichbar).
 </li><li>
 <strong>Exportieren nach</strong>: Klicke auf <strong>Durchsuchen</strong> und wähle den Ort. Der <strong>Ordnername</strong> wird automatisch erzeugt, du kannst ihn ändern (eine Änderung bleibt auch beim Formatwechsel erhalten).
 </li><li>
@@ -1433,7 +1455,9 @@ MQTT: Serveradresse, Topic, Benutzername, Passwort (leer = keine Weiterleitung).
 </li><li>
 Wähle unter <strong>Ausgabe nach</strong> den Ort und klicke auf <strong>Inferenz-Servicepaket erstellen</strong>; beim Erstellen wird „Schritt N / M“ angezeigt.
 </li><li>
-Kopiere den ganzen Ordner auf den Rechner vor Ort: Unter Windows doppelklickst du <code>run.bat</code>, unter Linux führst du <code>sh run.sh</code> aus. Die Konfiguration steht in <code>config.json</code>, die Erklärung in <code>README.md</code>. Der Rechner vor Ort braucht weder PyTorch noch Grafikkarte, nur onnxruntime, OpenCV und numpy. Beim ersten Start muss Python 3.9 oder neuer installiert sein, und diese Abhängigkeiten werden online installiert; bricht die Installation mittendrin ab, wird sie beim nächsten Start automatisch neu ausgeführt.
+Kopiere den ganzen Ordner auf den Rechner vor Ort: Unter Windows doppelklickst du <code>run.bat</code>, unter Linux führst du <code>sh run.sh</code> aus (meldet Ubuntu 24 einen Fehler beim Anlegen der Python-Umgebung, führe zuerst <code>sudo apt install python3-venv</code> aus). Die Konfiguration steht in <code>config.json</code>, die Erklärung in <code>README.md</code>. Der Rechner vor Ort braucht weder PyTorch noch Grafikkarte, nur onnxruntime, OpenCV und numpy. Beim ersten Start muss Python 3.9 oder neuer installiert sein, und diese Abhängigkeiten werden online installiert; bricht die Installation mittendrin ab, wird sie beim nächsten Start automatisch neu ausgeführt. Standardmäßig wird vom Tsinghua-Mirror geladen; außerhalb Chinas stellst du mit der Umgebungsvariable <code>PIP_INDEX_URL</code> eine andere Quelle ein.
+</li><li>
+<strong>In dein eigenes System, Mini-Programm oder deine App einbinden</strong>: Kopiere auf der Servicekarte „Für Entwickler: POST http://IP:Port/predict“ und schick es an deine Entwickler. Nutzt du das Paket nur als Schnittstelle, kannst du die Videostreams leer lassen. Die Schnittstelle nimmt Bilder direkt, JSON (base64) und Formular-Uploads (Feldname <code>image</code> oder <code>file</code>) an; ohne <code>conf</code> gilt der oben eingestellte Konfidenzschwellenwert, und Webseiten können sie direkt domainübergreifend (CORS) aufrufen. Ein WeChat-Mini-Programm kann das Servicepaket nicht direkt ansprechen (WeChat erlaubt nur Anfragen an konfigurierte https-Domains), sondern muss über dein eigenes Backend gehen; die Schnittstelle hat kein Passwort, stelle sie also nicht direkt ins Internet. Antwortformat sowie Python- und JS-Beispiele stehen in der <code>README.md</code> im Servicepaket.
 </li></ol>
 <h3 id="s14-4">14.4 Felddaten-Rückfluss</h3>
 <ol><li>
@@ -1463,7 +1487,7 @@ Alarmbilder von der Plattform kannst du wieder abrufen und annotieren (siehe 4.7
 <h3 id="s14-6">14.6 Einen ganzen Ordner per Stapelerkennung auswerten</h3>
 <p>Ohne einen Dienst bereitzustellen, kannst du alle Bilder eines Ordners direkt auf deinem Rechner erkennen lassen. Zum Beispiel legst du die Retourenfotos jedes Tages in einen Ordner und lässt sie danach nach Klassen sortieren:</p>
 <ol><li>
-Wähle unter <strong>Bereitstellen → Stapelerkennung</strong> bei <strong>Zu erkennender Ordner</strong> den Quellordner (Bilder in Unterordnern werden mit erkannt) und bei <strong>Ergebnisse speichern in</strong> den Zielordner. Der Ergebnisordner darf im zu erkennenden Ordner liegen (nur nicht derselbe Ordner sein); die App markiert den Ergebnisordner und überspringt ihn beim nächsten Mal automatisch.
+Wähle unter <strong>Bereitstellen → Stapelerkennung</strong> bei <strong>Zu erkennender Ordner</strong> den Quellordner (Bilder in Unterordnern werden mit erkannt) und bei <strong>Ergebnisse speichern in</strong> den Zielordner (wählst du keinen, wird automatisch „zu erkennender Ordner/Ergebnisse“ eingetragen). Der Ergebnisordner darf im zu erkennenden Ordner liegen (nur nicht derselbe Ordner sein); die App markiert den Ergebnisordner und überspringt ihn beim nächsten Mal automatisch.
 </li><li>
 Stell den <strong>Konfidenzschwellenwert</strong> ein. Standard ist der empfohlene Schwellenwert von der Seite „Evaluieren“:
 <ul><li>
@@ -1524,7 +1548,7 @@ Lokales Video: Prüfe, ob du den vollständigen Pfad der Videodatei angegeben ha
 Kamera: Prüfe Benutzername, Passwort, IP und Port und ob der Rechner vor Ort die Kamera per ping erreicht. Du kannst dieselbe Adresse vorher auch in VLC öffnen.
 </li></ul>
 </li><li>
-<strong>Ich möchte alle Bilder oder Videos in einem Ordner erkennen lassen</strong>: Nimm die Stapelerkennung (14.6). Jedes Video wird nur einmal angesehen, und die Screenshots werden nach Unterordnern (z. B. Bestellnummern) abgelegt. Das Servicepaket ist für die dauerhafte Überwachung mit Kameras gedacht, deshalb laufen lokale Videos standardmäßig in Schleife; soll ein Video nur einmal abgespielt werden, ergänze für diesen Stream in der <code>config.json</code> den Eintrag <code>"loop": false</code>. Willst du das in dein eigenes System einbinden, rufe die HTTP-API <code>POST /predict</code> des Servicepakets auf und schicke die Bilder einzeln; Details stehen in der <code>README.md</code> im Servicepaket.
+<strong>Ich möchte alle Bilder oder Videos in einem Ordner erkennen lassen</strong>: Nimm die Stapelerkennung (14.6). Jedes Video wird nur einmal angesehen, und die Screenshots werden nach Unterordnern (z. B. Bestellnummern) abgelegt. Das Servicepaket ist für die dauerhafte Überwachung mit Kameras gedacht, deshalb laufen lokale Videos standardmäßig in Schleife; soll ein Video nur einmal abgespielt werden, ergänze für diesen Stream in der <code>config.json</code> den Eintrag <code>"loop": false</code>. Willst du das in dein eigenes System einbinden, rufe die HTTP-API <code>POST /predict</code> des Servicepakets auf und schicke die Bilder einzeln, siehe Schritt 10 in 14.3.
 </li></ul>
 <h2 id="s15"><span class="num">15</span> Feedback senden</h2>
 <ol><li>
@@ -1706,7 +1730,7 @@ du kannst dich auch ab- und wieder anmelden.
 <tr><td>1–9</td><td>Klasse wechseln (Klassifizierungsprojekte: Klasse direkt wählen)</td></tr>
 <tr><td>A / D oder ← / →</td><td>Vorheriges / nächstes Bild</td></tr>
 <tr><td>Enter</td><td>Fertig und weiter (Bilder ohne Objekte werden als Negativbeispiele gezählt); bei Teamarbeit: Annehmen und weiter</td></tr>
-<tr><td>X</td><td>Überspringen (wird nicht trainiert)</td></tr>
+<tr><td>X</td><td>Bild verwerfen (unscharf, irrelevant; wird nicht trainiert)</td></tr>
 <tr><td>Shift+D oder Shift+→</td><td>Nächstes nicht annotiertes Bild</td></tr>
 <tr><td>Ctrl+Z / Ctrl+Y</td><td>Rückgängig / Wiederholen</td></tr>
 <tr><td>?</td><td>Übersicht der Tastenkürzel öffnen</td></tr>
