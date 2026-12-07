@@ -286,6 +286,8 @@ def undecorate(html: str) -> str:
 def intl(html: str) -> str:
     """其他语言版本：去掉只给中文用户的内容（微信、公众号、知识星球），换成注释里的国际版内容"""
     html = re.sub(r"<!--zh-only-->.*?<!--/zh-only-->\n?", "", html, flags=re.S)
+    # 国内用户从 Gitee 发行版下载快，国外用户走 GitHub 发行版（文件名一样）
+    html = html.replace("https://gitee.com/xiaowu-iot/wulabel/releases/download/", "https://github.com/xiaowu-iot/wulabel/releases/download/")
     return re.sub(r"<!--intl\n(.*?)intl-->\n?", r"\1", html, flags=re.S)
 
 
