@@ -501,7 +501,7 @@ Prüfe sie auf der Seite „Annotieren“: Lösche Boxen von Fehlalarmen (Bilder
 </li><li>
 <strong>Werkzeugleiste links</strong>: Auswählen, Box zeichnen (bzw. Polygon zeichnen), SAM Smart-Auswahl, Rückgängig, Wiederholen, vorheriges Bild kopieren, Keyframe-Interpolation, Vorwärts verfolgen, An Fenster anpassen. Fährst du mit der Maus darüber, siehst du eine Erklärung und das Tastenkürzel.
 </li><li>
-<strong>Mitte</strong>: die Bildfläche. Mit dem Mausrad zoomst du, mit gedrückter Leertaste oder rechter Maustaste verschiebst du das Bild.
+<strong>Mitte</strong>: die Bildfläche. Das Mausrad scrollt nach oben und unten, Umschalt + Mausrad nach links und rechts, Strg + Mausrad zoomt; mit gedrückter Leertaste oder rechter Maustaste verschiebst du das Bild. Ist das Bild größer als die Ansicht, erscheinen rechts und unten Bildlaufleisten; Bild auf / Bild ab scrollen um eine Bildschirmhöhe, Pos1 / Ende springen an den Anfang / das Ende. Lange, zusammengesetzte Bilder öffnen sich in voller Breite von oben; mit <span class="kbd">F</span> siehst du das ganze Bild, nochmal <span class="kbd">F</span> füllt wieder die Breite. Ziehst du beim Zeichnen oder Verschieben eines Rahmens an den Rand der Ansicht, scrollt sie automatisch mit.
 </li><li>
 <strong>Rechts</strong>: die Bereiche „KI-Unterstützung“, „Klasse“, „Objekte in diesem Bild“ (bei Klassifizierungsprojekten „Bildklasse“) und „Fertig“ (bei Teamarbeit heißt dieser Bereich „Prüfen“).
 </li><li>
@@ -689,7 +689,37 @@ Klicke auf <strong>Dieses Bild annotieren (P)</strong> für das aktuelle Bild od
 </li><li>
 Beim ersten Mal wird das Modell heruntergeladen, das dauert einige Minuten. In Segmentierungsprojekten erzeugt danach SAM die Konturen.
 </li></ol>
-<h3 id="s6-3">6.3 Xuntong AI</h3>
+<h3 id="s6-3">6.3 Bild-Prompt</h3>
+<p>Ganz ohne Englisch: Rahm ein paar der gesuchten Dinge als Beispiele ein, dann werden ähnliche Objekte in diesem Bild oder in einem ganzen Stapel gefunden. Gut für Objekte, die sich schwer benennen lassen oder die der Text-Prompt schlecht findet, etwa ein bestimmtes Bauteil, ein bestimmtes Gerätemodell oder eine Verpackungsart.</p>
+<ol><li>
+Wähl rechts unter „KI-Unterstützung“ <strong>Bild-Prompt</strong>.
+</li><li>
+Wähl die Klasse in der Klassenliste, klick auf <strong>Beispiele einrahmen (E)</strong> (oder drück <span class="kbd">E</span>) und rahm ein gesuchtes Objekt ein. Jedes Beispiel erscheint als gestrichelter Rahmen mit der Beschriftung „Beispiel: Klassenname“ und steht auch in der Liste unter „KI-Unterstützung“.
+<ul><li>
+Rahm mehrere unterschiedlich aussehende Objekte derselben Klasse ein (Farbe, Winkel, Entfernung), dann wird mehr gefunden;
+</li><li>
+Für mehrere Klassen wechselst du vor dem Einrahmen die Klasse; jedes Beispiel gehört zu der Klasse, die beim Einrahmen ausgewählt war;
+</li><li>
+Beispiele können aus verschiedenen Bildern stammen: Wechsel einfach zu einem anderen Bild und rahm weiter ein. Die Beispiele werden pro Projekt auf diesem Computer gespeichert und bleiben beim Bild- oder Seitenwechsel erhalten; die mit „anderes Bild“ markierten liegen auf anderen Bildern;
+</li><li>
+Falsch eingerahmt? Mit der <span class="kbd">Rücktaste</span> entfernst du das letzte Beispiel in diesem Bild, oder klick auf das <strong>×</strong> hinter einem Beispiel in der Liste; <strong>Beispiele löschen</strong> entfernt alle; mit <span class="kbd">Esc</span> beendest du das Einrahmen.
+</li></ul>
+</li><li>
+Stell die <strong>Konfidenz</strong> ein (Standard 0,5): höher, wenn zu viel gefunden wird, niedriger, wenn Objekte fehlen.
+</li><li>
+Klick auf <strong>Dieses Bild annotieren (P)</strong> für das aktuelle Bild oder auf <strong>Batch-Vorannotation</strong> für alle Bilder mit dem Status „Nicht annotiert“, die noch keine Annotationen haben. Wie bei den anderen KI-Hilfen sind die Ergebnisse gestrichelt, und das Objekt im Beispielrahmen wird ebenfalls annotiert.
+</li><li>
+Beim ersten Mal muss das Modell heruntergeladen werden (es ist dasselbe wie beim Text-Prompt; wenn du den schon benutzt hast, fällt kein weiterer Download an). In Segmentierungsprojekten erzeugt SAM zusätzlich die Umrisse.
+</li></ol>
+<p>Tipps:</p>
+<ul><li>
+Mit einer NVIDIA-GPU wird OWLv2 verwendet und findet genauer; ohne GPU wird das schnellere OWL-ViT verwendet, etwa 1 Sekunde pro Bild auf der CPU, das aber leichter auch Ähnliches erwischt (z. B. Köpfe ohne Helm) – stell die Konfidenz dann etwas höher.
+</li><li>
+Leg die Beispielrahmen eng um das Objekt, ohne viel Hintergrund; sehr kleine Objekte (nur ein Dutzend Pixel) sind schwer zu finden.
+</li><li>
+Beispiele sind keine Annotationen und fließen nicht ins Training ein; nach P bekommt das Objekt des Beispiels eine Vorannotation, die du nur noch bestätigst.
+</li></ul>
+<h3 id="s6-4">6.4 Xuntong AI</h3>
 <p>(Die ausführliche Anleitung zu Xuntong AI findest du in Kapitel 16.)</p>
 <ol><li>
 Richte zuerst unter <strong>Einstellungen</strong> Xuntong AI ein (siehe 2.3).
@@ -707,7 +737,7 @@ Klicke auf <strong>Dieses Bild annotieren (P)</strong> oder <strong>Batch-Vorann
 </li><li>
 Xuntong AI berechnet 1 Aufruf pro Bild und verbraucht das Tarifkontingent deines Kontos. Vor einem Batch bekommst du einen Hinweis.
 </li></ol>
-<h3 id="s6-4">6.4 Erkennungsregeln: der KI sagen, wie sie erkennen soll</h3>
+<h3 id="s6-5">6.5 Erkennungsregeln: der KI sagen, wie sie erkennen soll</h3>
 <p>Ein Klassenname allein sagt der KI nicht unbedingt, was du genau meinst. Du kannst die Regeln klar aufschreiben oder direkt mit der KI chatten:</p>
 <ol><li>
 Klicke neben der Überschrift „KI-Unterstützung“ auf <strong>Erkennungsregeln</strong>. Rechts öffnet sich der Bereich mit den Erkennungsregeln.
@@ -733,7 +763,7 @@ Soll auch die eigene Erkennung der Xuntong-Plattform (Schnappschuss-Assistent, A
 </li></ol>
 <p>Grenzen: Die Erkennung nach Projektklassen unterstützt höchstens 30 Klassen, Klassennamen dürfen höchstens 30 Zeichen lang sein; die allgemeinen Regeln höchstens 1000 Zeichen, die Erkennungshinweise pro Klasse höchstens 500 Zeichen.</p>
 <p>Bei der Zusammenarbeit können auch Mitglieder die Erkennungsregeln öffnen und mit der KI chatten (wenn der Host die KI-Unterstützung freigegeben hat, wird das Kontingent des Hosts verbraucht). Ob sie die Regeln ändern dürfen, hängt vom Schalter „Mitglieder können Klassen und Erkennungshinweise hinzufügen und bearbeiten“ ab.</p>
-<h3 id="s6-5">6.5 KI-Ergebnisse prüfen</h3>
+<h3 id="s6-6">6.6 KI-Ergebnisse prüfen</h3>
 <p>Von der KI erzeugte Boxen und Konturen sind <strong>gestrichelt</strong>. Geh sie einmal durch: Falsche löschen, schiefe zurechtziehen, fehlende ergänzen, dann <span class="kbd">Enter</span> drücken (Fertig und weiter).</p>
 <h2 id="s7"><span class="num">07</span> Datencheck</h2>
 <p>Klicke links auf <strong>Datencheck</strong>, um Probleme in den Daten mit einem Klick zu finden.</p>
@@ -1737,8 +1767,12 @@ du kannst dich auch ab- und wieder anmelden.
 <tr><td>?</td><td>Übersicht der Tastenkürzel öffnen</td></tr>
 <tr><td>Ctrl+D</td><td>Annotationen des vorherigen Bildes kopieren (Klassifizierung: Klasse des vorherigen Bildes übernehmen)</td></tr>
 <tr><td>P</td><td>Mit KI-Unterstützung vorhersagen / dieses Bild annotieren</td></tr>
-<tr><td>F</td><td>An Fenster anpassen</td></tr>
-<tr><td>Mausrad</td><td>Zoomen</td></tr>
+<tr><td>F</td><td>An Fenster anpassen (lange Bilder: zwischen ganzem Bild und Breite füllen wechseln)</td></tr>
+<tr><td>Mausrad</td><td>Nach oben / unten scrollen</td></tr>
+<tr><td>Umschalt + Mausrad</td><td>Nach links / rechts scrollen</td></tr>
+<tr><td>Strg + Mausrad</td><td>Zoomen</td></tr>
+<tr><td>Bild auf / Bild ab</td><td>Vorheriger / nächster Bildschirm</td></tr>
+<tr><td>Pos1 / Ende</td><td>Zum Anfang / Ende</td></tr>
 <tr><td>Leertaste + Ziehen / Rechtsklick + Ziehen</td><td>Bild verschieben</td></tr>
 </tbody></table></div>
 <p><strong>Erkennung, Segmentierung, Keypoints</strong></p>

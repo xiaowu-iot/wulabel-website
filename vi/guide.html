@@ -501,7 +501,7 @@ Vào trang Gán nhãn để kiểm tra: xóa khung báo nhầm (ảnh không có
 </li><li>
 <strong>Thanh công cụ bên trái</strong>: chọn, vẽ khung (hoặc vẽ đa giác), chọn thông minh SAM, hoàn tác, làm lại, sao chép ảnh trước, nội suy khung hình chính, theo dõi về sau, vừa cửa sổ. Rê chuột lên sẽ hiện mô tả và phím tắt.
 </li><li>
-<strong>Ở giữa</strong>: khung vẽ ảnh. Cuộn chuột để thu phóng, giữ phím cách hoặc kéo chuột phải để di chuyển ảnh.
+<strong>Ở giữa</strong>: khung vẽ ảnh. Cuộn chuột để cuộn lên xuống, Shift + cuộn chuột để cuộn trái phải, Ctrl + cuộn chuột để thu phóng; giữ phím cách hoặc kéo chuột phải để di chuyển ảnh. Khi ảnh lớn hơn khung nhìn sẽ có thanh cuộn ở bên phải và bên dưới; PageUp / PageDown cuộn một màn hình, Home / End lên đầu / xuống cuối. Ảnh dài ghép nối mở ra vừa chiều rộng, xem từ trên xuống; nhấn <span class="kbd">F</span> để xem cả ảnh, nhấn lần nữa để quay lại vừa chiều rộng. Khi vẽ hoặc kéo khung tới mép khung nhìn, ảnh tự cuộn theo.
 </li><li>
 <strong>Bên phải</strong>: các khối “Hỗ trợ AI”, “Lớp”, “Đối tượng trong ảnh” (dự án phân loại là “Lớp của ảnh”), “Xong” (khi cộng tác nhóm, khối này gọi là “Duyệt”).
 </li><li>
@@ -689,7 +689,37 @@ Nhấn <strong>Gán nhãn ảnh này (P)</strong> để gán nhãn ảnh hiện 
 </li><li>
 Lần đầu dùng cần tải mô hình, mất vài phút. Dự án phân đoạn sẽ dùng thêm SAM để tạo đường viền.
 </li></ol>
-<h3 id="s6-3">6.3 Xuntong AI</h3>
+<h3 id="s6-3">6.3 Gợi ý bằng ảnh mẫu</h3>
+<p>Không cần viết tiếng Anh: khoanh vài thứ cần tìm làm mẫu, phần mềm sẽ tự tìm các đối tượng cùng loại trong ảnh này hoặc cả loạt ảnh. Phù hợp với đối tượng khó gọi tên hoặc gợi ý bằng văn bản tìm không chuẩn, như một loại linh kiện, một model thiết bị hay một loại bao bì.</p>
+<ol><li>
+Trong mục “Hỗ trợ AI” bên phải, chọn <strong>Gợi ý bằng ảnh mẫu</strong>.
+</li><li>
+Chọn lớp trong danh sách lớp, bấm <strong>Khoanh mẫu (E)</strong> (hoặc nhấn <span class="kbd">E</span>), rồi khoanh một đối tượng cần tìm trên ảnh. Mỗi mẫu hiển thị là khung nét đứt có nhãn “Mẫu: tên lớp” và cũng được liệt kê trong “Hỗ trợ AI”.
+<ul><li>
+Cùng một lớp có thể khoanh thêm vài cái trông khác nhau (màu, góc, xa gần) để tìm được nhiều hơn;
+</li><li>
+Muốn tìm nhiều lớp: đổi lớp trước rồi khoanh, mỗi mẫu được ghi theo lớp đang chọn lúc khoanh;
+</li><li>
+Mẫu có thể lấy từ nhiều ảnh: chuyển sang ảnh khác rồi khoanh tiếp. Mẫu được lưu theo dự án trên máy này, đổi ảnh hay đổi trang vẫn còn; mẫu có ghi “ảnh khác” trong danh sách là mẫu trên ảnh khác;
+</li><li>
+Khoanh nhầm thì nhấn <span class="kbd">Backspace</span> để bỏ mẫu cuối cùng trên ảnh này, hoặc bấm <strong>×</strong> sau mẫu trong danh sách; <strong>Xóa các mẫu</strong> để xóa hết; nhấn <span class="kbd">Esc</span> để thoát khoanh mẫu.
+</li></ul>
+</li><li>
+Chỉnh <strong>Độ tin cậy</strong> (mặc định 0,5): tìm ra quá nhiều thì tăng lên, bỏ sót thì giảm xuống.
+</li><li>
+Bấm <strong>Gán nhãn ảnh này (P)</strong> để gán nhãn ảnh hiện tại, hoặc <strong>Gán nhãn trước hàng loạt</strong> để gán cho tất cả ảnh “Chưa gán nhãn” và chưa có nhãn nào. Giống các cách hỗ trợ AI khác, kết quả hiển thị nét đứt, đối tượng nằm trong khung mẫu cũng được gán nhãn.
+</li><li>
+Lần đầu dùng cần tải mô hình (cùng mô hình với gợi ý bằng văn bản, đã dùng rồi thì không phải tải thêm). Dự án phân đoạn sẽ dùng thêm SAM để tạo đường viền.
+</li></ol>
+<p>Mẹo:</p>
+<ul><li>
+Có card NVIDIA thì dùng OWLv2, tìm chính xác hơn; không có thì dùng OWL-ViT nhanh hơn, khoảng 1 giây mỗi ảnh trên CPU, nhưng dễ bắt nhầm cả những thứ giống (như đầu không đội mũ bảo hộ), nên tăng độ tin cậy lên một chút.
+</li><li>
+Khung mẫu nên ôm sát đối tượng, đừng lấy quá nhiều nền; đối tượng rất nhỏ (chỉ hơn chục pixel) khó tìm chuẩn.
+</li><li>
+Bản thân mẫu không phải là nhãn và không dùng để huấn luyện; sau khi nhấn P, vị trí của mẫu cũng có một nhãn gán trước, chỉ cần xác nhận là được.
+</li></ul>
+<h3 id="s6-4">6.4 Xuntong AI</h3>
 <p>(Cách dùng đầy đủ của Xuntong AI xem chương 16.)</p>
 <ol><li>
 Trước tiên cấu hình Xuntong AI trong <strong>Cài đặt</strong> (xem 2.3).
@@ -707,7 +737,7 @@ Nhấn <strong>Gán nhãn ảnh này (P)</strong> hoặc <strong>Gán nhãn trư
 </li><li>
 Xuntong AI tính 1 lượt gọi cho mỗi ảnh, sẽ trừ vào hạn mức gói dịch vụ của tài khoản bạn; trước khi chạy hàng loạt sẽ có thông báo.
 </li></ol>
-<h3 id="s6-4">6.4 Quy tắc nhận diện: nói với AI cách nhận diện</h3>
+<h3 id="s6-5">6.5 Quy tắc nhận diện: nói với AI cách nhận diện</h3>
 <p>Chỉ có tên lớp thì AI chưa chắc biết bạn thực sự cần gì. Bạn có thể viết rõ quy tắc, hoặc trò chuyện trực tiếp với AI:</p>
 <ol><li>
 Nhấn <strong>Quy tắc nhận diện</strong> cạnh tiêu đề “Hỗ trợ AI”, bảng quy tắc nhận diện sẽ mở ra ở bên phải.
@@ -733,7 +763,7 @@ Muốn nhận diện của chính nền tảng Xuntong (trợ lý chụp ảnh, 
 </li></ol>
 <p>Giới hạn: nhận diện theo lớp của dự án tối đa 30 lớp, tên lớp không quá 30 ký tự; quy tắc chung tối đa 1000 ký tự, mô tả nhận diện của mỗi lớp tối đa 500 ký tự.</p>
 <p>Khi cộng tác, thành viên cũng có thể mở quy tắc nhận diện và trò chuyện với AI (nếu người chủ trì cho phép hỗ trợ AI, sẽ dùng hạn mức của người chủ trì); có được sửa quy tắc hay không thì theo công tắc “Thành viên có thể thêm, sửa lớp”.</p>
-<h3 id="s6-5">6.5 Kiểm tra kết quả hỗ trợ</h3>
+<h3 id="s6-6">6.6 Kiểm tra kết quả hỗ trợ</h3>
 <p>Khung và đa giác do AI gán hiện bằng <strong>nét đứt</strong>. Hãy kiểm tra một lượt: xóa cái sai, kéo lại cái lệch, bổ sung chỗ thiếu, rồi nhấn <span class="kbd">Enter</span> (Xong và ảnh sau).</p>
 <h2 id="s7"><span class="num">07</span> Kiểm tra dữ liệu</h2>
 <p>Nhấn <strong>Kiểm tra dữ liệu</strong> ở bên trái, một nhấn là tìm ra các vấn đề trong dữ liệu.</p>
@@ -1737,8 +1767,12 @@ Cũng có thể đăng xuất rồi đăng nhập lại.
 <tr><td>?</td><td>Mở bảng mô tả phím tắt</td></tr>
 <tr><td>Ctrl+D</td><td>Sao chép nhãn của ảnh trước (phân loại: dùng lại lớp của ảnh trước)</td></tr>
 <tr><td>P</td><td>Dự đoán / gán nhãn ảnh này bằng hỗ trợ AI</td></tr>
-<tr><td>F</td><td>Vừa cửa sổ</td></tr>
-<tr><td>Cuộn chuột</td><td>Thu phóng</td></tr>
+<tr><td>F</td><td>Vừa cửa sổ (ảnh dài: chuyển giữa cả ảnh và vừa chiều rộng)</td></tr>
+<tr><td>Cuộn chuột</td><td>Cuộn lên / xuống</td></tr>
+<tr><td>Shift + cuộn chuột</td><td>Cuộn trái / phải</td></tr>
+<tr><td>Ctrl + cuộn chuột</td><td>Thu phóng</td></tr>
+<tr><td>PageUp / PageDown</td><td>Màn hình trước / sau</td></tr>
+<tr><td>Home / End</td><td>Lên đầu / xuống cuối</td></tr>
 <tr><td>Phím cách + kéo / kéo chuột phải</td><td>Di chuyển ảnh</td></tr>
 </tbody></table></div>
 <p><strong>Phát hiện, phân đoạn, điểm khóa</strong></p>

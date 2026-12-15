@@ -501,7 +501,7 @@ Vérifiez dans la page Annotation : supprimez les boîtes des faux positifs (pou
 </li><li>
 <strong>Barre d'outils à gauche</strong> : sélection, dessin de boîte (ou de polygone), sélection intelligente SAM, annuler, rétablir, copier l'image précédente, interpolation d'images clés, suivre vers l'avant, ajuster à la fenêtre. Survolez un outil pour voir sa description et son raccourci.
 </li><li>
-<strong>Au centre</strong> : le canevas de l'image. Molette pour zoomer ; maintenez Espace ou le clic droit enfoncé pour déplacer l'image.
+<strong>Au centre</strong> : le canevas de l'image. La molette fait défiler vers le haut et le bas, Maj + molette vers la gauche et la droite, Ctrl + molette zoome ; maintenez Espace ou le clic droit enfoncé pour déplacer l'image. Quand l'image dépasse la vue, des barres de défilement apparaissent à droite et en bas ; Page préc. / Page suiv. défilent d'un écran, Début / Fin vont tout en haut / en bas. Les images longues assemblées s'ouvrent en pleine largeur, en partant du haut ; <span class="kbd">F</span> affiche l'image entière, un second appui revient à la pleine largeur. En dessinant ou en déplaçant un cadre jusqu'au bord de la vue, celle-ci défile automatiquement.
 </li><li>
 <strong>À droite</strong> : les blocs « Assistance IA », « Classe », « Objets de l'image » (« Classe de l'image » pour un projet de classification) et « Terminé » (en travail d'équipe, ce bloc s'appelle « Vérification »).
 </li><li>
@@ -689,7 +689,37 @@ Cliquez sur <strong>Annoter cette image (P)</strong> pour l'image actuelle, ou s
 </li><li>
 La première utilisation télécharge le modèle, ce qui prend quelques minutes. Dans un projet de segmentation, SAM trace ensuite les contours.
 </li></ol>
-<h3 id="s6-3">6.3 Xuntong AI</h3>
+<h3 id="s6-3">6.3 Invite par image</h3>
+<p>Sans rien écrire en anglais : encadrez quelques-uns des objets à trouver comme exemples, et les objets similaires sont trouvés dans cette image ou dans tout un lot. Pratique pour les objets difficiles à nommer ou que l'invite textuelle trouve mal, comme une pièce précise, un modèle d'appareil ou un type d'emballage.</p>
+<ol><li>
+Dans le panneau « Assistance IA » à droite, choisissez <strong>Invite par image</strong>.
+</li><li>
+Choisissez la classe dans la liste des classes, cliquez sur <strong>Encadrer des exemples (E)</strong> (ou appuyez sur <span class="kbd">E</span>) et encadrez un objet à trouver. Chaque exemple s'affiche comme un cadre en pointillés avec l'étiquette « Exemple : nom de la classe » et apparaît aussi dans la liste de « Assistance IA ».
+<ul><li>
+Encadrez plusieurs objets de la même classe d'aspect différent (couleur, angle, distance) pour en trouver davantage ;
+</li><li>
+Pour chercher plusieurs classes, changez de classe avant d'encadrer ; chaque exemple prend la classe sélectionnée au moment de l'encadrer ;
+</li><li>
+Les exemples peuvent venir d'images différentes : passez à une autre image et continuez. Les exemples sont enregistrés par projet sur cet ordinateur et restent quand vous changez d'image ou de page ; ceux marqués « autre image » dans la liste sont sur d'autres images ;
+</li><li>
+Une erreur ? Appuyez sur <span class="kbd">Retour arrière</span> pour retirer le dernier exemple de cette image, ou cliquez sur le <strong>×</strong> d'un exemple dans la liste ; <strong>Effacer les exemples</strong> les supprime tous ; <span class="kbd">Esc</span> arrête l'encadrement.
+</li></ul>
+</li><li>
+Réglez la <strong>Confiance</strong> (0,5 par défaut) : augmentez-la s'il trouve trop de choses, baissez-la s'il en manque.
+</li><li>
+Cliquez sur <strong>Annoter cette image (P)</strong> pour l'image en cours, ou sur <strong>Pré-annotation par lot</strong> pour annoter toutes les images « Non annotées » qui n'ont encore aucune annotation. Comme pour les autres assistances, les résultats sont en pointillés, et l'objet encadré comme exemple est annoté lui aussi.
+</li><li>
+La première fois, le modèle doit être téléchargé (c'est le même que pour l'invite textuelle : si vous l'avez déjà utilisée, rien de plus à télécharger). Pour les projets de segmentation, SAM produit en plus les contours.
+</li></ol>
+<p>Astuces :</p>
+<ul><li>
+Avec un GPU NVIDIA, OWLv2 est utilisé et trouve plus précisément ; sans GPU, c'est OWL-ViT, plus rapide (environ 1 seconde par image sur CPU), mais qui attrape plus facilement des choses ressemblantes (par exemple des têtes sans casque) : augmentez un peu la confiance.
+</li><li>
+Gardez les cadres d'exemple serrés autour de l'objet, sans trop de fond ; les très petits objets (une dizaine de pixels) sont difficiles à trouver.
+</li><li>
+Les exemples ne sont pas des annotations et ne servent pas à l'entraînement ; après P, l'objet de l'exemple reçoit une pré-annotation, il suffit de la confirmer.
+</li></ul>
+<h3 id="s6-4">6.4 Xuntong AI</h3>
 <p>(Pour l'utilisation complète de Xuntong AI, voir le chapitre 16.)</p>
 <ol><li>
 Configurez d'abord Xuntong AI dans <strong>Paramètres</strong> (voir 2.3).
@@ -707,7 +737,7 @@ Cliquez sur <strong>Annoter cette image (P)</strong> ou sur <strong>Pré-annotat
 </li><li>
 Xuntong AI compte 1 appel par image, décompté du forfait de votre compte ; un avertissement s'affiche avant un traitement par lot.
 </li></ol>
-<h3 id="s6-4">6.4 Règles de reconnaissance : dire à l'IA comment reconnaître</h3>
+<h3 id="s6-5">6.5 Règles de reconnaissance : dire à l'IA comment reconnaître</h3>
 <p>Avec un simple nom de classe, l'IA ne sait pas toujours ce que vous voulez exactement. Vous pouvez écrire des règles claires, ou en discuter directement avec l'IA :</p>
 <ol><li>
 Cliquez sur <strong>Règles de reconnaissance</strong> à côté du titre « Assistance IA » : le panneau des règles s'ouvre à droite.
@@ -733,7 +763,7 @@ Pour que la reconnaissance propre de la plateforme Xuntong (assistant de capture
 </li></ol>
 <p>Limites : la reconnaissance par classes du projet accepte au plus 30 classes, avec des noms de 30 caractères au plus ; les règles générales font au plus 1 000 caractères, et les consignes de chaque classe au plus 500 caractères.</p>
 <p>En collaboration, les membres peuvent aussi ouvrir les règles de reconnaissance et discuter avec l'IA (si l'hôte a autorisé l'assistance IA, c'est le quota de l'hôte qui est utilisé) ; le droit de modifier les règles suit l'option « Les membres peuvent ajouter et modifier des classes ».</p>
-<h3 id="s6-5">6.5 Vérifier les résultats de l'assistance</h3>
+<h3 id="s6-6">6.6 Vérifier les résultats de l'assistance</h3>
 <p>Les boîtes et contours produits par l'IA s'affichent <strong>en pointillés</strong>. Vérifiez-les : supprimez les erreurs, redressez les boîtes décalées, ajoutez les objets manqués, puis appuyez sur <span class="kbd">Enter</span> (Terminer et suivante).</p>
 <h2 id="s7"><span class="num">07</span> Diagnostic des données</h2>
 <p>Cliquez sur <strong>Diagnostic</strong> à gauche pour trouver en un clic les problèmes de vos données.</p>
@@ -1737,8 +1767,12 @@ vous pouvez aussi vous déconnecter, puis vous reconnecter.
 <tr><td>?</td><td>Ouvrir le panneau des raccourcis</td></tr>
 <tr><td>Ctrl+D</td><td>Copier les annotations de l'image précédente (classification : reprendre la classe de l'image précédente)</td></tr>
 <tr><td>P</td><td>Prédire / annoter cette image avec l'assistance IA</td></tr>
-<tr><td>F</td><td>Ajuster à la fenêtre</td></tr>
-<tr><td>Molette</td><td>Zoomer</td></tr>
+<tr><td>F</td><td>Ajuster à la fenêtre (images longues : basculer entre l'image entière et la largeur)</td></tr>
+<tr><td>Molette</td><td>Défiler vers le haut / le bas</td></tr>
+<tr><td>Maj + molette</td><td>Défiler à gauche / à droite</td></tr>
+<tr><td>Ctrl + molette</td><td>Zoomer</td></tr>
+<tr><td>Page préc. / Page suiv.</td><td>Écran précédent / suivant</td></tr>
+<tr><td>Début / Fin</td><td>Tout en haut / en bas</td></tr>
 <tr><td>Espace + glisser / clic droit glissé</td><td>Déplacer l'image</td></tr>
 </tbody></table></div>
 <p><strong>Détection, segmentation, points clés</strong></p>

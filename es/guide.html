@@ -501,7 +501,7 @@ Revísalas en la página Anotar: elimina los cuadros de falsos positivos (en las
 </li><li>
 <strong>Barra de herramientas izquierda</strong>: seleccionar, dibujar cuadro (o contorno), selección inteligente de SAM, deshacer, rehacer, copiar la imagen anterior, interpolación de fotogramas clave, seguir hacia adelante, ajustar a la ventana. Al pasar el ratón por encima verás una descripción y el atajo.
 </li><li>
-<strong>Centro</strong>: el lienzo con la imagen. Usa la rueda para hacer zoom; mantén pulsado Espacio o el botón derecho y arrastra para mover la imagen.
+<strong>Centro</strong>: el lienzo con la imagen. La rueda desplaza arriba y abajo, Mayús + rueda a izquierda y derecha, y Ctrl + rueda hace zoom; mantén pulsado Espacio o el botón derecho y arrastra para mover la imagen. Cuando la imagen es más grande que la vista aparecen barras de desplazamiento a la derecha y abajo; RePág / AvPág desplazan una pantalla e Inicio / Fin van al principio / al final. Las imágenes largas unidas se abren ajustadas al ancho, desde arriba; <span class="kbd">F</span> muestra la imagen completa y otra pulsación vuelve a ajustar al ancho. Al dibujar o arrastrar un cuadro hasta el borde de la vista, esta se desplaza sola.
 </li><li>
 <strong>Derecha</strong>: los bloques «Asistencia de IA», «Clase», «Objetos de esta imagen» («Clase de la imagen» en proyectos de clasificación) y «Listo» (en la colaboración en equipo, este último se llama «Revisión»).
 </li><li>
@@ -689,7 +689,37 @@ Haz clic en <strong>Anotar esta imagen (P)</strong> para anotar la imagen actual
 </li><li>
 La primera vez se descarga el modelo, lo que tarda unos minutos. En proyectos de segmentación, además se usa SAM para obtener los contornos.
 </li></ol>
-<h3 id="s6-3">6.3 Xuntong AI</h3>
+<h3 id="s6-3">6.3 Prompt de imagen</h3>
+<p>Sin escribir en inglés: enmarca algunos de los objetos que buscas como ejemplos y se encontrarán objetos similares en esta imagen o en todo un lote. Va bien con objetos difíciles de nombrar o que el prompt de texto no encuentra bien, como una pieza concreta, un modelo de equipo o un tipo de envase.</p>
+<ol><li>
+En el panel «Asistencia de IA» de la derecha, elige <strong>Prompt de imagen</strong>.
+</li><li>
+Elige la clase en la lista de clases, haz clic en <strong>Dibujar ejemplos (E)</strong> (o pulsa <span class="kbd">E</span>) y enmarca un objeto que quieras encontrar. Cada ejemplo se muestra como un recuadro discontinuo con la etiqueta «Ejemplo: nombre de la clase» y también aparece en «Asistencia de IA».
+<ul><li>
+Enmarca varios de la misma clase con aspecto distinto (color, ángulo, distancia) para encontrar más;
+</li><li>
+Para buscar varias clases, cambia de clase antes de enmarcar; cada ejemplo usa la clase seleccionada al dibujarlo;
+</li><li>
+Los ejemplos pueden venir de imágenes distintas: pasa a otra imagen y sigue enmarcando. Los ejemplos se guardan por proyecto en este equipo y se mantienen al cambiar de imagen o de página; los marcados como «otra imagen» en la lista están en otras imágenes;
+</li><li>
+Si te equivocas, pulsa <span class="kbd">Retroceso</span> para quitar el último ejemplo de esta imagen o haz clic en la <strong>×</strong> de un ejemplo de la lista; <strong>Borrar ejemplos</strong> los quita todos; pulsa <span class="kbd">Esc</span> para dejar de dibujar ejemplos.
+</li></ul>
+</li><li>
+Ajusta la <strong>Confianza</strong> (0,5 por defecto): súbela si encuentra demasiado y bájala si se le escapan objetos.
+</li><li>
+Haz clic en <strong>Anotar esta imagen (P)</strong> para la imagen actual o en <strong>Preanotación por lotes</strong> para anotar todas las imágenes «Sin anotar» que aún no tienen anotaciones. Como con las demás asistencias, los resultados se ven con línea discontinua, y el objeto dentro de un ejemplo también se anota.
+</li><li>
+La primera vez hay que descargar el modelo (es el mismo que el del prompt de texto; si ya lo usaste, no hay descarga extra). En los proyectos de segmentación, SAM genera además los contornos.
+</li></ol>
+<p>Consejos:</p>
+<ul><li>
+Con una GPU NVIDIA se usa OWLv2, que encuentra los objetos con más precisión; sin ella se usa OWL-ViT, más rápido (alrededor de 1 segundo por imagen en CPU), pero que capta más fácilmente cosas parecidas (como cabezas sin casco), así que sube un poco la confianza.
+</li><li>
+Ajusta los recuadros de ejemplo al objeto, sin mucho fondo; los objetos muy pequeños (una decena de píxeles) cuestan de encontrar.
+</li><li>
+Los ejemplos no son anotaciones ni se usan para entrenar; al pulsar P, el objeto del ejemplo recibe una preanotación: solo tienes que confirmarla.
+</li></ul>
+<h3 id="s6-4">6.4 Xuntong AI</h3>
 <p>(El uso completo de Xuntong AI está en el capítulo 16.)</p>
 <ol><li>
 Primero configura Xuntong AI en <strong>Ajustes</strong> (ver 2.3).
@@ -707,7 +737,7 @@ Haz clic en <strong>Anotar esta imagen (P)</strong> o en <strong>Preanotación p
 </li><li>
 Xuntong AI cuenta 1 llamada por imagen y consume la cuota del plan de tu cuenta; antes de un lote te avisa.
 </li></ol>
-<h3 id="s6-4">6.4 Reglas de reconocimiento: explica a la IA cómo reconocer</h3>
+<h3 id="s6-5">6.5 Reglas de reconocimiento: explica a la IA cómo reconocer</h3>
 <p>Con solo el nombre de la clase, la IA no siempre sabe qué buscas exactamente. Puedes escribir las reglas con claridad o, directamente, chatear con la IA:</p>
 <ol><li>
 Junto al título «Asistencia de IA», haz clic en <strong>Reglas de reconocimiento</strong>; se abre el panel de reglas a la derecha.
@@ -733,7 +763,7 @@ Si quieres que el reconocimiento propio de la plataforma Xuntong (asistente de c
 </li></ol>
 <p>Límites: el reconocimiento por clases del proyecto admite como máximo 30 clases, con nombres de 30 caracteres como máximo; las reglas generales, 1000 caracteres como máximo, y las notas de reconocimiento de cada clase, 500 caracteres como máximo.</p>
 <p>Durante la colaboración, los miembros también pueden abrir las reglas de reconocimiento y chatear con la IA (si el anfitrión habilitó la asistencia de IA, se usa la cuota del anfitrión); que puedan editar las reglas depende del interruptor «Los miembros pueden añadir y editar clases».</p>
-<h3 id="s6-5">6.5 Revisar los resultados de la asistencia</h3>
+<h3 id="s6-6">6.6 Revisar los resultados de la asistencia</h3>
 <p>Los cuadros y contornos que marca la IA se muestran con <strong>línea discontinua</strong>. Revísalos: elimina los incorrectos, recoloca los desviados, añade los que falten y pulsa <span class="kbd">Enter</span> (Listo y siguiente).</p>
 <h2 id="s7"><span class="num">07</span> Diagnóstico de datos</h2>
 <p>Haz clic en <strong>Diagnóstico</strong>, a la izquierda, para encontrar con un clic los problemas de tus datos.</p>
@@ -1737,8 +1767,12 @@ también puedes cerrar sesión y volver a iniciarla.
 <tr><td>?</td><td>Abrir el panel de atajos</td></tr>
 <tr><td>Ctrl+D</td><td>Copiar las anotaciones de la imagen anterior (clasificación: reutilizar la clase de la imagen anterior)</td></tr>
 <tr><td>P</td><td>Predecir / anotar esta imagen con la asistencia de IA</td></tr>
-<tr><td>F</td><td>Ajustar a la ventana</td></tr>
-<tr><td>Rueda</td><td>Zoom</td></tr>
+<tr><td>F</td><td>Ajustar a la ventana (imágenes largas: alternar entre imagen completa y ajustar al ancho)</td></tr>
+<tr><td>Rueda</td><td>Desplazar arriba / abajo</td></tr>
+<tr><td>Mayús + rueda</td><td>Desplazar a la izquierda / derecha</td></tr>
+<tr><td>Ctrl + rueda</td><td>Zoom</td></tr>
+<tr><td>RePág / AvPág</td><td>Pantalla anterior / siguiente</td></tr>
+<tr><td>Inicio / Fin</td><td>Al principio / al final</td></tr>
 <tr><td>Espacio + arrastrar / arrastrar con botón derecho</td><td>Mover la imagen</td></tr>
 </tbody></table></div>
 <p><strong>Detección, segmentación, puntos clave</strong></p>

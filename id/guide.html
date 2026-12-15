@@ -501,7 +501,7 @@ Periksa di halaman Anotasi: hapus kotak positif palsu (gambar tanpa objek cukup 
 </li><li>
 <strong>Bilah alat kiri</strong>: pilih, gambar kotak (atau gambar kontur), pilih cerdas SAM, urungkan, ulangi, salin anotasi gambar sebelumnya, interpolasi keyframe, lacak ke depan, sesuaikan dengan jendela. Arahkan mouse ke alat untuk melihat keterangan dan pintasannya.
 </li><li>
-<strong>Tengah</strong>: kanvas gambar. Gulir roda mouse untuk zoom; tahan Spasi atau seret dengan klik kanan untuk menggeser gambar.
+<strong>Tengah</strong>: kanvas gambar. Roda mouse menggulir ke atas dan bawah, Shift + roda ke kiri dan kanan, Ctrl + roda untuk zoom; tahan Spasi atau seret dengan klik kanan untuk menggeser gambar. Bila gambar lebih besar dari tampilan, muncul bilah gulir di kanan dan bawah; PageUp / PageDown menggulir satu layar, Home / End ke paling atas / bawah. Gambar panjang hasil sambungan dibuka selebar tampilan, mulai dari atas; tekan <span class="kbd">F</span> untuk melihat seluruh gambar, tekan lagi untuk kembali selebar tampilan. Saat menggambar atau menyeret kotak ke tepi tampilan, tampilan ikut bergulir otomatis.
 </li><li>
 <strong>Kanan</strong>: panel "Bantuan AI", "Kelas", "Objek di gambar ini" (proyek klasifikasi: "Kelas gambar ini"), dan "Selesai" (saat kolaborasi tim, panel ini bernama "Tinjau").
 </li><li>
@@ -689,7 +689,37 @@ Klik <strong>Anotasi gambar ini (P)</strong> untuk gambar saat ini, atau klik <s
 </li><li>
 Pemakaian pertama perlu mengunduh model, butuh beberapa menit. Di proyek segmentasi, SAM juga dipakai untuk membuat kontur.
 </li></ol>
-<h3 id="s6-3">6.3 Xuntong AI</h3>
+<h3 id="s6-3">6.3 Prompt gambar</h3>
+<p>Tanpa perlu bahasa Inggris: beri kotak pada beberapa benda yang dicari sebagai contoh, lalu objek serupa akan ditemukan di gambar ini atau di satu kumpulan gambar. Cocok untuk objek yang sulit dinamai atau kurang bisa ditemukan oleh prompt teks, misalnya komponen tertentu, model perangkat tertentu, atau jenis kemasan tertentu.</p>
+<ol><li>
+Di panel "Bantuan AI" di kanan, pilih <strong>Prompt gambar</strong>.
+</li><li>
+Pilih kelas di daftar kelas, klik <strong>Tandai contoh (E)</strong> (atau tekan <span class="kbd">E</span>), lalu beri kotak pada satu objek yang dicari. Setiap contoh tampil sebagai kotak garis putus-putus berlabel "Contoh: nama kelas" dan juga tercantum di "Bantuan AI".
+<ul><li>
+Tandai beberapa objek dari kelas yang sama dengan tampilan berbeda (warna, sudut, jarak) agar lebih banyak yang ditemukan;
+</li><li>
+Untuk mencari beberapa kelas, ganti kelas dulu sebelum menandai; setiap contoh memakai kelas yang dipilih saat ditandai;
+</li><li>
+Contoh bisa diambil dari gambar yang berbeda: pindah ke gambar lain lalu lanjutkan menandai. Contoh disimpan per proyek di komputer ini dan tetap ada saat berganti gambar atau halaman; yang bertanda "gambar lain" di daftar ada di gambar lain;
+</li><li>
+Salah menandai? Tekan <span class="kbd">Backspace</span> untuk menghapus contoh terakhir di gambar ini, atau klik <strong>×</strong> di belakang contoh pada daftar; <strong>Hapus contoh</strong> menghapus semuanya; tekan <span class="kbd">Esc</span> untuk berhenti menandai contoh.
+</li></ul>
+</li><li>
+Atur <strong>Keyakinan</strong> (bawaan 0,5): naikkan jika terlalu banyak yang ditemukan, turunkan jika ada yang terlewat.
+</li><li>
+Klik <strong>Anotasi gambar ini (P)</strong> untuk gambar saat ini, atau <strong>Pra-anotasi massal</strong> untuk menganotasi semua gambar "Belum dianotasi" yang belum punya anotasi. Sama seperti bantuan AI lainnya, hasilnya bergaris putus-putus, dan objek di dalam kotak contoh juga ikut dianotasi.
+</li><li>
+Saat pertama kali dipakai, model perlu diunduh (modelnya sama dengan prompt teks, jadi kalau sudah pernah memakainya tidak perlu unduh lagi). Pada proyek segmentasi, SAM juga membuat konturnya.
+</li></ol>
+<p>Tips:</p>
+<ul><li>
+Dengan GPU NVIDIA dipakai OWLv2 yang lebih akurat; tanpa GPU dipakai OWL-ViT yang lebih cepat, sekitar 1 detik per gambar di CPU, tetapi lebih mudah ikut menangkap hal yang mirip (misalnya kepala tanpa helm), jadi naikkan sedikit keyakinannya.
+</li><li>
+Buat kotak contoh pas mengelilingi objek, jangan terlalu banyak latar belakang; objek yang sangat kecil (hanya belasan piksel) sulit ditemukan.
+</li><li>
+Contoh bukan anotasi dan tidak dipakai untuk pelatihan; setelah menekan P, objek contoh akan mendapat pra-anotasi, cukup konfirmasi saja.
+</li></ul>
+<h3 id="s6-4">6.4 Xuntong AI</h3>
 <p>(Cara pakai Xuntong AI selengkapnya ada di Bab 16.)</p>
 <ol><li>
 Atur Xuntong AI dulu di <strong>Pengaturan</strong> (lihat 2.3).
@@ -707,7 +737,7 @@ Klik <strong>Anotasi gambar ini (P)</strong> atau <strong>Pra-anotasi massal</st
 </li><li>
 Xuntong AI menghitung 1 panggilan per gambar dan memakai kuota paket akun Anda; sebelum proses massal akan ada pemberitahuan.
 </li></ol>
-<h3 id="s6-4">6.4 Aturan pengenalan: jelaskan kepada AI cara mengenali</h3>
+<h3 id="s6-5">6.5 Aturan pengenalan: jelaskan kepada AI cara mengenali</h3>
 <p>Dengan nama kelas saja, AI belum tentu tahu persis apa yang Anda maksud. Tuliskan aturannya dengan jelas, atau langsung mengobrol dengan AI:</p>
 <ol><li>
 Di samping judul "Bantuan AI", klik <strong>Aturan pengenalan</strong>; panel aturan pengenalan terbuka di kanan.
@@ -733,7 +763,7 @@ Jika ingin pengenalan milik platform Xuntong sendiri (asisten tangkapan, pengiri
 </li></ol>
 <p>Batasan: pengenalan berdasarkan kelas proyek maksimal 30 kelas, nama kelas maksimal 30 karakter; aturan umum maksimal 1000 karakter, dan catatan pengenalan tiap kelas maksimal 500 karakter.</p>
 <p>Saat berkolaborasi, anggota juga bisa membuka aturan pengenalan dan mengobrol dengan AI (jika host mengizinkan bantuan AI, yang dipakai adalah kuota host); boleh tidaknya mengubah aturan mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".</p>
-<h3 id="s6-5">6.5 Memeriksa hasil bantuan AI</h3>
+<h3 id="s6-6">6.6 Memeriksa hasil bantuan AI</h3>
 <p>Kotak dan kontur hasil AI tampil dengan <strong>garis putus-putus</strong>. Periksa sekali: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <span class="kbd">Enter</span> (Selesai &amp; berikutnya).</p>
 <h2 id="s7"><span class="num">07</span> Cek data</h2>
 <p>Klik <strong>Cek data</strong> di kiri untuk menemukan masalah dalam data sekali klik.</p>
@@ -1737,8 +1767,12 @@ Anda juga bisa keluar lalu masuk lagi.
 <tr><td>?</td><td>Buka panel pintasan keyboard</td></tr>
 <tr><td>Ctrl+D</td><td>Salin anotasi gambar sebelumnya (klasifikasi: pakai kelas gambar sebelumnya)</td></tr>
 <tr><td>P</td><td>Prediksi / anotasi gambar ini dengan bantuan AI</td></tr>
-<tr><td>F</td><td>Sesuaikan dengan jendela</td></tr>
-<tr><td>Roda mouse</td><td>Zoom</td></tr>
+<tr><td>F</td><td>Sesuaikan dengan jendela (gambar panjang: beralih antara seluruh gambar dan selebar layar)</td></tr>
+<tr><td>Roda mouse</td><td>Gulir ke atas / bawah</td></tr>
+<tr><td>Shift + roda</td><td>Gulir ke kiri / kanan</td></tr>
+<tr><td>Ctrl + roda</td><td>Zoom</td></tr>
+<tr><td>PageUp / PageDown</td><td>Layar sebelumnya / berikutnya</td></tr>
+<tr><td>Home / End</td><td>Ke atas / ke bawah</td></tr>
 <tr><td>Seret dengan Spasi / seret klik kanan</td><td>Menggeser gambar</td></tr>
 </tbody></table></div>
 <p><strong>Deteksi, segmentasi, keypoint</strong></p>

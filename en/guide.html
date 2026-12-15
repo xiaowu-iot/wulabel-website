@@ -501,7 +501,7 @@ Review them on the Annotate page: delete false-positive boxes (for an image with
 </li><li>
 <strong>Left toolbar</strong>: Select, Draw box (or Draw polygon), SAM smart select, Undo, Redo, Copy previous image, Keyframe interpolation, Track forward, Fit to window. Hover over a tool to see what it does and its shortcut.
 </li><li>
-<strong>Center</strong>: the image canvas. Scroll to zoom; hold Space or right-drag to pan.
+<strong>Center</strong>: the image canvas. The mouse wheel scrolls up and down, Shift + wheel scrolls left and right, and Ctrl + wheel zooms; hold Space or right-drag to pan. When the image is larger than the view, scroll bars appear on the right and bottom; PageUp / PageDown scroll one screen, Home / End jump to the top / bottom. Long stitched images open filling the width, starting from the top; press <span class="kbd">F</span> to see the whole image and again to go back to fill width. When you draw or drag a box to the edge of the view, the view scrolls along automatically.
 </li><li>
 <strong>Right</strong>: the "AI assist", "Class", "Objects in this image" ("Image class" in classification projects) and "Done" panels (with team collaboration, the last one is called "Review").
 </li><li>
@@ -689,7 +689,37 @@ Click <strong>Annotate this image (P)</strong> to label the current image, or cl
 </li><li>
 The first time, the model has to be downloaded, which takes a few minutes. Segmentation projects also use SAM to produce outlines.
 </li></ol>
-<h3 id="s6-3">6.3 Xuntong AI</h3>
+<h3 id="s6-3">6.3 Image prompt</h3>
+<p>No English needed: box a few of the things you want as examples, and similar objects are found in this image or in a whole batch. Good for objects that are hard to name or that the text prompt can't find well, such as a certain part, a specific device model or a kind of packaging.</p>
+<ol><li>
+In the "AI assist" panel on the right, choose <strong>Image prompt</strong>.
+</li><li>
+Pick the class in the class list, click <strong>Draw examples (E)</strong> (or just press <span class="kbd">E</span>), and box one object you want to find. Each example is shown as a dashed box labeled "Example: class name" and is also listed in "AI assist".
+<ul><li>
+Box a few different-looking ones of the same class (color, angle, distance) to find more;
+</li><li>
+To find several classes, switch the class before boxing; each example uses the class selected when you drew it;
+</li><li>
+Examples can come from different images: just go to another image and keep boxing. Examples are saved per project on this computer and stay when you change images or pages; ones marked "other image" in the list are on other images;
+</li><li>
+Boxed the wrong thing? Press <span class="kbd">Backspace</span> to remove the last example in this image, or click <strong>×</strong> after an example in the list; <strong>Clear examples</strong> removes them all; press <span class="kbd">Esc</span> to stop drawing examples.
+</li></ul>
+</li><li>
+Adjust <strong>Confidence</strong> (default 0.5): raise it if it finds too much, lower it if it misses objects.
+</li><li>
+Click <strong>Annotate this image (P)</strong> to label the current image, or <strong>Batch pre-label</strong> to label all "Unlabeled" images that have no annotations yet. As with the other AI assists, results are dashed, and the object inside an example box gets labeled too.
+</li><li>
+The first time, the model has to be downloaded (it's the same model as the text prompt, so no extra download if you've used that). Segmentation projects also use SAM to produce outlines.
+</li></ol>
+<p>Tips:</p>
+<ul><li>
+With an NVIDIA GPU, OWLv2 is used and finds objects more accurately; without one, the faster OWL-ViT is used, about 1 second per image on a CPU, but it more easily picks up similar things too (such as heads without a helmet), so raise the confidence a little.
+</li><li>
+Keep example boxes tight around the object without much background; very small objects (only a dozen pixels or so) are hard to find.
+</li><li>
+Examples are not annotations and are not used for training; after pressing P, the example's object gets a pre-label, just confirm it.
+</li></ul>
+<h3 id="s6-4">6.4 Xuntong AI</h3>
 <p>(For the full Xuntong AI guide, see Chapter 16.)</p>
 <ol><li>
 First set up Xuntong AI in <strong>Settings</strong> (see 2.3).
@@ -707,7 +737,7 @@ Click <strong>Annotate this image (P)</strong> or <strong>Batch pre-label</stron
 </li><li>
 Xuntong AI counts 1 call per image and uses your account's plan quota. You'll be told before a batch starts.
 </li></ol>
-<h3 id="s6-4">6.4 Recognition rules: tell AI how to recognize</h3>
+<h3 id="s6-5">6.5 Recognition rules: tell AI how to recognize</h3>
 <p>A class name alone doesn't always tell the AI exactly what you want. You can spell out the rules, or just chat with the AI:</p>
 <ol><li>
 Click <strong>Recognition rules</strong> next to the "AI assist" title to open the recognition rules panel on the right.
@@ -733,7 +763,7 @@ To make the Xuntong platform's own recognition (snapshot assistant, alert push) 
 </li></ol>
 <p>Limits: recognize by project classes supports up to 30 classes, with class names of at most 30 characters; overall rules can be up to 1000 characters, and each class's recognition notes up to 500 characters.</p>
 <p>During collaboration, members can also open recognition rules and chat with the AI (using the host's quota, if the host has enabled AI assist); whether they can edit the rules follows the "Members can add and edit classes" switch.</p>
-<h3 id="s6-5">6.5 Check the AI results</h3>
+<h3 id="s6-6">6.6 Check the AI results</h3>
 <p>Boxes and polygons added by AI are shown as <strong>dashed lines</strong>. Go through them: delete the wrong ones, drag the off ones into place, add what was missed, then press <span class="kbd">Enter</span> (Done &amp; next).</p>
 <h2 id="s7"><span class="num">07</span> Health check</h2>
 <p>Click <strong>Health check</strong> on the left to find problems in your data in one go.</p>
@@ -1737,8 +1767,12 @@ You can also sign out and sign in again.
 <tr><td>?</td><td>Open the keyboard shortcuts panel</td></tr>
 <tr><td>Ctrl+D</td><td>Copy the previous image's annotations (classification: reuse the previous image's class)</td></tr>
 <tr><td>P</td><td>Predict / annotate this image with AI assist</td></tr>
-<tr><td>F</td><td>Fit to window</td></tr>
-<tr><td>Mouse wheel</td><td>Zoom</td></tr>
+<tr><td>F</td><td>Fit to window (long images: switch between whole image and fill width)</td></tr>
+<tr><td>Mouse wheel</td><td>Scroll up / down</td></tr>
+<tr><td>Shift + wheel</td><td>Scroll left / right</td></tr>
+<tr><td>Ctrl + wheel</td><td>Zoom</td></tr>
+<tr><td>PageUp / PageDown</td><td>Previous / next screen</td></tr>
+<tr><td>Home / End</td><td>To top / bottom</td></tr>
 <tr><td>Space + drag / right-drag</td><td>Pan</td></tr>
 </tbody></table></div>
 <p><strong>Detection, segmentation, keypoints</strong></p>
