@@ -421,9 +421,11 @@ Gambar hasil rekaman disimpan di folder <code>images/stream_&lt;alamat&gt;_&lt;w
 <ol><li>
 Klik <strong>Opsi impor lainnya</strong>, lalu pilih sesuai jenis proyek:
 <ul><li>
-Proyek deteksi / segmentasi: <strong>Impor dataset beranotasi (YOLO / COCO / VOC)</strong>, mendukung YOLO (termasuk seg), COCO (termasuk segmentasi), VOC;
+Proyek deteksi / segmentasi: <strong>Impor dataset beranotasi (YOLO / COCO / VOC / LabelMe)</strong>, mendukung YOLO (termasuk seg), COCO (termasuk segmentasi), VOC;
 </li><li>
-Proyek keypoint: <strong>Impor dataset beranotasi (YOLO-pose / keypoint COCO)</strong>;
+Proyek keypoint: <strong>Impor dataset beranotasi (YOLO-pose / keypoint COCO / LabelMe)</strong>;
+</li><li>
+LabelMe: satu json bernama sama di samping tiap gambar (dari LabelMe atau X-AnyLabeling); bisa untuk proyek deteksi, segmentasi, dan titik kunci. Persegi panjang menjadi kotak, poligon menjadi kontur; untuk titik kunci, kotak dan titik-titiknya harus satu group_id, dan label titik dipakai sebagai nama titik. Lingkaran, garis, dan bentuk lain tanpa jenis anotasi yang sesuai dilewati, dan jumlahnya diberitahukan;
 </li><li>
 Proyek klasifikasi: <strong>Impor dataset klasifikasi (satu folder per kelas)</strong>. Setiap subfolder di dalam folder yang dipilih adalah satu kelas (boleh juga ada satu tingkat train / val di atasnya).
 </li></ul>
@@ -1375,11 +1377,13 @@ Di halaman <strong>Data</strong>, klik <strong>Ekspor dataset</strong>.
 </li><li>
 <strong>Format</strong> (sesuai tugas proyek):
 <ul><li>
-Deteksi: YOLO, COCO, VOC;
+Deteksi: YOLO, COCO, VOC, LabelMe;
 </li><li>
-Segmentasi: YOLO-seg, COCO, VOC (hanya kotak pembatas);
+Segmentasi: YOLO-seg, COCO, VOC (hanya kotak pembatas), LabelMe;
 </li><li>
-Keypoint: YOLO-pose, keypoint COCO, VOC (hanya kotak objek);
+Keypoint: YOLO-pose, keypoint COCO, VOC (hanya kotak objek), LabelMe;
+</li><li>
+LabelMe (deteksi, segmentasi, dan titik kunci): gambar dan json bernama sama di train/ dan val/, bisa langsung dibuka di LabelMe dan X-AnyLabeling; kotak dan titik dari satu objek titik kunci memakai group_id yang sama.
 </li><li>
 Klasifikasi: folder klasifikasi (<code>train/&lt;kelas&gt;/&lt;gambar&gt;.jpg</code>).
 </li></ul>

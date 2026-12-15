@@ -421,9 +421,11 @@ uv（安装 Python 用的工具）、ffmpeg（视频抽帧用）一般会自动�
 <ol><li>
 点<strong>更多导入</strong>，按项目类型选：
 <ul><li>
-检测 / 分割项目：<strong>导入带标注的数据集（YOLO / COCO / VOC）</strong>，支持 YOLO（含 seg）、COCO（含分割）、VOC；
+检测 / 分割项目：<strong>导入带标注的数据集（YOLO / COCO / VOC / LabelMe）</strong>，支持 YOLO（含 seg）、COCO（含分割）、VOC；
 </li><li>
-关键点项目：<strong>导入带标注的数据集（YOLO-pose / COCO 关键点）</strong>；
+关键点项目：<strong>导入带标注的数据集（YOLO-pose / COCO 关键点 / LabelMe）</strong>；
+</li><li>
+LabelMe：每张图旁边一个同名 json（LabelMe、X-AnyLabeling 标的都行），检测、分割、关键点项目都能导。矩形是框，多边形是轮廓；关键点要用同一个 group_id 把框和它的点归成一组，点的 label 当点名。圆、线等没有对应的标注类型，会跳过并告诉你跳过了几个；
 </li><li>
 分类项目：<strong>导入分类数据集（每个类别一个文件夹）</strong>，选的文件夹下面每个子文件夹是一个类别（也可以再分 train / val 一层）。
 </li></ul>
@@ -1392,11 +1394,13 @@ AI 回答后，如果它建议更新规则，会显示「AI 建议更新规则�
 </li><li>
 <strong>格式</strong>（按项目任务）：
 <ul><li>
-检测：YOLO、COCO、VOC；
+检测：YOLO、COCO、VOC、LabelMe；
 </li><li>
-分割：YOLO-seg、COCO、VOC（只有外接框）；
+分割：YOLO-seg、COCO、VOC（只有外接框）、LabelMe；
 </li><li>
-关键点：YOLO-pose、COCO 关键点、VOC（只有目标框）；
+关键点：YOLO-pose、COCO 关键点、VOC（只有目标框）、LabelMe；
+</li><li>
+LabelMe（检测、分割、关键点都能选）：train/、val/ 里放图片和同名 json，LabelMe、X-AnyLabeling 能直接打开；关键点目标的框和点用同一个 group_id 归成一组。
 </li><li>
 分类：分类文件夹（train/类别/图片.jpg）。
 </li></ul>

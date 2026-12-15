@@ -421,9 +421,11 @@ Les images capturées sont stockées dans le dossier <code>images/stream_&lt;adr
 <ol><li>
 Cliquez sur <strong>Autres imports</strong> et choisissez selon le type de projet :
 <ul><li>
-projet de détection / segmentation : <strong>Importer un jeu de données annoté (YOLO / COCO / VOC)</strong>, qui prend en charge YOLO (y compris seg), COCO (y compris la segmentation) et VOC ;
+projet de détection / segmentation : <strong>Importer un jeu de données annoté (YOLO / COCO / VOC / LabelMe)</strong>, qui prend en charge YOLO (y compris seg), COCO (y compris la segmentation) et VOC ;
 </li><li>
-projet de points clés : <strong>Importer un jeu de données annoté (YOLO-pose / points clés COCO)</strong> ;
+projet de points clés : <strong>Importer un jeu de données annoté (YOLO-pose / points clés COCO / LabelMe)</strong> ;
+</li><li>
+LabelMe : un json du même nom à côté de chaque image (depuis LabelMe ou X-AnyLabeling) ; fonctionne pour les projets de détection, de segmentation et de points clés. Les rectangles deviennent des cadres et les polygones des contours ; pour les points clés, mettez un cadre et ses points dans le même group_id, le label de chaque point sert de nom de point. Les cercles, lignes et autres formes sans type d'annotation correspondant sont ignorés, et leur nombre est indiqué ;
 </li><li>
 projet de classification : <strong>Importer un jeu de données de classification (un dossier par classe)</strong> ; chaque sous-dossier du dossier choisi est une classe (un niveau train / val intermédiaire est aussi accepté).
 </li></ul>
@@ -1375,11 +1377,13 @@ Dans la page <strong>Données</strong>, cliquez sur <strong>Exporter le jeu de d
 </li><li>
 <strong>Format</strong> (selon la tâche du projet) :
 <ul><li>
-détection : YOLO, COCO, VOC ;
+détection : YOLO, COCO, VOC, LabelMe ;
 </li><li>
-segmentation : YOLO-seg, COCO, VOC (boîtes englobantes uniquement) ;
+segmentation : YOLO-seg, COCO, VOC (boîtes englobantes uniquement), LabelMe ;
 </li><li>
-points clés : YOLO-pose, points clés COCO, VOC (boîtes d'objets uniquement) ;
+points clés : YOLO-pose, points clés COCO, VOC (boîtes d'objets uniquement), LabelMe ;
+</li><li>
+LabelMe (détection, segmentation et points clés) : images et json du même nom dans train/ et val/, qui s'ouvrent directement dans LabelMe et X-AnyLabeling ; le cadre et les points d'un objet à points clés partagent un même group_id.
 </li><li>
 classification : dossiers de classification (<code>train/&lt;classe&gt;/&lt;image&gt;.jpg</code>).
 </li></ul>

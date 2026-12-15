@@ -421,9 +421,11 @@ Trong lúc thu, bạn có thể nhấn <strong>Thu nhỏ</strong> để làm vi�
 <ol><li>
 Nhấn <strong>Thêm cách nhập</strong>, chọn theo loại dự án:
 <ul><li>
-Dự án phát hiện / phân đoạn: <strong>Nhập tập dữ liệu có nhãn (YOLO / COCO / VOC)</strong>, hỗ trợ YOLO (kể cả seg), COCO (kể cả phân đoạn), VOC;
+Dự án phát hiện / phân đoạn: <strong>Nhập tập dữ liệu có nhãn (YOLO / COCO / VOC / LabelMe)</strong>, hỗ trợ YOLO (kể cả seg), COCO (kể cả phân đoạn), VOC;
 </li><li>
-Dự án điểm khóa: <strong>Nhập tập dữ liệu có nhãn (YOLO-pose / điểm khóa COCO)</strong>;
+Dự án điểm khóa: <strong>Nhập tập dữ liệu có nhãn (YOLO-pose / điểm khóa COCO / LabelMe)</strong>;
+</li><li>
+LabelMe: mỗi ảnh có một tệp json cùng tên bên cạnh (từ LabelMe hoặc X-AnyLabeling); dùng được cho dự án phát hiện, phân đoạn và điểm khóa. Hình chữ nhật thành khung, đa giác thành đường viền; với điểm khóa, đặt khung và các điểm của nó cùng một group_id, label của điểm dùng làm tên điểm. Hình tròn, đường thẳng… không có loại nhãn tương ứng sẽ bị bỏ qua và báo cho bạn số lượng;
 </li><li>
 Dự án phân loại: <strong>Nhập tập dữ liệu phân loại (mỗi lớp một thư mục)</strong>, mỗi thư mục con trong thư mục đã chọn là một lớp (cũng có thể có thêm một tầng train / val).
 </li></ul>
@@ -1375,11 +1377,13 @@ Nhấn <strong>Gán nhãn theo thứ tự này</strong>, trang Gán nhãn sẽ c
 </li><li>
 <strong>Định dạng</strong> (theo nhiệm vụ của dự án):
 <ul><li>
-Phát hiện: YOLO, COCO, VOC;
+Phát hiện: YOLO, COCO, VOC, LabelMe;
 </li><li>
-Phân đoạn: YOLO-seg, COCO, VOC (chỉ có khung bao ngoài);
+Phân đoạn: YOLO-seg, COCO, VOC (chỉ có khung bao ngoài), LabelMe;
 </li><li>
-Điểm khóa: YOLO-pose, điểm khóa COCO, VOC (chỉ có khung đối tượng);
+Điểm khóa: YOLO-pose, điểm khóa COCO, VOC (chỉ có khung đối tượng), LabelMe;
+</li><li>
+LabelMe (phát hiện, phân đoạn và điểm khóa): ảnh và tệp json cùng tên trong train/, val/, mở thẳng bằng LabelMe, X-AnyLabeling; khung và các điểm của một đối tượng điểm khóa dùng chung một group_id.
 </li><li>
 Phân loại: thư mục theo lớp (train/&lt;lớp&gt;/&lt;ảnh&gt;.jpg).
 </li></ul>

@@ -421,9 +421,11 @@ As imagens capturadas ficam na pasta <code>images/stream_&lt;endereço&gt;_&lt;h
 <ol><li>
 Clique em <strong>Mais opções de importação</strong> e escolha conforme o tipo de projeto:
 <ul><li>
-Projetos de detecção / segmentação: <strong>Importar conjunto de dados anotado (YOLO / COCO / VOC)</strong>, que suporta YOLO (inclusive seg), COCO (inclusive segmentação) e VOC;
+Projetos de detecção / segmentação: <strong>Importar conjunto de dados anotado (YOLO / COCO / VOC / LabelMe)</strong>, que suporta YOLO (inclusive seg), COCO (inclusive segmentação) e VOC;
 </li><li>
-Projetos de pontos-chave: <strong>Importar conjunto de dados anotado (YOLO-pose / pontos-chave COCO)</strong>;
+Projetos de pontos-chave: <strong>Importar conjunto de dados anotado (YOLO-pose / pontos-chave COCO / LabelMe)</strong>;
+</li><li>
+LabelMe: um json com o mesmo nome ao lado de cada imagem (do LabelMe ou do X-AnyLabeling); serve para projetos de detecção, segmentação e pontos-chave. Retângulos viram caixas e polígonos viram contornos; para pontos-chave, coloque a caixa e os pontos dela no mesmo group_id, e o label de cada ponto vira o nome do ponto. Círculos, linhas e outras formas sem tipo de anotação correspondente são ignorados, e o programa avisa quantos;
 </li><li>
 Projetos de classificação: <strong>Importar conjunto de dados de classificação (uma pasta por classe)</strong>. Cada subpasta da pasta escolhida é uma classe (também pode haver um nível intermediário train / val).
 </li></ul>
@@ -1375,11 +1377,13 @@ Na página <strong>Dados</strong>, clique em <strong>Exportar conjunto de dados<
 </li><li>
 <strong>Formato</strong> (conforme a tarefa do projeto):
 <ul><li>
-Detecção: YOLO, COCO, VOC;
+Detecção: YOLO, COCO, VOC, LabelMe;
 </li><li>
-Segmentação: YOLO-seg, COCO, VOC (só caixas delimitadoras);
+Segmentação: YOLO-seg, COCO, VOC (só caixas delimitadoras), LabelMe;
 </li><li>
-Pontos-chave: YOLO-pose, pontos-chave COCO, VOC (só caixas dos objetos);
+Pontos-chave: YOLO-pose, pontos-chave COCO, VOC (só caixas dos objetos), LabelMe;
+</li><li>
+LabelMe (detecção, segmentação e pontos-chave): imagens e json com o mesmo nome em train/ e val/, que abrem direto no LabelMe e no X-AnyLabeling; a caixa e os pontos de um objeto com pontos-chave compartilham um group_id.
 </li><li>
 Classificação: pastas por classe (train/classe/imagem.jpg).
 </li></ul>

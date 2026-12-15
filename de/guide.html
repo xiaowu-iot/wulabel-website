@@ -421,9 +421,11 @@ Die Bilder liegen im Projekt im Ordner <code>images/stream_&lt;Adresse&gt;_&lt;Z
 <ol><li>
 Klicke auf <strong>Weitere Importoptionen</strong> und wähle je nach Projekttyp:
 <ul><li>
-Erkennungs- / Segmentierungsprojekte: <strong>Annotierten Datensatz importieren (YOLO / COCO / VOC)</strong>; unterstützt YOLO (auch seg), COCO (auch Segmentierung) und VOC;
+Erkennungs- / Segmentierungsprojekte: <strong>Annotierten Datensatz importieren (YOLO / COCO / VOC / LabelMe)</strong>; unterstützt YOLO (auch seg), COCO (auch Segmentierung) und VOC;
 </li><li>
-Keypoint-Projekte: <strong>Annotierten Datensatz importieren (YOLO-pose / COCO-Keypoints)</strong>;
+Keypoint-Projekte: <strong>Annotierten Datensatz importieren (YOLO-pose / COCO-Keypoints / LabelMe)</strong>;
+</li><li>
+LabelMe: neben jedem Bild eine gleichnamige json (aus LabelMe oder X-AnyLabeling); geht für Erkennungs-, Segmentierungs- und Keypoint-Projekte. Rechtecke werden Rahmen, Polygone werden Umrisse; bei Keypoints gehören ein Rahmen und seine Punkte in dieselbe group_id, die label der Punkte werden als Punktnamen verwendet. Kreise, Linien und andere Formen ohne passenden Annotationstyp werden übersprungen, und du siehst, wie viele;
 </li><li>
 Klassifizierungsprojekte: <strong>Klassifizierungsdatensatz importieren (ein Ordner pro Klasse)</strong>. Jeder Unterordner des gewählten Ordners ist eine Klasse (darunter darf noch eine Ebene train / val liegen).
 </li></ul>
@@ -1375,11 +1377,13 @@ Klicke auf der Seite <strong>Daten</strong> auf <strong>Datensatz exportieren</s
 </li><li>
 <strong>Format</strong> (je nach Projektaufgabe):
 <ul><li>
-Erkennung: YOLO, COCO, VOC;
+Erkennung: YOLO, COCO, VOC, LabelMe;
 </li><li>
-Segmentierung: YOLO-seg, COCO, VOC (nur umschließende Boxen);
+Segmentierung: YOLO-seg, COCO, VOC (nur umschließende Boxen), LabelMe;
 </li><li>
-Keypoints: YOLO-pose, COCO-Keypoints, VOC (nur Objektboxen);
+Keypoints: YOLO-pose, COCO-Keypoints, VOC (nur Objektboxen), LabelMe;
+</li><li>
+LabelMe (für Erkennung, Segmentierung und Keypoints): Bilder plus gleichnamige json in train/ und val/, direkt in LabelMe und X-AnyLabeling zu öffnen; Rahmen und Punkte eines Keypoint-Objekts teilen sich eine group_id.
 </li><li>
 Klassifizierung: Klassenordner (train/Klasse/Bild.jpg).
 </li></ul>

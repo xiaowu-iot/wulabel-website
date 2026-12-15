@@ -421,9 +421,11 @@ Dahua：<code>rtsp://ユーザー名:パスワード@IP:554/cam/realmonitor?chan
 <ol><li>
 <strong>その他のインポート</strong>をクリックし、プロジェクトの種類に応じて選びます。
 <ul><li>
-検出 / セグメンテーションのプロジェクト：<strong>アノテーション付きデータセットをインポート（YOLO / COCO / VOC）</strong>。YOLO（seg を含む）、COCO（セグメンテーションを含む）、VOC に対応しています。
+検出 / セグメンテーションのプロジェクト：<strong>アノテーション付きデータセットをインポート（YOLO / COCO / VOC / LabelMe）</strong>。YOLO（seg を含む）、COCO（セグメンテーションを含む）、VOC に対応しています。
 </li><li>
-キーポイントのプロジェクト：<strong>アノテーション付きデータセットをインポート（YOLO-pose / COCO キーポイント）</strong>。
+キーポイントのプロジェクト：<strong>アノテーション付きデータセットをインポート（YOLO-pose / COCO キーポイント / LabelMe）</strong>。
+</li><li>
+LabelMe：画像ごとに同じ名前の json が横にある形式（LabelMe、X-AnyLabeling どちらで付けたものでも可）。検出、セグメンテーション、キーポイントのプロジェクトで使えます。矩形はボックス、ポリゴンは輪郭になります。キーポイントはボックスとその点を同じ group_id でまとめ、点の label を点の名前として使います。円や線など対応するアノテーションの種類がない図形はスキップし、いくつスキップしたかを表示します。
 </li><li>
 分類のプロジェクト：<strong>分類データセットをインポート（クラスごとに 1 フォルダー）</strong>。選んだフォルダーの下のサブフォルダーがそれぞれ 1 クラスになります（その間に train / val の階層があってもかまいません）。
 </li></ul>
@@ -1375,11 +1377,13 @@ Chrome か Edge でホストから届いたアドレスを開き、<strong>名�
 </li><li>
 <strong>形式</strong>（プロジェクトのタスクによる）：
 <ul><li>
-検出：YOLO、COCO、VOC
+検出：YOLO、COCO、VOC、LabelMe
 </li><li>
-セグメンテーション：YOLO-seg、COCO、VOC（外接ボックスのみ）
+セグメンテーション：YOLO-seg、COCO、VOC（外接ボックスのみ）、LabelMe
 </li><li>
-キーポイント：YOLO-pose、COCO キーポイント、VOC（対象のボックスのみ）
+キーポイント：YOLO-pose、COCO キーポイント、VOC（対象のボックスのみ）、LabelMe
+</li><li>
+LabelMe（検出、セグメンテーション、キーポイントで選べます）：train/、val/ に画像と同じ名前の json を置きます。LabelMe や X-AnyLabeling でそのまま開けます。キーポイントの対象はボックスと点を同じ group_id でまとめます。
 </li><li>
 分類：クラス別フォルダー（train/クラス/画像.jpg）
 </li></ul>

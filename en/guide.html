@@ -421,9 +421,11 @@ Captured images are saved in the project's <code>images/stream_&lt;address&gt;_&
 <ol><li>
 Click <strong>More import options</strong> and choose by project type:
 <ul><li>
-Detection / segmentation projects: <strong>Import annotated dataset (YOLO / COCO / VOC)</strong>. Supports YOLO (including seg), COCO (including segmentation) and VOC;
+Detection / segmentation projects: <strong>Import annotated dataset (YOLO / COCO / VOC / LabelMe)</strong>. Supports YOLO (including seg), COCO (including segmentation) and VOC;
 </li><li>
-Keypoint projects: <strong>Import annotated dataset (YOLO-pose / COCO keypoints)</strong>;
+Keypoint projects: <strong>Import annotated dataset (YOLO-pose / COCO keypoints / LabelMe)</strong>;
+</li><li>
+LabelMe: one json with the same name next to each image (from LabelMe or X-AnyLabeling); works for detection, segmentation and keypoint projects. Rectangles become boxes and polygons become outlines; for keypoints, put a box and its points in the same group_id, and the point labels are used as point names. Circles, lines and other shapes with no matching annotation type are skipped, and you are told how many;
 </li><li>
 Classification projects: <strong>Import classification dataset (one folder per class)</strong>. Each subfolder of the selected folder is one class (there can also be a train / val level in between).
 </li></ul>
@@ -1375,11 +1377,13 @@ On the <strong>Data</strong> page, click <strong>Export dataset</strong>.
 </li><li>
 <strong>Format</strong> (depends on the project task):
 <ul><li>
-Detection: YOLO, COCO, VOC;
+Detection: YOLO, COCO, VOC, LabelMe;
 </li><li>
-Segmentation: YOLO-seg, COCO, VOC (bounding boxes only);
+Segmentation: YOLO-seg, COCO, VOC (bounding boxes only), LabelMe;
 </li><li>
-Keypoints: YOLO-pose, COCO keypoints, VOC (object boxes only);
+Keypoints: YOLO-pose, COCO keypoints, VOC (object boxes only), LabelMe;
+</li><li>
+LabelMe (for detection, segmentation and keypoints): images plus json files with the same names in train/ and val/, which open directly in LabelMe and X-AnyLabeling; the box and points of a keypoint object share one group_id.
 </li><li>
 Classification: class folders (<code>train/&lt;class&gt;/&lt;image&gt;.jpg</code>).
 </li></ul>

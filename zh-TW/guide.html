@@ -421,9 +421,11 @@ iPhone 的 HEIC、相機的 RAW（DNG、CR2、NEF 等）和 GIF 暫不支援，�
 <ol><li>
 點<strong>更多匯入方式</strong>，依專案類型選擇：
 <ul><li>
-偵測 / 分割專案：<strong>匯入含標註的資料集（YOLO / COCO / VOC）</strong>，支援 YOLO（含 seg）、COCO（含分割）、VOC；
+偵測 / 分割專案：<strong>匯入含標註的資料集（YOLO / COCO / VOC / LabelMe）</strong>，支援 YOLO（含 seg）、COCO（含分割）、VOC；
 </li><li>
-關鍵點專案：<strong>匯入含標註的資料集（YOLO-pose / COCO 關鍵點）</strong>；
+關鍵點專案：<strong>匯入含標註的資料集（YOLO-pose / COCO 關鍵點 / LabelMe）</strong>；
+</li><li>
+LabelMe：每張圖旁邊一個同名 json（LabelMe、X-AnyLabeling 標的都行），偵測、分割、關鍵點專案都能匯入。矩形是框，多邊形是輪廓；關鍵點要用同一個 group_id 把框和它的點歸成一組，點的 label 當點名。圓、線等沒有對應的標註類型，會略過並告訴你略過了幾個；
 </li><li>
 分類專案：<strong>匯入分類資料集（每個類別一個資料夾）</strong>，所選資料夾下的每個子資料夾就是一個類別（也可以再多分一層 train / val）。
 </li></ul>
@@ -1375,11 +1377,13 @@ AI 回答後，如果它建議更新規則，會顯示「AI 建議更新規則�
 </li><li>
 <strong>格式</strong>（依專案任務）：
 <ul><li>
-偵測：YOLO、COCO、VOC；
+偵測：YOLO、COCO、VOC、LabelMe；
 </li><li>
-分割：YOLO-seg、COCO、VOC（只有外接框）；
+分割：YOLO-seg、COCO、VOC（只有外接框）、LabelMe；
 </li><li>
-關鍵點：YOLO-pose、COCO 關鍵點、VOC（只有目標框）；
+關鍵點：YOLO-pose、COCO 關鍵點、VOC（只有目標框）、LabelMe；
+</li><li>
+LabelMe（偵測、分割、關鍵點都能選）：train/、val/ 裡放圖片和同名 json，LabelMe、X-AnyLabeling 能直接開啟；關鍵點目標的框和點用同一個 group_id 歸成一組。
 </li><li>
 分類：分類資料夾（train/類別/圖片.jpg）。
 </li></ul>
