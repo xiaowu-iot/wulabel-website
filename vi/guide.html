@@ -106,7 +106,7 @@
     <div class="t">Mục lục</div>
     <ol>
       <li><a href="#s1">Cài đặt và khởi động lần đầu</a></li>
-      <li><a href="#s2">Cài đặt: môi trường huấn luyện, nguồn tải, Xuntong AI</a></li>
+      <li><a href="#s2">Cài đặt: môi trường huấn luyện, nguồn tải, nền tảng AI</a></li>
       <li><a href="#s3">Tạo và mở dự án</a></li>
       <li><a href="#s4">Nhập dữ liệu</a></li>
       <li><a href="#s5">Gán nhãn</a></li>
@@ -120,14 +120,13 @@
       <li><a href="#s13">Xuất tập dữ liệu (kèm làm mờ)</a></li>
       <li><a href="#s14">Triển khai</a></li>
       <li><a href="#s15">Gửi phản hồi</a></li>
-      <li><a href="#s16">Hướng dẫn dùng Xuntong AI</a></li>
       <li><a href="#keys">Phím tắt</a></li>
     </ol>
   </aside>
 
   <article class="doc">
     <h1>Hướng dẫn sử dụng</h1>
-    <p class="lead">Viết từng bước theo trình tự “ở trang nào → nhấn vào đâu → điền gì → thấy gì”, làm theo là đi được từ con số không đến triển khai. Toàn bộ quy trình chạy ngoại tuyến trên máy, ảnh và dữ liệu không rời khỏi máy tính của bạn (chỉ khi bạn chủ động dùng “Xuntong AI” để gán nhãn hỗ trợ thì ảnh mới được gửi tới nền tảng Xuntong AI).</p>
+    <p class="lead">Viết từng bước theo trình tự “ở trang nào → nhấn vào đâu → điền gì → thấy gì”, làm theo là đi được từ con số không đến triển khai. Toàn bộ quy trình chạy ngoại tuyến trên máy, ảnh và dữ liệu không rời khỏi máy tính của bạn (chỉ khi bạn chủ động dùng “Nền tảng AI” để gán nhãn hỗ trợ thì ảnh mới được gửi tới nhà cung cấp AI bên thứ ba bạn chọn).</p>
 
 <h2 id="s1"><span class="num">01</span> Cài đặt và khởi động lần đầu</h2>
 <h3 id="s1-1">1.1 Tải và cài đặt</h3>
@@ -163,10 +162,10 @@ Lần đầu mở trên Mac sẽ báo “không thể xác minh nhà phát tri�
 <tr><td>Triển khai</td><td>Kiểm thử trực tiếp, xuất mô hình, tạo gói dịch vụ suy luận, nhập dữ liệu hồi lưu từ hiện trường</td></tr>
 <tr><td>Duyệt</td><td>Chỉ có khi cộng tác nhóm: lọc theo thành viên, trạng thái, duyệt hoặc trả lại hàng loạt, kiểm tra mẫu</td></tr>
 <tr><td>Cộng tác</td><td>Cộng tác nhiều người thời gian thực: bật chia sẻ (mạng LAN / trực tuyến), thành viên, giao nhiệm vụ, thống kê tiến độ</td></tr>
-<tr><td>Cài đặt</td><td>Cài môi trường huấn luyện, nguồn tải, Xuntong AI</td></tr>
+<tr><td>Cài đặt</td><td>Cài môi trường huấn luyện, nguồn tải, nền tảng AI (AI bên thứ ba)</td></tr>
 </tbody></table></div>
 <p>Góc trên bên phải có nút <strong>Phản hồi</strong> và <strong>Đóng dự án</strong>.</p>
-<h2 id="s2"><span class="num">02</span> Cài đặt: môi trường huấn luyện, nguồn tải, Xuntong AI</h2>
+<h2 id="s2"><span class="num">02</span> Cài đặt: môi trường huấn luyện, nguồn tải, nền tảng AI</h2>
 <p>Nếu bạn chỉ gán nhãn, nhập và xuất dữ liệu mà không huấn luyện, có thể tạm bỏ qua chương này.</p>
 <h3 id="s2-1">2.1 Cài môi trường huấn luyện một chạm</h3>
 <ol><li>
@@ -221,20 +220,29 @@ Khi chọn “Mirror Trung Quốc”, các mô hình hỗ trợ như SAM, gợi 
 </li><li>
 uv (công cụ dùng để cài Python) và ffmpeg (dùng để trích khung hình từ video) thường được tải tự động. Nếu không tự tải được, bạn có thể tự cài rồi chỉ định vị trí của chúng trong “uv và ffmpeg (nâng cao)”.
 </li></ol>
-<h3 id="s2-3">2.3 Xuntong AI (không bắt buộc)</h3>
-<p>Bạn chỉ cần phần này khi muốn dùng mô hình của nền tảng Xuntong AI để tự động gán nhãn, tải mô hình lên, lấy ảnh cảnh báo về, hoặc dùng “Trung chuyển chính thức của Xuntong” để cộng tác trực tuyến:</p>
+<h3 id="s2-3">2.3 Nền tảng AI: AI bên thứ ba (không bắt buộc)</h3>
+<p>Bạn chỉ cần phần này khi muốn nhờ mô hình AI lớn trực tuyến tự động gán nhãn giúp. Bạn điền API Key của chính mình, không cần đăng ký tài khoản Wulabel; không điền cũng không ảnh hưởng đến các chức năng khác.</p>
+<p><strong>AI bên thứ ba</strong> (Qwen, Doubao, Gemini, OpenAI, Ollama trên máy này…):</p>
 <ol><li>
-Ở mục “Xuntong AI”, nhấn <strong>Đăng nhập tài khoản Xuntong AI</strong>.
+Ở mục “AI bên thứ ba”, nhấn <strong>Thêm dịch vụ</strong> rồi chọn một nhà cung cấp. Địa chỉ API, tên mô hình và định dạng khung sẽ được tự điền theo nhà cung cấp:
+<div class="tbl"><table><thead><tr>
+<th>Nhà cung cấp</th><th>Địa chỉ API</th><th>Mô hình mặc định</th><th>Định dạng khung</th>
+</tr></thead><tbody>
+<tr><td>Qwen (Alibaba Cloud)</td><td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td><td>qwen3-vl-plus</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Doubao (Volcengine Ark)</td><td><code>https://ark.cn-beijing.volces.com/api/v3</code></td><td>Tự điền mô hình thị giác đã kích hoạt trong Ark</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Gemini</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td><td>gemini-2.5-flash</td><td>[y1, x1, y2, x2], 0–1000</td></tr>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td><td>gpt-4.1-mini</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Ollama (máy này)</td><td><code>http://localhost:11434/v1</code></td><td>qwen3-vl:8b</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Khác</td><td>Bất kỳ API tương thích OpenAI nào, điền đến cấp <code>/v1</code></td><td>Tự điền</td><td>Chọn theo mô hình</td></tr>
+</tbody></table></div>
 </li><li>
-Trình duyệt sẽ mở trang web Xuntong AI: nếu chưa đăng nhập thì đăng nhập trước (giống như khi bạn đăng nhập Xuntong bình thường), rồi đối chiếu mã xác nhận trên trang web với mã hiện trong Wulabel, thấy giống nhau thì nhấn <strong>Cho phép</strong>.
+Điền <strong>API Key</strong> (tạo trong bảng điều khiển của nhà cung cấp; Ollama trên máy này thì không cần). Có thể đổi tên mô hình sang mô hình khác có khả năng xem ảnh mà bạn đã kích hoạt.
 </li><li>
-Quay lại Wulabel, sau vài giây sẽ tự hiện <strong>Đã đăng nhập</strong>, tên tài khoản, gói dịch vụ và hạn mức còn lại, cùng các cách nhận diện có thể dùng (nhận diện theo lớp của dự án, mô hình chuyên dụng đã đăng ký trên nền tảng, nhận diện tổng quát bằng mô hình lớn). Không cần sao chép dán Key.
+Nhấn <strong>Kiểm tra kết nối</strong>, mô hình trả lời một câu là đã thông; sau đó nhấn <strong>Lưu</strong>. Có thể thêm nhiều dịch vụ, khi gán nhãn đổi qua lại lúc nào cũng được.
 </li><li>
-Nếu trình duyệt không tự mở, nhấn <strong>Mở lại</strong>, hoặc sao chép địa chỉ trong hộp thoại rồi tự mở.
-</li><li>
-<strong>Đăng xuất</strong>: Key trên máy tính này sẽ bị xóa, Key được tạo tự động khi đăng nhập cũng sẽ bị thu hồi trên nền tảng.
+<strong>Định dạng khung</strong> phải khớp với mô hình: mô hình Qwen 2.5 (qwen-vl-max, qwen2.5-vl-…) chọn <strong>Tọa độ pixel</strong>; Gemini chọn [y1, x1, y2, x2]; Qwen 3, Doubao… giữ mặc định [x1, y1, x2, y2]. Nếu khung lệch toàn bộ hoặc ngang dọc bị đảo, hãy thử định dạng khác.
 </li></ol>
-<p>Nếu bạn đã có API Key, hoặc Xuntong được triển khai riêng (private), nhấn <strong>Nâng cao: nhập thủ công API Key, địa chỉ nền tảng triển khai riêng</strong>, điền xong thì nhấn <strong>Lưu và kiểm tra kết nối</strong>. Trạng thái kết nối sẽ luôn hiện trong mục này.</p>
+<p>Lưu ý: ảnh sẽ được gửi tới nhà cung cấp bạn chọn, chi phí tính theo giá của nhà cung cấp, Wulabel không thu hộ. Khung có chuẩn hay không tùy vào mô hình: các mô hình thị giác của Qwen, Gemini, Doubao vẽ khung khá chuẩn; dòng GPT nhận ra được vật thể nhưng khung thường bị lệch, hợp để gán nhãn thô trước rồi người sửa lại. Khi dùng Ollama trên máy này, ảnh không rời khỏi máy tính, nhưng cần card đồ họa, tốc độ tùy cấu hình máy.</p>
 <h3 id="s2-4">2.4 Dùng môi trường Python có sẵn (nâng cao)</h3>
 <p>Nếu bạn đã có môi trường Python cài sẵn PyTorch, có thể không cần tải lại:</p>
 <ol><li>
@@ -249,14 +257,12 @@ Muốn quay lại môi trường của phần mềm: xóa trống đường dẫ
 <h3 id="s2-5">2.5 Kiểm tra cập nhật</h3>
 <p>Mỗi lần khởi động, phần mềm tự kiểm tra một lần xem có phiên bản mới không; nếu có, góc dưới bên phải sẽ hiện thông báo. Nhấn <strong>Cập nhật ngay</strong>, phần mềm sẽ tải bản mới ở chế độ nền, kiểm tra xong thì tự cài, cài xong tự mở lại, bạn không phải nhấn nút nào (Windows chỉ hiện một thanh tiến trình cài đặt; trên Linux, nếu cài bằng .deb thì từ v0.4.2 cũng tự cập nhật được, khi cài có thể cần nhập mật khẩu hệ thống một lần). Dự án và dữ liệu đều được giữ nguyên (từ v0.4.1). Bạn cũng có thể nhấn “Tải xuống” để mở trang tải. Không muốn thấy thông báo của một phiên bản nào đó nữa thì nhấn “Không nhắc lại phiên bản này”. Nếu nhấn cập nhật khi đang huấn luyện, đang cài môi trường huấn luyện, đang kiểm thử trực tiếp hoặc đang chia sẻ cộng tác, phần mềm sẽ liệt kê các tác vụ này trước, bạn có thể chọn <strong>Chưa cập nhật</strong>; trong lúc tải bản cập nhật có thể đóng hộp thoại, việc tải vẫn tiếp tục ở chế độ nền và tải xong sẽ tự cài. Trong mục “Giới thiệu &amp; cập nhật” ở cuối trang Cài đặt, bạn cũng có thể nhấn <strong>Kiểm tra cập nhật</strong> thủ công.</p>
 <p>Khi kiểm tra cập nhật, phần mềm chỉ gửi phiên bản phần mềm, loại hệ điều hành và một mã ẩn danh ngẫu nhiên, dùng để ước tính khoảng bao nhiêu người đang dùng; không có ảnh, dự án hay bất kỳ thông tin cá nhân nào. Không muốn kết nối mạng để kiểm tra thì tắt <strong>Tự động kiểm tra cập nhật khi khởi động</strong> trong “Giới thiệu &amp; cập nhật”.</p>
-<h3 id="s2-6">2.6 Ngôn ngữ, giao diện và công tắc Xuntong AI</h3>
+<h3 id="s2-6">2.6 Ngôn ngữ và giao diện</h3>
 <p>Ở đầu trang Cài đặt, bạn có thể đổi các mục sau:</p>
 <ul><li>
 <strong>语言 / Language</strong> (từ v0.5.0): giao diện hỗ trợ 简体中文, 繁體中文, English, 日本語, 한국어, Español, Português, Русский, Deutsch, Français, Tiếng Việt, Bahasa Indonesia. Mặc định là <strong>Theo hệ thống</strong> (hệ thống tiếng Trung thì hiện tiếng Trung, ngôn ngữ chưa hỗ trợ thì hiện tiếng Anh); đổi xong giao diện sẽ tải lại. Nhật ký huấn luyện, thông báo lỗi, báo cáo bàn giao và hướng dẫn của gói dịch vụ suy luận cũng dùng ngôn ngữ này.
 </li><li>
 <strong>Giao diện</strong> (từ v0.5.1): <strong>Theo hệ thống</strong>, <strong>Sáng</strong> hoặc <strong>Tối</strong>. Mặc định theo chế độ sáng hoặc tối của hệ thống. Các vùng xem ảnh như khung gán nhãn và xem trước ảnh luôn giữ màu tối để nhìn ảnh rõ hơn.
-</li><li>
-<strong>Công tắc Xuntong AI</strong> (từ v0.5.2): công tắc ở góc trên bên phải thẻ “Xuntong AI”. Giao diện tiếng Trung giản thể mặc định bật, các ngôn ngữ khác mặc định tắt. Khi tắt, Xuntong AI và quy tắc nhận dạng ở trang Gán nhãn, lấy ảnh cảnh báo ở trang Dữ liệu, tải lên Xuntong ở trang Triển khai và máy chủ trung chuyển chính thức của Xuntong ở trang Cộng tác đều bị ẩn; bật lên nếu bạn cần.
 </li></ul>
 <h2 id="s3"><span class="num">03</span> Tạo và mở dự án</h2>
 <p><strong>Mỗi dự án là một thư mục</strong>: ảnh (bản sao chép vào), nhãn, mô hình, lịch sử huấn luyện đều nằm trong đó. Chép cả thư mục sang máy khác là mở được ngay.</p>
@@ -480,21 +486,6 @@ Xử lý:
 <strong>Xóa</strong>: xóa luôn.
 </li></ul>
 </li></ol>
-<h3 id="s4-7">4.7 Lấy ảnh cảnh báo từ Xuntong AI</h3>
-<p>Sau khi mô hình được triển khai lên nền tảng Xuntong AI, ảnh chụp cảnh báo ở hiện trường (nhất là báo nhầm, bỏ sót) chính là dữ liệu đáng bổ sung nhất:</p>
-<ol><li>
-Trước tiên cấu hình Xuntong AI trong <strong>Cài đặt</strong> (xem 2.3).
-</li><li>
-Ở trang <strong>Dữ liệu</strong>, nhấn <strong>Thêm cách nhập → Lấy ảnh cảnh báo từ Xuntong AI</strong>.
-</li><li>
-Chọn khoảng thời gian (1 / 3 / 7 ngày gần đây; nền tảng chỉ giữ ảnh cảnh báo 7 ngày, nhớ lấy về định kỳ), mô hình (tất cả hoặc một mô hình), <strong>Tối đa N ảnh</strong>. Chỉ tài khoản Xuntong đã cấu hình kênh đẩy thông báo mới có bản ghi cảnh báo.
-</li><li>
-Mặc định chọn sẵn <strong>Dùng khung nền tảng nhận diện được làm nhãn trước</strong>: khớp theo tên lớp với các lớp trong dự án, lớp nào chưa có sẽ được tạo mới.
-</li><li>
-Nhấn <strong>Bắt đầu lấy về</strong>. Ảnh được lưu trong thư mục <code>images/xuntong_&lt;thời-gian&gt;/</code> của dự án, khung nhận diện hiện bằng nét đứt (nguồn “Xuntong”).
-</li><li>
-Vào trang Gán nhãn để kiểm tra: xóa khung báo nhầm (ảnh không có đối tượng thì nhấn <span class="kbd">Enter</span> để hoàn tất luôn, dùng làm mẫu âm), bổ sung chỗ bỏ sót, rồi huấn luyện lại.
-</li></ol>
 <h2 id="s5"><span class="num">05</span> Gán nhãn</h2>
 <p>Nhấn <strong>Gán nhãn</strong> ở bên trái.</p>
 <h3 id="s5-1">5.1 Làm quen với trang Gán nhãn</h3>
@@ -524,7 +515,7 @@ Nhấn nút chỉnh sửa cạnh lớp để:
 </li><li>
 Điền <strong>từ gợi ý tiếng Anh</strong> (dùng cho tự động gán nhãn bằng “Gợi ý bằng văn bản”, có thể viết nhiều từ, cách nhau bằng dấu phẩy, ví dụ <code>helmet, hard hat</code>);
 </li><li>
-Điền <strong>mô tả nhận diện</strong> (dùng cho “Nhận diện theo lớp của dự án” của Xuntong AI: lớp này cụ thể là gì, trường hợp nào tính / không tính, ví dụ “người không đội mũ bảo hộ; đội mũ nhưng không cài quai cũng tính”);
+Điền <strong>mô tả nhận diện</strong> (dùng khi nhận diện bằng nền tảng AI: lớp này cụ thể là gì, trường hợp nào tính / không tính, ví dụ “người không đội mũ bảo hộ; đội mũ nhưng không cài quai cũng tính”);
 </li><li>
 Xóa lớp. Nếu lớp này đã có nhãn, có thể chọn một lớp khác trong “Gộp vào…”, các nhãn sẽ được đổi sang lớp đó, không bị mất (rất tiện khi gán nhầm lớp hoặc muốn gộp hai lớp làm một); không chọn thì xóa luôn, nhãn bị xóa theo.
 </li></ul>
@@ -721,50 +712,30 @@ Khung mẫu nên ôm sát đối tượng, đừng lấy quá nhiều nền; đ�
 </li><li>
 Bản thân mẫu không phải là nhãn và không dùng để huấn luyện; sau khi nhấn P, vị trí của mẫu cũng có một nhãn gán trước, chỉ cần xác nhận là được.
 </li></ul>
-<h3 id="s6-4">6.4 Xuntong AI</h3>
-<p>(Cách dùng đầy đủ của Xuntong AI xem chương 16.)</p>
+<h3 id="s6-4">6.4 Nền tảng AI: AI bên thứ ba</h3>
+<p>Dùng mô hình AI lớn trực tuyến để gán nhãn: Qwen, Doubao, Gemini, OpenAI, Ollama trên máy này… (giao diện tương thích OpenAI).</p>
 <ol><li>
-Trước tiên cấu hình Xuntong AI trong <strong>Cài đặt</strong> (xem 2.3).
+Trước tiên vào <strong>Cài đặt → AI bên thứ ba</strong>, <strong>Thêm dịch vụ</strong> và điền API Key (xem 2.3).
 </li><li>
-Trong “Hỗ trợ AI”, chọn <strong>Xuntong AI</strong>, rồi trong “Chọn mô hình nhận diện” chọn:
-<ul><li>
-<strong>Nhận diện theo lớp của dự án (khuyên dùng)</strong>: chỉ tìm các lớp trong dự án, tên lớp được giữ nguyên, làm theo mô tả nhận diện của từng lớp và quy tắc chung, không nhận ra thêm những thứ bạn không cần;
+Trong “Hỗ trợ AI”, chọn <strong>Nền tảng AI</strong>, rồi trong “Chọn mô hình nhận diện” chọn dịch vụ đã thêm trong Cài đặt. Wulabel gửi ảnh, các lớp của dự án và mô tả nhận diện cho mô hình lớn để nó vẽ khung theo lớp, chỉ nhận các lớp trong dự án.
 </li><li>
-<strong>Mô hình chuyên dụng</strong> đã đăng ký trên nền tảng;
+Trước hết nhấn <span class="kbd">P</span> để thử trên một ảnh, xem khung có chuẩn không, hài lòng rồi mới nhấn <strong>Gán nhãn trước hàng loạt</strong>. Chạy hàng loạt sẽ gửi từng ảnh một, nhiều ảnh thì khá chậm, có thể dừng bất cứ lúc nào.
 </li><li>
-<strong>Nhận diện tổng quát bằng mô hình lớn</strong>: tìm theo các nhóm nguy cơ an toàn (phòng cháy, điện, vệ sinh môi trường…).
-</li></ul>
+Chi phí: mỗi ảnh gọi một lần, tính theo giá của nhà cung cấp; trước khi chạy hàng loạt sẽ có thông báo.
 </li><li>
-Nhấn <strong>Gán nhãn ảnh này (P)</strong> hoặc <strong>Gán nhãn trước hàng loạt</strong>. Dùng mô hình chuyên dụng (ví dụ phân loại rác) để gán nhãn trước hàng loạt rất nhanh: mỗi lô 8 ảnh, gửi hai lô cùng lúc; mô hình lớn và nhận diện theo lớp của dự án thì xử lý từng ảnh một, chậm hơn.
-</li><li>
-Xuntong AI tính 1 lượt gọi cho mỗi ảnh, sẽ trừ vào hạn mức gói dịch vụ của tài khoản bạn; trước khi chạy hàng loạt sẽ có thông báo.
+Khi khung không chuẩn: viết rõ <strong>mô tả nhận diện</strong> của lớp (6.5), đổi sang mô hình vẽ khung chuẩn hơn, hoặc kiểm tra <strong>định dạng khung</strong> trong Cài đặt. Mô hình lớn không có điểm số đáng tin cậy, ngưỡng tin cậy chủ yếu dùng để lọc bỏ những khung mà chính mô hình nói là không chắc.
 </li></ol>
-<h3 id="s6-5">6.5 Quy tắc nhận diện: nói với AI cách nhận diện</h3>
-<p>Chỉ có tên lớp thì AI chưa chắc biết bạn thực sự cần gì. Bạn có thể viết rõ quy tắc, hoặc trò chuyện trực tiếp với AI:</p>
+<h3 id="s6-5">6.5 Quy tắc nhận diện</h3>
+<p>Chỉ có tên lớp thì AI chưa chắc biết bạn thực sự cần gì. Hãy viết rõ quy tắc, khi nhận diện bằng nền tảng AI, các quy tắc này sẽ được gửi kèm cho mô hình lớn:</p>
 <ol><li>
 Nhấn <strong>Quy tắc nhận diện</strong> cạnh tiêu đề “Hỗ trợ AI”, bảng quy tắc nhận diện sẽ mở ra ở bên phải.
 </li><li>
-<strong>Trò chuyện với AI</strong>: nói bằng lời lẽ đơn giản cách bạn muốn nhận diện, ví dụ “đội mũ nhưng không cài quai cũng tính là không đội mũ bảo hộ”, “áo phản quang không tính”, “chỉ xem lối đi ở nửa dưới khung hình”, hoặc hỏi “vì sao người bên trái ảnh này không được nhận ra”.
-<ul><li>
-Mặc định chọn sẵn <strong>Đính kèm ảnh hiện tại</strong>, AI sẽ thử nhận diện trên ảnh này theo quy tắc mới.
+Sửa <strong>Quy tắc chung</strong> (áp dụng cho mọi lớp, ví dụ “chỉ xem lối đi ở nửa dưới khung hình, bỏ qua nội dung trong áp phích và màn hình”) và <strong>Mô tả nhận diện cho từng lớp</strong> (lớp này cụ thể là gì, trường hợp nào tính / không tính, ví dụ “đội mũ nhưng không cài quai cũng tính là không đội mũ bảo hộ”, “áo phản quang không tính”), rồi nhấn <strong>Lưu quy tắc</strong>.
 </li><li>
-Sau khi AI trả lời, nếu nó đề xuất cập nhật quy tắc, sẽ hiện “AI đề xuất cập nhật quy tắc” cùng nội dung cụ thể; chỉ khi bạn nhấn <strong>Áp dụng các quy tắc này</strong> thì mới được lưu.
-</li><li>
-Khi nhận diện thử có kết quả, nhấn <strong>Thêm N khung nhận diện thử vào ảnh này</strong> để dùng luôn làm nhãn trước.
-</li><li>
-<code>Ctrl+Enter</code> để gửi. Mỗi lần trò chuyện sẽ dùng hạn mức Xuntong AI.
-</li></ul>
-</li><li>
-<strong>Quy tắc hiện tại</strong>: có thể sửa trực tiếp <strong>Quy tắc chung</strong> (áp dụng cho mọi lớp) và <strong>Mô tả nhận diện cho từng lớp</strong>, rồi nhấn <strong>Lưu quy tắc</strong>.
-</li><li>
-Từ đó trở đi, khi dùng “Nhận diện theo lớp của dự án” của Xuntong AI để gán nhãn trước, hệ thống sẽ làm theo các quy tắc này.
-</li><li>
-(Không bắt buộc) Ở cuối “Quy tắc hiện tại”, nhấn <strong>Đồng bộ lên nền tảng Xuntong</strong>: lưu lớp và quy tắc lên nền tảng Xuntong. Mặc định <strong>không bật</strong>, không ảnh hưởng đến nhận diện hiện tại của nền tảng. Sau khi liên kết, mỗi lần lưu hoặc áp dụng quy tắc sẽ tự đồng bộ nội dung (không thay đổi trạng thái bật / tắt và cảnh áp dụng mà bạn đặt trong bảng điều khiển Xuntong).
-</li><li>
-Muốn nhận diện của chính nền tảng Xuntong (trợ lý chụp ảnh, đẩy cảnh báo) cũng chỉ báo các lớp bạn cần, hãy bật <strong>Nhận diện trên nền tảng cũng dùng bộ quy tắc này</strong>. Lưu ý: sau khi bật, mọi nhận diện của cả tài khoản Xuntong sẽ làm theo các lớp của dự án này; cảnh áp dụng có thể điều chỉnh trong “Quy tắc nhận diện” ở bảng điều khiển Xuntong. Không muốn đồng bộ nữa thì nhấn <strong>Hủy liên kết</strong> (quy tắc trên nền tảng không bị xóa). Mỗi tài khoản Xuntong có tối đa 20 bộ quy tắc nhận diện.
+Từ đó trở đi, khi dùng nền tảng AI để gán nhãn trước, hệ thống sẽ làm theo các quy tắc này.
 </li></ol>
-<p>Giới hạn: nhận diện theo lớp của dự án tối đa 30 lớp, tên lớp không quá 30 ký tự; quy tắc chung tối đa 1000 ký tự, mô tả nhận diện của mỗi lớp tối đa 500 ký tự.</p>
-<p>Khi cộng tác, thành viên cũng có thể mở quy tắc nhận diện và trò chuyện với AI (nếu người chủ trì cho phép hỗ trợ AI, sẽ dùng hạn mức của người chủ trì); có được sửa quy tắc hay không thì theo công tắc “Thành viên có thể thêm, sửa lớp”.</p>
+<p>Giới hạn: quy tắc chung tối đa 1000 ký tự, mô tả nhận diện của mỗi lớp tối đa 500 ký tự.</p>
+<p>Khi cộng tác, thành viên cũng có thể mở quy tắc nhận diện; có được sửa hay không thì theo công tắc “Thành viên có thể thêm, sửa lớp”.</p>
 <h3 id="s6-6">6.6 Kiểm tra kết quả hỗ trợ</h3>
 <p>Khung và đa giác do AI gán hiện bằng <strong>nét đứt</strong>. Hãy kiểm tra một lượt: xóa cái sai, kéo lại cái lệch, bổ sung chỗ thiếu, rồi nhấn <span class="kbd">Enter</span> (Xong và ảnh sau).</p>
 <h2 id="s7"><span class="num">07</span> Kiểm tra dữ liệu</h2>
@@ -859,15 +830,13 @@ Trong mục “Chia sẻ”, chọn cách chia sẻ:
 <strong>Mạng LAN</strong>: thành viên ở cùng mạng công ty, cùng Wi-Fi với bạn; nhanh nhất, dữ liệu không ra khỏi công ty.
 </li><li>
 <strong>Trực tuyến · Trung chuyển tự dựng</strong>: thành viên ở ngoài Internet (thuê ngoài, làm việc tại nhà). Cần một máy chủ đám mây của riêng bạn cài dịch vụ trung chuyển Wulabel (thư mục <code>relay/</code> trong kho mã có hướng dẫn triển khai), điền <strong>Địa chỉ trung chuyển</strong> và <strong>Khóa bí mật</strong>. Dữ liệu chỉ đi qua máy chủ của bạn.
-</li><li>
-<strong>Trực tuyến · Trung chuyển chính thức của Xuntong</strong>: dùng khi thành viên ở ngoài Internet mà bạn không có máy chủ riêng. Dùng API Key Xuntong của bạn để kết nối máy chủ trung chuyển của Xuntong. Ảnh và nhãn sẽ được chuyển tiếp qua máy chủ Xuntong (chỉ chuyển tiếp, không lưu); dự án có dữ liệu nhạy cảm hãy dùng hai cách trước.
 </li></ul>
 </li><li>
 Điền <strong>Tên của bạn</strong> (tên người chủ trì mà thành viên nhìn thấy). <strong>Cổng</strong> thường không cần đổi (mặc định 8765).
 </li><li>
 Tùy chọn:
 <ul><li>
-<strong>Thành viên có thể dùng hỗ trợ AI</strong>: chọn thông minh SAM, mô hình gán nhãn trước, gợi ý bằng văn bản đều chạy trên máy tính của bạn; trò chuyện với AI về quy tắc nhận diện sẽ dùng hạn mức Xuntong của bạn.
+<strong>Thành viên có thể dùng hỗ trợ AI</strong>: chọn thông minh SAM, gán nhãn trước bằng mô hình, gợi ý bằng văn bản, gợi ý bằng ảnh mẫu đều chạy trên máy tính của bạn.
 </li><li>
 <strong>Thành viên có thể thêm, sửa lớp và mô tả nhận diện</strong>: xóa lớp sẽ xóa toàn bộ nhãn của lớp đó, chỉ bạn mới làm được.
 </li><li>
@@ -984,16 +953,16 @@ Xong sẽ hiện tỉ lệ đạt. Tỉ lệ đạt cao thì nhấn <strong>Duy�
 </li></ul>
 <h3 id="s9-6">9.6 Chọn cách chia sẻ nào</h3>
 <div class="tbl"><table><thead><tr>
-<th></th><th>Mạng LAN</th><th>Trực tuyến · Trung chuyển tự dựng</th><th>Trực tuyến · Trung chuyển chính thức của Xuntong</th>
+<th></th><th>Mạng LAN</th><th>Trực tuyến · Trung chuyển tự dựng</th>
 </tr></thead><tbody>
-<tr><td>Phù hợp</td><td>Cùng mạng công ty, cùng Wi-Fi</td><td>Thuê ngoài, làm việc tại nhà, có máy chủ đám mây riêng</td><td>Thuê ngoài, làm việc tại nhà, không có máy chủ</td></tr>
-<tr><td>Địa chỉ thành viên truy cập</td><td><code>http://&lt;IP-máy-bạn&gt;:8765/</code></td><td><code>https://&lt;máy-chủ-trung-chuyển-của-bạn&gt;/s/&lt;mã&gt;/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/&lt;mã&gt;/</code></td></tr>
-<tr><td>Tốc độ</td><td>Nhanh nhất</td><td>Tùy băng thông máy chủ</td><td>Tùy băng thông máy chủ Xuntong</td></tr>
-<tr><td>Dữ liệu đi qua</td><td>Chỉ trong mạng nội bộ công ty</td><td>Máy chủ của bạn (chỉ chuyển tiếp, không lưu)</td><td>Máy chủ Xuntong (chỉ chuyển tiếp, không lưu)</td></tr>
-<tr><td>Cần chuẩn bị</td><td>Không cần</td><td>Một máy chủ đám mây, cài dịch vụ trung chuyển theo <code>relay/README.md</code></td><td>Tài khoản Xuntong AI (đăng nhập trong Cài đặt)</td></tr>
+<tr><td>Phù hợp</td><td>Cùng mạng công ty, cùng Wi-Fi</td><td>Thuê ngoài, làm việc tại nhà, có máy chủ đám mây riêng</td></tr>
+<tr><td>Địa chỉ thành viên truy cập</td><td><code>http://&lt;IP-máy-bạn&gt;:8765/</code></td><td><code>https://&lt;máy-chủ-trung-chuyển-của-bạn&gt;/s/&lt;mã&gt;/</code></td></tr>
+<tr><td>Tốc độ</td><td>Nhanh nhất</td><td>Tùy băng thông máy chủ</td></tr>
+<tr><td>Dữ liệu đi qua</td><td>Chỉ trong mạng nội bộ công ty</td><td>Máy chủ của bạn (chỉ chuyển tiếp, không lưu)</td></tr>
+<tr><td>Cần chuẩn bị</td><td>Không cần</td><td>Một máy chủ đám mây, cài dịch vụ trung chuyển theo <code>relay/README.md</code></td></tr>
 </tbody></table></div>
 <ul><li>
-Với cả ba cách, ảnh và nhãn chỉ nằm trên máy tính của bạn, máy chủ trung chuyển chỉ có nhiệm vụ chuyển tiếp.
+Với cả hai cách, ảnh và nhãn chỉ nằm trên máy tính của bạn, máy chủ trung chuyển chỉ có nhiệm vụ chuyển tiếp.
 </li><li>
 Với cách trực tuyến, mã chia sẻ cố định: lần sau bật vẫn là địa chỉ cũ, thành viên chỉ cần lưu dấu trang một lần.
 </li><li>
@@ -1010,8 +979,7 @@ Máy tính của bạn phải luôn bật, Wulabel phải luôn bật cộng tá
 <tr><td>Thêm, sửa lớp và mô tả nhận diện</td><td>✓</td><td>Theo công tắc “Thành viên có thể thêm, sửa lớp”</td><td>Theo công tắc</td></tr>
 <tr><td>Xóa lớp</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, mô hình gán nhãn trước, gợi ý bằng văn bản</td><td>✓</td><td>Theo công tắc “Thành viên có thể dùng hỗ trợ AI” (chạy trên máy của bạn)</td><td>Theo công tắc</td></tr>
-<tr><td>Gán nhãn trước bằng Xuntong AI</td><td>✓</td><td></td><td></td></tr>
-<tr><td>Trò chuyện với AI về quy tắc nhận diện</td><td>✓</td><td>Theo công tắc “Hỗ trợ AI” (dùng hạn mức Xuntong của bạn)</td><td>Theo công tắc</td></tr>
+<tr><td>Gán nhãn trước bằng nền tảng AI (AI bên thứ ba)</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Giao nhiệm vụ, quản lý thành viên, thống kê</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Nhập, xuất, huấn luyện, triển khai, kiểm tra dữ liệu</td><td>✓</td><td></td><td></td></tr>
 </tbody></table></div>
@@ -1019,11 +987,11 @@ Máy tính của bạn phải luôn bật, Wulabel phải luôn bật cộng tá
 <h3 id="s9-8">9.8 Một ví dụ hoàn chỉnh</h3>
 <p>Lấy ví dụ “nhóm thuê ngoài gán nhãn 2000 ảnh phân loại rác, nhóm của bạn duyệt”:</p>
 <ol><li>
-<strong>Chuẩn bị</strong>: trong Wulabel, tạo dự án phát hiện, nhập 2000 ảnh, thêm sẵn các lớp ở bên phải (rác tái chế, rác thực phẩm, rác nguy hại, rác khác). Có thể dùng mô hình chuyên dụng của Xuntong AI gán nhãn trước hàng loạt một lượt (xem 16.4), người gán nhãn chỉ cần sửa chỗ sai, nhanh hơn nhiều.
+<strong>Chuẩn bị</strong>: trong Wulabel, tạo dự án phát hiện, nhập 2000 ảnh, thêm sẵn các lớp ở bên phải (rác tái chế, rác thực phẩm, rác nguy hại, rác khác). Có thể dùng nền tảng AI hoặc mô hình tự huấn luyện gán nhãn trước hàng loạt một lượt (xem 6.4, chương 12), người gán nhãn chỉ cần sửa chỗ sai, nhanh hơn nhiều.
 </li><li>
 <strong>Thêm thành viên</strong>: ở trang “Cộng tác”, thêm 3 người gán nhãn (An, Bình, Châu bên thuê ngoài) và 1 người duyệt (Dũng trong nhóm của bạn), rồi gửi tài khoản và mật khẩu cho từng người.
 </li><li>
-<strong>Bật cộng tác</strong>: chọn “Trực tuyến · Trung chuyển chính thức của Xuntong” (hoặc trung chuyển tự dựng), chọn “Hình mờ”, bật lên, rồi gửi địa chỉ Internet cho 4 người.
+<strong>Bật cộng tác</strong>: chọn “Trực tuyến · Trung chuyển tự dựng”, chọn “Hình mờ”, bật lên, rồi gửi địa chỉ Internet cho 4 người.
 </li><li>
 <strong>Giao việc</strong>: chọn tất cả người gán nhãn, phạm vi “Ảnh chưa gán nhãn chưa giao cho ai”, không điền số ảnh mỗi người, nhấn Giao việc, mỗi người khoảng 666 ảnh.
 </li><li>
@@ -1050,12 +1018,7 @@ Nếu cổng bị chiếm thì đổi sang cổng khác, ví dụ 8766.
 </li><li>
 <strong>Thành viên thấy “người chủ trì không trực tuyến”</strong>: Wulabel của bạn chưa bật cộng tác, máy tính đang ngủ, hoặc mất mạng. Bật lại rồi bảo họ tải lại trang.
 </li><li>
-<strong>Địa chỉ Internet cứ hiện “Đang kết nối máy chủ trung chuyển…”</strong>:
-<ul><li>
-Trung chuyển tự dựng: kiểm tra địa chỉ và khóa bí mật có giống lúc triển khai không;
-</li><li>
-Trung chuyển chính thức: kiểm tra đã đăng nhập tài khoản Xuntong AI chưa.
-</li></ul>
+<strong>Địa chỉ Internet cứ hiện “Đang kết nối máy chủ trung chuyển…”</strong>: kiểm tra địa chỉ trung chuyển và khóa bí mật có giống lúc triển khai không, dịch vụ trung chuyển có đang chạy không.
 </li><li>
 <strong>Thành viên báo “Ảnh này không được giao cho bạn”</strong>: người gán nhãn chỉ mở được ảnh giao cho mình. Nhờ quản trị viên giao ảnh cho họ, hoặc đổi người khác gán.
 </li><li>
@@ -1150,7 +1113,7 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 <tr><td>Phát hiện</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Mô hình Ultralytics (YOLOv9 có thêm bản phân đoạn), xem 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 Mô hình YOLOX</h3>
-<p>YOLOX là mô hình phát hiện dòng YOLO do Megvii mở mã nguồn (Apache-2.0, yên tâm dùng cho mục đích thương mại), cùng dòng với các mô hình chuyên dụng của nền tảng Xuntong AI.</p>
+<p>YOLOX là mô hình phát hiện dòng YOLO do Megvii mở mã nguồn (Apache-2.0, yên tâm dùng cho mục đích thương mại).</p>
 <ul><li>
 <strong>Trọng số tiền huấn luyện</strong>: lần huấn luyện đầu tiên sẽ tự tải trọng số tiền huấn luyện COCO chính thức (Nano khoảng 8 MB, S khoảng 70 MB, L khoảng 430 MB), tải từ trang chính thức trước, thất bại thì tải từ GitHub; đã tải một lần thì không cần tải lại.
 </li><li>
@@ -1162,9 +1125,9 @@ Nhấn <strong>Gộp</strong>, bên dưới sẽ hiện tiến độ gộp. Kế
 </li><li>
 <strong>Kích thước đầu vào</strong>: Nano, Tiny mặc định 416; S, M, L mặc định 640; có thể đổi, sẽ được làm tròn về bội số của 32.
 </li><li>
-<strong>Chọn YOLOX hay YOLOv8 / 11</strong>: cả hai đều huấn luyện được. YOLOX dùng giấy phép Apache-2.0, giống Wulabel, mô hình huấn luyện ra đưa vào sản phẩm nào cũng được, còn tải lên Xuntong được; YOLOv8 / 11 và các mô hình Ultralytics khác dùng AGPL-3.0, tự dùng hoặc dùng nội bộ công ty thì không bị hạn chế, đưa vào sản phẩm mã nguồn đóng để bán ra ngoài thì phải mua giấy phép của Ultralytics, xem 10.7.
+<strong>Chọn YOLOX hay YOLOv8 / 11</strong>: cả hai đều huấn luyện được. YOLOX dùng giấy phép Apache-2.0, giống Wulabel, mô hình huấn luyện ra đưa vào sản phẩm nào cũng được; YOLOv8 / 11 và các mô hình Ultralytics khác dùng AGPL-3.0, tự dùng hoặc dùng nội bộ công ty thì không bị hạn chế, đưa vào sản phẩm mã nguồn đóng để bán ra ngoài thì phải mua giấy phép của Ultralytics, xem 10.7.
 </li></ul>
-<p>Mô hình YOLOX đã huấn luyện dùng giống như các mô hình khác: đều hỗ trợ đánh giá, gán nhãn trước bằng mô hình, kiểm thử báo nhầm, kiểm thử trực tiếp, xuất để triển khai, tải lên Xuntong.</p>
+<p>Mô hình YOLOX đã huấn luyện dùng giống như các mô hình khác: đều hỗ trợ đánh giá, gán nhãn trước bằng mô hình, kiểm thử báo nhầm, kiểm thử trực tiếp, xuất để triển khai.</p>
 <h3 id="s10-3">10.3 Tăng cường dữ liệu</h3>
 <p>Khi huấn luyện, ảnh được biến đổi ngẫu nhiên để mô hình thấy được nhiều dạng hơn, hiệu quả rõ rệt khi dữ liệu ít.</p>
 <ol><li>
@@ -1279,8 +1242,6 @@ Huấn luyện xong sẽ tự xuất ra ONNX, rồi dùng chức năng đánh gi
 Sau đó dùng được ngay gán nhãn trước, kiểm tra dữ liệu, nhận diện hàng loạt, kiểm thử báo nhầm, kiểm thử trực tiếp, xuất (ONNX, OpenVINO, gói chuyển đổi TensorRT / RKNN), gói dịch vụ suy luận.
 </li><li>
 Điểm bắt đầu có thể chọn “Huấn luyện tiếp từ “một lần huấn luyện””: liệt kê các lần đã huấn luyện bằng Ultralytics trước đây trong dự án này; khi lớp có thay đổi, lớp đầu ra sẽ được tự thay.
-</li><li>
-Tạm thời chưa tải lên nền tảng Xuntong được (Xuntong hiện chỉ hỗ trợ mô hình phát hiện huấn luyện bằng mô hình tích hợp sẵn).
 </li></ul>
 <p><strong>Giấy phép</strong></p>
 <p>Mô hình Ultralytics dùng giấy phép AGPL-3.0: tự dùng hoặc dùng nội bộ công ty đều không bị hạn chế; đưa mô hình huấn luyện ra vào <strong>sản phẩm mã nguồn đóng để bán ra ngoài</strong> thì Ultralytics yêu cầu mua giấy phép doanh nghiệp. Wulabel không chứa mã của Ultralytics, chỉ khi chọn dùng mới cài từ PyPI, bản thân Wulabel vẫn là Apache-2.0. Cần dùng thương mại hoàn toàn không phải lo nghĩ thì chọn mô hình tích hợp sẵn (YOLOX…).</p>
@@ -1504,22 +1465,7 @@ Nhấn <strong>Gán nhãn lô này</strong>, chỉ đưa lô ảnh vừa nhập 
 </li><li>
 Huấn luyện lại, tạo gói dịch vụ mới, thay <code>model.onnx</code> ở hiện trường. Mô hình sẽ càng dùng càng chính xác.
 </li></ol>
-<h3 id="s14-5">14.5 Tải lên nền tảng Xuntong AI</h3>
-<p>Nếu không muốn tự triển khai dịch vụ, bạn có thể tải mô hình lên nền tảng Xuntong AI, rồi kết nối camera, cấu hình cảnh báo trên nền tảng (hiện hỗ trợ mô hình phát hiện đối tượng):</p>
-<ol><li>
-Trước tiên cấu hình Xuntong AI trong <strong>Cài đặt</strong> (xem 2.3).
-</li><li>
-Ở mục “Tải lên nền tảng Xuntong AI” cuối thẻ <strong>Triển khai → Xuất mô hình</strong>, sửa <strong>Tên mô hình</strong>, nhấn <strong>Tải lên</strong>. Nếu chưa xuất ONNX, phần mềm sẽ tự xuất trước.
-</li><li>
-Sau khi tải lên, nền tảng cần kiểm tra từ vài giây đến một phút, hiện “nền tảng đang kiểm tra”; kiểm tra đạt thì chuyển thành “Kiểm tra đạt” (thất bại sẽ hiện nguyên nhân). Ngưỡng đề xuất tính ở trang Đánh giá sẽ được tải lên cùng, làm ngưỡng mặc định trên nền tảng.
-</li><li>
-Nhấn <strong>Mở bảng điều khiển</strong>, vào “Mô hình tùy chỉnh” rồi nhấn <strong>Bật</strong>, là có thể kết nối camera, cấu hình cảnh báo.
-</li><li>
-Mục “Mô hình tùy chỉnh trên nền tảng” bên dưới liệt kê các mô hình đã tải lên, trạng thái kiểm tra và có đang bật hay không. Tài khoản chưa đăng ký lưu trữ (hosting) chỉ đặt được 1 mô hình; muốn tải phiên bản mới thì <strong>Xóa</strong> bản cũ trước.
-</li><li>
-Ảnh cảnh báo phát sinh trên nền tảng có thể lấy về để gán nhãn tiếp (xem 4.7).
-</li></ol>
-<h3 id="s14-6">14.6 Nhận diện hàng loạt một thư mục</h3>
+<h3 id="s14-5">14.5 Nhận diện hàng loạt một thư mục</h3>
 <p>Không cần triển khai dịch vụ, bạn có thể nhận diện toàn bộ ảnh trong một thư mục ngay trên máy tính, ví dụ mỗi ngày bỏ ảnh hàng trả về vào một thư mục, nhận diện xong thì chia sẵn theo lớp:</p>
 <ol><li>
 Ở <strong>Triển khai → Nhận diện hàng loạt</strong>, chọn <strong>Thư mục cần nhận diện</strong> (ảnh trong thư mục con cũng được nhận diện) và thư mục ở <strong>Lưu kết quả vào</strong> (không chọn thì tự điền thành “Thư mục cần nhận diện/Kết quả”). Thư mục kết quả có thể nằm bên trong thư mục cần nhận diện (nhưng không được chính là thư mục đó); phần mềm sẽ đánh dấu thư mục kết quả và tự bỏ qua ở lần nhận diện sau.
@@ -1574,7 +1520,7 @@ Lần đầu nhận diện video sẽ tự động tải ffmpeg (khoảng 90MB).
 </li><li>
 <strong>Các video không nhận diện được gì</strong> được liệt kê riêng: những video này thường có tình huống mới mà mô hình chưa học. Mỗi video lấy vài khung hình gốc, đặt trong thư mục "Không có đối tượng" (mô hình phân loại là "Chưa chắc") trong thư mục kết quả; nhấp <strong>Thêm N khung hình của các video này vào dự án để gán nhãn</strong> để nhập vào. Nếu có lớp mới thì thêm lớp ở trang Gán nhãn rồi gán nhãn, sau đó huấn luyện lại.
 </li></ol>
-<h3 id="s14-7">14.7 Câu hỏi thường gặp</h3>
+<h3 id="s14-6">14.6 Câu hỏi thường gặp</h3>
 <ul><li>
 <strong>Nhật ký của gói dịch vụ liên tục hiện "[Camera 1] Kết nối thất bại, thử lại sau 10 giây"</strong>: địa chỉ của luồng này không mở được.
 <ul><li>
@@ -1583,7 +1529,7 @@ Video cục bộ: kiểm tra xem đã điền đường dẫn đầy đủ của
 Camera: kiểm tra tài khoản, mật khẩu, IP, cổng, xem máy tính ở hiện trường có ping được tới camera không; có thể mở thử cùng địa chỉ đó bằng VLC trước.
 </li></ul>
 </li><li>
-<strong>Muốn nhận diện toàn bộ ảnh hoặc video trong một thư mục</strong>: dùng nhận diện hàng loạt ở 14.6, mỗi video chỉ xem một lần, ảnh chụp được xếp theo thư mục con (ví dụ mã đơn hàng). Gói dịch vụ dành cho việc giám sát camera lâu dài, nên video cục bộ mặc định phát lặp lại; nếu chỉ muốn phát một lần, hãy thêm <code>"loop": false</code> cho luồng đó trong <code>config.json</code>. Muốn tích hợp vào hệ thống của mình thì gọi API HTTP <code>POST /predict</code> của gói dịch vụ để gửi từng ảnh một, xem bước 10 ở 14.3.
+<strong>Muốn nhận diện toàn bộ ảnh hoặc video trong một thư mục</strong>: dùng nhận diện hàng loạt ở 14.5, mỗi video chỉ xem một lần, ảnh chụp được xếp theo thư mục con (ví dụ mã đơn hàng). Gói dịch vụ dành cho việc giám sát camera lâu dài, nên video cục bộ mặc định phát lặp lại; nếu chỉ muốn phát một lần, hãy thêm <code>"loop": false</code> cho luồng đó trong <code>config.json</code>. Muốn tích hợp vào hệ thống của mình thì gọi API HTTP <code>POST /predict</code> của gói dịch vụ để gửi từng ảnh một, xem bước 10 ở 14.3.
 </li></ul>
 <h2 id="s15"><span class="num">15</span> Gửi phản hồi</h2>
 <ol><li>
@@ -1600,163 +1546,6 @@ Mặc định chọn sẵn <strong>Đính kèm nhật ký chạy</strong> (từ 
 Nhấn <strong>Gửi</strong>. Mô tả, ảnh chụp, nhật ký cùng phiên bản phần mềm, hệ điều hành sẽ được gửi cho nhà phát triển; ảnh và nhãn trong dự án của bạn sẽ không bị tải lên.
 </li></ol>
 <p>Bạn cũng có thể tạo Issue trên kho mã nguồn mở GitHub.</p>
-<h2 id="s16"><span class="num">16</span> Hướng dẫn dùng Xuntong AI</h2>
-<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) là một nền tảng nhận diện AI: có sẵn các mô hình nhận diện chuyên dụng (phân loại rác, mũ bảo hộ, khói lửa…) và nhận diện bằng mô hình lớn, còn có thể lưu trữ mô hình của riêng bạn, kết nối camera, đẩy cảnh báo. Khi Wulabel kết nối với nền tảng này, <strong>gán nhãn, huấn luyện, đưa vào vận hành, hồi lưu từ hiện trường</strong> có thể nối thành một vòng khép kín. Các chương trước đã nói rải rác cách dùng, chương này gom lại cho rõ ràng.</p>
-<p>Những chỗ dùng Xuntong AI trong Wulabel:</p>
-<div class="tbl"><table><thead><tr>
-<th>Ở đâu</th><th>Làm gì</th><th>Xem</th>
-</tr></thead><tbody>
-<tr><td>Cài đặt → Xuntong AI</td><td>Đăng nhập tài khoản, xem hạn mức</td><td>16.1, 16.2</td></tr>
-<tr><td>Trang Gán nhãn → Hỗ trợ AI → Xuntong AI</td><td>Tự động gán nhãn bằng mô hình chuyên dụng / mô hình lớn / theo lớp của dự án</td><td>16.3–16.5</td></tr>
-<tr><td>Trang Gán nhãn → Hỗ trợ AI → Quy tắc nhận diện</td><td>Viết mô tả nhận diện, trò chuyện với AI về cách nhận diện, đồng bộ lên nền tảng</td><td>16.5</td></tr>
-<tr><td>Triển khai → Xuất mô hình → Tải lên nền tảng Xuntong AI</td><td>Đưa mô hình đã huấn luyện lên nền tảng để dùng</td><td>16.6</td></tr>
-<tr><td>Dữ liệu → Thêm cách nhập → Lấy ảnh cảnh báo từ Xuntong AI</td><td>Lấy các ca báo nhầm, bỏ sót ở hiện trường về để gán nhãn lại</td><td>16.7</td></tr>
-<tr><td>Cộng tác → Trực tuyến · Trung chuyển chính thức của Xuntong</td><td>Thành viên ngoài Internet kết nối vào cùng gán nhãn</td><td>16.8</td></tr>
-</tbody></table></div>
-<h3 id="s16-1">16.1 Đăng nhập tài khoản</h3>
-<ol><li>
-Mở <strong>Cài đặt</strong>, ở mục “Xuntong AI” nhấn <strong>Đăng nhập tài khoản Xuntong AI</strong>.
-</li><li>
-Trình duyệt sẽ mở trang web Xuntong AI:
-<ul><li>
-Nếu chưa đăng nhập thì đăng nhập trước (giống như khi bạn đăng nhập Xuntong bình thường, dùng mã xác minh hay SMS đều được);
-</li><li>
-Đối chiếu mã xác nhận trên trang web với mã trong hộp thoại của Wulabel, giống nhau thì nhấn <strong>Cho phép</strong>.
-</li></ul>
-</li><li>
-Quay lại Wulabel, sau vài giây sẽ hiện <strong>Đã đăng nhập</strong>, tên tài khoản và gói dịch vụ, hạn mức còn lại, cùng các cách nhận diện có thể dùng.
-</li></ol>
-<p>Lưu ý:</p>
-<ul><li>
-Không cần vào bảng điều khiển để tạo, sao chép API Key: khi đăng nhập, nền tảng sẽ cấp cho máy tính này một Key riêng, tên là “Wulabel · &lt;tên máy tính&gt;”; bạn xem được Key này ở trang “API Key” trong bảng điều khiển Xuntong, và cũng có thể vô hiệu hóa nó.
-</li><li>
-Đăng nhập lại trên cùng một máy tính sẽ tự thay Key cũ. Tài khoản cá nhân tối đa 2 Key; khi đã đủ, nút “Cho phép” trên trang web sẽ không nhấn được, hãy vào bảng điều khiển vô hiệu hóa một Key không dùng rồi thử lại.
-</li><li>
-Trình duyệt không tự mở: nhấn <strong>Mở lại</strong> trong hộp thoại, hoặc sao chép địa chỉ rồi tự mở. Mã đăng nhập có hiệu lực 10 phút.
-</li><li>
-<strong>Đăng xuất</strong>: Key trên máy bị xóa, Key được cấp khi đăng nhập sẽ bị vô hiệu hóa trên nền tảng.
-</li><li>
-Nếu đã có API Key, hoặc Xuntong được triển khai riêng: nhấn <strong>Nâng cao: nhập thủ công API Key, địa chỉ nền tảng triển khai riêng</strong>.
-</li></ul>
-<h3 id="s16-2">16.2 Hạn mức và chi phí</h3>
-<ul><li>
-Trang Cài đặt hiện mỗi loại hạn mức còn bao nhiêu và khi nào hết hạn: nhận diện bằng mô hình lớn, nhận diện bằng mô hình chuyên dụng, nhận diện bằng mô hình tự mang, gói bổ sung…, tùy theo gói dịch vụ của bạn.
-</li><li>
-Cách tính: nhận diện một ảnh tính là 1 ảnh. Trước khi gán nhãn trước hàng loạt sẽ báo tổng số ảnh; mỗi lượt trò chuyện với AI về quy tắc nhận diện tính 1 ảnh vào hạn mức mô hình lớn.
-</li><li>
-Chỉ trừ hạn mức của tài khoản bạn; khi thành viên cộng tác trò chuyện với AI, hạn mức được dùng là của người chủ trì (người chủ trì có thể tắt “Thành viên có thể dùng hỗ trợ AI” ở trang Cộng tác).
-</li><li>
-Khi hết hạn mức sẽ báo “không đủ hạn mức”, gán nhãn trước hàng loạt sẽ dừng lại, phần đã gán được giữ lại.
-</li></ul>
-<h3 id="s16-3">16.3 Chọn cách nào trong bốn cách nhận diện</h3>
-<p>Ở trang Gán nhãn, trong “Hỗ trợ AI” bên phải chọn <strong>Xuntong AI</strong>, ô “Chọn mô hình nhận diện” có:</p>
-<div class="tbl"><table><thead><tr>
-<th>Cách nhận diện</th><th>Phù hợp</th><th>Tốc độ</th><th>Hạn mức</th>
-</tr></thead><tbody>
-<tr><td>Mô hình chuyên dụng (như phân loại rác, mũ bảo hộ)</td><td>Các lớp của dự án khớp với mô hình có sẵn của nền tảng</td><td><strong>Nhanh nhất</strong>, khi chạy hàng loạt mỗi lô 8 ảnh, gửi hai lô cùng lúc</td><td>Nhận diện bằng mô hình chuyên dụng</td></tr>
-<tr><td>Mô hình tự mang mà bạn đã tải lên và bật</td><td>Mô hình bạn tự huấn luyện và đưa lên nền tảng</td><td>Như trên</td><td>Nhận diện bằng mô hình tự mang</td></tr>
-<tr><td>Nhận diện theo lớp của dự án (khuyên dùng)</td><td>Nền tảng không có mô hình phù hợp; chỉ muốn tìm vài lớp trong dự án</td><td>Từng ảnh một, chậm hơn</td><td>Nhận diện bằng mô hình lớn</td></tr>
-<tr><td>Nhận diện tổng quát bằng mô hình lớn</td><td>Tìm theo các nhóm nguy cơ an toàn lớn (phòng cháy, điện, vệ sinh môi trường…)</td><td>Từng ảnh một</td><td>Nhận diện bằng mô hình lớn</td></tr>
-</tbody></table></div>
-<p>Cách chọn rất đơn giản: <strong>có mô hình chuyên dụng phù hợp thì dùng mô hình chuyên dụng</strong> (vừa nhanh vừa chuẩn); không có thì dùng <strong>Nhận diện theo lớp của dự án</strong>, và viết rõ mô tả nhận diện cho từng lớp (16.5).</p>
-<h3 id="s16-4">16.4 Tự động gán nhãn hàng loạt bằng mô hình chuyên dụng</h3>
-<p>Lấy phân loại rác làm ví dụ:</p>
-<ol><li>
-Tạo dự án phát hiện, nhập ảnh. Có thể chưa cần tạo lớp: nếu dự án chưa có tên lớp mà mô hình nhận diện ra (như “rác tái chế”), lớp đó sẽ tự được tạo.
-</li><li>
-Mở trang Gán nhãn, trong “Hỗ trợ AI” bên phải chọn <strong>Xuntong AI</strong>, mô hình chọn <strong>Phân loại rác</strong>.
-</li><li>
-Chỉnh <strong>Độ tin cậy</strong>: trước hết dùng giá trị mặc định, khung quá nhiều thì tăng lên, bỏ sót nhiều thì giảm xuống.
-</li><li>
-Trước tiên nhấn <code>P</code> để gán nhãn ảnh hiện tại xem hiệu quả, ưng ý rồi mới nhấn <strong>Gán nhãn trước hàng loạt</strong>. Phần mềm sẽ nhận diện theo từng lô tất cả ảnh “Chưa gán nhãn” và chưa có nhãn nào, thanh tiến trình hiện tiến độ.
-</li><li>
-Khung nhận diện được là nét đứt (nguồn “Xuntong”). Kiểm tra từng ảnh: xóa cái sai, kéo lại cái lệch, bổ sung chỗ thiếu, nhấn <code>Enter</code> (Xong và ảnh sau).
-</li><li>
-Muốn nhanh hơn nữa: gán được vài trăm ảnh thì dùng dữ liệu này huấn luyện mô hình của riêng bạn (chương 10), sau này gán nhãn trước ngay trên máy, không tốn hạn mức.
-</li></ol>
-<p>Khi chạy hàng loạt mà gặp “gọi quá thường xuyên”, phần mềm sẽ tự giảm tốc rồi thử lại, không trừ hạn mức hai lần; gặp lỗi như không đủ hạn mức, mô hình chưa được đăng ký thì sẽ dừng lại và cho bạn biết đã gán được bao nhiêu ảnh.</p>
-<h3 id="s16-5">16.5 Nhận diện theo lớp của dự án và quy tắc nhận diện</h3>
-<p>Khi nền tảng không có mô hình phù hợp, hãy dùng “Nhận diện theo lớp của dự án”: nền tảng chỉ tìm các lớp trong dự án của bạn, tên lớp được giữ nguyên, <strong>thứ gì ngoài danh sách đều không báo</strong>. Hiệu quả tốt hay không chủ yếu phụ thuộc vào việc bạn viết quy tắc có rõ ràng không.</p>
-<p><strong>Viết mô tả nhận diện:</strong></p>
-<ol><li>
-Trong nút chỉnh sửa cạnh lớp, điền <strong>mô tả nhận diện</strong>: lớp này cụ thể là gì, cái gì tính / không tính. Ví dụ:
-<ul><li>
-Không đội mũ bảo hộ: người không đội mũ bảo hộ; đội mũ nhưng không cài quai cũng tính; chỉ khoanh đầu và nửa thân trên.
-</li><li>
-Xe điện: xe điện hai bánh, xe đạp điện; xe đạp, xe máy không tính.
-</li></ul>
-</li><li>
-Hoặc nhấn <strong>Quy tắc nhận diện</strong> cạnh tiêu đề “Hỗ trợ AI”, rồi trong <strong>Quy tắc hiện tại</strong> sửa tập trung <strong>Quy tắc chung</strong> (áp dụng cho mọi lớp, ví dụ “chỉ xem lối đi ở nửa dưới khung hình, bỏ qua nội dung trong áp phích và màn hình”) và mô tả của từng lớp, nhấn <strong>Lưu quy tắc</strong>.
-</li></ol>
-<p><strong>Trò chuyện với AI:</strong> không biết viết quy tắc thế nào, hãy vào <strong>Quy tắc nhận diện → Trò chuyện với AI</strong> và nói bằng lời lẽ đơn giản:</p>
-<ul><li>
-“Đội mũ nhưng không cài quai cũng tính là không đội mũ bảo hộ”
-</li><li>
-“Áo phản quang không tính là mũ bảo hộ”
-</li><li>
-“Vì sao người bên trái ảnh này không được nhận ra?”
-</li></ul>
-<p>Mặc định sẽ đính kèm ảnh hiện tại, AI trả lời xong sẽ thử nhận diện trên ảnh này theo quy tắc mới. Khi AI đề xuất sửa quy tắc, nó sẽ liệt kê nội dung cụ thể, chỉ khi bạn nhấn <strong>Áp dụng các quy tắc này</strong> thì mới được lưu; khi nhận diện thử có kết quả, nhấn <strong>Thêm khung nhận diện thử vào ảnh này</strong> để dùng luôn.</p>
-<p><strong>Đồng bộ lên nền tảng Xuntong (không bắt buộc):</strong> ở cuối “Quy tắc hiện tại”, nhấn <strong>Đồng bộ lên nền tảng Xuntong</strong>, quy tắc sẽ được lưu lên nền tảng. Mặc định không bật, không ảnh hưởng đến nhận diện hiện tại của nền tảng.</p>
-<p>Muốn nhận diện của chính nền tảng Xuntong (chụp ảnh, đẩy cảnh báo) cũng chỉ báo các lớp trong dự án của bạn, hãy bật <strong>Nhận diện trên nền tảng cũng dùng bộ quy tắc này</strong>. Lưu ý: sau khi bật, mọi nhận diện của cả tài khoản Xuntong sẽ làm theo bộ quy tắc này; cảnh áp dụng có thể điều chỉnh ở trang “Quy tắc nhận diện” trong bảng điều khiển Xuntong.</p>
-<p>Sau khi liên kết, mỗi lần lưu hoặc áp dụng quy tắc sẽ tự đồng bộ nội dung, nhưng không thay đổi trạng thái bật / tắt và cảnh áp dụng mà bạn đặt trong bảng điều khiển. Không muốn đồng bộ nữa thì nhấn <strong>Hủy liên kết</strong>, quy tắc trên nền tảng không bị xóa.</p>
-<p><strong>Giới hạn:</strong> tối đa 30 lớp, tên lớp không quá 30 ký tự; quy tắc chung tối đa 1000 ký tự, mô tả nhận diện của mỗi lớp tối đa 500 ký tự; mỗi tài khoản Xuntong tối đa 20 bộ quy tắc.</p>
-<h3 id="s16-6">16.6 Đưa mô hình đã huấn luyện lên Xuntong</h3>
-<ol><li>
-Huấn luyện một mô hình <strong>phát hiện đối tượng</strong> trong Wulabel (hiện Xuntong chỉ nhận mô hình phát hiện).
-</li><li>
-Vào <strong>Triển khai → Xuất mô hình</strong>, ở mục “Tải lên nền tảng Xuntong AI” cuối trang, sửa tên mô hình, nhấn <strong>Tải lên</strong>. Nếu chưa xuất ONNX, phần mềm sẽ tự xuất trước; ngưỡng đề xuất ở trang Đánh giá sẽ được tải lên cùng.
-</li><li>
-Nền tảng kiểm tra từ vài giây đến một phút: hiện “Đang kiểm tra” → “Kiểm tra đạt” (hoặc “Kiểm tra thất bại” kèm nguyên nhân).
-</li><li>
-Nhấn <strong>Mở bảng điều khiển</strong>, vào “Mô hình tùy chỉnh” rồi nhấn <strong>Bật</strong>. Bật xong là có thể kết nối camera, cấu hình cảnh báo trên nền tảng, và cũng chọn được mô hình này trong danh sách mô hình ở trang Gán nhãn.
-</li><li>
-Mục “Mô hình tùy chỉnh trên nền tảng” bên dưới liệt kê các mô hình đã tải lên, trạng thái kiểm tra, có đang bật hay không. Tài khoản chưa đăng ký lưu trữ (hosting) chỉ đặt được 1 mô hình; trước khi tải phiên bản mới, hãy <strong>Xóa</strong> bản cũ. Tệp mô hình tối đa 200 MB.
-</li></ol>
-<h3 id="s16-7">16.7 Lấy ảnh cảnh báo ở hiện trường về, cải thiện liên tục</h3>
-<p>Sau khi mô hình đi vào vận hành, các ca báo nhầm, bỏ sót trong ảnh chụp cảnh báo ở hiện trường chính là dữ liệu đáng bổ sung nhất:</p>
-<ol><li>
-<strong>Dữ liệu → Thêm cách nhập → Lấy ảnh cảnh báo từ Xuntong AI</strong>.
-</li><li>
-Chọn khoảng thời gian (1 / 3 / 7 ngày gần đây), cảnh báo của mô hình nào, tối đa bao nhiêu ảnh. Mặc định chọn sẵn <strong>Dùng khung nền tảng nhận diện được làm nhãn trước</strong>.
-</li><li>
-Ảnh lấy về nằm trong thư mục <code>images/xuntong_&lt;thời-gian&gt;/</code> của dự án, khung là nét đứt (nguồn “Xuntong”).
-</li><li>
-Sửa từng ảnh: xóa khung báo nhầm (ảnh vốn không có đối tượng thì nhấn <span class="kbd">Enter</span> để hoàn tất luôn, dùng làm mẫu âm), bổ sung chỗ bỏ sót.
-</li><li>
-Huấn luyện lại, đánh giá, rồi tải phiên bản mới lên, thay mô hình cũ trên nền tảng.
-</li></ol>
-<p>Lưu ý: nền tảng chỉ giữ ảnh cảnh báo 7 ngày, nhớ lấy về định kỳ; chỉ tài khoản đã cấu hình kênh đẩy thông báo mới có bản ghi cảnh báo.</p>
-<p>Đây chính là vòng khép kín: <strong>gán nhãn → huấn luyện → tải lên Xuntong → cảnh báo ở hiện trường → lấy về sửa lỗi → huấn luyện lại</strong>, mô hình càng dùng càng chính xác.</p>
-<h3 id="s16-8">16.8 Xuntong AI trong cộng tác</h3>
-<ul><li>
-<strong>Trung chuyển chính thức</strong>: ở trang Cộng tác, chọn cách chia sẻ <strong>Trực tuyến · Trung chuyển chính thức của Xuntong</strong>, thành viên ngoài Internet sẽ kết nối vào qua máy chủ của Xuntong, bạn không cần máy chủ riêng. Cần đăng nhập tài khoản Xuntong trước. Mỗi tài khoản tối đa 3 phiên chia sẻ cùng lúc; ảnh và nhãn được chuyển tiếp qua máy chủ Xuntong, không lưu lại. Dự án có dữ liệu nhạy cảm hãy dùng mạng LAN hoặc trung chuyển tự dựng.
-</li><li>
-<strong>Thành viên dùng được gì</strong>: thành viên không dùng trực tiếp Xuntong AI để gán nhãn trước được (vì sẽ tốn hạn mức của bạn); khi bật “Thành viên có thể dùng hỗ trợ AI”, thành viên có thể mở quy tắc nhận diện và trò chuyện với AI (dùng hạn mức của bạn). Có được sửa quy tắc hay không thì theo công tắc “Thành viên có thể thêm, sửa lớp”.
-</li></ul>
-<h3 id="s16-9">16.9 Câu hỏi thường gặp</h3>
-<ul><li>
-<strong>Nhấn đăng nhập mà trình duyệt không phản hồi</strong>: nhấn <strong>Mở lại</strong> trong hộp thoại, hoặc sao chép địa chỉ vào trình duyệt để mở. Máy tính công ty chặn tự mở trình duyệt cũng làm như vậy.
-</li><li>
-<strong>Không nhấn được “Cho phép” trên trang web</strong>: số Key của tài khoản đã đủ, hãy vào trang “API Key” trong bảng điều khiển Xuntong vô hiệu hóa một Key không dùng.
-</li><li>
-<strong>Hiện “kết nối thất bại”</strong>:
-<ul><li>
-Xem nguyên nhân trong thông báo;
-</li><li>
-Với Key nhập thủ công, kiểm tra đã sao chép đầy đủ chưa (bắt đầu bằng <code>sk-live-</code>), đã bật trong bảng điều khiển chưa, có đặt danh sách trắng IP không (Key cấp khi đăng nhập không có danh sách trắng);
-</li><li>
-Cũng có thể đăng xuất rồi đăng nhập lại.
-</li></ul>
-</li><li>
-<strong>Báo “không đủ hạn mức hoặc gọi quá thường xuyên”</strong>: xem hạn mức còn lại ở trang Cài đặt; hết hạn mức thì cần gia hạn hoặc mua gói bổ sung trên Xuntong. Bản thân việc gán nhãn hàng loạt đã được kiểm soát tốc độ.
-</li><li>
-<strong>Danh sách mô hình không có một mô hình chuyên dụng nào đó</strong>: nghĩa là tài khoản chưa đăng ký, hãy đăng ký gói tương ứng trên Xuntong AI.
-</li><li>
-<strong>Tên lớp nhận diện được khác với tên trong dự án</strong>: mô hình chuyên dụng dùng tên lớp của riêng nó, lớp nào dự án chưa có sẽ tự được tạo. Muốn thống nhất tên, hãy dùng “Nhận diện theo lớp của dự án”, hoặc sau khi nhận diện thì đổi tên trong phần chỉnh sửa lớp.
-</li><li>
-<strong>Xuntong triển khai riêng</strong>: trong phần “Nâng cao” ở Cài đặt, điền địa chỉ nền tảng của bạn và API Key.
-</li></ul>
 <h2 id="keys">Phím tắt</h2>
 <p><strong>Chung (trang Gán nhãn)</strong></p>
 <div class="tbl"><table><thead><tr>

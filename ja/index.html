@@ -244,7 +244,7 @@
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>完全オフライン、データはパソコンの外に出ません</h3>
-          <p>画像、アノテーション、モデルはすべて自分のフォルダーに保存されます。アップロードせず、ポートも開かず、クラウドサービスにも一切依存しません。機密データや社内ネットワークでも安心して使えます。ネット接続が必要な補助機能（Xuntong AI など）はすべて任意で、オンにしなければ使われません。</p>
+          <p>画像、アノテーション、モデルはすべて自分のフォルダーに保存されます。アップロードせず、ポートも開かず、クラウドサービスにも一切依存しません。機密データや社内ネットワークでも安心して使えます。ネット接続が必要な補助機能（サードパーティ AI による自動アノテーションなど）はすべて任意で、オンにしなければ使われません。</p>
         </div>
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div>
@@ -281,18 +281,18 @@
       <div class="sec-head">
         <div class="kicker">機能</div>
         <h2>1 枚の画像から動くモデルまで</h2>
-        <p>v0.2.0 から、検出、セグメンテーション、分類、キーポイントの 4 種類のタスク、AI アシストによるアノテーション、チームでの共同作業、Xuntong AI 連携がすべてインストーラーに含まれています。Windows、macOS、Linux で使えます。</p>
+        <p>v0.2.0 から、検出、セグメンテーション、分類、キーポイントの 4 種類のタスク、AI アシストによるアノテーション、チームでの共同作業がすべてインストーラーに含まれています。Windows、macOS、Linux で使えます。</p>
       </div>
       <div class="grid grid-2">
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><path d="M14 4h7l-2 6h-5z"/><circle cx="6.5" cy="17.5" r="3.5"/><path d="m15 15 2 2 4-4"/></svg></div><div class="bd"><h3>4 種類のタスク</h3><p>物体検出に加えて、インスタンスセグメンテーション（ポリゴン）、画像分類（1 キーで 1 枚）、キーポイント（テンプレート編集可。人体の姿勢など）に対応。どのタスクもアノテーション、学習、評価、事前アノテーションができます。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/></svg></div><div class="bd"><h3>データ管理</h3><p>画像 / フォルダー / ドラッグ＆ドロップでインポートし、内容で重複を除外して向きを自動補正。アノテーション付きの YOLO / COCO / VOC をインポートして形式を自動判別。学習 / 検証 / テストに分割し、ワンクリックでエクスポート。動画からのフレーム抽出、RTSP・HTTP-FLV・HLS（m3u8）・MP4 などライブ / 録画再生の動画ストリームからのフレーム抽出（取得しながら取り込み）。画像品質チェック。モデルで先にアノテーションすべき画像を選別。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="7" height="6" rx="1"/></svg></div><div class="bd"><h3>アノテーション作業台</h3><p>ボックスの描画、選択、ドラッグ、サイズ調整。1–9 キーでクラス切り替え、元に戻す / やり直す、前の画像をコピー、自動保存。レビュー / スキップ、モデルによる事前アノテーション（1 枚または一括）。ポリゴン、分類、キーポイントのアノテーション。動画フレームのキーフレーム補間、後方への自動追跡。</p></div></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>AI アシストによるアノテーション</h3><p>SAM スマート選択：クリックするだけでポリゴンやぴったりのボックスを作成。テキストプロンプト：クラス名で対象を自動検出。Xuntong AI はあなたのクラスで認識し、必要なものだけを見つけます。「ヘルメットをかぶっていてもあご紐を締めていなければ未着用」と AI に直接話しかければ、認識ルールにまとめてその場で試してくれます。</p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><div class="bd"><h3>AI アシストによるアノテーション</h3><p>SAM スマート選択：クリックするだけでポリゴンやぴったりのボックスを作成。テキストプロンプト：クラス名で対象を自動検出。参照画像プロンプト：画像上でいくつか例を囲むと、同じ種類のものを自動で見つけます。これらはすべてあなたのパソコン上で計算します。</p><p>AI プラットフォーム：設定で自分の API Key を入力し、通義千問（Qwen）、豆包（Doubao）、Gemini、OpenAI、ローカルの Ollama などの画像を理解できる大規模モデルに接続。プロジェクトのクラスと認識ルールに沿って自動でボックスを描き、1 枚での試しや一括事前アノテーションができます。<span class="new">v0.6.16</span></p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></div><div class="bd"><h3>データのヘルスチェック</h3><p>ルールチェックで極小ボックス、重複ボックス、ほぼ重複した画像、クラスの偏りを、モデルチェックでアノテーション漏れ、クラス誤り、不正確なボックス、余分なボックスの疑いを検出。ワンクリックでアノテーションとして追加、無視、またはアノテーション画面に移動して問題箇所をハイライト。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><div class="bd"><h3>リアルタイムの複数人共同作業</h3><p>あなたのパソコンがホストになり、メンバーはブラウザーでログインするだけで一緒にアノテーションできます。ソフトのインストールは不要で、LAN でもオンラインでも使えます。タスクの割り当て、画像単位のロックとリアルタイム同期、レビューと差し戻し、オンライン状態、作業量の集計（出来高計算用にエクスポート）、流出防止の透かし。ネットがなくても、オフラインでパッケージに分割してマージして戻せます。データセットはバージョンのスナップショットも保存できます。</p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m6 15 4-5 3 3 5-7"/></svg></div><div class="bd"><h3>学習</h3><p>YOLO 系列の YOLOX（Nano / Tiny / S / M / L、公式の Mosaic・MixUp 拡張と COCO 事前学習済み重み）<span class="new">v0.3.0</span>。Faster R-CNN（MobileNetV3 / ResNet50）、リアルタイムの loss と mAP 曲線、学習ログ、途中停止、過去の学習記録。1 段階の RetinaNet / FCOS / SSDLite、Mask / Keypoint R-CNN、分類モデル。データ拡張（プリセット + プレビュー）。既存モデルの続きから学習。外部 ONNX モデルのインポート（YOLOv5/v8/v11、YOLOX、RT-DETR など）。学習の比較。</p><p>YOLO11、YOLO26、YOLOv8 などの Ultralytics モデルも直接学習でき、任意のモデル名の入力やローカル .pt からの続き学習も可能。インポートした外部モデルはどのタスクでもデプロイできます。<span class="new">v0.6.5</span></p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="bd"><h3>評価</h3><p>mAP50、mAP50-95、適合率、再現率、クラス別の指標、混同行列。誤り例を閲覧し、クリックでそのままアノテーションの修正へ。しきい値の推奨。誤検出テスト（対象のない動画で実行して 1 時間あたりの誤検出を算出、誤検出フレームはワンクリックでネガティブサンプルに）。現在のデータで再評価。納品レポートをエクスポート。</p></div></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>デプロイ</h3><p>RTSP カメラ / ローカル動画につないでリアルタイム検証し、スクリーンショットをデータセットに追加。ONNX / OpenVINO、TensorRT / RKNN 変換パッケージをエクスポート。推論サービスパッケージを作成（複数ストリームの取り込み、アラートルール、Webhook / MQTT 送信、HTTP API、現場データの還流）。Xuntong AI プラットフォームへワンクリックでアップロードし、プラットフォームのアラート画像を取り込んで再アノテーション。</p><p>フォルダー内の画像と動画を一括認識：表に書き出し、クラスごとにフォルダー分け。動画のスクリーンショットはサブフォルダー（注文番号など）ごとに保存。<span class="new">v0.6.6</span></p><p>推論サービスパッケージでフォルダーを監視できます。新しく置かれた画像・動画を自動で認識し、スクリーンショットを注文番号ごとに保存、アラートも通常どおり送信します。<span class="new">v0.6.8</span></p></div></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h4"/><path d="M20 7V5a1 1 0 0 0-1-1h-4"/><path d="M4 17v2a1 1 0 0 0 1 1h4"/><path d="M20 17v2a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="bd"><h3>デプロイ</h3><p>RTSP カメラ / ローカル動画につないでリアルタイム検証し、スクリーンショットをデータセットに追加。ONNX / OpenVINO、TensorRT / RKNN 変換パッケージをエクスポート。推論サービスパッケージを作成（複数ストリームの取り込み、アラートルール、Webhook / MQTT 送信、HTTP API、現場データの還流）。</p><p>フォルダー内の画像と動画を一括認識：表に書き出し、クラスごとにフォルダー分け。動画のスクリーンショットはサブフォルダー（注文番号など）ごとに保存。<span class="new">v0.6.6</span></p><p>推論サービスパッケージでフォルダーを監視できます。新しく置かれた画像・動画を自動で認識し、スクリーンショットを注文番号ごとに保存、アラートも通常どおり送信します。<span class="new">v0.6.8</span></p></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg></div><div class="bd"><h3>プライバシー保護のモザイク</h3><p>データセットのエクスポートやパッケージ分割のときに、顔やナンバープレートなどの領域にモザイク / ぼかし / 黒塗りをかけられます。アノテーションしたクラスで指定することも、自動検出することもできます。変更するのはエクスポートしたコピーだけで、元画像はそのままです。</p></div></div>
       </div>
     </div>
@@ -303,7 +303,7 @@
     <div class="wrap">
       <div class="dl-box">
         <div class="left">
-          <span class="pill">最新版 v0.6.15</span>
+          <span class="pill">最新版 v0.6.16</span>
           <h2 style="margin-top:14px">ダウンロードして使い始める</h2>
           <p>ダウンロードしてインストールすればすぐに使えます。初回は学習環境のワンクリックインストールを案内します。v0.2.1 以降をインストール済みなら、ソフト内で更新が通知されます。v0.4.1 からは「今すぐ更新」をクリックすると、ダウンロード、インストール、再起動まで自動で行われ、手動の操作は一切不要です。</p>
           <table class="sys">
@@ -325,6 +325,7 @@
           <details class="history">
             <summary>過去のバージョン</summary>
             <ul>
+              <li><b>v0.6.15</b>　<a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_x64-setup.exe">Windows</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_universal.dmg">Mac</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_amd64.deb">Linux .deb</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_amd64.AppImage">.AppImage</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.14</b>　<a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.14/Wulabel_0.6.14_x64-setup.exe">Windows</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.14/Wulabel_0.6.14_universal.dmg">Mac</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.14/Wulabel_0.6.14_amd64.deb">Linux .deb</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.14/Wulabel_0.6.14_amd64.AppImage">.AppImage</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.14/Wulabel_0.6.14_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.13</b>　<a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.13/Wulabel_0.6.13_x64-setup.exe">Windows</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.13/Wulabel_0.6.13_universal.dmg">Mac</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.13/Wulabel_0.6.13_amd64.deb">Linux .deb</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.13/Wulabel_0.6.13_amd64.AppImage">.AppImage</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.13/Wulabel_0.6.13_arm64.deb">ARM64 .deb</a></li>
               <li><b>v0.6.12</b>　<a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.12/Wulabel_0.6.12_x64-setup.exe">Windows</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.12/Wulabel_0.6.12_universal.dmg">Mac</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.12/Wulabel_0.6.12_amd64.deb">Linux .deb</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.12/Wulabel_0.6.12_amd64.AppImage">.AppImage</a> · <a href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.12/Wulabel_0.6.12_arm64.deb">ARM64 .deb</a></li>
@@ -355,12 +356,12 @@
           </details>
         </div>
         <div class="dl-cta">
-          <a class="btn btn-primary" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Windows 版 v0.6.15 をダウンロード</a>
-          <a class="btn btn-primary" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Mac 版 v0.6.15 をダウンロード</a>
-          <a class="btn btn-primary" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Linux 版 v0.6.15（.deb）をダウンロード</a>
-          <a class="dl-alt" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_amd64.AppImage">Linux インストール不要版（.AppImage）</a>
-          <a class="dl-alt" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_arm64.deb">ARM64 Linux 版（Phytium、Kunpeng 向け .deb）</a>
-          <a class="dl-alt" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.15/Wulabel_0.6.15_aarch64.AppImage">ARM64 インストール不要版（.AppImage）</a>
+          <a class="btn btn-primary" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.16/Wulabel_0.6.16_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Windows 版 v0.6.16 をダウンロード</a>
+          <a class="btn btn-primary" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.16/Wulabel_0.6.16_universal.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Mac 版 v0.6.16 をダウンロード</a>
+          <a class="btn btn-primary" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.16/Wulabel_0.6.16_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Linux 版 v0.6.16（.deb）をダウンロード</a>
+          <a class="dl-alt" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.16/Wulabel_0.6.16_amd64.AppImage">Linux インストール不要版（.AppImage）</a>
+          <a class="dl-alt" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.16/Wulabel_0.6.16_arm64.deb">ARM64 Linux 版（Phytium、Kunpeng 向け .deb）</a>
+          <a class="dl-alt" href="https://github.com/xiaowu-iot/wulabel/releases/download/v0.6.16/Wulabel_0.6.16_aarch64.AppImage">ARM64 インストール不要版（.AppImage）</a>
           <a class="btn btn-ghost" href="https://gitee.com/xiaowu-iot/wulabel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg> Gitee ソースコードミラー</a>
           <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel/releases" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> GitHub からダウンロード</a>
         </div>
@@ -381,7 +382,7 @@
       </details>
       <details>
         <summary>画像やデータはアップロードされますか？</summary>
-        <p>いいえ。画像、アノテーション、学習したモデルはすべてパソコン内のプロジェクトフォルダーに保存されます。ソフトの動作にネット接続は不要で、ネットワークポートも開きません。ネットに接続するのは、あなたが学習環境をインストールするときや、事前学習済み重みとアノテーション補助モデルをダウンロードするときだけです。また、あなたが「Xuntong AI」によるアノテーション補助を選んだときだけ、認識する画像を Xuntong AI プラットフォームに送信します。なお、起動時に一度だけ更新を確認しますが、送信するのはバージョン番号、OS の種類、ランダムな匿名 ID（おおよその利用者数を数えるため）だけで、画像や個人情報は含まれません。設定でオフにできます。</p>
+        <p>いいえ。画像、アノテーション、学習したモデルはすべてパソコン内のプロジェクトフォルダーに保存されます。ソフトの動作にネット接続は不要で、ネットワークポートも開きません。ネットに接続するのは、あなたが学習環境をインストールするときや、事前学習済み重みとアノテーション補助モデルをダウンロードするときだけです。また、あなたが「AI プラットフォーム」によるアノテーション補助を使うときだけ、認識する画像を設定で選んだサードパーティ AI のプロバイダーに送信します（ローカルの Ollama を使う場合、画像はパソコンの外に出ません）。なお、起動時に一度だけ更新を確認しますが、送信するのはバージョン番号、OS の種類、ランダムな匿名 ID（おおよその利用者数を数えるため）だけで、画像や個人情報は含まれません。設定でオフにできます。</p>
       </details>
       <details>
         <summary>動画をアノテーションできますか？</summary>
@@ -389,11 +390,11 @@
       </details>
       <details>
         <summary>複数人でアノテーションするには？</summary>
-        <p>リアルタイムの共同作業に対応しています。あなたのパソコンがホストになり、メンバーはブラウザーで URL を開いてログインするだけでアノテーションでき、ソフトのインストールは不要です。同じ LAN なら直接接続できます。社外の外注先は、自前の中継サーバーか Xuntong 公式中継を経由できます。タスクの割り当て、レビューと差し戻し、メンバーごとの作業量の集計ができます。ネットがなくても、オフラインでパッケージに分割し、アノテーション後にマージして戻せます。</p>
+        <p>リアルタイムの共同作業に対応しています。あなたのパソコンがホストになり、メンバーはブラウザーで URL を開いてログインするだけでアノテーションでき、ソフトのインストールは不要です。同じ LAN なら直接接続できます。社外の外注先は、自前の中継サーバーを経由できます。タスクの割り当て、レビューと差し戻し、メンバーごとの作業量の集計ができます。ネットがなくても、オフラインでパッケージに分割し、アノテーション後にマージして戻せます。</p>
       </details>
       <details>
         <summary>学習には YOLO を使いますか？YOLOv8 / YOLO11 も学習できますか？</summary>
-        <p>v0.3.0 から YOLO 系列の YOLOX を学習できます。Nano、Tiny、S、M、L の 5 サイズがあり、Nano と Tiny は CPU や NPU エッジボックス向け、S は速度と精度のバランスが最も良く、M と L は GPU があり精度を重視する場合に向いています。YOLOX 公式の Mosaic、MixUp などのデータ拡張と COCO 事前学習済み重みを使い、学習後は評価、事前アノテーション、ONNX / OpenVINO / TensorRT / RKNN へのエクスポートができ、Xuntong AI プラットフォームへ直接アップロードすることもできます。</p>
+        <p>v0.3.0 から YOLO 系列の YOLOX を学習できます。Nano、Tiny、S、M、L の 5 サイズがあり、Nano と Tiny は CPU や NPU エッジボックス向け、S は速度と精度のバランスが最も良く、M と L は GPU があり精度を重視する場合に向いています。YOLOX 公式の Mosaic、MixUp などのデータ拡張と COCO 事前学習済み重みを使い、学習後は評価、事前アノテーション、ONNX / OpenVINO / TensorRT / RKNN へのエクスポートができます。</p>
         <p>v0.6.5 から Ultralytics のモデルも直接学習できます：YOLO11、YOLO26、YOLOv8、YOLO12、YOLOv10、YOLOv9、RT-DETR（検出・セグメンテーション・キーポイント・分類）。任意のモデル名の入力や、以前学習した .pt からの続き学習も可能です。初回はコンポーネントのインストールと重みのダウンロードを自動で行い、学習後は自動で ONNX に変換され、評価・プリラベル・デプロイは内蔵モデルと同じように使えます。Ultralytics のモデルは AGPL-3.0 ライセンスで、個人や社内での利用は制限なし。学習したモデルをクローズドソースの製品に入れて販売する場合は Ultralytics のライセンスが必要です。安心して商用利用したいなら YOLOX（Apache-2.0）を選んでください。ほかに Faster R-CNN、RetinaNet、FCOS、SSDLite、Mask R-CNN なども学習できます。</p>
       </details>
       <details>

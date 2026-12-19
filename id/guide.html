@@ -106,7 +106,7 @@
     <div class="t">Daftar isi</div>
     <ol>
       <li><a href="#s1">Instalasi dan pembukaan pertama</a></li>
-      <li><a href="#s2">Pengaturan: lingkungan pelatihan, sumber unduhan, Xuntong AI</a></li>
+      <li><a href="#s2">Pengaturan: lingkungan pelatihan, sumber unduhan, Platform AI</a></li>
       <li><a href="#s3">Membuat dan membuka proyek</a></li>
       <li><a href="#s4">Impor data</a></li>
       <li><a href="#s5">Anotasi</a></li>
@@ -120,14 +120,13 @@
       <li><a href="#s13">Ekspor dataset (termasuk anonimisasi)</a></li>
       <li><a href="#s14">Deploy</a></li>
       <li><a href="#s15">Mengirim masukan</a></li>
-      <li><a href="#s16">Panduan Xuntong AI</a></li>
       <li><a href="#keys">Pintasan keyboard</a></li>
     </ol>
   </aside>
 
   <article class="doc">
     <h1>Tutorial</h1>
-    <p class="lead">Ditulis langkah demi langkah: "di halaman mana → klik apa → isi apa → apa yang terlihat". Ikuti saja, dan Anda bisa berangkat dari nol sampai deploy. Seluruh alur berjalan offline di komputer Anda, dan gambar serta data tidak keluar dari komputer (gambar hanya dikirim ke platform Xuntong AI jika Anda sendiri memakai anotasi berbantuan "Xuntong AI").</p>
+    <p class="lead">Ditulis langkah demi langkah: "di halaman mana → klik apa → isi apa → apa yang terlihat". Ikuti saja, dan Anda bisa berangkat dari nol sampai deploy. Seluruh alur berjalan offline di komputer Anda, dan gambar serta data tidak keluar dari komputer (gambar hanya dikirim ke penyedia AI pihak ketiga yang Anda pilih jika Anda sendiri memakai anotasi berbantuan "Platform AI").</p>
 
 <h2 id="s1"><span class="num">01</span> Instalasi dan pembukaan pertama</h2>
 <h3 id="s1-1">1.1 Unduh dan instal</h3>
@@ -163,10 +162,10 @@ Saat pertama dibuka di Mac akan muncul pesan "pengembang tidak dapat diverifikas
 <tr><td>Deploy</td><td>Uji langsung, ekspor model, membuat paket layanan inferensi, mengimpor data balik dari lapangan</td></tr>
 <tr><td>Tinjau</td><td>Hanya ada saat kolaborasi tim: filter per anggota dan status, setujui atau kembalikan secara massal, tinjauan sampel</td></tr>
 <tr><td>Kolaborasi</td><td>Kolaborasi tim langsung: mulai berbagi (LAN / online), anggota, menugaskan pekerjaan, statistik progres</td></tr>
-<tr><td>Pengaturan</td><td>Instal lingkungan pelatihan, sumber unduhan, Xuntong AI</td></tr>
+<tr><td>Pengaturan</td><td>Instal lingkungan pelatihan, sumber unduhan, Platform AI (AI pihak ketiga)</td></tr>
 </tbody></table></div>
 <p>Di kanan atas ada tombol <strong>Masukan</strong> dan <strong>Tutup proyek</strong>.</p>
-<h2 id="s2"><span class="num">02</span> Pengaturan: lingkungan pelatihan, sumber unduhan, Xuntong AI</h2>
+<h2 id="s2"><span class="num">02</span> Pengaturan: lingkungan pelatihan, sumber unduhan, Platform AI</h2>
 <p>Kalau Anda hanya menganotasi dan mengimpor/mengekspor tanpa melatih model, bab ini bisa dilewati dulu.</p>
 <h3 id="s2-1">2.1 Instal lingkungan pelatihan sekali klik</h3>
 <ol><li>
@@ -221,20 +220,29 @@ Jika memilih "Mirror Tiongkok", model bantuan seperti SAM dan Prompt teks juga d
 </li><li>
 uv (alat untuk memasang Python) dan ffmpeg (untuk mengekstrak frame video) biasanya diunduh otomatis. Jika unduhan otomatis gagal, Anda bisa memasangnya sendiri lalu menentukan lokasinya di "uv dan ffmpeg (lanjutan)".
 </li></ol>
-<h3 id="s2-3">2.3 Xuntong AI (opsional)</h3>
-<p>Bagian ini hanya diperlukan jika Anda ingin menganotasi otomatis dengan model di platform Xuntong AI, mengunggah model, mengambil gambar alarm, atau berkolaborasi online lewat "Relay resmi Xuntong":</p>
+<h3 id="s2-3">2.3 Platform AI: AI pihak ketiga (opsional)</h3>
+<p>Bagian ini hanya diperlukan jika Anda ingin model AI online membantu menganotasi secara otomatis. Cukup isi API Key milik Anda sendiri, tanpa perlu mendaftar akun Wulabel; jika tidak diisi, fitur lain tetap berjalan seperti biasa.</p>
+<p><strong>AI pihak ketiga</strong> (Qwen, Doubao, Gemini, OpenAI, Ollama lokal, dll.):</p>
 <ol><li>
-Di bagian "Xuntong AI", klik <strong>Masuk ke akun Xuntong AI</strong>.
+Di bagian "AI pihak ketiga", klik <strong>Tambah layanan</strong> dan pilih penyedia. Alamat API, nama model, dan format kotak otomatis terisi sesuai penyedia:
+<div class="tbl"><table><thead><tr>
+<th>Penyedia</th><th>Alamat API</th><th>Model bawaan</th><th>Format kotak</th>
+</tr></thead><tbody>
+<tr><td>Qwen (Alibaba Cloud)</td><td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td><td>qwen3-vl-plus</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Doubao (Volcengine Ark)</td><td><code>https://ark.cn-beijing.volces.com/api/v3</code></td><td>Isi sendiri model visual yang diaktifkan di Ark</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Gemini</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td><td>gemini-2.5-flash</td><td>[y1, x1, y2, x2], 0–1000</td></tr>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td><td>gpt-4.1-mini</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Ollama (lokal)</td><td><code>http://localhost:11434/v1</code></td><td>qwen3-vl:8b</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Lainnya</td><td>API apa pun yang kompatibel dengan OpenAI, diisi sampai tingkat <code>/v1</code></td><td>Isi sendiri</td><td>Sesuaikan dengan model</td></tr>
+</tbody></table></div>
 </li><li>
-Browser akan membuka halaman Xuntong AI: jika belum masuk, masuk dulu (sama seperti biasa masuk ke Xuntong), lalu pastikan kode konfirmasi di halaman web sama dengan yang tampil di Wulabel, dan klik <strong>Izinkan</strong>.
+Isi <strong>API Key</strong> (dibuat di konsol penyedia; Ollama lokal tidak perlu). Nama model bisa diganti dengan model lain yang bisa membaca gambar dan sudah Anda aktifkan.
 </li><li>
-Kembali ke Wulabel. Beberapa detik kemudian otomatis muncul <strong>Masuk sebagai</strong> beserta nama akun, paket dan sisa kuota, serta metode pengenalan yang tersedia (kenali berdasarkan kelas proyek, model khusus yang diaktifkan di platform, pengenalan umum LLM). Tidak perlu menyalin-tempel Key.
+Klik <strong>Uji koneksi</strong>; jika model membalas dengan satu kalimat, berarti sudah terhubung. Lalu klik <strong>Simpan</strong>. Anda bisa menambahkan beberapa layanan dan berganti kapan saja saat menganotasi.
 </li><li>
-Jika browser tidak terbuka otomatis, klik <strong>Buka kembali</strong>, atau salin alamat di jendela pop-up dan buka sendiri.
-</li><li>
-<strong>Keluar</strong>: Key di komputer ini dihapus, dan Key yang dibuat otomatis saat masuk juga dicabut di platform.
+<strong>Format kotak</strong> harus cocok dengan model: untuk model Qwen 2.5 (qwen-vl-max, qwen2.5-vl-…) pilih <strong>Koordinat piksel</strong>; untuk Gemini pilih [y1, x1, y2, x2]; untuk Qwen 3, Doubao, dan lainnya pakai bawaan [x1, y1, x2, y2]. Jika semua kotak bergeser atau x dan y tertukar, coba format lain.
 </li></ol>
-<p>Jika sudah punya API Key, atau Xuntong dipasang secara privat (on-premise), klik <strong>Lanjutan: isi API Key secara manual, alamat platform untuk deployment privat</strong>, isi datanya, lalu klik <strong>Simpan dan uji koneksi</strong>. Status koneksi selalu tampil di bagian ini.</p>
+<p>Catatan: gambar dikirim ke penyedia yang Anda pilih, dan biayanya mengikuti harga penyedia; Wulabel tidak terlibat. Akurat tidaknya kotak tergantung modelnya: model visual Qwen, Gemini, dan Doubao menggambar kotak cukup akurat; seri GPT bisa mengenali objek, tetapi kotaknya sering meleset, cocok untuk anotasi kasar lalu dirapikan manual. Dengan Ollama lokal, gambar tidak keluar dari komputer, tetapi butuh kartu grafis, dan kecepatannya tergantung spesifikasi komputer.</p>
 <h3 id="s2-4">2.4 Memakai lingkungan Python yang sudah ada (lanjutan)</h3>
 <p>Jika sudah punya lingkungan Python dengan PyTorch terinstal, Anda tidak perlu mengunduh lagi:</p>
 <ol><li>
@@ -249,14 +257,12 @@ Untuk kembali ke lingkungan milik aplikasi: kosongkan path lalu simpan.
 <h3 id="s2-5">2.5 Periksa pembaruan</h3>
 <p>Saat dibuka, aplikasi otomatis memeriksa sekali apakah ada versi baru; jika ada, muncul notifikasi di kanan bawah. Klik <strong>Perbarui sekarang</strong>: aplikasi mengunduh versi baru di latar belakang, memverifikasinya, lalu memasangnya otomatis dan membuka dirinya kembali. Anda tidak perlu mengklik tombol apa pun selama proses (Windows hanya menampilkan satu bilah progres instalasi; di Linux yang dipasang dengan .deb, pembaruan otomatis juga berfungsi mulai v0.4.2, dan mungkin perlu memasukkan kata sandi sistem sekali). Proyek dan data tetap aman (mulai v0.4.1). Anda juga bisa klik "Unduh" untuk membuka halaman unduhan. Jika tidak ingin diingatkan lagi tentang versi tertentu, klik "Jangan ingatkan lagi untuk versi ini". Jika Anda klik perbarui saat pelatihan, instalasi lingkungan pelatihan, uji langsung, atau berbagi kolaborasi sedang berjalan, tugas-tugas itu akan didaftar dulu dan Anda bisa memilih <strong>Nanti saja</strong>. Saat pembaruan diunduh, dialognya boleh ditutup; unduhan berlanjut di latar belakang dan otomatis dipasang setelah selesai. Di bagian "Tentang &amp; pembaruan" paling bawah halaman Pengaturan, Anda juga bisa mengklik <strong>Periksa pembaruan</strong> secara manual.</p>
 <p>Saat memeriksa pembaruan, aplikasi hanya mengirim versi aplikasi, jenis sistem operasi, dan sebuah ID anonim acak untuk memperkirakan jumlah pengguna, tanpa gambar, proyek, atau informasi pribadi apa pun. Jika tidak ingin aplikasi terhubung ke internet untuk memeriksa, matikan <strong>Periksa pembaruan saat aplikasi dibuka</strong> di "Tentang &amp; pembaruan".</p>
-<h3 id="s2-6">2.6 Bahasa, tampilan, dan sakelar Xuntong AI</h3>
+<h3 id="s2-6">2.6 Bahasa dan tampilan</h3>
 <p>Di bagian atas halaman Pengaturan Anda bisa mengubah:</p>
 <ul><li>
 <strong>语言 / Language</strong> (sejak v0.5.0): antarmuka tersedia dalam 简体中文, 繁體中文, English, 日本語, 한국어, Español, Português, Русский, Deutsch, Français, Tiếng Việt, Bahasa Indonesia. Defaultnya <strong>Ikuti sistem</strong> (bahasa Mandarin di sistem berbahasa Mandarin, bahasa Inggris untuk bahasa yang belum didukung); antarmuka dimuat ulang setelah diubah. Log pelatihan, pesan kesalahan, laporan serah terima, dan petunjuk paket layanan inferensi juga memakai bahasa ini.
 </li><li>
 <strong>Tampilan</strong> (sejak v0.5.1): <strong>Ikuti sistem</strong>, <strong>Terang</strong>, atau <strong>Gelap</strong>. Defaultnya mengikuti mode terang atau gelap sistem. Area gambar seperti kanvas anotasi dan pratinjau gambar selalu gelap agar gambar mudah dilihat.
-</li><li>
-<strong>Sakelar Xuntong AI</strong> (sejak v0.5.2): sakelar di pojok kanan atas kartu "Xuntong AI". Aktif secara default untuk bahasa Mandarin sederhana dan nonaktif untuk bahasa lain. Saat nonaktif, Xuntong AI dan aturan pengenalan di halaman Anotasi, pengambilan gambar alarm di halaman Data, unggah ke Xuntong di halaman Deploy, dan relay resmi Xuntong di halaman Kolaborasi disembunyikan; aktifkan jika perlu.
 </li></ul>
 <h2 id="s3"><span class="num">03</span> Membuat dan membuka proyek</h2>
 <p><strong>Satu proyek adalah satu folder</strong>: gambar (yang disalin), anotasi, model, dan riwayat pelatihan semuanya ada di dalamnya. Seluruh folder bisa disalin ke komputer lain dan langsung dibuka.</p>
@@ -480,21 +486,6 @@ Tindakan:
 <strong>Hapus</strong>: langsung dihapus.
 </li></ul>
 </li></ol>
-<h3 id="s4-7">4.7 Mengambil gambar alarm dari Xuntong AI</h3>
-<p>Setelah model di-deploy ke platform Xuntong AI, tangkapan alarm dari lapangan (terutama positif palsu dan objek yang terlewat) adalah data yang paling layak ditambahkan:</p>
-<ol><li>
-Atur Xuntong AI dulu di <strong>Pengaturan</strong> (lihat 2.3).
-</li><li>
-Di halaman <strong>Data</strong>, klik <strong>Opsi impor lainnya → Ambil gambar alarm dari Xuntong AI</strong>.
-</li><li>
-Pilih rentang waktu (1 / 3 / 7 hari terakhir; platform menyimpan gambar alarm selama 7 hari, jadi ambil secara rutin), model (semua atau salah satu), dan jumlah <strong>maksimal</strong> N gambar. Hanya akun Xuntong yang sudah mengatur saluran pengiriman yang menghasilkan catatan alarm.
-</li><li>
-Secara bawaan dicentang <strong>Gunakan kotak hasil deteksi platform sebagai pra-anotasi</strong>: dicocokkan ke kelas proyek berdasarkan nama kelas; kelas yang belum ada akan dibuat.
-</li><li>
-Klik <strong>Mulai ambil</strong>. Gambar disimpan di folder <code>images/xuntong_&lt;waktu&gt;/</code> dalam proyek, dan kotak hasil pengenalan tampil dengan garis putus-putus (sumber "Xuntong").
-</li><li>
-Periksa di halaman Anotasi: hapus kotak positif palsu (gambar tanpa objek cukup tekan <span class="kbd">Enter</span> (Selesai) agar disimpan sebagai sampel negatif), tambahkan yang terlewat, lalu latih ulang.
-</li></ol>
 <h2 id="s5"><span class="num">05</span> Anotasi</h2>
 <p>Klik <strong>Anotasi</strong> di kiri.</p>
 <h3 id="s5-1">5.1 Mengenal halaman Anotasi</h3>
@@ -524,7 +515,7 @@ mengubah nama dan warna;
 </li><li>
 mengisi <strong>Prompt bahasa Inggris</strong> (dipakai anotasi otomatis "Prompt teks"; boleh beberapa, pisahkan dengan koma, misalnya <code>helmet, hard hat</code>);
 </li><li>
-mengisi <strong>Catatan pengenalan</strong> (dipakai Xuntong AI "Kenali berdasarkan kelas proyek": apa yang dimaksud kelas ini, apa yang termasuk / tidak termasuk, misalnya "orang tanpa helm di kepala; memakai helm tetapi tali tidak dikaitkan juga termasuk");
+mengisi <strong>Catatan pengenalan</strong> (dipakai untuk pengenalan Platform AI: apa yang dimaksud kelas ini, apa yang termasuk / tidak termasuk, misalnya "orang tanpa helm di kepala; memakai helm tetapi tali tidak dikaitkan juga termasuk");
 </li><li>
 menghapus kelas. Jika kelas ini sudah punya anotasi, Anda bisa memilih kelas lain di "Gabungkan ke…", dan anotasinya diubah ke kelas tersebut sehingga tidak hilang (berguna saat salah kelas atau ingin menggabungkan dua kelas menjadi satu); jika tidak dipilih, kelas langsung dihapus dan anotasinya ikut terhapus.
 </li></ul>
@@ -721,50 +712,30 @@ Buat kotak contoh pas mengelilingi objek, jangan terlalu banyak latar belakang; 
 </li><li>
 Contoh bukan anotasi dan tidak dipakai untuk pelatihan; setelah menekan P, objek contoh akan mendapat pra-anotasi, cukup konfirmasi saja.
 </li></ul>
-<h3 id="s6-4">6.4 Xuntong AI</h3>
-<p>(Cara pakai Xuntong AI selengkapnya ada di Bab 16.)</p>
+<h3 id="s6-4">6.4 Platform AI: AI pihak ketiga</h3>
+<p>Menganotasi dengan model AI online: Qwen, Doubao, Gemini, OpenAI, Ollama lokal, dll. (API yang kompatibel dengan OpenAI).</p>
 <ol><li>
-Atur Xuntong AI dulu di <strong>Pengaturan</strong> (lihat 2.3).
+Di <strong>Pengaturan → AI pihak ketiga</strong>, klik <strong>Tambah layanan</strong> dan isi API Key terlebih dahulu (lihat 2.3).
 </li><li>
-Di "Bantuan AI", pilih <strong>Xuntong AI</strong>, lalu di "Pilih model pengenalan" pilih:
-<ul><li>
-<strong>Kenali berdasarkan kelas proyek (disarankan)</strong>: hanya mencari kelas di proyek, nama kelas dipakai apa adanya, mengikuti catatan pengenalan tiap kelas dan aturan umum, dan tidak mengenali hal lain yang tidak Anda perlukan;
+Di "Bantuan AI", pilih <strong>Platform AI</strong>, lalu di "Pilih model pengenalan" pilih layanan yang ditambahkan di Pengaturan. Wulabel mengirim gambar, kelas proyek, dan catatan pengenalannya ke model, lalu model menggambar kotak per kelas dan hanya mengenali kelas di proyek.
 </li><li>
-<strong>Model khusus</strong> yang diaktifkan di platform;
+Tekan <span class="kbd">P</span> dulu untuk mencoba di satu gambar dan lihat apakah kotaknya akurat; jika sudah puas, baru klik <strong>Pra-anotasi massal</strong>. Proses massal mengirim gambar satu per satu, jadi cukup lambat jika gambarnya banyak, dan bisa dihentikan kapan saja.
 </li><li>
-<strong>Pengenalan umum LLM</strong>: mencari berdasarkan kategori bahaya keselamatan (kebakaran, kelistrikan, sanitasi lingkungan, dll.).
-</li></ul>
+Biaya: dipanggil sekali per gambar, dengan biaya sesuai harga penyedia; sebelum proses massal ada pemberitahuan.
 </li><li>
-Klik <strong>Anotasi gambar ini (P)</strong> atau <strong>Pra-anotasi massal</strong>. Pra-anotasi massal dengan model khusus (misalnya pemilahan sampah) sangat cepat: 8 gambar per kumpulan, dua kumpulan dikirim bersamaan; LLM dan pengenalan berdasarkan kelas proyek memproses satu per satu, jadi lebih lambat.
-</li><li>
-Xuntong AI menghitung 1 panggilan per gambar dan memakai kuota paket akun Anda; sebelum proses massal akan ada pemberitahuan.
+Jika kotak kurang akurat: tulis <strong>Catatan pengenalan</strong> kelas dengan lebih jelas (6.5), ganti ke model yang menggambar kotak lebih akurat, atau periksa <strong>format kotak</strong> di Pengaturan. LLM tidak memberi skor yang bisa diandalkan, jadi ambang keyakinan terutama dipakai untuk menyaring kotak yang menurut model sendiri tidak yakin.
 </li></ol>
-<h3 id="s6-5">6.5 Aturan pengenalan: jelaskan kepada AI cara mengenali</h3>
-<p>Dengan nama kelas saja, AI belum tentu tahu persis apa yang Anda maksud. Tuliskan aturannya dengan jelas, atau langsung mengobrol dengan AI:</p>
+<h3 id="s6-5">6.5 Aturan pengenalan</h3>
+<p>Dengan nama kelas saja, AI belum tentu tahu persis apa yang Anda maksud. Tuliskan aturannya dengan jelas; saat pengenalan dengan Platform AI, aturan ini ikut dikirim ke model:</p>
 <ol><li>
 Di samping judul "Bantuan AI", klik <strong>Aturan pengenalan</strong>; panel aturan pengenalan terbuka di kanan.
 </li><li>
-<strong>Mengobrol dengan AI</strong>: jelaskan dengan bahasa sehari-hari cara mengenalinya, misalnya "memakai helm tetapi tali tidak dikaitkan tetap dihitung tidak memakai helm", "rompi reflektif tidak termasuk", "hanya lihat lorong di bagian bawah gambar"; Anda juga bisa bertanya "kenapa orang di sebelah kiri gambar ini tidak dikenali?".
-<ul><li>
-Secara bawaan <strong>Lampirkan gambar saat ini</strong> dicentang; AI akan mencoba mengenali gambar ini sesuai aturan baru.
+Ubah <strong>Aturan umum</strong> (berlaku untuk semua kelas, misalnya "hanya lihat lorong di bagian bawah gambar, abaikan isi poster dan layar") dan <strong>Catatan pengenalan per kelas</strong> (apa yang dimaksud kelas ini, apa yang termasuk / tidak termasuk, misalnya "memakai helm tetapi tali tidak dikaitkan tetap dihitung tidak memakai helm", "rompi reflektif tidak termasuk"), lalu klik <strong>Simpan aturan</strong>.
 </li><li>
-Setelah AI menjawab, jika AI menyarankan perubahan aturan, akan tampil "AI menyarankan pembaruan aturan" beserta isinya; aturan baru disimpan hanya setelah Anda klik <strong>Terapkan aturan ini</strong>.
-</li><li>
-Jika uji pengenalan memberi hasil, klik <strong>Tambahkan N kotak hasil uji pengenalan ke gambar ini</strong> untuk langsung memakainya sebagai pra-anotasi.
-</li><li>
-<code>Ctrl+Enter</code> untuk mengirim. Setiap percakapan memakai kuota Xuntong AI.
-</li></ul>
-</li><li>
-<strong>Aturan saat ini</strong>: Anda bisa langsung mengubah <strong>Aturan umum</strong> (berlaku untuk semua kelas) dan <strong>Catatan pengenalan per kelas</strong>, lalu klik <strong>Simpan aturan</strong>.
-</li><li>
-Setelah itu, pra-anotasi dengan "Kenali berdasarkan kelas proyek" di Xuntong AI akan mengikuti aturan ini.
-</li><li>
-(Opsional) Di bagian paling bawah "Aturan saat ini", klik <strong>Sinkronkan ke platform Xuntong</strong>: kelas dan aturan disimpan ke platform Xuntong. Secara bawaan <strong>tidak aktif</strong>, jadi tidak memengaruhi pengenalan platform saat ini. Setelah terikat, setiap kali aturan disimpan atau diterapkan, isinya otomatis disinkronkan (status aktif/nonaktif dan skenario yang berlaku yang Anda atur di konsol Xuntong tidak diubah).
-</li><li>
-Jika ingin pengenalan milik platform Xuntong sendiri (asisten tangkapan, pengiriman alarm) juga hanya melaporkan kelas yang Anda perlukan, nyalakan <strong>Pakai aturan ini juga untuk pengenalan di platform</strong>. Perhatian: setelah dinyalakan, semua pengenalan di akun Xuntong mengikuti kelas proyek ini; skenario yang berlaku bisa diatur di "Aturan pengenalan" pada konsol Xuntong. Jika tidak ingin sinkron lagi, klik <strong>Lepas ikatan</strong> (aturan di platform tidak dihapus). Setiap akun Xuntong maksimal punya 20 set aturan pengenalan.
+Setelah itu, pra-anotasi dengan Platform AI akan mengikuti aturan ini.
 </li></ol>
-<p>Batasan: pengenalan berdasarkan kelas proyek maksimal 30 kelas, nama kelas maksimal 30 karakter; aturan umum maksimal 1000 karakter, dan catatan pengenalan tiap kelas maksimal 500 karakter.</p>
-<p>Saat berkolaborasi, anggota juga bisa membuka aturan pengenalan dan mengobrol dengan AI (jika host mengizinkan bantuan AI, yang dipakai adalah kuota host); boleh tidaknya mengubah aturan mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".</p>
+<p>Batasan: aturan umum maksimal 1000 karakter, dan catatan pengenalan tiap kelas maksimal 500 karakter.</p>
+<p>Saat berkolaborasi, anggota juga bisa membuka aturan pengenalan; boleh tidaknya mengubahnya mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".</p>
 <h3 id="s6-6">6.6 Memeriksa hasil bantuan AI</h3>
 <p>Kotak dan kontur hasil AI tampil dengan <strong>garis putus-putus</strong>. Periksa sekali: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <span class="kbd">Enter</span> (Selesai &amp; berikutnya).</p>
 <h2 id="s7"><span class="num">07</span> Cek data</h2>
@@ -859,15 +830,13 @@ Di "Berbagi", pilih cara berbagi:
 <strong>LAN</strong>: anggota berada di jaringan kantor atau Wi-Fi yang sama dengan Anda. Paling cepat, dan data tidak keluar dari kantor.
 </li><li>
 <strong>Online · Relay sendiri</strong>: anggota berada di internet luar (outsourcing, kerja dari rumah). Diperlukan server cloud milik Anda sendiri yang dipasangi layanan relay Wulabel (panduan deploy ada di folder <code>relay/</code> di repositori); isi <strong>Alamat relay</strong> dan <strong>Kunci rahasia</strong>. Data hanya melewati server Anda sendiri.
-</li><li>
-<strong>Online · Relay resmi Xuntong</strong>: untuk anggota di internet luar ketika Anda tidak punya server sendiri. Menggunakan API Key Xuntong Anda untuk terhubung ke server relay Xuntong. Gambar dan anotasi diteruskan melalui server Xuntong (hanya diteruskan, tidak disimpan); untuk proyek dengan data sensitif, gunakan salah satu dari dua cara sebelumnya.
 </li></ul>
 </li><li>
 Isi <strong>Nama Anda</strong> (nama host yang dilihat anggota). <strong>Port</strong> biasanya tidak perlu diubah (bawaan 8765).
 </li><li>
 Opsi:
 <ul><li>
-<strong>Anggota dapat memakai bantuan AI</strong>: pilih cerdas SAM, pra-anotasi model, dan prompt teks semuanya dihitung di komputer Anda; mengobrol dengan AI tentang aturan pengenalan memakai kuota Xuntong Anda.
+<strong>Anggota dapat memakai bantuan AI</strong>: pilihan pintar SAM, pra-anotasi model, prompt teks, dan prompt gambar semuanya dihitung di komputer Anda.
 </li><li>
 <strong>Anggota dapat menambah dan mengedit kelas serta catatan pengenalan</strong>: menghapus kelas akan menghapus semua anotasinya, jadi hanya Anda yang bisa melakukannya.
 </li><li>
@@ -982,18 +951,18 @@ Setelah selesai, tingkat lolos ditampilkan. Jika tinggi, klik <strong>Setujui se
 </li><li>
 <strong>Log aktivitas</strong>: siapa yang masuk, mengirim, meninjau, mengembalikan, mengubah kelas, atau menugaskan pekerjaan, dan kapan. Klik nomor gambar untuk melompat ke sana. Centang <strong>Sertakan setiap simpan otomatis</strong> untuk melihat lebih rinci.
 </li></ul>
-<h3 id="s9-6">9.6 Memilih di antara tiga cara berbagi</h3>
+<h3 id="s9-6">9.6 Memilih di antara dua cara berbagi</h3>
 <div class="tbl"><table><thead><tr>
-<th></th><th>LAN</th><th>Online · Relay sendiri</th><th>Online · Relay resmi Xuntong</th>
+<th></th><th>LAN</th><th>Online · Relay sendiri</th>
 </tr></thead><tbody>
-<tr><td>Cocok untuk</td><td>Jaringan kantor yang sama, Wi-Fi yang sama</td><td>Outsourcing, kerja dari rumah, punya server cloud sendiri</td><td>Outsourcing, kerja dari rumah, tanpa server</td></tr>
-<tr><td>Alamat yang dibuka anggota</td><td><code>http://&lt;IP-komputer-Anda&gt;:8765/</code></td><td><code>https://&lt;relay-Anda&gt;/s/&lt;ID&gt;/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/&lt;ID&gt;/</code></td></tr>
-<tr><td>Kecepatan</td><td>Paling cepat</td><td>Tergantung bandwidth server</td><td>Tergantung bandwidth server Xuntong</td></tr>
-<tr><td>Data melewati</td><td>Hanya jaringan internal kantor</td><td>Server Anda sendiri (hanya diteruskan, tidak disimpan)</td><td>Server Xuntong (hanya diteruskan, tidak disimpan)</td></tr>
-<tr><td>Yang perlu disiapkan</td><td>Tidak ada</td><td>Satu server cloud, pasang layanan relay sesuai <code>relay/README.md</code></td><td>Akun Xuntong AI (masuk di Pengaturan)</td></tr>
+<tr><td>Cocok untuk</td><td>Jaringan kantor yang sama, Wi-Fi yang sama</td><td>Outsourcing, kerja dari rumah, punya server cloud sendiri</td></tr>
+<tr><td>Alamat yang dibuka anggota</td><td><code>http://&lt;IP-komputer-Anda&gt;:8765/</code></td><td><code>https://&lt;relay-Anda&gt;/s/&lt;ID&gt;/</code></td></tr>
+<tr><td>Kecepatan</td><td>Paling cepat</td><td>Tergantung bandwidth server</td></tr>
+<tr><td>Data melewati</td><td>Hanya jaringan internal kantor</td><td>Server Anda sendiri (hanya diteruskan, tidak disimpan)</td></tr>
+<tr><td>Yang perlu disiapkan</td><td>Tidak ada</td><td>Satu server cloud, pasang layanan relay sesuai <code>relay/README.md</code></td></tr>
 </tbody></table></div>
 <ul><li>
-Dengan ketiga cara ini, gambar dan anotasi hanya tersimpan di komputer Anda; server relay hanya meneruskan.
+Dengan kedua cara ini, gambar dan anotasi hanya tersimpan di komputer Anda; server relay hanya meneruskan.
 </li><li>
 ID berbagi untuk mode online selalu tetap: saat dimulai lagi, alamatnya tetap sama, jadi anggota cukup menyimpannya sekali.
 </li><li>
@@ -1010,8 +979,7 @@ Komputer Anda harus tetap menyala dan Wulabel harus tetap menjalankan kolaborasi
 <tr><td>Menambah dan mengedit kelas serta catatan pengenalan</td><td>✓</td><td>Tergantung sakelar "Anggota dapat menambah dan mengedit kelas"</td><td>Tergantung sakelar</td></tr>
 <tr><td>Menghapus kelas</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, pra-anotasi model, prompt teks</td><td>✓</td><td>Tergantung sakelar "Anggota dapat memakai bantuan AI" (dihitung di komputer Anda)</td><td>Tergantung sakelar</td></tr>
-<tr><td>Pra-anotasi Xuntong AI</td><td>✓</td><td></td><td></td></tr>
-<tr><td>Mengobrol dengan AI tentang aturan pengenalan</td><td>✓</td><td>Tergantung sakelar "Bantuan AI" (memakai kuota Xuntong Anda)</td><td>Tergantung sakelar</td></tr>
+<tr><td>Pra-anotasi Platform AI (AI pihak ketiga)</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Menugaskan pekerjaan, mengelola anggota, statistik</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Impor, ekspor, pelatihan, deploy, cek data</td><td>✓</td><td></td><td></td></tr>
 </tbody></table></div>
@@ -1019,11 +987,11 @@ Komputer Anda harus tetap menyala dan Wulabel harus tetap menjalankan kolaborasi
 <h3 id="s9-8">9.8 Contoh lengkap</h3>
 <p>Contoh: "tim outsourcing menganotasi 2000 gambar pemilahan sampah, dan tim Anda sendiri meninjaunya":</p>
 <ol><li>
-<strong>Persiapan</strong>: di Wulabel, buat proyek deteksi, impor 2000 gambar, lalu tambahkan kelas di kanan (sampah daur ulang, sampah organik, sampah B3, sampah lainnya). Anda bisa melakukan pra-anotasi massal dulu dengan model khusus Xuntong AI (lihat 16.4), sehingga anotator cukup memperbaiki kesalahan, jauh lebih cepat.
+<strong>Persiapan</strong>: di Wulabel, buat proyek deteksi, impor 2000 gambar, lalu tambahkan kelas di kanan (sampah daur ulang, sampah organik, sampah B3, sampah lainnya). Anda bisa melakukan pra-anotasi massal dulu dengan Platform AI atau model yang Anda latih sendiri (lihat 6.4 dan Bab 12), sehingga anotator cukup memperbaiki kesalahan, jauh lebih cepat.
 </li><li>
 <strong>Tambah anggota</strong>: di halaman "Kolaborasi", tambahkan 3 anotator (Budi, Siti, Andi dari tim outsourcing) dan 1 peninjau (Rina dari tim Anda), lalu kirimkan akun dan kata sandi kepada masing-masing.
 </li><li>
-<strong>Mulai kolaborasi</strong>: pilih "Online · Relay resmi Xuntong" (atau relay sendiri), centang "Watermark", mulai, lalu kirim alamat internet kepada 4 orang tersebut.
+<strong>Mulai kolaborasi</strong>: pilih "Online · Relay sendiri", centang "Watermark", mulai, lalu kirim alamat internet kepada 4 orang tersebut.
 </li><li>
 <strong>Tugaskan</strong>: pilih semua anotator, cakupan "Gambar belum dianotasi yang belum ditugaskan", kosongkan jumlah per orang, klik Tugaskan; tiap orang mendapat sekitar 666 gambar.
 </li><li>
@@ -1050,12 +1018,7 @@ Jika port sudah dipakai, ganti port lain, misalnya 8766.
 </li><li>
 <strong>Anggota melihat "Host sedang offline"</strong>: Wulabel Anda tidak menjalankan kolaborasi, komputer sedang tidur, atau jaringan terputus. Setelah dimulai lagi, minta ia memuat ulang halaman.
 </li><li>
-<strong>Alamat internet terus menampilkan "Menghubungkan ke server relay…"</strong>:
-<ul><li>
-Relay sendiri: periksa apakah alamat dan kunci rahasia sama dengan saat deploy;
-</li><li>
-Relay resmi: pastikan Anda sudah masuk ke akun Xuntong AI.
-</li></ul>
+<strong>Alamat internet terus menampilkan "Menghubungkan ke server relay…"</strong>: periksa apakah alamat relay dan kunci rahasia sama dengan saat deploy, dan apakah layanan relay sedang berjalan.
 </li><li>
 <strong>Anggota mendapat pesan "gambar ini tidak ditugaskan kepada Anda"</strong>: anotator hanya bisa membuka gambar yang ditugaskan kepadanya. Minta admin menugaskan gambar itu kepadanya, atau biarkan orang lain yang menganotasinya.
 </li><li>
@@ -1150,7 +1113,7 @@ Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasiln
 <tr><td>Deteksi</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Model Ultralytics (YOLOv9 juga punya versi segmentasi); lihat 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 Model YOLOX</h3>
-<p>YOLOX adalah model deteksi seri YOLO yang dirilis open source oleh Megvii (Apache-2.0, aman untuk penggunaan komersial), satu seri dengan model khusus di platform Xuntong AI.</p>
+<p>YOLOX adalah model deteksi seri YOLO yang dirilis open source oleh Megvii (Apache-2.0, aman untuk penggunaan komersial).</p>
 <ul><li>
 <strong>Bobot pralatih</strong>: pada pelatihan pertama, bobot pralatih COCO resmi diunduh otomatis (Nano sekitar 8 MB, S sekitar 70 MB, L sekitar 430 MB), pertama dari situs resmi, dan jika gagal dari GitHub. Setelah sekali diunduh, tidak perlu mengunduh lagi.
 </li><li>
@@ -1162,9 +1125,9 @@ Klik <strong>Gabungkan</strong>; progres penggabungan tampil di bawahnya. Hasiln
 </li><li>
 <strong>Ukuran input</strong>: Nano dan Tiny bawaannya 416, S, M, L bawaannya 640. Bisa diubah, dan akan dibulatkan ke kelipatan 32.
 </li><li>
-<strong>YOLOX atau YOLOv8 / 11</strong>: keduanya bisa dilatih. YOLOX berlisensi Apache-2.0, sama seperti Wulabel; model hasil pelatihannya boleh dipakai di produk apa pun dan juga bisa diunggah ke Xuntong. YOLOv8 / 11 dan model Ultralytics lain berlisensi AGPL-3.0: untuk dipakai sendiri atau di internal perusahaan tidak ada batasan, tetapi untuk dimasukkan ke produk sumber tertutup yang dijual, Anda perlu membeli lisensi dari Ultralytics; lihat 10.7.
+<strong>YOLOX atau YOLOv8 / 11</strong>: keduanya bisa dilatih. YOLOX berlisensi Apache-2.0, sama seperti Wulabel; model hasil pelatihannya boleh dipakai di produk apa pun. YOLOv8 / 11 dan model Ultralytics lain berlisensi AGPL-3.0: untuk dipakai sendiri atau di internal perusahaan tidak ada batasan, tetapi untuk dimasukkan ke produk sumber tertutup yang dijual, Anda perlu membeli lisensi dari Ultralytics; lihat 10.7.
 </li></ul>
-<p>Model YOLOX yang sudah dilatih dipakai sama seperti model lain: evaluasi, pra-anotasi model, uji positif palsu, uji langsung, ekspor untuk deploy, dan unggah ke Xuntong semuanya didukung.</p>
+<p>Model YOLOX yang sudah dilatih dipakai sama seperti model lain: evaluasi, pra-anotasi model, uji positif palsu, uji langsung, dan ekspor untuk deploy semuanya didukung.</p>
 <h3 id="s10-3">10.3 Augmentasi data</h3>
 <p>Mengubah gambar secara acak selama pelatihan agar model melihat lebih banyak variasi; efeknya terasa saat data sedikit.</p>
 <ol><li>
@@ -1279,8 +1242,6 @@ Setelah selesai, model otomatis diekspor ke ONNX, lalu evaluasi milik Wulabel se
 Setelah itu, pra-anotasi, cek data, pengenalan massal, uji positif palsu, uji langsung, ekspor (ONNX, OpenVINO, paket konversi TensorRT / RKNN), dan paket layanan inferensi bisa langsung dipakai.
 </li><li>
 Titik awal bisa diisi "Lanjutkan pelatihan dari …": daftarnya berisi pelatihan Ultralytics sebelumnya di proyek ini; jika kelas berubah, lapisan output diganti otomatis.
-</li><li>
-Untuk sementara belum bisa diunggah ke platform Xuntong (saat ini Xuntong hanya mendukung model deteksi yang dilatih dengan model bawaan).
 </li></ul>
 <p><strong>Lisensi</strong></p>
 <p>Model Ultralytics berlisensi AGPL-3.0: untuk dipakai sendiri atau di internal perusahaan tidak ada batasan; untuk memasukkan model hasil pelatihan ke <strong>produk sumber tertutup yang dijual</strong>, Ultralytics mewajibkan pembelian lisensi perusahaan. Wulabel tidak berisi kode Ultralytics; kode itu baru diinstal dari PyPI saat Anda memilih model tersebut, dan Wulabel sendiri tetap Apache-2.0. Jika perlu penggunaan komersial tanpa kekhawatiran sama sekali, pilih model bawaan (YOLOX, dll.).</p>
@@ -1504,22 +1465,7 @@ Klik <strong>Anotasi batch ini</strong> untuk mengirim hanya batch yang baru dii
 </li><li>
 Latih ulang, buat paket layanan baru, dan ganti <code>model.onnx</code> di lapangan. Model akan makin akurat seiring pemakaian.
 </li></ol>
-<h3 id="s14-5">14.5 Unggah ke platform Xuntong AI</h3>
-<p>Jika tidak ingin men-deploy layanan sendiri, unggah model ke platform Xuntong AI, lalu hubungkan kamera dan atur alarm di platform (saat ini mendukung model deteksi objek):</p>
-<ol><li>
-Atur Xuntong AI dulu di <strong>Pengaturan</strong> (lihat 2.3).
-</li><li>
-Di bagian paling bawah <strong>Deploy → Ekspor model</strong>, pada "Unggah ke platform Xuntong AI", sesuaikan <strong>Nama model</strong>, lalu klik <strong>Unggah</strong>. Jika ONNX belum diekspor, akan diekspor otomatis lebih dulu.
-</li><li>
-Setelah diunggah, platform memvalidasi selama beberapa detik hingga satu menit dan menampilkan bahwa platform sedang memvalidasi; setelah lolos, status menjadi "Lolos validasi" (jika gagal, alasannya ditampilkan). Ambang yang disarankan dari halaman Evaluasi ikut diunggah sebagai ambang bawaan di platform.
-</li><li>
-Klik <strong>Buka konsol</strong>, lalu di "Model kustom" klik <strong>Aktifkan</strong>; setelah itu Anda bisa menghubungkan kamera dan mengatur alarm.
-</li><li>
-Di bawahnya, "Model kustom di platform" menampilkan model yang sudah diunggah, status validasi, dan apakah sudah diaktifkan. Akun tanpa layanan hosting hanya bisa menyimpan 1 model; untuk mengunggah versi baru, <strong>hapus</strong> dulu versi lama.
-</li><li>
-Gambar alarm yang dihasilkan platform bisa diambil kembali untuk dianotasi (lihat 4.7).
-</li></ol>
-<h3 id="s14-6">14.6 Mengenali satu folder sekaligus</h3>
+<h3 id="s14-5">14.5 Mengenali satu folder sekaligus</h3>
 <p>Tanpa men-deploy layanan, Anda bisa langsung mengenali semua gambar dalam satu folder di komputer. Misalnya, setiap hari foto barang retur dimasukkan ke satu folder, lalu setelah dikenali langsung terpilah per kelas:</p>
 <ol><li>
 Di <strong>Deploy → Pengenalan massal</strong>, pilih <strong>Folder yang akan dikenali</strong> (gambar di subfolder juga ikut dikenali) dan folder tujuan di <strong>Simpan hasil ke</strong> (jika tidak dipilih, otomatis diisi "Folder yang akan dikenali/Hasil"). Folder hasil boleh berada di dalam folder yang akan dikenali (asal bukan folder itu sendiri); aplikasi menandai folder hasil dan otomatis melewatinya saat pengenalan berikutnya.
@@ -1574,7 +1520,7 @@ Saat pertama kali mengenali video, ffmpeg (sekitar 90 MB) akan diunduh otomatis.
 </li><li>
 <strong>Video yang sama sekali tidak dikenali apa pun</strong> dicantumkan tersendiri. Video seperti ini sering berisi kondisi baru yang belum dipelajari model. Dari tiap video diambil beberapa frame asli dan disimpan di folder "Tanpa objek" (untuk model klasifikasi, "Belum pasti") di folder hasil; klik <strong>Tambahkan N frame dari video-video ini ke proyek untuk dianotasi</strong> untuk mengimpornya. Jika ada kelas baru, tambahkan kelasnya di halaman Anotasi, anotasi, lalu latih ulang.
 </li></ol>
-<h3 id="s14-7">14.7 Pertanyaan umum</h3>
+<h3 id="s14-6">14.6 Pertanyaan umum</h3>
 <ul><li>
 <strong>Log paket layanan terus menampilkan "[Kamera 1] Gagal terhubung, mencoba lagi dalam 10 detik"</strong>: alamat stream ini tidak bisa dibuka.
 <ul><li>
@@ -1583,7 +1529,7 @@ Video lokal: periksa apakah yang diisi adalah path lengkap file video (dengan ek
 Kamera: periksa nama pengguna, sandi, IP, dan port, serta apakah komputer di lapangan bisa ping ke kamera; bisa juga coba buka alamat yang sama di VLC terlebih dulu.
 </li></ul>
 </li><li>
-<strong>Ingin mengenali semua gambar atau video dalam satu folder</strong>: gunakan 14.6 Mengenali satu folder sekaligus. Setiap video hanya dilihat sekali, dan tangkapan layarnya disimpan per subfolder (misalnya nomor pesanan). Paket layanan dibuat untuk memantau kamera terus-menerus, jadi video lokal secara bawaan diputar berulang; kalau ingin diputar sekali saja, tambahkan <code>"loop": false</code> untuk stream tersebut di <code>config.json</code>. Untuk menyambungkannya ke sistem sendiri, panggil API HTTP paket layanan <code>POST /predict</code> dan kirim gambar satu per satu; lihat langkah 10 di 14.3.
+<strong>Ingin mengenali semua gambar atau video dalam satu folder</strong>: gunakan 14.5 Mengenali satu folder sekaligus. Setiap video hanya dilihat sekali, dan tangkapan layarnya disimpan per subfolder (misalnya nomor pesanan). Paket layanan dibuat untuk memantau kamera terus-menerus, jadi video lokal secara bawaan diputar berulang; kalau ingin diputar sekali saja, tambahkan <code>"loop": false</code> untuk stream tersebut di <code>config.json</code>. Untuk menyambungkannya ke sistem sendiri, panggil API HTTP paket layanan <code>POST /predict</code> dan kirim gambar satu per satu; lihat langkah 10 di 14.3.
 </li></ul>
 <h2 id="s15"><span class="num">15</span> Mengirim masukan</h2>
 <ol><li>
@@ -1600,163 +1546,6 @@ Secara bawaan <strong>Lampirkan log aplikasi</strong> dicentang (mulai v0.4.2): 
 Klik <strong>Kirim</strong>. Deskripsi, tangkapan layar, log, versi aplikasi, dan sistem operasi dikirim ke pengembang; gambar dan anotasi proyek Anda tidak diunggah.
 </li></ol>
 <p>Anda juga bisa membuat Issue di repositori open source di GitHub.</p>
-<h2 id="s16"><span class="num">16</span> Panduan Xuntong AI</h2>
-<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) adalah platform pengenalan AI: tersedia model pengenalan khusus siap pakai (pemilahan sampah, helm, asap dan api, dll.) dan pengenalan dengan LLM, serta bisa meng-hosting model Anda sendiri, menghubungkan kamera, dan mengirim alarm. Dengan Wulabel yang terhubung ke platform ini, <strong>anotasi, pelatihan, peluncuran, dan data balik dari lapangan</strong> bisa menjadi satu siklus tertutup. Cara pakainya sudah dibahas terpisah di bab-bab sebelumnya; bab ini merangkumnya dengan jelas.</p>
-<p>Tempat Xuntong AI dipakai di Wulabel:</p>
-<div class="tbl"><table><thead><tr>
-<th>Di mana</th><th>Fungsinya</th><th>Lihat</th>
-</tr></thead><tbody>
-<tr><td>Pengaturan → Xuntong AI</td><td>Masuk ke akun, melihat kuota</td><td>16.1, 16.2</td></tr>
-<tr><td>Halaman Anotasi → Bantuan AI → Xuntong AI</td><td>Anotasi otomatis dengan model khusus / LLM / berdasarkan kelas proyek</td><td>16.3–16.5</td></tr>
-<tr><td>Halaman Anotasi → Bantuan AI → Aturan pengenalan</td><td>Menulis catatan pengenalan, mengobrol dengan AI tentang cara mengenali, sinkron ke platform</td><td>16.5</td></tr>
-<tr><td>Deploy → Ekspor model → Unggah ke platform Xuntong AI</td><td>Memakai model yang sudah dilatih di platform</td><td>16.6</td></tr>
-<tr><td>Data → Opsi impor lainnya → Ambil gambar alarm dari Xuntong AI</td><td>Mengambil positif palsu dan objek terlewat dari lapangan untuk dianotasi ulang</td><td>16.7</td></tr>
-<tr><td>Kolaborasi → Online · Relay resmi Xuntong</td><td>Anggota dari internet luar terhubung dan menganotasi bersama</td><td>16.8</td></tr>
-</tbody></table></div>
-<h3 id="s16-1">16.1 Masuk ke akun</h3>
-<ol><li>
-Buka <strong>Pengaturan</strong>, lalu di bagian "Xuntong AI" klik <strong>Masuk ke akun Xuntong AI</strong>.
-</li><li>
-Browser akan membuka halaman Xuntong AI:
-<ul><li>
-Jika belum masuk, masuk dulu (sama seperti biasa masuk ke Xuntong; bisa dengan kode verifikasi maupun SMS);
-</li><li>
-Pastikan kode konfirmasi di halaman web sama dengan yang ada di jendela pop-up Wulabel, lalu klik <strong>Izinkan</strong>.
-</li></ul>
-</li><li>
-Kembali ke Wulabel. Beberapa detik kemudian tampil <strong>Masuk sebagai</strong> beserta nama akun dan paket, sisa kuota, serta metode pengenalan yang tersedia.
-</li></ol>
-<p>Catatan:</p>
-<ul><li>
-Tidak perlu membuat atau menyalin API Key di konsol: saat masuk, platform memberikan Key khusus untuk komputer ini dengan nama "Wulabel · nama komputer". Key ini terlihat di halaman "API Key" pada konsol Xuntong dan bisa dinonaktifkan di sana.
-</li><li>
-Jika masuk lagi di komputer yang sama, Key lama otomatis diganti. Akun pribadi maksimal punya 2 Key; jika sudah penuh, tombol "Izinkan" di halaman web tidak bisa diklik. Nonaktifkan Key yang tidak dipakai di konsol, lalu coba lagi.
-</li><li>
-Jika browser tidak terbuka otomatis: klik <strong>Buka kembali</strong> di jendela pop-up, atau salin alamatnya dan buka sendiri. Kode masuk berlaku 10 menit.
-</li><li>
-<strong>Keluar</strong>: Key di komputer ini dihapus, dan Key yang diberikan saat masuk dinonaktifkan di platform.
-</li><li>
-Jika sudah punya API Key, atau Xuntong dipasang secara privat: klik <strong>Lanjutan: isi API Key secara manual, alamat platform untuk deployment privat</strong>.
-</li></ul>
-<h3 id="s16-2">16.2 Kuota dan biaya</h3>
-<ul><li>
-Halaman Pengaturan menampilkan sisa tiap jenis kuota dan kapan berakhirnya: pengenalan LLM, pengenalan model khusus, pengenalan model sendiri, paket tambahan, dan lainnya, sesuai paket Anda.
-</li><li>
-Cara penghitungan: mengenali satu gambar dihitung 1 gambar. Sebelum pra-anotasi massal, total gambar ditampilkan; setiap putaran obrolan dengan AI tentang aturan pengenalan dihitung 1 gambar kuota LLM.
-</li><li>
-Hanya kuota akun Anda sendiri yang dipakai; saat anggota kolaborasi mengobrol dengan AI, yang dipakai adalah kuota host (host bisa mematikan "Anggota dapat memakai bantuan AI" di halaman Kolaborasi).
-</li><li>
-Jika kuota habis, akan muncul pesan bahwa kuota tidak cukup; pra-anotasi massal berhenti, dan gambar yang sudah dianotasi tetap tersimpan.
-</li></ul>
-<h3 id="s16-3">16.3 Memilih di antara empat metode pengenalan</h3>
-<p>Di "Bantuan AI" sebelah kanan halaman Anotasi, pilih <strong>Xuntong AI</strong>; daftar "Pilih model pengenalan" berisi:</p>
-<div class="tbl"><table><thead><tr>
-<th>Metode pengenalan</th><th>Cocok untuk</th><th>Kecepatan</th><th>Kuota</th>
-</tr></thead><tbody>
-<tr><td>Model khusus (misalnya pemilahan sampah, helm)</td><td>Kelas proyek sesuai dengan model siap pakai di platform</td><td><strong>Paling cepat</strong>; saat massal 8 gambar per kumpulan, dua kumpulan dikirim bersamaan</td><td>Pengenalan model khusus</td></tr>
-<tr><td>Model sendiri yang Anda unggah dan aktifkan</td><td>Model yang Anda latih sendiri dan unggah ke platform</td><td>Sama seperti di atas</td><td>Pengenalan model sendiri</td></tr>
-<tr><td>Kenali berdasarkan kelas proyek (disarankan)</td><td>Platform tidak punya model yang sesuai; Anda hanya ingin mencari beberapa kelas di proyek</td><td>Satu per satu, lebih lambat</td><td>Pengenalan LLM</td></tr>
-<tr><td>Pengenalan umum LLM</td><td>Mencari berdasarkan kategori besar bahaya keselamatan (kebakaran, kelistrikan, sanitasi lingkungan, dll.)</td><td>Satu per satu</td><td>Pengenalan LLM</td></tr>
-</tbody></table></div>
-<p>Cara memilihnya sederhana: <strong>jika ada model khusus yang sesuai, pakai model khusus</strong> (cepat dan akurat); jika tidak ada, pakai <strong>Kenali berdasarkan kelas proyek</strong>, dan tulis catatan pengenalan tiap kelas dengan jelas (16.5).</p>
-<h3 id="s16-4">16.4 Anotasi otomatis massal dengan model khusus</h3>
-<p>Contoh dengan pemilahan sampah:</p>
-<ol><li>
-Buat proyek deteksi dan impor gambar. Kelas boleh belum dibuat: nama kelas yang dikenali model (misalnya "sampah daur ulang") yang belum ada di proyek akan dibuat otomatis.
-</li><li>
-Buka halaman Anotasi, di "Bantuan AI" sebelah kanan pilih <strong>Xuntong AI</strong>, dan pilih model <strong>pemilahan sampah</strong>.
-</li><li>
-Atur <strong>Keyakinan</strong>: pakai nilai bawaan dulu; naikkan jika kotaknya terlalu banyak, turunkan jika banyak yang terlewat.
-</li><li>
-Tekan <code>P</code> dulu untuk menganotasi gambar saat ini dan melihat hasilnya; jika sudah puas, klik <strong>Pra-anotasi massal</strong>. Semua gambar "Belum dianotasi" yang belum punya anotasi akan dikenali per kumpulan, dan bilah progres menampilkan progresnya.
-</li><li>
-Kotak hasil pengenalan bergaris putus-putus (sumber "Xuntong"). Periksa satu per satu: hapus yang salah, seret yang bergeser hingga pas, tambahkan yang terlewat, lalu tekan <code>Enter</code> (Selesai &amp; berikutnya).
-</li><li>
-Ingin lebih cepat: setelah menganotasi beberapa ratus gambar, latih model sendiri dengan data tersebut (Bab 10); setelah itu pra-anotasi berjalan di komputer Anda tanpa memakai kuota.
-</li></ol>
-<p>Saat proses massal, jika muncul pesan permintaan terlalu sering, aplikasi otomatis memperlambat dan mencoba lagi tanpa memotong kuota dua kali; untuk error seperti kuota tidak cukup atau model belum diaktifkan, proses berhenti dan memberi tahu berapa gambar yang sudah dianotasi.</p>
-<h3 id="s16-5">16.5 Pengenalan berdasarkan kelas proyek dan aturan pengenalan</h3>
-<p>Jika platform tidak punya model yang sesuai, gunakan "Kenali berdasarkan kelas proyek": platform hanya mencari kelas di proyek Anda, nama kelas dipakai apa adanya, dan <strong>apa pun di luar daftar tidak dilaporkan</strong>. Bagus tidaknya hasil sangat bergantung pada seberapa jelas aturan Anda.</p>
-<p><strong>Menulis catatan pengenalan:</strong></p>
-<ol><li>
-Di tombol edit samping kelas, isi <strong>Catatan pengenalan</strong>: apa yang dimaksud kelas ini, apa yang termasuk / tidak termasuk. Misalnya:
-<ul><li>
-Tidak memakai helm: orang tanpa helm di kepala; memakai helm tetapi tali tidak dikaitkan juga termasuk; bingkai hanya kepala dan tubuh bagian atas.
-</li><li>
-Sepeda listrik: sepeda motor listrik roda dua, sepeda listrik; sepeda biasa dan sepeda motor tidak termasuk.
-</li></ul>
-</li><li>
-Atau di samping judul "Bantuan AI" klik <strong>Aturan pengenalan</strong>, lalu di <strong>Aturan saat ini</strong> ubah sekaligus <strong>Aturan umum</strong> (berlaku untuk semua kelas, misalnya "hanya lihat lorong di bagian bawah gambar, abaikan isi poster dan layar") dan catatan tiap kelas, lalu klik <strong>Simpan aturan</strong>.
-</li></ol>
-<p><strong>Mengobrol dengan AI:</strong> jika tidak tahu cara menulis aturan, jelaskan dengan bahasa sehari-hari di <strong>Aturan pengenalan → Mengobrol dengan AI</strong>:</p>
-<ul><li>
-"Memakai helm tetapi tali tidak dikaitkan juga dihitung tidak memakai helm"
-</li><li>
-"Rompi reflektif bukan helm"
-</li><li>
-"Kenapa orang di sebelah kiri gambar ini tidak dikenali?"
-</li></ul>
-<p>Secara bawaan gambar saat ini dilampirkan; setelah AI menjawab, AI mencoba mengenali gambar ini sesuai aturan baru. Jika AI menyarankan perubahan aturan, isinya ditampilkan, dan aturan baru disimpan hanya setelah Anda klik <strong>Terapkan aturan ini</strong>; jika uji pengenalan memberi hasil, klik <strong>Tambahkan kotak hasil uji pengenalan ke gambar ini</strong> untuk langsung memakainya.</p>
-<p><strong>Sinkronkan ke platform Xuntong (opsional):</strong> di bagian paling bawah "Aturan saat ini", klik <strong>Sinkronkan ke platform Xuntong</strong>, dan aturan disimpan ke platform. Secara bawaan tidak aktif, jadi tidak memengaruhi pengenalan platform saat ini.</p>
-<p>Jika ingin pengenalan milik platform Xuntong sendiri (tangkapan, pengiriman alarm) juga hanya melaporkan kelas di proyek Anda, nyalakan <strong>Pakai aturan ini juga untuk pengenalan di platform</strong>. Perhatian: setelah dinyalakan, semua pengenalan di akun Xuntong mengikuti aturan ini; skenario yang berlaku bisa diatur di halaman "Aturan pengenalan" pada konsol Xuntong.</p>
-<p>Setelah terikat, setiap kali aturan disimpan atau diterapkan, isinya otomatis disinkronkan, tetapi status aktif/nonaktif dan skenario yang Anda atur di konsol tidak diubah. Jika tidak ingin sinkron lagi, klik <strong>Lepas ikatan</strong>; aturan di platform tidak dihapus.</p>
-<p><strong>Batasan:</strong> maksimal 30 kelas, nama kelas maksimal 30 karakter; aturan umum maksimal 1000 karakter, catatan pengenalan tiap kelas maksimal 500 karakter; setiap akun Xuntong maksimal 20 set aturan.</p>
-<h3 id="s16-6">16.6 Mengunggah model terlatih ke Xuntong</h3>
-<ol><li>
-Latih model <strong>Deteksi objek</strong> di Wulabel (saat ini Xuntong hanya menerima model deteksi).
-</li><li>
-Buka <strong>Deploy → Ekspor model</strong>, di bagian paling bawah "Unggah ke platform Xuntong AI" ubah nama model, lalu klik <strong>Unggah</strong>. Jika ONNX belum diekspor, akan diekspor otomatis lebih dulu; ambang yang disarankan dari halaman Evaluasi ikut diunggah.
-</li><li>
-Platform memvalidasi selama beberapa detik hingga satu menit: tampil "Memvalidasi" → "Lolos validasi" (atau "Validasi gagal" beserta alasannya).
-</li><li>
-Klik <strong>Buka konsol</strong>, lalu di "Model kustom" klik <strong>Aktifkan</strong>. Setelah diaktifkan, Anda bisa menghubungkan kamera dan mengatur alarm di platform, dan model ini juga bisa dipilih di daftar model halaman Anotasi.
-</li><li>
-Di bawahnya, "Model kustom di platform" menampilkan model yang sudah diunggah, status validasi, dan apakah sudah diaktifkan. Akun tanpa layanan hosting hanya bisa menyimpan 1 model; sebelum mengunggah versi baru, <strong>hapus</strong> dulu versi lama. Ukuran file model maksimal 200 MB.
-</li></ol>
-<h3 id="s16-7">16.7 Mengambil gambar alarm dari lapangan untuk perbaikan berkelanjutan</h3>
-<p>Setelah model berjalan, tangkapan alarm dari lapangan berisi positif palsu dan objek terlewat, dan itulah data yang paling layak ditambahkan:</p>
-<ol><li>
-<strong>Data → Opsi impor lainnya → Ambil gambar alarm dari Xuntong AI</strong>.
-</li><li>
-Pilih rentang waktu (1 / 3 / 7 hari terakhir), alarm dari model mana, dan jumlah gambar maksimal. Secara bawaan dicentang <strong>Gunakan kotak hasil deteksi platform sebagai pra-anotasi</strong>.
-</li><li>
-Gambar yang diambil disimpan di folder <code>images/xuntong_&lt;waktu&gt;/</code> dalam proyek, dan kotaknya bergaris putus-putus (sumber "Xuntong").
-</li><li>
-Perbaiki satu per satu: hapus kotak positif palsu (gambar yang memang tidak berisi objek cukup tekan <span class="kbd">Enter</span> (Selesai) agar disimpan sebagai sampel negatif), tambahkan yang terlewat.
-</li><li>
-Latih ulang, evaluasi, lalu unggah versi baru untuk menggantikan model lama di platform.
-</li></ol>
-<p>Perhatian: platform menyimpan gambar alarm selama 7 hari, jadi ambil secara rutin; hanya akun yang sudah mengatur saluran pengiriman yang menghasilkan catatan alarm.</p>
-<p>Inilah siklus tertutupnya: <strong>anotasi → pelatihan → unggah ke Xuntong → alarm di lapangan → ambil dan perbaiki → latih lagi</strong>, dan model makin akurat seiring pemakaian.</p>
-<h3 id="s16-8">16.8 Xuntong AI dalam kolaborasi</h3>
-<ul><li>
-<strong>Relay resmi</strong>: di halaman Kolaborasi, pilih cara berbagi <strong>Online · Relay resmi Xuntong</strong>; anggota dari internet luar terhubung melalui server Xuntong tanpa memerlukan server Anda sendiri. Anda harus masuk ke akun Xuntong dulu. Setiap akun maksimal menjalankan 3 sesi berbagi sekaligus; gambar dan anotasi diteruskan melalui server Xuntong dan tidak disimpan. Untuk proyek dengan data sensitif, gunakan LAN atau relay sendiri.
-</li><li>
-<strong>Apa yang bisa dipakai anggota</strong>: anggota tidak bisa langsung melakukan pra-anotasi dengan Xuntong AI (karena akan memakai kuota Anda); jika "Anggota dapat memakai bantuan AI" dinyalakan, anggota bisa membuka aturan pengenalan dan mengobrol dengan AI (memakai kuota Anda). Boleh tidaknya mengubah aturan mengikuti sakelar "Anggota dapat menambah dan mengedit kelas".
-</li></ul>
-<h3 id="s16-9">16.9 Pertanyaan umum</h3>
-<ul><li>
-<strong>Browser tidak merespons setelah klik masuk</strong>: klik <strong>Buka kembali</strong> di jendela pop-up, atau salin alamatnya dan buka di browser. Lakukan hal yang sama jika komputer kantor melarang browser terbuka otomatis.
-</li><li>
-<strong>Tombol "Izinkan" di halaman web tidak bisa diklik</strong>: jumlah Key akun sudah penuh; nonaktifkan Key yang tidak dipakai di halaman "API Key" pada konsol Xuntong.
-</li><li>
-<strong>Muncul pesan koneksi gagal</strong>:
-<ul><li>
-Lihat alasan di pesan tersebut;
-</li><li>
-Untuk Key yang diisi manual, periksa apakah disalin lengkap (diawali <code>sk-live-</code>), apakah diaktifkan di konsol, dan apakah ada daftar IP yang diizinkan (Key yang diberikan saat masuk tidak punya daftar IP);
-</li><li>
-Anda juga bisa keluar lalu masuk lagi.
-</li></ul>
-</li><li>
-<strong>Muncul pesan "kuota habis atau permintaan terlalu sering"</strong>: lihat sisa kuota di halaman Pengaturan; jika kuota habis, perpanjang atau beli paket tambahan di Xuntong. Kecepatan anotasi massal sudah diatur oleh aplikasi.
-</li><li>
-<strong>Model khusus tertentu tidak ada di daftar model</strong>: berarti akun belum mengaktifkannya; aktifkan paket yang sesuai di Xuntong AI.
-</li><li>
-<strong>Nama kelas hasil pengenalan berbeda dengan nama di proyek</strong>: model khusus memakai nama kelasnya sendiri, dan kelas yang belum ada di proyek dibuat otomatis. Untuk menyeragamkan nama, gunakan "Kenali berdasarkan kelas proyek", atau ganti nama kelas saat mengedit kelas setelah pengenalan.
-</li><li>
-<strong>Xuntong yang dipasang secara privat</strong>: di bagian "Lanjutan" pada Pengaturan, isi alamat platform dan API Key milik Anda sendiri.
-</li></ul>
 <h2 id="keys">Pintasan keyboard</h2>
 <p><strong>Umum (halaman Anotasi)</strong></p>
 <div class="tbl"><table><thead><tr>

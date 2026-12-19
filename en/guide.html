@@ -106,7 +106,7 @@
     <div class="t">Contents</div>
     <ol>
       <li><a href="#s1">Installation and first launch</a></li>
-      <li><a href="#s2">Settings: training environment, download sources, Xuntong AI</a></li>
+      <li><a href="#s2">Settings: training environment, download sources, AI platform</a></li>
       <li><a href="#s3">Create and open projects</a></li>
       <li><a href="#s4">Import data</a></li>
       <li><a href="#s5">Annotate</a></li>
@@ -120,14 +120,13 @@
       <li><a href="#s13">Export datasets (with anonymization)</a></li>
       <li><a href="#s14">Deploy</a></li>
       <li><a href="#s15">Send feedback</a></li>
-      <li><a href="#s16">Xuntong AI guide</a></li>
       <li><a href="#keys">Keyboard shortcuts</a></li>
     </ol>
   </aside>
 
   <article class="doc">
     <h1>Tutorial</h1>
-    <p class="lead">Written step by step as "which page → what to click → what to fill in → what you'll see". Follow along and you'll get from zero to deployment. The whole workflow runs offline on your computer, and your images and data never leave it (images are sent to the Xuntong AI platform only when you choose to use "Xuntong AI" assisted annotation).</p>
+    <p class="lead">Written step by step as "which page → what to click → what to fill in → what you'll see". Follow along and you'll get from zero to deployment. The whole workflow runs offline on your computer, and your images and data never leave it (images are sent only when you choose to use "AI platform" assisted annotation, and only to the third-party AI provider you picked).</p>
 
 <h2 id="s1"><span class="num">01</span> Installation and first launch</h2>
 <h3 id="s1-1">1.1 Download and install</h3>
@@ -163,10 +162,10 @@ On Mac, the first launch says the developer cannot be verified (the app isn't si
 <tr><td>Deploy</td><td>Live test, export models, build inference service packages, import field data</td></tr>
 <tr><td>Review</td><td>Only with team collaboration: filter by member and status, approve or reject in bulk, spot check</td></tr>
 <tr><td>Collaborate</td><td>Live team collaboration: start sharing (LAN / online), members, task assignment, progress stats</td></tr>
-<tr><td>Settings</td><td>Install the training environment, download sources, Xuntong AI</td></tr>
+<tr><td>Settings</td><td>Install the training environment, download sources, AI platform (third-party AI)</td></tr>
 </tbody></table></div>
 <p>The <strong>Feedback</strong> button and <strong>Close project</strong> are in the top-right corner.</p>
-<h2 id="s2"><span class="num">02</span> Settings: training environment, download sources, Xuntong AI</h2>
+<h2 id="s2"><span class="num">02</span> Settings: training environment, download sources, AI platform</h2>
 <p>If you only annotate and import/export without training, you can skip this chapter for now.</p>
 <h3 id="s2-1">2.1 One-click training environment install</h3>
 <ol><li>
@@ -221,20 +220,29 @@ When "China mirrors" is selected, helper models such as SAM and text prompt are 
 </li><li>
 uv (the tool used to install Python) and ffmpeg (used to extract video frames) are usually downloaded automatically. If the automatic download doesn't work, you can install them yourself and point to their locations under "uv and ffmpeg (advanced)".
 </li></ol>
-<h3 id="s2-3">2.3 Xuntong AI (optional)</h3>
-<p>You only need this if you want to auto-label with models from the Xuntong AI platform, upload models, fetch alert images, or collaborate online through the "Xuntong official relay":</p>
+<h3 id="s2-3">2.3 AI platform: third-party AI (optional)</h3>
+<p>You only need this if you want an online AI model to auto-label for you. It works with your own API key, with no need to register a Wulabel account; leaving it empty doesn't affect any other feature.</p>
+<p><strong>Third-party AI</strong> (Qwen, Doubao, Gemini, OpenAI, a local Ollama, etc.):</p>
 <ol><li>
-In the "Xuntong AI" section, click <strong>Sign in to Xuntong AI</strong>.
+In the "Third-party AI" section, click <strong>Add service</strong> and choose a provider. The API URL, model name and box format are filled in automatically for that provider:
+<div class="tbl"><table><thead><tr>
+<th>Provider</th><th>API URL</th><th>Default model</th><th>Box format</th>
+</tr></thead><tbody>
+<tr><td>Qwen (Alibaba Cloud)</td><td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td><td>qwen3-vl-plus</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Doubao (Volcengine Ark)</td><td><code>https://ark.cn-beijing.volces.com/api/v3</code></td><td>Enter a vision model you enabled in Ark</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Gemini</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td><td>gemini-2.5-flash</td><td>[y1, x1, y2, x2], 0–1000</td></tr>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td><td>gpt-4.1-mini</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Ollama (local)</td><td><code>http://localhost:11434/v1</code></td><td>qwen3-vl:8b</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Other</td><td>Any OpenAI-compatible API, entered down to the <code>/v1</code> level</td><td>Enter your own</td><td>Depends on the model</td></tr>
+</tbody></table></div>
 </li><li>
-Your browser opens the Xuntong AI web page. Sign in first if you aren't already (the same way you normally sign in to Xuntong), check that the confirmation code on the page matches the one shown in Wulabel, and click <strong>Allow</strong>.
+Enter the <strong>API Key</strong> (create it in the provider's console; a local Ollama doesn't need one). You can change the model name to another vision-capable model you have access to.
 </li><li>
-Back in Wulabel, after a few seconds it shows <strong>Signed in as</strong> with your account name, plan and remaining quota, plus the available recognition methods (recognize by project classes, dedicated models enabled on the platform, general LLM recognition). No need to copy and paste a key.
+Click <strong>Test connection</strong>; if the model replies with a sentence, it's working. Then click <strong>Save</strong>. You can add several and switch between them at any time while annotating.
 </li><li>
-If the browser didn't open, click <strong>Reopen</strong>, or copy the address from the dialog and open it yourself.
-</li><li>
-<strong>Sign out</strong>: the key on this computer is deleted, and the key created automatically at sign-in is revoked on the platform.
+The <strong>box format</strong> must match the model: for Qwen 2.5 models (qwen-vl-max, qwen2.5-vl-…) choose <strong>Pixel coordinates</strong>; for Gemini choose [y1, x1, y2, x2]; for Qwen 3, Doubao and others keep the default [x1, y1, x2, y2]. If the boxes are all shifted or x and y look swapped, try another format.
 </li></ol>
-<p>If you already have an API key, or your Xuntong platform is self-hosted, click <strong>Advanced: enter an API key manually or a self-hosted platform address</strong>, fill it in, and click <strong>Save and test connection</strong>. The connection status stays visible in this section.</p>
+<p>Note: images are sent to the provider you choose and billed at the provider's prices; Wulabel isn't involved. Box accuracy depends on the model: the vision models from Qwen, Gemini and Doubao draw fairly accurate boxes; GPT models can recognize objects, but their boxes are often off, so they're better for a rough first pass that you then fix by hand. With a local Ollama, images never leave your computer, but you need a GPU, and the speed depends on your hardware.</p>
 <h3 id="s2-4">2.4 Use an existing Python environment (advanced)</h3>
 <p>If you already have a Python environment with PyTorch installed, you can skip the download:</p>
 <ol><li>
@@ -249,14 +257,12 @@ To switch back to the app's own environment, clear the path and save.
 <h3 id="s2-5">2.5 Check for updates</h3>
 <p>The app checks once for a new version at startup and shows a notice in the bottom-right corner if there is one. Click <strong>Update now</strong>, and the app downloads the new version in the background, verifies it, installs it and reopens itself, with no buttons to click along the way (Windows only shows an install progress bar; Linux installs from .deb can also update automatically from v0.4.2, and you may be asked for your system password once during install). Your projects and data are kept (from v0.4.1). You can also click "Download" to open the download page. To stop seeing the notice for a version, click "Don't remind me about this version". If you click update while training, a training environment install, a live test or collaboration sharing is running, these tasks are listed first and you can choose <strong>Not now</strong>. While an update downloads, you can close the dialog; the download continues in the background and installs automatically when it's done. You can also click <strong>Check for updates</strong> manually under "About &amp; updates" at the bottom of the Settings page.</p>
 <p>The update check only sends the app version, OS type and a random anonymous ID, used to estimate roughly how many people use the app. It contains no images, projects or personal information. If you don't want it to go online, turn off <strong>Check for updates at startup</strong> under "About &amp; updates".</p>
-<h3 id="s2-6">2.6 Language, appearance and the Xuntong AI switch</h3>
+<h3 id="s2-6">2.6 Language and appearance</h3>
 <p>At the top of the Settings page you can change:</p>
 <ul><li>
 <strong>语言 / Language</strong> (from v0.5.0): the interface is available in 简体中文, 繁體中文, English, 日本語, 한국어, Español, Português, Русский, Deutsch, Français, Tiếng Việt, Bahasa Indonesia. By default it uses <strong>Follow system</strong> (Chinese on a Chinese system, English for languages that aren't included); the interface reloads after you change it. Training logs, error messages, delivery reports and the inference service package's instructions use this language too.
 </li><li>
 <strong>Appearance</strong> (from v0.5.1): <strong>Follow system</strong>, <strong>Light</strong> or <strong>Dark</strong>. By default it follows your system's light or dark mode. Image areas such as the annotation canvas and image preview always stay dark so images are easy to see.
-</li><li>
-<strong>Xuntong AI switch</strong> (from v0.5.2): the switch in the top-right corner of the "Xuntong AI" card. It's on by default for Simplified Chinese and off for other languages. When it's off, Xuntong AI and the recognition rules on the Annotate page, fetching alert images on the Data page, uploading to Xuntong on the Deploy page and the Xuntong official relay on the Collaborate page are hidden; turn it on if you need them.
 </li></ul>
 <h2 id="s3"><span class="num">03</span> Create and open projects</h2>
 <p><strong>A project is just a folder</strong>: images (copied in), annotations, models and training runs are all inside it. Copy the whole folder to another computer and it opens directly.</p>
@@ -480,21 +486,6 @@ What to do with them:
 <strong>Delete</strong>: delete them outright.
 </li></ul>
 </li></ol>
-<h3 id="s4-7">4.7 Fetch alert images from Xuntong AI</h3>
-<p>Once a model is deployed on the Xuntong AI platform, the on-site alert snapshots (especially false positives and missed detections) are exactly the data most worth adding:</p>
-<ol><li>
-First set up Xuntong AI in <strong>Settings</strong> (see 2.3).
-</li><li>
-On the <strong>Data</strong> page, click <strong>More import options → Fetch alert images from Xuntong AI</strong>.
-</li><li>
-Choose the time range (last 1 / 3 / 7 days; the platform keeps alert images for 7 days, so fetch regularly), the model (all or a specific one), and <strong>Up to N images</strong>. Only Xuntong accounts with a push channel configured generate alert records.
-</li><li>
-<strong>Use the platform's detected boxes as pre-labels</strong> is checked by default: boxes are matched to project classes by class name, and missing classes are created.
-</li><li>
-Click <strong>Start fetching</strong>. Images are saved in the project's <code>images/xuntong_&lt;time&gt;/</code> folder, and the detected boxes appear as dashed lines (source "Xuntong").
-</li><li>
-Review them on the Annotate page: delete false-positive boxes (for an image with no objects, just press <span class="kbd">Enter</span> (Done) to keep it as a negative sample), add what was missed, then retrain.
-</li></ol>
 <h2 id="s5"><span class="num">05</span> Annotate</h2>
 <p>Click <strong>Annotate</strong> on the left.</p>
 <h3 id="s5-1">5.1 The Annotate page</h3>
@@ -524,7 +515,7 @@ Change its name and color;
 </li><li>
 Fill in an <strong>English prompt</strong> (used by "Text prompt" auto-annotation; separate multiple terms with commas, e.g. <code>helmet, hard hat</code>);
 </li><li>
-Fill in <strong>Recognition notes</strong> (used by Xuntong AI "Recognize by project classes": what exactly this class means, and what does / doesn't count, e.g. "A person without a helmet on; wearing a helmet without fastening the strap also counts");
+Fill in <strong>Recognition notes</strong> (used for AI platform recognition: what exactly this class means, and what does / doesn't count, e.g. "A person without a helmet on; wearing a helmet without fastening the strap also counts");
 </li><li>
 Delete the class. If the class already has annotations, you can choose another class under "Merge into…", and its annotations are changed to that class instead of being lost (handy when you used the wrong class or want to combine two classes into one). If you don't choose one, the class is simply deleted along with its annotations.
 </li></ul>
@@ -721,50 +712,30 @@ Keep example boxes tight around the object without much background; very small o
 </li><li>
 Examples are not annotations and are not used for training; after pressing P, the example's object gets a pre-label, just confirm it.
 </li></ul>
-<h3 id="s6-4">6.4 Xuntong AI</h3>
-<p>(For the full Xuntong AI guide, see Chapter 16.)</p>
+<h3 id="s6-4">6.4 AI platform: third-party AI</h3>
+<p>Label with an online AI model: Qwen, Doubao, Gemini, OpenAI, a local Ollama, etc. (OpenAI-compatible APIs).</p>
 <ol><li>
-First set up Xuntong AI in <strong>Settings</strong> (see 2.3).
+First go to <strong>Settings → Third-party AI</strong>, add a service and enter its API key (see 2.3).
 </li><li>
-In "AI assist", choose <strong>Xuntong AI</strong>, then choose under "Select a recognition model":
-<ul><li>
-<strong>Recognize by project classes (recommended)</strong>: finds only the project's classes, with class names matched exactly, following each class's recognition notes and the overall rules, so it won't pick up things you don't need;
+In "AI assist", choose <strong>AI platform</strong>, then under "Select a recognition model" choose a service you added in Settings. Wulabel sends the image, the project's classes and their recognition notes to the model and has it draw boxes by class, recognizing only the project's classes.
 </li><li>
-<strong>Dedicated models</strong> enabled on the platform;
+First press <span class="kbd">P</span> to try one image and see whether the boxes are accurate; once you're happy, click <strong>Batch pre-label</strong>. Batches are sent one image at a time, so they're fairly slow with many images, and you can stop at any time.
 </li><li>
-<strong>General LLM recognition</strong>: finds hazards by safety hazard category (fire safety, electrical, sanitation, etc.).
-</li></ul>
+Cost: one call per image, billed at the provider's prices; you'll be told before any batch starts.
 </li><li>
-Click <strong>Annotate this image (P)</strong> or <strong>Batch pre-label</strong>. Batch pre-labeling with a dedicated model (e.g. waste sorting) is fast: 8 images per batch, two batches sent at a time. The LLM and recognize-by-project-classes methods go one image at a time, so they're slower.
-</li><li>
-Xuntong AI counts 1 call per image and uses your account's plan quota. You'll be told before a batch starts.
+If the boxes are inaccurate: write clearer <strong>recognition notes</strong> for the classes (6.5), switch to a model that draws more accurate boxes, or check the <strong>box format</strong> in Settings. LLMs don't give reliable scores, so confidence is mainly used to filter out boxes the model itself says it's unsure about.
 </li></ol>
-<h3 id="s6-5">6.5 Recognition rules: tell AI how to recognize</h3>
-<p>A class name alone doesn't always tell the AI exactly what you want. You can spell out the rules, or just chat with the AI:</p>
+<h3 id="s6-5">6.5 Recognition rules</h3>
+<p>A class name alone doesn't always tell the AI exactly what you want. Spell out the rules, and they're sent to the model along with the image during AI platform recognition:</p>
 <ol><li>
 Click <strong>Recognition rules</strong> next to the "AI assist" title to open the recognition rules panel on the right.
 </li><li>
-<strong>Chat with AI</strong>: describe in plain words how to recognize things, e.g. "a helmet with the strap undone still counts as no helmet", "reflective vests don't count", "only look at the walkway in the lower half of the frame". You can also ask "why wasn't the person on the left of this image recognized?"
-<ul><li>
-<strong>Attach the current image</strong> is checked by default, and the AI tries recognizing this image with the new rules.
+Edit the <strong>Overall rules</strong> (apply to all classes, e.g. "only look at the walkway in the lower half of the frame; ignore posters and anything shown on screens") and the <strong>Recognition notes per class</strong> (what exactly this class means, and what does / doesn't count, e.g. "a helmet with the strap undone still counts as no helmet", "reflective vests don't count"), then click <strong>Save rules</strong>.
 </li><li>
-After the AI replies, if it suggests updating the rules, you'll see "AI suggests updating rules" with the details. They're only saved when you click <strong>Apply these rules</strong>.
-</li><li>
-If the trial recognition found something, click <strong>Add the N trial boxes to this image</strong> to use them directly as pre-labels.
-</li><li>
-<code>Ctrl+Enter</code> sends. Each message uses Xuntong AI quota.
-</li></ul>
-</li><li>
-<strong>Current rules</strong>: you can edit the <strong>Overall rules</strong> (apply to all classes) and the <strong>Recognition notes per class</strong> directly, then click <strong>Save rules</strong>.
-</li><li>
-From then on, pre-labeling with Xuntong AI "Recognize by project classes" follows these rules.
-</li><li>
-(Optional) At the bottom of "Current rules", click <strong>Sync to Xuntong platform</strong> to store the classes and rules on the Xuntong platform. They're <strong>disabled</strong> by default, so the platform's current recognition is unaffected. Once bound, every time you save or apply rules the content syncs automatically (it won't change the on/off state or the scenes you set in the Xuntong console).
-</li><li>
-To make the Xuntong platform's own recognition (snapshot assistant, alert push) report only the classes you want, turn on <strong>Use these rules for platform recognition</strong>. Note: once on, recognition for your whole Xuntong account follows this project's classes; the scenes it applies to can be adjusted under "Recognition rules" in the Xuntong console. To stop syncing, click <strong>Unbind</strong> (the rules on the platform are not deleted). Each Xuntong account can have up to 20 rule sets.
+From then on, pre-labeling with the AI platform follows these rules.
 </li></ol>
-<p>Limits: recognize by project classes supports up to 30 classes, with class names of at most 30 characters; overall rules can be up to 1000 characters, and each class's recognition notes up to 500 characters.</p>
-<p>During collaboration, members can also open recognition rules and chat with the AI (using the host's quota, if the host has enabled AI assist); whether they can edit the rules follows the "Members can add and edit classes" switch.</p>
+<p>Limits: overall rules can be up to 1000 characters, and each class's recognition notes up to 500 characters.</p>
+<p>During collaboration, members can also open recognition rules; whether they can edit them follows the "Members can add and edit classes" switch.</p>
 <h3 id="s6-6">6.6 Check the AI results</h3>
 <p>Boxes and polygons added by AI are shown as <strong>dashed lines</strong>. Go through them: delete the wrong ones, drag the off ones into place, add what was missed, then press <span class="kbd">Enter</span> (Done &amp; next).</p>
 <h2 id="s7"><span class="num">07</span> Health check</h2>
@@ -859,15 +830,13 @@ Under "Sharing", choose how to share:
 <strong>LAN</strong>: members are on the same company network or the same Wi-Fi as you. Fastest, and data never leaves your company.
 </li><li>
 <strong>Online · Self-hosted relay</strong>: members are on the internet (outsourcing, working from home). Requires your own cloud server running the Wulabel relay service (see the <code>relay/</code> folder in the repository for deployment instructions). Enter the <strong>Relay URL</strong> and <strong>Secret</strong>. Data only passes through your own server.
-</li><li>
-<strong>Online · Xuntong official relay</strong>: for members on the internet when you don't have your own server. Connects to Xuntong's relay server with your Xuntong API key. Images and annotations are forwarded through Xuntong's servers (forwarded only, not stored). For sensitive data, use one of the first two options.
 </li></ul>
 </li><li>
 Enter <strong>Your name</strong> (the host name members will see). The <strong>Port</strong> usually doesn't need changing (default 8765).
 </li><li>
 Options:
 <ul><li>
-<strong>Members can use AI assistance</strong>: SAM smart select, model pre-labeling and text prompts all run on your computer; chatting with AI about recognition rules uses your Xuntong quota.
+<strong>Members can use AI assistance</strong>: SAM smart select, model pre-labeling, text prompts and image prompts all run on your computer.
 </li><li>
 <strong>Members can add and edit classes and recognition notes</strong>: deleting a class removes all its annotations, so only you can do that.
 </li><li>
@@ -982,18 +951,18 @@ When you're done, it shows the pass rate. If the pass rate is high, click <stron
 </li><li>
 <strong>Activity log</strong>: who signed in, submitted, reviewed, rejected, changed classes or assigned tasks, and when. Click an image number to jump to it. Check <strong>Include every autosave</strong> for more detail.
 </li></ul>
-<h3 id="s9-6">9.6 Choosing a sharing method</h3>
+<h3 id="s9-6">9.6 Choosing between the two sharing methods</h3>
 <div class="tbl"><table><thead><tr>
-<th></th><th>LAN</th><th>Online · Self-hosted relay</th><th>Online · Xuntong official relay</th>
+<th></th><th>LAN</th><th>Online · Self-hosted relay</th>
 </tr></thead><tbody>
-<tr><td>Good for</td><td>Same company network, same Wi-Fi</td><td>Outsourcing, working from home, with your own cloud server</td><td>Outsourcing, working from home, no server</td></tr>
-<tr><td>Address members open</td><td><code>http://&lt;your-computer-IP&gt;:8765/</code></td><td><code>https://&lt;your-relay&gt;/s/&lt;id&gt;/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/&lt;id&gt;/</code></td></tr>
-<tr><td>Speed</td><td>Fastest</td><td>Depends on server bandwidth</td><td>Depends on Xuntong server bandwidth</td></tr>
-<tr><td>Data passes through</td><td>Company intranet only</td><td>Your own server (forwarded only, not stored)</td><td>Xuntong's servers (forwarded only, not stored)</td></tr>
-<tr><td>What you need</td><td>Nothing</td><td>A cloud server with the relay service installed per <code>relay/README.md</code></td><td>A Xuntong AI account (sign in under Settings)</td></tr>
+<tr><td>Good for</td><td>Same company network, same Wi-Fi</td><td>Outsourcing, working from home, with your own cloud server</td></tr>
+<tr><td>Address members open</td><td><code>http://&lt;your-computer-IP&gt;:8765/</code></td><td><code>https://&lt;your-relay&gt;/s/&lt;id&gt;/</code></td></tr>
+<tr><td>Speed</td><td>Fastest</td><td>Depends on server bandwidth</td></tr>
+<tr><td>Data passes through</td><td>Company intranet only</td><td>Your own server (forwarded only, not stored)</td></tr>
+<tr><td>What you need</td><td>Nothing</td><td>A cloud server with the relay service installed per <code>relay/README.md</code></td></tr>
 </tbody></table></div>
 <ul><li>
-With all three methods, images and annotations are stored only on your computer; the relay server just forwards them.
+With both methods, images and annotations are stored only on your computer; the relay server just forwards them.
 </li><li>
 The share ID for online modes stays the same: next time you start, it's the same address, so members only need to bookmark it once.
 </li><li>
@@ -1010,8 +979,7 @@ Your computer must stay on, with Wulabel collaboration running, for members to c
 <tr><td>Add and edit classes and recognition notes</td><td>✓</td><td>Depends on the "Members can add and edit classes" switch</td><td>Depends on the switch</td></tr>
 <tr><td>Delete classes</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, model pre-labeling, text prompt</td><td>✓</td><td>Depends on the "Members can use AI assistance" switch (runs on your computer)</td><td>Depends on the switch</td></tr>
-<tr><td>Xuntong AI pre-labeling</td><td>✓</td><td></td><td></td></tr>
-<tr><td>Chat with AI about recognition rules</td><td>✓</td><td>Depends on the "AI assist" switch (uses your Xuntong quota)</td><td>Depends on the switch</td></tr>
+<tr><td>AI platform pre-labeling (third-party AI)</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Assign tasks, manage members, statistics</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Import, export, train, deploy, health check</td><td>✓</td><td></td><td></td></tr>
 </tbody></table></div>
@@ -1019,11 +987,11 @@ Your computer must stay on, with Wulabel collaboration running, for members to c
 <h3 id="s9-8">9.8 A complete example</h3>
 <p>Say an outsourcing team labels 2,000 waste sorting images and your own team reviews them:</p>
 <ol><li>
-<strong>Prepare</strong>: create a detection project in Wulabel, import the 2,000 images, and add the classes on the right (Recyclables, Food waste, Hazardous waste, Other waste). You can first batch pre-label them with a Xuntong AI dedicated model (see 16.4), so annotators only need to fix mistakes, which is much faster.
+<strong>Prepare</strong>: create a detection project in Wulabel, import the 2,000 images, and add the classes on the right (Recyclables, Food waste, Hazardous waste, Other waste). You can first batch pre-label them with the AI platform or a model you trained yourself (see 6.4 and Chapter 12), so annotators only need to fix mistakes, which is much faster.
 </li><li>
 <strong>Add members</strong>: on the "Collaborate" page, add 3 annotators (Alice, Bob and Carol from the outsourcing team) and 1 reviewer (Chris from your own team), and send each of them their account and password.
 </li><li>
-<strong>Start collaboration</strong>: choose "Online · Xuntong official relay" (or a self-hosted relay), check "Watermark", start it, and send the internet address to all 4 people.
+<strong>Start collaboration</strong>: choose "Online · Self-hosted relay", check "Watermark", start it, and send the internet address to all 4 people.
 </li><li>
 <strong>Assign</strong>: select all annotators, scope "Unlabeled images not yet assigned", leave the per-person count empty, and click Assign. Each person gets about 666 images.
 </li><li>
@@ -1050,12 +1018,7 @@ If the port is in use, switch to another, e.g. 8766.
 </li><li>
 <strong>A member sees "The host's Wulabel is offline right now"</strong>: your Wulabel isn't running collaboration, your computer went to sleep, or the network is down. Start it again and ask them to refresh the page.
 </li><li>
-<strong>The internet address keeps showing "Connecting to relay server…"</strong>:
-<ul><li>
-Self-hosted relay: check that the address and secret match what you used when deploying;
-</li><li>
-Official relay: make sure you're signed in to your Xuntong AI account.
-</li></ul>
+<strong>The internet address keeps showing "Connecting to relay server…"</strong>: check that the relay URL and secret match what you used when deploying, and that the relay service is running.
 </li><li>
 <strong>A member sees "This image isn't assigned to you"</strong>: annotators can only open images assigned to them. Have the admin assign the image to them, or let someone else annotate it.
 </li><li>
@@ -1150,7 +1113,7 @@ Click <strong>Merge</strong>; the merge progress is shown below. The result show
 <tr><td>Detection</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Ultralytics models (YOLOv9 also has segmentation); see 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 YOLOX models</h3>
-<p>YOLOX is a YOLO-family detection model open-sourced by Megvii (Apache-2.0, safe for commercial use), from the same family as the dedicated models on the Xuntong AI platform.</p>
+<p>YOLOX is a YOLO-family detection model open-sourced by Megvii (Apache-2.0, safe for commercial use).</p>
 <ul><li>
 <strong>Pretrained weights</strong>: the official COCO pretrained weights are downloaded automatically on your first training run (Nano about 8 MB, S about 70 MB, L about 430 MB), first from the official website and then from GitHub if that fails. Once downloaded, they don't need to be downloaded again.
 </li><li>
@@ -1162,9 +1125,9 @@ Click <strong>Merge</strong>; the merge progress is shown below. The result show
 </li><li>
 <strong>Input size</strong>: Nano and Tiny default to 416; S, M and L default to 640. You can change it; it's rounded to a multiple of 32.
 </li><li>
-<strong>YOLOX or YOLOv8 / 11</strong>: you can train both. YOLOX is licensed under Apache-2.0, the same as Wulabel, so the models you train can go into any product and can be uploaded to Xuntong. YOLOv8 / 11 and other Ultralytics models are AGPL-3.0: personal and internal company use is unrestricted, but putting them into a closed-source product you sell requires buying a license from Ultralytics; see 10.7.
+<strong>YOLOX or YOLOv8 / 11</strong>: you can train both. YOLOX is licensed under Apache-2.0, the same as Wulabel, so the models you train can go into any product. YOLOv8 / 11 and other Ultralytics models are AGPL-3.0: personal and internal company use is unrestricted, but putting them into a closed-source product you sell requires buying a license from Ultralytics; see 10.7.
 </li></ul>
-<p>Trained YOLOX models work like any other model: evaluation, model pre-labeling, false-positive tests, live test, export for deployment, and uploading to Xuntong are all supported.</p>
+<p>Trained YOLOX models work like any other model: evaluation, model pre-labeling, false-positive tests, live test and export for deployment are all supported.</p>
 <h3 id="s10-3">10.3 Augmentation</h3>
 <p>Randomly altering images during training shows the model more variety, which helps noticeably when you have little data.</p>
 <ol><li>
@@ -1279,8 +1242,6 @@ When training finishes, the model is exported to ONNX automatically and Wulabel'
 After that, pre-labeling, health checks, batch recognition, false-positive tests, live test, export (ONNX, OpenVINO, TensorRT / RKNN conversion packages) and inference service packages all work directly.
 </li><li>
 Under Starting point you can choose "Continue from "&lt;run&gt;"": it lists earlier Ultralytics runs in this project. If the classes have changed, the output layer is replaced automatically.
-</li><li>
-They can't be uploaded to the Xuntong platform yet (Xuntong currently only supports detection models trained with the built-in models).
 </li></ul>
 <p><strong>License</strong></p>
 <p>Ultralytics models are licensed under AGPL-3.0: personal and internal company use is unrestricted; if you put a trained model into a <strong>closed-source product you sell</strong>, Ultralytics requires an enterprise license. Wulabel doesn't include any Ultralytics code; it's installed from PyPI only when you choose an Ultralytics model, and Wulabel itself remains Apache-2.0. For commercial use with no concerns at all, choose a built-in model (YOLOX, etc.).</p>
@@ -1504,22 +1465,7 @@ Click <strong>Annotate this batch</strong> to send only the newly imported batch
 </li><li>
 Retrain, then build a new service package to replace <code>model.onnx</code> on site. The model keeps getting better the more it's used.
 </li></ol>
-<h3 id="s14-5">14.5 Upload to the Xuntong AI platform</h3>
-<p>If you don't want to deploy a service yourself, upload the model to the Xuntong AI platform and connect cameras and set up alerts there (object detection models only for now):</p>
-<ol><li>
-First set up Xuntong AI in <strong>Settings</strong> (see 2.3).
-</li><li>
-Under "Upload to Xuntong AI platform" at the bottom of <strong>Deploy → Export model</strong>, adjust the <strong>Model name</strong> and click <strong>Upload</strong>. If ONNX hasn't been exported yet, it's exported automatically first.
-</li><li>
-After upload, the platform takes a few seconds to a minute to validate it, showing "The platform is validating it". Once validated, it changes to "Validated" (if it fails, the reason is shown). The recommended threshold from the Evaluate page is uploaded with it and becomes the default threshold on the platform.
-</li><li>
-Click <strong>Open console</strong>, go to "Custom models", and click <strong>Enable</strong>. Then you can connect cameras and set up alerts.
-</li><li>
-"Custom models on the platform" below lists the uploaded models, their validation status and whether they're enabled. Accounts without hosting can only hold 1 model; <strong>Delete</strong> the old one before uploading a new version.
-</li><li>
-Alert images generated on the platform can be fetched back for annotation (see 4.7).
-</li></ol>
-<h3 id="s14-6">14.6 Batch-recognize a folder</h3>
+<h3 id="s14-5">14.5 Batch-recognize a folder</h3>
 <p>Without deploying a service, you can run the model over a whole folder of images right on your computer. For example, drop each day's return photos into one folder and have them sorted by class:</p>
 <ol><li>
 In <strong>Deploy → Batch recognition</strong>, choose the <strong>Folder to recognize</strong> (images in subfolders are included) and where to <strong>Save results to</strong> (if you leave it empty, it's filled in as "folder to recognize/Results"). The results folder can be inside the folder being recognized (just not the same folder); the app marks the results folder and skips it automatically next time.
@@ -1574,7 +1520,7 @@ The first time you recognize videos, ffmpeg (about 90 MB) is downloaded automati
 </li><li>
 <strong>Videos where nothing was recognized</strong> are listed separately. They often show new situations the model hasn't learned yet. A few plain frames from each are saved in the "No objects" folder ("Unsure" for classification models) in the results folder; click <strong>Add N frames from these videos to the project to annotate</strong> to import them. If there's a new class, add it on the Annotate page, label the frames, and retrain.
 </li></ol>
-<h3 id="s14-7">14.7 FAQ</h3>
+<h3 id="s14-6">14.6 FAQ</h3>
 <ul><li>
 <strong>The service package log keeps showing "[Camera 1] Connection failed, retrying in 10 s"</strong>: the address of this stream can't be opened.
 <ul><li>
@@ -1583,7 +1529,7 @@ Local video: check that you entered the full path of the video file (with an ext
 Camera: check the username, password, IP and port, and whether the on-site computer can ping the camera. You can also try opening the same address in VLC first.
 </li></ul>
 </li><li>
-<strong>I want to recognize all the images or videos in a folder</strong>: use batch recognition (14.6). Each video is watched once, and the screenshots are sorted by subfolder (such as order number). The service package is meant for long-running camera monitoring, so local videos loop by default; to play one only once, add <code>"loop": false</code> to that stream in <code>config.json</code>. To connect it to your own system, call the service package's HTTP API <code>POST /predict</code> and send the images one at a time; see step 10 of 14.3.
+<strong>I want to recognize all the images or videos in a folder</strong>: use batch recognition (14.5). Each video is watched once, and the screenshots are sorted by subfolder (such as order number). The service package is meant for long-running camera monitoring, so local videos loop by default; to play one only once, add <code>"loop": false</code> to that stream in <code>config.json</code>. To connect it to your own system, call the service package's HTTP API <code>POST /predict</code> and send the images one at a time; see step 10 of 14.3.
 </li></ul>
 <h2 id="s15"><span class="num">15</span> Send feedback</h2>
 <ol><li>
@@ -1600,163 +1546,6 @@ Describe the problem or suggestion.
 Click <strong>Send</strong>. Your description, screenshot, logs, app version and OS are sent to the developer. Your project images and annotations are never uploaded.
 </li></ol>
 <p>You can also open an issue in the GitHub repository.</p>
-<h2 id="s16"><span class="num">16</span> Xuntong AI guide</h2>
-<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) is an AI recognition platform. It has ready-made dedicated recognition models (waste sorting, hard hats, smoke and fire, etc.) and LLM recognition, and it can also host your own models, connect cameras and push alerts. With Wulabel connected to it, <strong>annotation, training, going live and field data</strong> form a closed loop. The earlier chapters cover its features here and there; this chapter brings them together.</p>
-<p>Where Xuntong AI is used in Wulabel:</p>
-<div class="tbl"><table><thead><tr>
-<th>Where</th><th>What it does</th><th>See</th>
-</tr></thead><tbody>
-<tr><td>Settings → Xuntong AI</td><td>Sign in, check your quota</td><td>16.1, 16.2</td></tr>
-<tr><td>Annotate → AI assist → Xuntong AI</td><td>Auto-label with dedicated models / LLM / project classes</td><td>16.3–16.5</td></tr>
-<tr><td>Annotate → AI assist → Recognition rules</td><td>Write recognition notes, chat with AI about how to recognize, sync to the platform</td><td>16.5</td></tr>
-<tr><td>Deploy → Export model → Upload to Xuntong AI platform</td><td>Put your trained model on the platform</td><td>16.6</td></tr>
-<tr><td>Data → More import options → Fetch alert images from Xuntong AI</td><td>Bring on-site false positives and missed detections back for annotation</td><td>16.7</td></tr>
-<tr><td>Collaborate → Online · Xuntong official relay</td><td>Let members on the internet join in</td><td>16.8</td></tr>
-</tbody></table></div>
-<h3 id="s16-1">16.1 Sign in</h3>
-<ol><li>
-Open <strong>Settings</strong> and click <strong>Sign in to Xuntong AI</strong> in the "Xuntong AI" section.
-</li><li>
-Your browser opens the Xuntong AI web page:
-<ul><li>
-Sign in first if you aren't already (the same way you normally sign in to Xuntong; verification code or SMS both work);
-</li><li>
-Check that the confirmation code on the page matches the one in the Wulabel dialog, then click <strong>Allow</strong>.
-</li></ul>
-</li><li>
-Back in Wulabel, after a few seconds it shows <strong>Signed in as</strong> with your account name and plan, remaining quota, and the recognition methods you can use.
-</li></ol>
-<p>Notes:</p>
-<ul><li>
-No need to create and copy an API key in the console: at sign-in, the platform issues a dedicated key for this computer, named "Wulabel · &lt;computer name&gt;". You can see it on the "API Key" page of the Xuntong console, and disable it there too.
-</li><li>
-Signing in again on the same computer replaces the old key automatically. Personal accounts can have up to 2 keys; when that's full, you can't click "Allow" on the web page. Disable an unused key in the console and try again.
-</li><li>
-If the browser didn't open: click <strong>Reopen</strong> in the dialog, or copy the address and open it yourself. The sign-in code is valid for 10 minutes.
-</li><li>
-<strong>Sign out</strong>: the key on this computer is deleted, and the key issued at sign-in is disabled on the platform.
-</li><li>
-If you already have an API key, or your Xuntong platform is self-hosted: click <strong>Advanced: enter an API key manually or a self-hosted platform address</strong>.
-</li></ul>
-<h3 id="s16-2">16.2 Quota and cost</h3>
-<ul><li>
-The Settings page shows how much of each quota is left and when it expires: LLM recognition, dedicated model recognition, custom model recognition, add-on packs and so on, depending on your plan.
-</li><li>
-How it's counted: recognizing one image counts as 1 image. Before batch pre-labeling, you'll see the total number of images; each round of chatting with AI about recognition rules counts as 1 image of LLM quota.
-</li><li>
-Only your own account's quota is used; when collaboration members chat with AI, it uses the host's quota (the host can turn off "Members can use AI assistance" on the Collaborate page).
-</li><li>
-When the quota runs out, you'll see "quota exceeded", and batch pre-labeling stops. Images already labeled are kept.
-</li></ul>
-<h3 id="s16-3">16.3 Choosing between the four recognition methods</h3>
-<p>Choose <strong>Xuntong AI</strong> in "AI assist" on the right of the Annotate page. The "Select a recognition model" drop-down has:</p>
-<div class="tbl"><table><thead><tr>
-<th>Recognition method</th><th>Good for</th><th>Speed</th><th>Quota</th>
-</tr></thead><tbody>
-<tr><td>Dedicated models (e.g. waste sorting, hard hats)</td><td>The project's classes match a ready-made platform model</td><td><strong>Fastest</strong>: 8 images per batch, two batches sent at a time</td><td>Dedicated model recognition</td></tr>
-<tr><td>Custom models you uploaded and enabled</td><td>Models you trained yourself and uploaded to the platform</td><td>Same as above</td><td>Custom model recognition</td></tr>
-<tr><td>Recognize by project classes (recommended)</td><td>No matching model on the platform; you only want the project's few classes</td><td>One image at a time, slower</td><td>LLM recognition</td></tr>
-<tr><td>General LLM recognition</td><td>Finding hazards by broad safety category (fire safety, electrical, sanitation, etc.)</td><td>One image at a time</td><td>LLM recognition</td></tr>
-</tbody></table></div>
-<p>It's simple: <strong>if there's a matching dedicated model, use it</strong> (fast and accurate); if not, use <strong>Recognize by project classes</strong> and write clear recognition notes for each class (16.5).</p>
-<h3 id="s16-4">16.4 Batch auto-labeling with a dedicated model</h3>
-<p>Using waste sorting as an example:</p>
-<ol><li>
-Create a detection project and import images. You don't have to create the classes first: when the model recognizes a class name (e.g. "Recyclables") that the project doesn't have, it's created automatically.
-</li><li>
-Open the Annotate page, choose <strong>Xuntong AI</strong> in "AI assist" on the right, and choose <strong>Waste sorting</strong> as the model.
-</li><li>
-Adjust <strong>Confidence</strong>: start with the default; raise it if there are too many boxes, lower it if a lot is missed.
-</li><li>
-Press <code>P</code> first to label the current image and see how it does. If you're happy, click <strong>Batch pre-label</strong>. It recognizes all "Unlabeled" images that have no annotations yet, batch by batch, with a progress bar.
-</li><li>
-Recognized boxes are dashed (source "Xuntong"). Check each image: delete the wrong boxes, drag the off ones into place, add what was missed, and press <code>Enter</code> (Done &amp; next).
-</li><li>
-To go even faster: after a few hundred images, train your own model with this data (Chapter 10) and pre-label locally from then on, without using quota.
-</li></ol>
-<p>If a batch hits "too many requests", it slows down and retries automatically without being charged twice; errors like quota exceeded or a model not enabled stop it and tell you how many images were labeled.</p>
-<h3 id="s16-5">16.5 Recognize by project classes and recognition rules</h3>
-<p>When there's no matching model on the platform, use "Recognize by project classes": the platform only looks for your project's classes, with class names matched exactly, and <strong>nothing outside the list is ever reported</strong>. How well it works depends on how clearly you state the rules.</p>
-<p><strong>Write recognition notes:</strong></p>
-<ol><li>
-Under the edit button next to a class, fill in the <strong>Recognition notes</strong>: what exactly this class means, and what does / doesn't count. For example:
-<ul><li>
-No helmet: a person without a helmet on; wearing a helmet without fastening the strap also counts; box only the head and upper body.
-</li><li>
-E-bike: two-wheeled electric bikes and scooters; bicycles and motorcycles don't count.
-</li></ul>
-</li><li>
-Or click <strong>Recognition rules</strong> next to the "AI assist" title, and under <strong>Current rules</strong> edit the <strong>Overall rules</strong> (apply to all classes, e.g. "Only look at the walkway in the lower half of the frame; ignore posters and anything on screens") and each class's notes in one place, then click <strong>Save rules</strong>.
-</li></ol>
-<p><strong>Chat with AI:</strong> if you're not sure how to write the rules, say it in plain words under <strong>Recognition rules → Chat with AI</strong>:</p>
-<ul><li>
-"A helmet with the strap undone still counts as no helmet"
-</li><li>
-"Reflective vests don't count as helmets"
-</li><li>
-"Why wasn't the person on the left of this image recognized?"
-</li></ul>
-<p>The current image is attached by default, and after replying, the AI tries recognizing this image with the new rules. When the AI suggests rule changes, it lists the details, and they're only saved when you click <strong>Apply these rules</strong>; if the trial recognition found something, click <strong>Add the trial boxes to this image</strong> to use them directly.</p>
-<p><strong>Sync to the Xuntong platform (optional):</strong> at the bottom of "Current rules", click <strong>Sync to Xuntong platform</strong> to store the rules on the platform. It's disabled by default, so the platform's current recognition is unaffected.</p>
-<p>To make the Xuntong platform's own recognition (snapshots, alert push) report only your project's classes, turn on <strong>Use these rules for platform recognition</strong>. Note: once on, recognition for your whole Xuntong account follows these rules; the scenes it applies to can be adjusted on the "Recognition rules" page of the Xuntong console.</p>
-<p>Once bound, every time you save or apply rules the content syncs automatically, but it won't change the on/off state or the scenes you set in the console. To stop syncing, click <strong>Unbind</strong>; the rules on the platform are not deleted.</p>
-<p><strong>Limits:</strong> up to 30 classes, with class names of at most 30 characters; overall rules up to 1000 characters, and each class's recognition notes up to 500 characters; each Xuntong account can have up to 20 rule sets.</p>
-<h3 id="s16-6">16.6 Upload your trained model to Xuntong</h3>
-<ol><li>
-Train an <strong>object detection</strong> model in Wulabel (Xuntong currently only accepts detection models).
-</li><li>
-Go to <strong>Deploy → Export model</strong>. Under "Upload to Xuntong AI platform" at the bottom, adjust the model name and click <strong>Upload</strong>. If ONNX hasn't been exported yet, it's exported automatically first; the recommended threshold from the Evaluate page is uploaded with it.
-</li><li>
-The platform takes a few seconds to a minute to validate it: it shows "Validating" → "Validated" (or "Validation failed" with the reason).
-</li><li>
-Click <strong>Open console</strong>, go to "Custom models", and click <strong>Enable</strong>. Once enabled, you can connect cameras and set up alerts on the platform, and you can also choose it from the model list on the Annotate page.
-</li><li>
-"Custom models on the platform" below lists the uploaded models, their validation status and whether they're enabled. Accounts without hosting can only hold 1 model; <strong>Delete</strong> the old one before uploading a new version. Model files can be up to 200 MB.
-</li></ol>
-<h3 id="s16-7">16.7 Fetch on-site alert images and keep improving</h3>
-<p>Once the model is live, the false positives and missed detections in on-site alert snapshots are exactly the data most worth adding:</p>
-<ol><li>
-<strong>Data → More import options → Fetch alert images from Xuntong AI</strong>.
-</li><li>
-Choose the time range (last 1 / 3 / 7 days), which model's alerts, and the maximum number of images. <strong>Use the platform's detected boxes as pre-labels</strong> is checked by default.
-</li><li>
-The fetched images are in the project's <code>images/xuntong_&lt;time&gt;/</code> folder, with dashed boxes (source "Xuntong").
-</li><li>
-Fix them one by one: delete false-positive boxes (for an image with no real objects, just press <span class="kbd">Enter</span> (Done) to keep it as a negative sample) and add what was missed.
-</li><li>
-Retrain, evaluate, and upload a new version to replace the old model on the platform.
-</li></ol>
-<p>Note: the platform keeps alert images for 7 days, so fetch regularly; only accounts with a push channel configured generate alert records.</p>
-<p>That's the closed loop: <strong>annotate → train → upload to Xuntong → on-site alerts → fetch back and fix → retrain</strong>, and the model keeps getting better the more it's used.</p>
-<h3 id="s16-8">16.8 Xuntong AI in collaboration</h3>
-<ul><li>
-<strong>Official relay</strong>: on the Collaborate page, choose <strong>Online · Xuntong official relay</strong> as the sharing method, and members on the internet connect through Xuntong's servers, with no server of your own needed. You must sign in to your Xuntong account first. Each account can run up to 3 shares at a time; images and annotations are forwarded through Xuntong's servers, not stored. For sensitive data, use LAN or a self-hosted relay.
-</li><li>
-<strong>What members can use</strong>: members can't use Xuntong AI pre-labeling directly (it would use your quota); with "Members can use AI assistance" turned on, members can open recognition rules and chat with the AI (using your quota). Whether they can edit the rules follows the "Members can add and edit classes" switch.
-</li></ul>
-<h3 id="s16-9">16.9 FAQ</h3>
-<ul><li>
-<strong>Nothing happens in the browser after clicking sign in</strong>: click <strong>Reopen</strong> in the dialog, or copy the address into your browser. Do the same if your work computer blocks opening the browser automatically.
-</li><li>
-<strong>Can't click "Allow" on the web page</strong>: the account has reached its key limit. Disable an unused key on the "API Key" page of the Xuntong console.
-</li><li>
-<strong>It shows "Connection failed"</strong>:
-<ul><li>
-Check the reason in the message;
-</li><li>
-For a manually entered key, check that it was copied in full (starts with <code>sk-live-</code>), is enabled in the console, and has no IP allowlist set (keys issued at sign-in have no allowlist);
-</li><li>
-You can also sign out and sign in again.
-</li></ul>
-</li><li>
-<strong>It says "quota exceeded or too many requests"</strong>: check your remaining quota on the Settings page; once the quota is used up, renew on Xuntong or buy an add-on pack. Batch labeling already throttles its own speed.
-</li><li>
-<strong>A dedicated model is missing from the model list</strong>: your account hasn't enabled it. Activate the matching plan on Xuntong AI.
-</li><li>
-<strong>Recognized class names differ from the project's</strong>: dedicated models use their own class names, and names the project doesn't have are created automatically. To keep names consistent, use "Recognize by project classes", or rename the class in the class editor after recognition.
-</li><li>
-<strong>Self-hosted Xuntong</strong>: under "Advanced" in Settings, enter your own platform address and API key.
-</li></ul>
 <h2 id="keys">Keyboard shortcuts</h2>
 <p><strong>General (Annotate page)</strong></p>
 <div class="tbl"><table><thead><tr>

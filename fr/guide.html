@@ -106,7 +106,7 @@
     <div class="t">Sommaire</div>
     <ol>
       <li><a href="#s1">Installation et premier lancement</a></li>
-      <li><a href="#s2">Paramètres : environnement d'entraînement, source de téléchargement, Xuntong AI</a></li>
+      <li><a href="#s2">Paramètres : environnement d'entraînement, source de téléchargement, plateforme IA</a></li>
       <li><a href="#s3">Créer et ouvrir un projet</a></li>
       <li><a href="#s4">Importer des données</a></li>
       <li><a href="#s5">Annotation</a></li>
@@ -120,14 +120,13 @@
       <li><a href="#s13">Exporter le jeu de données (avec anonymisation)</a></li>
       <li><a href="#s14">Déploiement</a></li>
       <li><a href="#s15">Signaler un problème</a></li>
-      <li><a href="#s16">Guide de Xuntong AI</a></li>
       <li><a href="#keys">Raccourcis clavier</a></li>
     </ol>
   </aside>
 
   <article class="doc">
     <h1>Guide d'utilisation</h1>
-    <p class="lead">Rédigé pas à pas selon le schéma « quelle page → où cliquer → quoi saisir → ce que vous voyez » : en le suivant, vous irez de zéro jusqu'au déploiement. Tout le parcours se fait hors ligne sur votre machine, et images et données ne quittent jamais votre ordinateur (sauf si vous choisissez vous-même l'annotation assistée « Xuntong AI » : les images sont alors envoyées à la plateforme Xuntong AI).</p>
+    <p class="lead">Rédigé pas à pas selon le schéma « quelle page → où cliquer → quoi saisir → ce que vous voyez » : en le suivant, vous irez de zéro jusqu'au déploiement. Tout le parcours se fait hors ligne sur votre machine, et images et données ne quittent jamais votre ordinateur (sauf si vous utilisez vous-même l'annotation assistée « Plateforme IA » : les images sont alors envoyées au fournisseur d'IA tierce que vous avez choisi).</p>
 
 <h2 id="s1"><span class="num">01</span> Installation et premier lancement</h2>
 <h3 id="s1-1">1.1 Télécharger et installer</h3>
@@ -163,10 +162,10 @@ Au premier lancement sur Mac, un message indique que le développeur ne peut pas
 <tr><td>Déploiement</td><td>Test en direct, export du modèle, package de service d'inférence, import du retour du terrain</td></tr>
 <tr><td>Vérification</td><td>Uniquement en travail d'équipe : filtrer par membre et par état, valider ou rejeter par lot, échantillonnage</td></tr>
 <tr><td>Collaborer</td><td>Collaboration en direct : lancer le partage (réseau local / en ligne), membres, attribution des tâches, statistiques de progression</td></tr>
-<tr><td>Paramètres</td><td>Installer l'environnement d'entraînement, source de téléchargement, Xuntong AI</td></tr>
+<tr><td>Paramètres</td><td>Installer l'environnement d'entraînement, source de téléchargement, plateforme IA (IA tierce)</td></tr>
 </tbody></table></div>
 <p>En haut à droite se trouvent les boutons <strong>Commentaires</strong> et <strong>Fermer le projet</strong>.</p>
-<h2 id="s2"><span class="num">02</span> Paramètres : environnement d'entraînement, source de téléchargement, Xuntong AI</h2>
+<h2 id="s2"><span class="num">02</span> Paramètres : environnement d'entraînement, source de téléchargement, plateforme IA</h2>
 <p>Si vous faites seulement de l'annotation, de l'import et de l'export, sans entraînement, vous pouvez sauter ce chapitre pour l'instant.</p>
 <h3 id="s2-1">2.1 Installer l'environnement d'entraînement en un clic</h3>
 <ol><li>
@@ -221,20 +220,29 @@ Si vous choisissez « Miroirs en Chine », les modèles d'assistance comme SAM e
 </li><li>
 uv (l'outil qui installe Python) et ffmpeg (pour extraire les images des vidéos) sont normalement téléchargés automatiquement. Si ce téléchargement échoue, installez-les vous-même puis indiquez leur emplacement dans « uv et ffmpeg (avancé) ».
 </li></ol>
-<h3 id="s2-3">2.3 Xuntong AI (facultatif)</h3>
-<p>Nécessaire uniquement si vous voulez annoter automatiquement avec les modèles de la plateforme Xuntong AI, y envoyer des modèles, récupérer des images d'alerte, ou collaborer en ligne via le « Relais officiel Xuntong » :</p>
+<h3 id="s2-3">2.3 Plateforme IA : IA tierce (facultatif)</h3>
+<p>Nécessaire uniquement si vous voulez qu'un grand modèle d'IA en ligne annote automatiquement pour vous. Vous saisissez votre propre clé API, sans créer de compte Wulabel ; si vous ne remplissez rien, les autres fonctions ne sont pas affectées.</p>
+<p><strong>IA tierce</strong> (Qwen, Doubao, Gemini, OpenAI, Ollama en local, etc.) :</p>
 <ol><li>
-Dans la section « Xuntong AI », cliquez sur <strong>Se connecter au compte Xuntong AI</strong>.
+Dans la section « IA tierce », cliquez sur <strong>Ajouter un service</strong> et choisissez un fournisseur. L'adresse de l'API, le nom du modèle et le format de boîte sont remplis automatiquement selon le fournisseur :
+<div class="tbl"><table><thead><tr>
+<th>Fournisseur</th><th>Adresse de l'API</th><th>Modèle par défaut</th><th>Format de boîte</th>
+</tr></thead><tbody>
+<tr><td>Qwen (Alibaba Cloud)</td><td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td><td>qwen3-vl-plus</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Doubao (Volcengine Ark)</td><td><code>https://ark.cn-beijing.volces.com/api/v3</code></td><td>À saisir : un modèle de vision activé dans Ark</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Gemini</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td><td>gemini-2.5-flash</td><td>[y1, x1, y2, x2], 0–1000</td></tr>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td><td>gpt-4.1-mini</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Ollama (local)</td><td><code>http://localhost:11434/v1</code></td><td>qwen3-vl:8b</td><td>[x1, y1, x2, y2], 0–1000</td></tr>
+<tr><td>Autres</td><td>Toute API compatible OpenAI, jusqu'au niveau <code>/v1</code></td><td>À saisir</td><td>Selon le modèle</td></tr>
+</tbody></table></div>
 </li><li>
-Le navigateur ouvre la page web de Xuntong AI : connectez-vous si ce n'est pas déjà fait (comme d'habitude sur Xuntong), vérifiez que le code de confirmation de la page est le même que celui affiché dans Wulabel, puis cliquez sur <strong>Autoriser</strong>.
+Saisissez la <strong>clé API</strong> (à créer dans la console du fournisseur ; inutile pour Ollama en local). Vous pouvez remplacer le nom du modèle par un autre modèle capable de lire des images auquel vous avez accès.
 </li><li>
-Revenez dans Wulabel : après quelques secondes, l'état <strong>Connecté en tant que</strong> s'affiche avec le nom du compte, le forfait, le quota restant et les méthodes de reconnaissance disponibles (reconnaître par classes du projet, modèles dédiés activés sur la plateforme, reconnaissance générale par grand modèle). Aucune clé à copier-coller.
+Cliquez sur <strong>Tester la connexion</strong> : si le modèle répond par une phrase, la connexion fonctionne ; cliquez ensuite sur <strong>Enregistrer</strong>. Vous pouvez en ajouter plusieurs et passer de l'un à l'autre à tout moment pendant l'annotation.
 </li><li>
-Si le navigateur ne s'ouvre pas tout seul, cliquez sur <strong>Rouvrir</strong>, ou copiez l'adresse affichée dans la fenêtre et ouvrez-la vous-même.
-</li><li>
-<strong>Se déconnecter</strong> : la clé de cet ordinateur est supprimée, et la clé créée automatiquement à la connexion est révoquée sur la plateforme.
+Le <strong>format de boîte</strong> doit correspondre au modèle : pour les modèles Qwen 2.5 (qwen-vl-max, qwen2.5-vl-…), choisissez <strong>Coordonnées en pixels</strong> ; pour Gemini, [y1, x1, y2, x2] ; pour Qwen 3, Doubao, etc., gardez le format par défaut [x1, y1, x2, y2]. Si toutes les boîtes sont décalées ou si x et y semblent inversés, essayez-en un autre.
 </li></ol>
-<p>Si vous avez déjà une clé API, ou si Xuntong est auto-hébergé, cliquez sur <strong>Avancé : saisir une clé API à la main ou l'adresse d'une plateforme auto-hébergée</strong>, remplissez les champs, puis cliquez sur <strong>Enregistrer et tester la connexion</strong>. L'état de la connexion reste affiché dans cette section.</p>
+<p>À savoir : les images sont envoyées au fournisseur choisi et facturées à ses tarifs ; Wulabel n'intervient pas. La précision des boîtes dépend du modèle : les modèles de vision de Qwen, Gemini et Doubao tracent des boîtes assez précises ; la série GPT reconnaît bien les objets, mais ses boîtes sont souvent décalées, elle convient donc pour un premier passage grossier à corriger à la main. Avec Ollama en local, les images ne quittent pas votre ordinateur, mais il faut une carte graphique, et la vitesse dépend de votre matériel.</p>
 <h3 id="s2-4">2.4 Utiliser un environnement Python existant (avancé)</h3>
 <p>Si vous avez déjà un environnement Python avec PyTorch, vous pouvez éviter un nouveau téléchargement :</p>
 <ol><li>
@@ -249,14 +257,12 @@ Pour revenir à l'environnement du logiciel : videz le chemin, puis enregistrez.
 <h3 id="s2-5">2.5 Rechercher des mises à jour</h3>
 <p>Au démarrage, le logiciel vérifie une fois s'il existe une nouvelle version ; si c'est le cas, une notification s'affiche en bas à droite. Cliquez sur <strong>Mettre à jour</strong> : le logiciel télécharge la nouvelle version en arrière-plan, la vérifie, l'installe, puis redémarre tout seul, sans aucun clic de votre part (sous Windows, seule une barre de progression d'installation s'affiche ; sous Linux avec le .deb, la mise à jour automatique fonctionne aussi depuis la v0.4.2, mais il faudra peut-être saisir une fois le mot de passe système). Vos projets et vos données sont conservés (depuis la v0.4.1). Vous pouvez aussi cliquer sur « Télécharger » pour ouvrir la page de téléchargement. Pour ne plus voir la notification d'une version, cliquez sur « Ne plus me rappeler cette version ». Si vous lancez la mise à jour pendant un entraînement, l'installation de l'environnement d'entraînement, un test en direct ou une collaboration, ces tâches sont d'abord listées et vous pouvez choisir <strong>Plus tard</strong>. Pendant le téléchargement de la mise à jour, vous pouvez fermer la boîte de dialogue : le téléchargement continue en arrière-plan et la mise à jour s'installe automatiquement une fois terminée. Vous pouvez aussi cliquer manuellement sur <strong>Rechercher des mises à jour</strong> dans « À propos et mises à jour », tout en bas de la page Paramètres.</p>
 <p>La recherche de mises à jour envoie uniquement la version du logiciel, le type de système et un identifiant anonyme aléatoire, pour estimer à peu près le nombre d'utilisateurs. Aucune image, aucun projet ni aucune information personnelle n'est envoyé. Si vous ne voulez pas de vérification en ligne, désactivez <strong>Vérifier les mises à jour au démarrage</strong> dans « À propos et mises à jour ».</p>
-<h3 id="s2-6">2.6 Langue, apparence et l'interrupteur Xuntong AI</h3>
+<h3 id="s2-6">2.6 Langue et apparence</h3>
 <p>En haut de la page Paramètres, vous pouvez modifier :</p>
 <ul><li>
 <strong>语言 / Language</strong> (depuis la v0.5.0) : l'interface est disponible en 简体中文, 繁體中文, English, 日本語, 한국어, Español, Português, Русский, Deutsch, Français, Tiếng Việt, Bahasa Indonesia. Par défaut, <strong>Selon le système</strong> est choisi (chinois sur un système chinois, anglais pour les langues non incluses) ; l'interface se recharge après un changement. Les journaux d'entraînement, les messages d'erreur, les rapports et les instructions du package de service d'inférence utilisent aussi cette langue.
 </li><li>
 <strong>Apparence</strong> (depuis la v0.5.1) : <strong>Selon le système</strong>, <strong>Clair</strong> ou <strong>Sombre</strong>. Par défaut, elle suit le mode clair ou sombre du système. Les zones d'image, comme le canevas d'annotation et l'aperçu, restent toujours sombres pour bien voir les images.
-</li><li>
-<strong>Interrupteur Xuntong AI</strong> (depuis la v0.5.2) : l'interrupteur en haut à droite de la carte « Xuntong AI ». Il est activé par défaut en chinois simplifié et désactivé dans les autres langues. Désactivé, il masque Xuntong AI et les règles de reconnaissance dans Annotation, la récupération d'images d'alerte dans Données, l'envoi vers Xuntong dans Déploiement et le relais officiel Xuntong dans Collaborer ; activez-le si besoin.
 </li></ul>
 <h2 id="s3"><span class="num">03</span> Créer et ouvrir un projet</h2>
 <p><strong>Un projet n'est qu'un dossier</strong> : les images (copiées), les annotations, les modèles et l'historique d'entraînement s'y trouvent. Copiez le dossier entier sur un autre ordinateur et il s'ouvre directement.</p>
@@ -480,21 +486,6 @@ Traitement :
 <strong>Supprimer</strong> : les supprime directement.
 </li></ul>
 </li></ol>
-<h3 id="s4-7">4.7 Récupérer les images d'alerte depuis Xuntong AI</h3>
-<p>Une fois un modèle déployé sur la plateforme Xuntong AI, les captures d'alerte du terrain (surtout les faux positifs et faux négatifs) sont justement les données les plus utiles à ajouter :</p>
-<ol><li>
-Configurez d'abord Xuntong AI dans <strong>Paramètres</strong> (voir 2.3).
-</li><li>
-Dans la page <strong>Données</strong>, cliquez sur <strong>Autres imports → Récupérer les images d'alerte depuis Xuntong AI</strong>.
-</li><li>
-Choisissez la période (1 / 3 / 7 derniers jours ; la plateforme conserve les images d'alerte 7 jours, pensez à les récupérer régulièrement), le modèle (tous ou un seul) et <strong>N images au plus</strong>. Seuls les comptes Xuntong avec un canal d'envoi configuré produisent des enregistrements d'alerte.
-</li><li>
-<strong>Utiliser les boîtes détectées par la plateforme comme pré-annotations</strong> est coché par défaut : elles sont associées aux classes du projet par nom, et les classes absentes sont créées.
-</li><li>
-Cliquez sur <strong>Lancer la récupération</strong>. Les images sont stockées dans le dossier <code>images/xuntong_&lt;heure&gt;/</code> du projet, et les boîtes détectées s'affichent en pointillés (source « Xuntong »).
-</li><li>
-Vérifiez dans la page Annotation : supprimez les boîtes des faux positifs (pour une image sans objet, appuyez directement sur <span class="kbd">Enter</span> pour la terminer : elle servira d'échantillon négatif), ajoutez les objets manqués, puis réentraînez.
-</li></ol>
 <h2 id="s5"><span class="num">05</span> Annotation</h2>
 <p>Cliquez sur <strong>Annotation</strong> à gauche.</p>
 <h3 id="s5-1">5.1 Découvrir la page Annotation</h3>
@@ -524,7 +515,7 @@ changer son nom et sa couleur ;
 </li><li>
 saisir une <strong>invite en anglais</strong> (pour l'annotation automatique « Invite textuelle » ; plusieurs termes séparés par des virgules, par exemple <code>helmet, hard hat</code>) ;
 </li><li>
-saisir des <strong>consignes de reconnaissance</strong> (pour « Reconnaître par classes du projet » de Xuntong AI : ce que désigne précisément cette classe, ce qui compte ou non, par exemple « une personne sans casque ; un casque porté sans la jugulaire attachée compte aussi ») ;
+saisir des <strong>consignes de reconnaissance</strong> (pour la reconnaissance via la plateforme IA : ce que désigne précisément cette classe, ce qui compte ou non, par exemple « une personne sans casque ; un casque porté sans la jugulaire attachée compte aussi ») ;
 </li><li>
 supprimer la classe. Si la classe a déjà des annotations, vous pouvez choisir une autre classe dans « Fusionner dans… » : les annotations passent à cette classe et ne sont pas perdues (pratique quand une classe a été mal choisie ou que vous voulez fusionner deux classes). Sans choix, la classe est supprimée directement, avec ses annotations.
 </li></ul>
@@ -721,50 +712,30 @@ Gardez les cadres d'exemple serrés autour de l'objet, sans trop de fond ; les t
 </li><li>
 Les exemples ne sont pas des annotations et ne servent pas à l'entraînement ; après P, l'objet de l'exemple reçoit une pré-annotation, il suffit de la confirmer.
 </li></ul>
-<h3 id="s6-4">6.4 Xuntong AI</h3>
-<p>(Pour l'utilisation complète de Xuntong AI, voir le chapitre 16.)</p>
+<h3 id="s6-4">6.4 Plateforme IA : IA tierce</h3>
+<p>Annoter avec un grand modèle d'IA en ligne : Qwen, Doubao, Gemini, OpenAI, Ollama en local, etc. (API compatible OpenAI).</p>
 <ol><li>
-Configurez d'abord Xuntong AI dans <strong>Paramètres</strong> (voir 2.3).
+Dans <strong>Paramètres → IA tierce</strong>, ajoutez d'abord un service et saisissez sa clé API (voir 2.3).
 </li><li>
-Dans « Assistance IA », choisissez <strong>Xuntong AI</strong>, puis dans « Sélectionner un modèle de reconnaissance » :
-<ul><li>
-<strong>Reconnaître par classes du projet (recommandé)</strong> : cherche uniquement les classes du projet, avec leurs noms exacts, en suivant les consignes de reconnaissance de chaque classe et les règles générales ; il ne détecte pas ce dont vous n'avez pas besoin ;
+Dans « Assistance IA », choisissez <strong>Plateforme IA</strong>, puis, dans « Sélectionner un modèle de reconnaissance », le service ajouté dans les paramètres. Wulabel envoie l'image, les classes du projet et leurs consignes de reconnaissance au grand modèle, qui trace les boîtes par classe et ne reconnaît que les classes du projet.
 </li><li>
-un <strong>modèle dédié</strong> activé sur la plateforme ;
+Essayez d'abord sur une image avec <span class="kbd">P</span> pour voir si les boîtes sont justes, puis, si le résultat vous convient, cliquez sur <strong>Pré-annotation par lot</strong>. Le traitement par lot envoie les images une par une : c'est assez lent quand il y en a beaucoup, et vous pouvez arrêter à tout moment.
 </li><li>
-<strong>Reconnaissance générale par grand modèle</strong> : cherche par catégorie de risque de sécurité (incendie, électricité, hygiène, etc.).
-</li></ul>
+Coût : un appel par image, facturé aux tarifs du fournisseur ; un avertissement s'affiche avant tout traitement par lot.
 </li><li>
-Cliquez sur <strong>Annoter cette image (P)</strong> ou sur <strong>Pré-annotation par lot</strong>. La pré-annotation par lot avec un modèle dédié (par exemple tri des déchets) est très rapide : lots de 8 images, deux lots envoyés en parallèle. Le grand modèle et la reconnaissance par classes du projet traitent les images une par une, plus lentement.
-</li><li>
-Xuntong AI compte 1 appel par image, décompté du forfait de votre compte ; un avertissement s'affiche avant un traitement par lot.
+Si les boîtes ne sont pas justes : rédigez des <strong>consignes de reconnaissance</strong> plus claires pour les classes (6.5), passez à un modèle qui trace des boîtes plus précises, ou vérifiez le <strong>format de boîte</strong> dans les paramètres. Les grands modèles ne donnent pas de score fiable : la confiance sert surtout à écarter les boîtes dont le modèle lui-même se dit peu sûr.
 </li></ol>
-<h3 id="s6-5">6.5 Règles de reconnaissance : dire à l'IA comment reconnaître</h3>
-<p>Avec un simple nom de classe, l'IA ne sait pas toujours ce que vous voulez exactement. Vous pouvez écrire des règles claires, ou en discuter directement avec l'IA :</p>
+<h3 id="s6-5">6.5 Règles de reconnaissance</h3>
+<p>Avec un simple nom de classe, l'IA ne sait pas toujours ce que vous voulez exactement. Écrivez des règles claires : lors de la reconnaissance via la plateforme IA, elles sont envoyées au grand modèle avec l'image :</p>
 <ol><li>
 Cliquez sur <strong>Règles de reconnaissance</strong> à côté du titre « Assistance IA » : le panneau des règles s'ouvre à droite.
 </li><li>
-<strong>Discuter avec l'IA</strong> : expliquez simplement comment reconnaître, par exemple « un casque porté sans la jugulaire attachée compte comme sans casque », « les gilets réfléchissants ne comptent pas », « ne regarder que l'allée dans la moitié basse de l'image ». Vous pouvez aussi demander « pourquoi la personne à gauche n'a-t-elle pas été reconnue ? ».
-<ul><li>
-<strong>Joindre l'image actuelle</strong> est coché par défaut : l'IA essaie la reconnaissance sur cette image avec les nouvelles règles.
+Modifiez les <strong>Règles générales</strong> (valables pour toutes les classes, par exemple « ne regarder que l'allée dans la moitié basse de l'image, ignorer les affiches et le contenu des écrans ») et les <strong>Consignes de reconnaissance par classe</strong> (ce que désigne précisément cette classe, ce qui compte ou non, par exemple « un casque porté sans la jugulaire attachée compte comme sans casque », « les gilets réfléchissants ne comptent pas »), puis cliquez sur <strong>Enregistrer les règles</strong>.
 </li><li>
-Si l'IA propose de modifier les règles après sa réponse, « L'IA suggère de mettre à jour les règles » s'affiche avec le détail ; elles ne sont enregistrées que si vous cliquez sur <strong>Appliquer ces règles</strong>.
-</li><li>
-Si l'essai de reconnaissance donne des résultats, cliquez sur <strong>Ajouter les N boîtes de l'essai à cette image</strong> pour les utiliser directement comme pré-annotations.
-</li><li>
-<code>Ctrl+Enter</code> pour envoyer. Chaque échange consomme du quota Xuntong AI.
-</li></ul>
-</li><li>
-<strong>Règles actuelles</strong> : vous pouvez modifier directement les <strong>Règles générales</strong> (valables pour toutes les classes) et les <strong>Consignes de reconnaissance par classe</strong>, puis cliquer sur <strong>Enregistrer les règles</strong>.
-</li><li>
-Ensuite, la pré-annotation Xuntong AI « Reconnaître par classes du projet » suit ces règles.
-</li><li>
-(Facultatif) Tout en bas des « Règles actuelles », cliquez sur <strong>Synchroniser avec la plateforme Xuntong</strong> : les classes et les règles sont enregistrées sur la plateforme Xuntong. Elles sont <strong>désactivées</strong> par défaut et n'affectent pas la reconnaissance actuelle de la plateforme. Une fois liées, chaque enregistrement ou application des règles synchronise automatiquement le contenu (sans changer l'activation ni les scènes que vous avez réglées dans la console Xuntong).
-</li><li>
-Pour que la reconnaissance propre de la plateforme Xuntong (assistant de capture, envoi d'alertes) ne signale aussi que vos classes, activez <strong>Utiliser ces règles pour la reconnaissance de la plateforme</strong>. Attention : une fois activé, toute la reconnaissance du compte Xuntong suit les classes de ce projet ; les scènes concernées se règlent dans « Règles de reconnaissance » de la console Xuntong. Pour arrêter la synchronisation, cliquez sur <strong>Délier</strong> (les règles sur la plateforme ne sont pas supprimées). Chaque compte Xuntong peut avoir au plus 20 jeux de règles.
+Ensuite, la pré-annotation via la plateforme IA suit ces règles.
 </li></ol>
-<p>Limites : la reconnaissance par classes du projet accepte au plus 30 classes, avec des noms de 30 caractères au plus ; les règles générales font au plus 1 000 caractères, et les consignes de chaque classe au plus 500 caractères.</p>
-<p>En collaboration, les membres peuvent aussi ouvrir les règles de reconnaissance et discuter avec l'IA (si l'hôte a autorisé l'assistance IA, c'est le quota de l'hôte qui est utilisé) ; le droit de modifier les règles suit l'option « Les membres peuvent ajouter et modifier des classes ».</p>
+<p>Limites : les règles générales font au plus 1 000 caractères, et les consignes de chaque classe au plus 500 caractères.</p>
+<p>En collaboration, les membres peuvent aussi ouvrir les règles de reconnaissance ; le droit de les modifier suit l'option « Les membres peuvent ajouter et modifier des classes ».</p>
 <h3 id="s6-6">6.6 Vérifier les résultats de l'assistance</h3>
 <p>Les boîtes et contours produits par l'IA s'affichent <strong>en pointillés</strong>. Vérifiez-les : supprimez les erreurs, redressez les boîtes décalées, ajoutez les objets manqués, puis appuyez sur <span class="kbd">Enter</span> (Terminer et suivante).</p>
 <h2 id="s7"><span class="num">07</span> Diagnostic des données</h2>
@@ -859,15 +830,13 @@ Dans « Partage », choisissez le mode de partage :
 <strong>Réseau local</strong> : les membres sont sur le même réseau d'entreprise ou le même Wi-Fi que vous. C'est le plus rapide, et les données ne quittent pas l'entreprise.
 </li><li>
 <strong>En ligne · Relais auto-hébergé</strong> : les membres sont sur Internet (sous-traitants, télétravail). Il vous faut un serveur cloud à vous avec le service relais Wulabel installé (instructions de déploiement dans le dossier <code>relay/</code> du dépôt) ; saisissez l'<strong>Adresse du relais</strong> et le <strong>Secret</strong>. Les données ne passent que par votre propre serveur.
-</li><li>
-<strong>En ligne · Relais officiel Xuntong</strong> : pour des membres sur Internet quand vous n'avez pas de serveur. Votre clé API Xuntong sert à vous connecter au serveur relais de Xuntong. Les images et annotations transitent par les serveurs de Xuntong (simple relais, sans stockage) ; pour des données sensibles, utilisez l'un des deux premiers modes.
 </li></ul>
 </li><li>
 Saisissez <strong>Votre nom</strong> (le nom de l'hôte que voient les membres). Le <strong>Port</strong> n'a généralement pas besoin d'être changé (8765 par défaut).
 </li><li>
 Options :
 <ul><li>
-<strong>Les membres peuvent utiliser l'assistance IA</strong> : sélection intelligente SAM, pré-annotation par modèle et invites textuelles tournent sur votre ordinateur ; discuter des règles de reconnaissance avec l'IA consomme votre quota Xuntong.
+<strong>Les membres peuvent utiliser l'assistance IA</strong> : sélection intelligente SAM, pré-annotation par modèle, invite textuelle, invite par image ; tout est calculé sur votre ordinateur.
 </li><li>
 <strong>Les membres peuvent ajouter et modifier des classes et des consignes de reconnaissance</strong> : la suppression d'une classe efface toutes ses annotations, vous seul pouvez le faire.
 </li><li>
@@ -982,18 +951,18 @@ Le logiciel tire au hasard ce nombre d'images parmi ses images en attente de vé
 </li><li>
 <strong>Journal d'activité</strong> : qui s'est connecté, a envoyé, vérifié, rejeté, modifié une classe ou attribué des tâches, et quand. Cliquez sur un numéro d'image pour y aller. Cochez <strong>Inclure chaque enregistrement automatique</strong> pour plus de détails.
 </li></ul>
-<h3 id="s9-6">9.6 Quel mode de partage choisir</h3>
+<h3 id="s9-6">9.6 Lequel des deux modes de partage choisir</h3>
 <div class="tbl"><table><thead><tr>
-<th></th><th>Réseau local</th><th>En ligne · Relais auto-hébergé</th><th>En ligne · Relais officiel Xuntong</th>
+<th></th><th>Réseau local</th><th>En ligne · Relais auto-hébergé</th>
 </tr></thead><tbody>
-<tr><td>Usage</td><td>Même réseau d'entreprise, même Wi-Fi</td><td>Sous-traitance, télétravail, avec votre propre serveur cloud</td><td>Sous-traitance, télétravail, sans serveur</td></tr>
-<tr><td>Adresse des membres</td><td><code>http://IP-de-votre-ordinateur:8765/</code></td><td><code>https://votre-relais/s/identifiant/</code></td><td><code>https://xuntongai.com/wulabel-relay/s/identifiant/</code></td></tr>
-<tr><td>Vitesse</td><td>La plus rapide</td><td>Selon la bande passante du serveur</td><td>Selon la bande passante des serveurs Xuntong</td></tr>
-<tr><td>Chemin des données</td><td>Uniquement le réseau interne de l'entreprise</td><td>Votre propre serveur (simple relais, sans stockage)</td><td>Les serveurs Xuntong (simple relais, sans stockage)</td></tr>
-<tr><td>À prévoir</td><td>Rien</td><td>Un serveur cloud, avec le service relais installé selon <code>relay/README.md</code></td><td>Un compte Xuntong AI (connexion dans Paramètres)</td></tr>
+<tr><td>Usage</td><td>Même réseau d'entreprise, même Wi-Fi</td><td>Sous-traitance, télétravail, avec votre propre serveur cloud</td></tr>
+<tr><td>Adresse des membres</td><td><code>http://IP-de-votre-ordinateur:8765/</code></td><td><code>https://votre-relais/s/identifiant/</code></td></tr>
+<tr><td>Vitesse</td><td>La plus rapide</td><td>Selon la bande passante du serveur</td></tr>
+<tr><td>Chemin des données</td><td>Uniquement le réseau interne de l'entreprise</td><td>Votre propre serveur (simple relais, sans stockage)</td></tr>
+<tr><td>À prévoir</td><td>Rien</td><td>Un serveur cloud, avec le service relais installé selon <code>relay/README.md</code></td></tr>
 </tbody></table></div>
 <ul><li>
-Dans les trois modes, les images et annotations ne sont stockées que sur votre ordinateur ; le serveur relais se contente de les transmettre.
+Dans les deux modes, les images et annotations ne sont stockées que sur votre ordinateur ; le serveur relais se contente de les transmettre.
 </li><li>
 En mode en ligne, l'identifiant de partage ne change pas : la prochaine fois, l'adresse sera la même, les membres n'ont qu'à l'enregistrer dans leurs favoris.
 </li><li>
@@ -1010,8 +979,7 @@ Votre ordinateur doit rester allumé et Wulabel doit garder la collaboration act
 <tr><td>Ajouter et modifier des classes et des consignes de reconnaissance</td><td>✓</td><td>Selon l'option « Les membres peuvent ajouter et modifier des classes »</td><td>Selon l'option</td></tr>
 <tr><td>Supprimer des classes</td><td>✓</td><td></td><td></td></tr>
 <tr><td>SAM, pré-annotation par modèle, invite textuelle</td><td>✓</td><td>Selon l'option « Les membres peuvent utiliser l'assistance IA » (calcul sur votre ordinateur)</td><td>Selon l'option</td></tr>
-<tr><td>Pré-annotation Xuntong AI</td><td>✓</td><td></td><td></td></tr>
-<tr><td>Discuter des règles de reconnaissance avec l'IA</td><td>✓</td><td>Selon l'option « Assistance IA » (avec votre quota Xuntong)</td><td>Selon l'option</td></tr>
+<tr><td>Pré-annotation via la plateforme IA (IA tierce)</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Attribuer des tâches, gérer les membres, statistiques</td><td>✓</td><td></td><td></td></tr>
 <tr><td>Importer, exporter, entraîner, déployer, diagnostiquer</td><td>✓</td><td></td><td></td></tr>
 </tbody></table></div>
@@ -1019,11 +987,11 @@ Votre ordinateur doit rester allumé et Wulabel doit garder la collaboration act
 <h3 id="s9-8">9.8 Un exemple complet</h3>
 <p>Exemple : « une équipe de sous-traitants annote 2 000 images de tri des déchets, et votre équipe les vérifie » :</p>
 <ol><li>
-<strong>Préparer</strong> : dans Wulabel, créez un projet de détection, importez les 2 000 images et ajoutez les classes à droite (Recyclables, Déchets alimentaires, Déchets dangereux, Autres déchets). Vous pouvez d'abord lancer une pré-annotation par lot avec un modèle dédié de Xuntong AI (voir 16.4) : les annotateurs n'auront plus qu'à corriger, ce qui va beaucoup plus vite.
+<strong>Préparer</strong> : dans Wulabel, créez un projet de détection, importez les 2 000 images et ajoutez les classes à droite (Recyclables, Déchets alimentaires, Déchets dangereux, Autres déchets). Vous pouvez d'abord lancer une pré-annotation par lot avec la plateforme IA ou avec un modèle que vous avez entraîné (voir 6.4 et le chapitre 12) : les annotateurs n'auront plus qu'à corriger, ce qui va beaucoup plus vite.
 </li><li>
 <strong>Ajouter les membres</strong> : dans la page « Collaborer », ajoutez 3 annotateurs (les sous-traitants Marie, Pierre et Julie) et 1 vérificateur (Lucas, de votre équipe), puis envoyez à chacun ses identifiants.
 </li><li>
-<strong>Lancer la collaboration</strong> : choisissez « En ligne · Relais officiel Xuntong » (ou un relais auto-hébergé), cochez le « Filigrane », lancez, puis envoyez l'adresse Internet aux 4 personnes.
+<strong>Lancer la collaboration</strong> : choisissez « En ligne · Relais auto-hébergé », cochez le « Filigrane », lancez, puis envoyez l'adresse Internet aux 4 personnes.
 </li><li>
 <strong>Attribuer</strong> : sélectionnez tous les annotateurs, portée « Images non annotées pas encore attribuées », sans nombre par personne, cliquez sur Attribuer : environ 666 images chacun.
 </li><li>
@@ -1050,12 +1018,7 @@ si le port est déjà utilisé, prenez-en un autre, par exemple 8766.
 </li><li>
 <strong>Un membre voit « Le Wulabel de l'hôte est actuellement hors ligne »</strong> : votre Wulabel n'a pas la collaboration active, votre ordinateur est en veille, ou le réseau est coupé. Relancez la collaboration, puis demandez-lui d'actualiser la page.
 </li><li>
-<strong>L'adresse Internet affiche sans fin « Connexion au serveur relais… »</strong> :
-<ul><li>
-relais auto-hébergé : vérifiez que l'adresse et le secret sont les mêmes qu'au déploiement ;
-</li><li>
-relais officiel : vérifiez que vous êtes connecté au compte Xuntong AI.
-</li></ul>
+<strong>L'adresse Internet affiche sans fin « Connexion au serveur relais… »</strong> : vérifiez que l'adresse du relais et le secret sont les mêmes qu'au déploiement, et que le service relais est bien en marche.
 </li><li>
 <strong>Un membre voit le message « cette image ne vous est pas attribuée »</strong> : un annotateur ne peut ouvrir que les images qui lui sont attribuées. Demandez à l'administrateur de la lui attribuer, ou confiez-la à quelqu'un d'autre.
 </li><li>
@@ -1150,7 +1113,7 @@ Cliquez sur <strong>Fusionner</strong> ; la progression de la fusion s'affiche e
 <tr><td>Détection</td><td>YOLO12, YOLOv10, YOLOv9, YOLOv5u, RT-DETR</td><td>Modèles Ultralytics (YOLOv9 existe aussi en segmentation) ; voir 10.7</td></tr>
 </tbody></table></div>
 <h3 id="s10-2">10.2 Modèles YOLOX</h3>
-<p>YOLOX est une série de modèles de détection YOLO publiée en open source par Megvii (Apache-2.0, utilisable sans souci dans un produit commercial). C'est la même série que les modèles dédiés de la plateforme Xuntong AI.</p>
+<p>YOLOX est une série de modèles de détection YOLO publiée en open source par Megvii (Apache-2.0, utilisable sans souci dans un produit commercial).</p>
 <ul><li>
 <strong>Poids pré-entraînés</strong> : au premier entraînement, les poids officiels pré-entraînés sur COCO sont téléchargés automatiquement (Nano environ 8 Mo, S environ 70 Mo, L environ 430 Mo), d'abord depuis le site officiel, puis depuis GitHub en cas d'échec ; ensuite, inutile de les retélécharger.
 </li><li>
@@ -1162,9 +1125,9 @@ Cliquez sur <strong>Fusionner</strong> ; la progression de la fusion s'affiche e
 </li><li>
 <strong>Taille d'entrée</strong> : 416 par défaut pour Nano et Tiny, 640 pour S, M et L ; modifiable, arrondie à un multiple de 32.
 </li><li>
-<strong>YOLOX ou YOLOv8 / 11 ?</strong> Les deux peuvent être entraînés. YOLOX est sous Apache-2.0, comme Wulabel : le modèle entraîné peut aller dans n'importe quel produit et peut aussi être envoyé vers Xuntong. YOLOv8 / 11 et les autres modèles Ultralytics sont sous AGPL-3.0 : aucune restriction pour un usage personnel ou interne à l'entreprise, mais pour intégrer le modèle dans un produit propriétaire vendu à des tiers, il faut acheter une licence à Ultralytics ; voir 10.7.
+<strong>YOLOX ou YOLOv8 / 11 ?</strong> Les deux peuvent être entraînés. YOLOX est sous Apache-2.0, comme Wulabel : le modèle entraîné peut aller dans n'importe quel produit. YOLOv8 / 11 et les autres modèles Ultralytics sont sous AGPL-3.0 : aucune restriction pour un usage personnel ou interne à l'entreprise, mais pour intégrer le modèle dans un produit propriétaire vendu à des tiers, il faut acheter une licence à Ultralytics ; voir 10.7.
 </li></ul>
-<p>Un modèle YOLOX entraîné s'utilise comme les autres : évaluation, pré-annotation par modèle, test de faux positifs, test en direct, export pour le déploiement et envoi vers Xuntong sont tous pris en charge.</p>
+<p>Un modèle YOLOX entraîné s'utilise comme les autres : évaluation, pré-annotation par modèle, test de faux positifs, test en direct et export pour le déploiement sont tous pris en charge.</p>
 <h3 id="s10-3">10.3 Augmentation de données</h3>
 <p>Modifie aléatoirement les images pendant l'entraînement pour que le modèle voie plus de variété ; très efficace avec peu de données.</p>
 <ol><li>
@@ -1279,8 +1242,6 @@ Progression, courbes de perte et de métriques, journal, arrêt et reprise depui
 Ensuite, pré-annotation, diagnostic, reconnaissance par lot, test de faux positifs, test en direct, export (ONNX, OpenVINO, package de conversion TensorRT / RKNN) et package de service d'inférence fonctionnent directement.
 </li><li>
 Comme point de départ, vous pouvez choisir « Poursuivre l'entraînement de … » : la liste montre les entraînements Ultralytics précédents de ce projet ; si les classes ont changé, la couche de sortie est remplacée automatiquement.
-</li><li>
-L'envoi vers la plateforme Xuntong n'est pas encore possible (Xuntong n'accepte pour l'instant que les modèles de détection entraînés avec les modèles intégrés).
 </li></ul>
 <p><strong>Licence</strong></p>
 <p>Les modèles Ultralytics sont sous licence AGPL-3.0 : aucune restriction pour un usage personnel ou interne à l'entreprise ; pour intégrer un modèle entraîné dans un <strong>produit propriétaire vendu à des tiers</strong>, Ultralytics exige l'achat d'une licence entreprise. Wulabel ne contient pas de code Ultralytics : il n'est installé depuis PyPI que si vous choisissez un de ces modèles, et Wulabel lui-même reste sous Apache-2.0. Pour un usage commercial sans aucune contrainte, choisissez un modèle intégré (YOLOX, etc.).</p>
@@ -1504,22 +1465,7 @@ Cliquez sur <strong>Annoter ce lot</strong> : seules les images qui viennent d'�
 </li><li>
 Réentraînez, générez un nouveau package, et remplacez le <code>model.onnx</code> sur le terrain. Le modèle devient de plus en plus précis à l'usage.
 </li></ol>
-<h3 id="s14-5">14.5 Envoyer vers la plateforme Xuntong AI</h3>
-<p>Si vous ne voulez pas déployer le service vous-même, envoyez le modèle sur la plateforme Xuntong AI, où vous pourrez brancher des caméras et configurer des alertes (modèles de détection d'objets uniquement pour l'instant) :</p>
-<ol><li>
-Configurez d'abord Xuntong AI dans <strong>Paramètres</strong> (voir 2.3).
-</li><li>
-Tout en bas de <strong>Déploiement → Exporter le modèle</strong>, dans « Envoyer vers la plateforme Xuntong AI », modifiez le <strong>Nom du modèle</strong>, puis cliquez sur <strong>Envoyer</strong>. Si l'ONNX n'a pas encore été exporté, il l'est automatiquement d'abord.
-</li><li>
-Après l'envoi, la plateforme vérifie le modèle pendant quelques secondes à une minute (« La plateforme le vérifie » s'affiche) ; une fois la vérification réussie, l'état passe à « Vérifié » (en cas d'échec, la raison s'affiche). Le seuil recommandé calculé dans la page Évaluation est envoyé avec le modèle et devient le seuil par défaut sur la plateforme.
-</li><li>
-Cliquez sur <strong>Ouvrir la console</strong> et, dans « Modèles personnalisés », cliquez sur <strong>Activer</strong> : vous pouvez alors brancher des caméras et configurer des alertes.
-</li><li>
-La section « Modèles personnalisés sur la plateforme » liste les modèles envoyés, leur état de vérification et s'ils sont activés. Un compte sans hébergement ne peut contenir qu'un modèle : pour envoyer une nouvelle version, <strong>supprimez</strong> d'abord l'ancienne.
-</li><li>
-Les images d'alerte produites sur la plateforme peuvent ensuite être récupérées pour être annotées (voir 4.7).
-</li></ol>
-<h3 id="s14-6">14.6 Reconnaître tout un dossier par lot</h3>
+<h3 id="s14-5">14.5 Reconnaître tout un dossier par lot</h3>
 <p>Sans déployer de service, vous pouvez passer toutes les images d'un dossier au modèle directement sur votre ordinateur. Par exemple, déposez chaque jour les photos de retours dans un dossier, puis laissez-les trier par classe :</p>
 <ol><li>
 Dans <strong>Déploiement → Reconnaissance par lot</strong>, choisissez le <strong>Dossier à reconnaître</strong> (les images des sous-dossiers sont aussi traitées) et le dossier de destination dans <strong>Enregistrer les résultats dans</strong> (sans choix de votre part, il est rempli automatiquement avec « dossier à reconnaître/Résultats »). Le dossier de résultats peut se trouver à l'intérieur du dossier à reconnaître (sans être ce dossier lui-même) ; le logiciel marque le dossier de résultats et l'ignore automatiquement la fois suivante.
@@ -1574,7 +1520,7 @@ La première fois que vous reconnaissez des vidéos, ffmpeg (environ 90 Mo) est 
 </li><li>
 <strong>Les vidéos où rien n'a été reconnu</strong> sont listées à part. Elles montrent souvent des cas nouveaux que le modèle n'a pas appris. Quelques images d'origine de chacune sont enregistrées dans le dossier « Sans objet » (« Incertaine » pour les modèles de classification) du dossier de résultats ; cliquez sur <strong>Ajouter N images de ces vidéos au projet pour les annoter</strong> pour les importer. S'il y a une nouvelle classe, ajoutez-la dans la page Annotation, annotez, puis réentraînez.
 </li></ol>
-<h3 id="s14-7">14.7 Questions fréquentes</h3>
+<h3 id="s14-6">14.6 Questions fréquentes</h3>
 <ul><li>
 <strong>Le journal du package de service affiche sans arrêt « [Caméra 1] Échec de la connexion, nouvelle tentative dans 10 s »</strong> : l'adresse de ce flux ne peut pas être ouverte.
 <ul><li>
@@ -1583,7 +1529,7 @@ Vidéo locale : vérifiez que vous avez saisi le chemin complet du fichier vidé
 Caméra : vérifiez l'identifiant, le mot de passe, l'IP et le port, et si l'ordinateur de terrain arrive à pinger la caméra ; vous pouvez aussi essayer d'abord d'ouvrir la même adresse dans VLC.
 </li></ul>
 </li><li>
-<strong>Je veux reconnaître toutes les images ou vidéos d'un dossier</strong> : utilisez la reconnaissance par lot (14.6). Chaque vidéo n'est regardée qu'une fois et les captures sont rangées par sous-dossier (par exemple par numéro de commande). Le package de service est fait pour surveiller des caméras en continu, donc les vidéos locales tournent en boucle par défaut ; pour ne lire une vidéo qu'une seule fois, ajoutez <code>"loop": false</code> à ce flux dans <code>config.json</code>. Pour l'intégrer à votre propre système, appelez l'API HTTP <code>POST /predict</code> du package de service en envoyant les images une par une : voir l'étape 10 de 14.3.
+<strong>Je veux reconnaître toutes les images ou vidéos d'un dossier</strong> : utilisez la reconnaissance par lot (14.5). Chaque vidéo n'est regardée qu'une fois et les captures sont rangées par sous-dossier (par exemple par numéro de commande). Le package de service est fait pour surveiller des caméras en continu, donc les vidéos locales tournent en boucle par défaut ; pour ne lire une vidéo qu'une seule fois, ajoutez <code>"loop": false</code> à ce flux dans <code>config.json</code>. Pour l'intégrer à votre propre système, appelez l'API HTTP <code>POST /predict</code> du package de service en envoyant les images une par une : voir l'étape 10 de 14.3.
 </li></ul>
 <h2 id="s15"><span class="num">15</span> Signaler un problème</h2>
 <ol><li>
@@ -1600,163 +1546,6 @@ Décrivez le problème ou votre suggestion.
 Cliquez sur <strong>Envoyer</strong>. La description, la capture, les journaux, la version du logiciel et le système d'exploitation sont envoyés au développeur ; les images et annotations de vos projets ne sont jamais envoyées.
 </li></ol>
 <p>Vous pouvez aussi ouvrir une Issue sur le dépôt open source GitHub.</p>
-<h2 id="s16"><span class="num">16</span> Guide de Xuntong AI</h2>
-<p>Xuntong AI (<a href="https://xuntongai.com" target="_blank" rel="noopener">xuntongai.com</a>) est une plateforme de reconnaissance par IA : elle propose des modèles dédiés prêts à l'emploi (tri des déchets, casques, fumées et flammes, etc.) et la reconnaissance par grand modèle, et peut aussi héberger vos propres modèles, se brancher sur des caméras et envoyer des alertes. Une fois Wulabel relié à elle, <strong>annotation, entraînement, mise en service et retour du terrain</strong> forment une boucle complète. Les chapitres précédents en présentent les usages un par un ; ce chapitre les rassemble.</p>
-<p>Où Xuntong AI intervient dans Wulabel :</p>
-<div class="tbl"><table><thead><tr>
-<th>Où</th><th>Quoi</th><th>Voir</th>
-</tr></thead><tbody>
-<tr><td>Paramètres → Xuntong AI</td><td>Se connecter, consulter le quota</td><td>16.1, 16.2</td></tr>
-<tr><td>Annotation → Assistance IA → Xuntong AI</td><td>Annotation automatique par modèle dédié / grand modèle / classes du projet</td><td>16.3–16.5</td></tr>
-<tr><td>Annotation → Assistance IA → Règles de reconnaissance</td><td>Rédiger les consignes, discuter avec l'IA de la reconnaissance, synchroniser avec la plateforme</td><td>16.5</td></tr>
-<tr><td>Déploiement → Exporter le modèle → Envoyer vers la plateforme Xuntong AI</td><td>Utiliser votre modèle entraîné sur la plateforme</td><td>16.6</td></tr>
-<tr><td>Données → Autres imports → Récupérer les images d'alerte depuis Xuntong AI</td><td>Récupérer les faux positifs et faux négatifs du terrain pour les réannoter</td><td>16.7</td></tr>
-<tr><td>Collaborer → En ligne · Relais officiel Xuntong</td><td>Faire participer des membres sur Internet</td><td>16.8</td></tr>
-</tbody></table></div>
-<h3 id="s16-1">16.1 Se connecter</h3>
-<ol><li>
-Ouvrez <strong>Paramètres</strong> et, dans la section « Xuntong AI », cliquez sur <strong>Se connecter au compte Xuntong AI</strong>.
-</li><li>
-Le navigateur ouvre la page web de Xuntong AI :
-<ul><li>
-connectez-vous si ce n'est pas déjà fait (comme d'habitude sur Xuntong, par code de vérification ou SMS) ;
-</li><li>
-vérifiez que le code de confirmation de la page est le même que dans la fenêtre de Wulabel, puis cliquez sur <strong>Autoriser</strong>.
-</li></ul>
-</li><li>
-Revenez dans Wulabel : après quelques secondes, l'état <strong>Connecté en tant que</strong> s'affiche, avec le nom du compte, le forfait, le quota restant et les méthodes de reconnaissance disponibles.
-</li></ol>
-<p>À savoir :</p>
-<ul><li>
-Inutile de créer ou copier une clé API dans la console : à la connexion, la plateforme attribue une clé propre à cet ordinateur, nommée « Wulabel · nom de l'ordinateur ». Elle est visible dans la page « API Key » de la console Xuntong, où vous pouvez aussi la désactiver.
-</li><li>
-Une nouvelle connexion depuis le même ordinateur remplace automatiquement l'ancienne clé. Un compte personnel a au plus 2 clés ; quand la limite est atteinte, impossible de cliquer sur « Autoriser » dans la page web : désactivez une clé inutilisée dans la console, puis réessayez.
-</li><li>
-Si le navigateur ne s'ouvre pas tout seul : cliquez sur <strong>Rouvrir</strong> dans la fenêtre, ou copiez l'adresse et ouvrez-la vous-même. Le code de connexion est valable 10 minutes.
-</li><li>
-<strong>Se déconnecter</strong> : la clé de cet ordinateur est supprimée, et la clé attribuée à la connexion est désactivée sur la plateforme.
-</li><li>
-Si vous avez déjà une clé API, ou si Xuntong est auto-hébergé : cliquez sur <strong>Avancé : saisir une clé API à la main ou l'adresse d'une plateforme auto-hébergée</strong>.
-</li></ul>
-<h3 id="s16-2">16.2 Quota et coûts</h3>
-<ul><li>
-La page Paramètres affiche le reste et la date d'expiration de chaque quota : reconnaissance par grand modèle, reconnaissance par modèle dédié, reconnaissance par modèle personnel, recharges, etc., selon votre forfait.
-</li><li>
-Décompte : chaque image reconnue compte pour 1. Le nombre total d'images est indiqué avant une pré-annotation par lot ; chaque échange avec l'IA sur les règles de reconnaissance compte pour 1 image de quota grand modèle.
-</li><li>
-Seul le quota de votre propre compte est utilisé ; quand des membres de la collaboration discutent avec l'IA, c'est le quota de l'hôte qui est consommé (l'hôte peut désactiver « Les membres peuvent utiliser l'assistance IA » dans la page Collaborer).
-</li><li>
-Quand le quota est épuisé, un message « quota insuffisant » s'affiche et la pré-annotation par lot s'arrête ; ce qui est déjà annoté est conservé.
-</li></ul>
-<h3 id="s16-3">16.3 Choisir parmi les quatre méthodes de reconnaissance</h3>
-<p>Dans la page Annotation, choisissez <strong>Xuntong AI</strong> dans « Assistance IA » à droite ; la liste « Sélectionner un modèle de reconnaissance » propose :</p>
-<div class="tbl"><table><thead><tr>
-<th>Méthode</th><th>Usage</th><th>Vitesse</th><th>Quota</th>
-</tr></thead><tbody>
-<tr><td>Modèle dédié (par ex. tri des déchets, casques)</td><td>Les classes du projet correspondent à un modèle existant de la plateforme</td><td><strong>La plus rapide</strong> : par lots de 8 images, deux lots en parallèle</td><td>Reconnaissance par modèle dédié</td></tr>
-<tr><td>Votre modèle envoyé et activé</td><td>Un modèle que vous avez entraîné et envoyé sur la plateforme</td><td>Idem</td><td>Reconnaissance par modèle personnel</td></tr>
-<tr><td>Reconnaître par classes du projet (recommandé)</td><td>La plateforme n'a pas de modèle adapté ; vous ne cherchez que les classes du projet</td><td>Image par image, plus lent</td><td>Reconnaissance par grand modèle</td></tr>
-<tr><td>Reconnaissance générale par grand modèle</td><td>Recherche par grande catégorie de risque de sécurité (incendie, électricité, hygiène, etc.)</td><td>Image par image</td><td>Reconnaissance par grand modèle</td></tr>
-</tbody></table></div>
-<p>Le choix est simple : <strong>s'il existe un modèle dédié adapté, utilisez-le</strong> (rapide et précis) ; sinon, utilisez <strong>Reconnaître par classes du projet</strong> et rédigez clairement les consignes de reconnaissance de chaque classe (16.5).</p>
-<h3 id="s16-4">16.4 Annotation automatique par lot avec un modèle dédié</h3>
-<p>Exemple avec le tri des déchets :</p>
-<ol><li>
-Créez un projet de détection et importez les images. Inutile de créer les classes d'abord : les noms de classe détectés par le modèle (par ex. « Recyclables ») sont créés automatiquement s'ils n'existent pas dans le projet.
-</li><li>
-Ouvrez la page Annotation, choisissez <strong>Xuntong AI</strong> dans « Assistance IA » à droite, puis le modèle de <strong>tri des déchets</strong>.
-</li><li>
-Réglez la <strong>Confiance</strong> : gardez d'abord la valeur par défaut ; s'il y a trop de boîtes, augmentez-la ; s'il en manque beaucoup, baissez-la.
-</li><li>
-Appuyez d'abord sur <code>P</code> pour tester sur l'image actuelle ; si le résultat vous convient, cliquez sur <strong>Pré-annotation par lot</strong>. Toutes les images « Non annotées » et sans annotation sont reconnues lot par lot, avec une barre de progression.
-</li><li>
-Les boîtes détectées sont en pointillés (source « Xuntong »). Vérifiez-les une à une : supprimez les erreurs, redressez les boîtes décalées, ajoutez les objets manqués, puis appuyez sur <code>Enter</code> (Terminer et suivante).
-</li><li>
-Pour aller encore plus vite : après quelques centaines d'images, entraînez votre propre modèle avec ces données (chapitre 10) ; vous pourrez ensuite pré-annoter en local, sans consommer de quota.
-</li></ol>
-<p>Pendant un traitement par lot, en cas de « requêtes trop fréquentes », le logiciel ralentit et réessaie automatiquement, sans décompter deux fois le quota ; les erreurs comme un quota insuffisant ou un modèle non activé arrêtent le traitement et indiquent le nombre d'images déjà annotées.</p>
-<h3 id="s16-5">16.5 Reconnaissance par classes du projet et règles de reconnaissance</h3>
-<p>Quand la plateforme n'a pas de modèle adapté, utilisez « Reconnaître par classes du projet » : la plateforme ne cherche que les classes de votre projet, avec leurs noms exacts, et <strong>ne signale rien en dehors de cette liste</strong>. La qualité du résultat dépend surtout de la clarté de vos règles.</p>
-<p><strong>Rédiger les consignes de reconnaissance :</strong></p>
-<ol><li>
-Avec le bouton Modifier à côté d'une classe, saisissez les <strong>consignes de reconnaissance</strong> : ce que désigne précisément cette classe, ce qui compte ou non. Par exemple :
-<ul><li>
-Sans casque : une personne sans casque sur la tête ; un casque porté sans la jugulaire attachée compte aussi ; encadrer seulement la tête et le haut du corps.
-</li><li>
-Vélo électrique : vélos et scooters électriques à deux roues ; les vélos et les motos ne comptent pas.
-</li></ul>
-</li><li>
-Ou cliquez sur <strong>Règles de reconnaissance</strong> à côté du titre « Assistance IA » et modifiez ensemble, dans les <strong>Règles actuelles</strong>, les <strong>Règles générales</strong> (valables pour toutes les classes, par ex. « ne regarder que l'allée dans la moitié basse de l'image, ignorer les affiches et le contenu des écrans ») et les consignes de chaque classe, puis cliquez sur <strong>Enregistrer les règles</strong>.
-</li></ol>
-<p><strong>Discuter avec l'IA :</strong> si vous ne savez pas comment rédiger les règles, expliquez simplement ce que vous voulez dans <strong>Règles de reconnaissance → Discuter avec l'IA</strong> :</p>
-<ul><li>
-« Un casque porté sans la jugulaire attachée compte aussi comme sans casque »
-</li><li>
-« Un gilet réfléchissant n'est pas un casque »
-</li><li>
-« Pourquoi la personne à gauche n'a-t-elle pas été reconnue ? »
-</li></ul>
-<p>L'image actuelle est jointe par défaut ; après sa réponse, l'IA essaie la reconnaissance sur cette image avec les nouvelles règles. Quand l'IA propose de modifier les règles, elle en donne le détail ; elles ne sont enregistrées que si vous cliquez sur <strong>Appliquer ces règles</strong>. Si l'essai de reconnaissance donne des résultats, cliquez sur <strong>Ajouter les boîtes de l'essai à cette image</strong> pour les utiliser directement.</p>
-<p><strong>Synchroniser avec la plateforme Xuntong (facultatif) :</strong> tout en bas des « Règles actuelles », cliquez sur <strong>Synchroniser avec la plateforme Xuntong</strong> : les règles sont enregistrées sur la plateforme. Elles sont désactivées par défaut et n'affectent pas la reconnaissance actuelle de la plateforme.</p>
-<p>Pour que la reconnaissance propre de la plateforme Xuntong (captures, envoi d'alertes) ne signale aussi que les classes de votre projet, activez <strong>Utiliser ces règles pour la reconnaissance de la plateforme</strong>. Attention : une fois activé, toute la reconnaissance du compte Xuntong suit ces règles ; les scènes concernées se règlent dans la page « Règles de reconnaissance » de la console Xuntong.</p>
-<p>Une fois liées, chaque enregistrement ou application des règles synchronise automatiquement le contenu, sans changer l'activation ni les scènes réglées dans la console. Pour arrêter la synchronisation, cliquez sur <strong>Délier</strong> ; les règles sur la plateforme ne sont pas supprimées.</p>
-<p><strong>Limites :</strong> 30 classes au plus, noms de classe de 30 caractères au plus ; règles générales de 1 000 caractères au plus, consignes de 500 caractères au plus par classe ; 20 jeux de règles au plus par compte Xuntong.</p>
-<h3 id="s16-6">16.6 Envoyer votre modèle entraîné sur Xuntong</h3>
-<ol><li>
-Entraînez un modèle de <strong>Détection d'objets</strong> dans Wulabel (Xuntong n'accepte pour l'instant que les modèles de détection).
-</li><li>
-Allez dans <strong>Déploiement → Exporter le modèle</strong> ; tout en bas, dans « Envoyer vers la plateforme Xuntong AI », modifiez le nom du modèle, puis cliquez sur <strong>Envoyer</strong>. Si l'ONNX n'a pas encore été exporté, il l'est automatiquement d'abord ; le seuil recommandé de la page Évaluation est envoyé avec le modèle.
-</li><li>
-La plateforme vérifie le modèle pendant quelques secondes à une minute : l'état passe de « Vérification… » à « Vérifié » (ou « Échec de la vérification », avec la raison).
-</li><li>
-Cliquez sur <strong>Ouvrir la console</strong> et, dans « Modèles personnalisés », cliquez sur <strong>Activer</strong>. Une fois activé, vous pouvez brancher des caméras et configurer des alertes sur la plateforme, et le modèle apparaît aussi dans la liste des modèles de la page Annotation.
-</li><li>
-La section « Modèles personnalisés sur la plateforme » liste les modèles envoyés, leur état de vérification et s'ils sont activés. Un compte sans hébergement ne peut contenir qu'un modèle : avant d'envoyer une nouvelle version, <strong>supprimez</strong> l'ancienne. Taille maximale d'un fichier de modèle : 200 Mo.
-</li></ol>
-<h3 id="s16-7">16.7 Récupérer les images d'alerte du terrain pour progresser</h3>
-<p>Une fois le modèle en service, les captures d'alerte du terrain contiennent des faux positifs et des faux négatifs : ce sont justement les données les plus utiles à ajouter.</p>
-<ol><li>
-<strong>Données → Autres imports → Récupérer les images d'alerte depuis Xuntong AI</strong>.
-</li><li>
-Choisissez la période (1 / 3 / 7 derniers jours), le modèle dont vous voulez les alertes et le nombre maximal d'images. <strong>Utiliser les boîtes détectées par la plateforme comme pré-annotations</strong> est coché par défaut.
-</li><li>
-Les images récupérées sont dans le dossier <code>images/xuntong_&lt;heure&gt;/</code> du projet, avec des boîtes en pointillés (source « Xuntong »).
-</li><li>
-Corrigez-les une à une : supprimez les boîtes des faux positifs (pour une image sans aucun objet, appuyez directement sur <span class="kbd">Enter</span> pour la terminer : elle servira d'échantillon négatif), ajoutez les objets manqués.
-</li><li>
-Réentraînez, évaluez, puis envoyez la nouvelle version pour remplacer l'ancien modèle sur la plateforme.
-</li></ol>
-<p>Attention : la plateforme conserve les images d'alerte 7 jours, pensez à les récupérer régulièrement ; seuls les comptes avec un canal d'envoi configuré produisent des enregistrements d'alerte.</p>
-<p>Voici la boucle complète : <strong>annotation → entraînement → envoi sur Xuntong → alertes sur le terrain → récupération et correction → nouvel entraînement</strong>. Le modèle devient de plus en plus précis à l'usage.</p>
-<h3 id="s16-8">16.8 Xuntong AI en collaboration</h3>
-<ul><li>
-<strong>Relais officiel</strong> : dans la page Collaborer, choisissez le mode de partage <strong>En ligne · Relais officiel Xuntong</strong> ; les membres sur Internet se connectent via les serveurs de Xuntong, sans serveur à vous. Il faut d'abord être connecté au compte Xuntong. Chaque compte peut avoir au plus 3 partages ouverts en même temps ; les images et annotations transitent par les serveurs de Xuntong sans y être stockées. Pour des données sensibles, utilisez le réseau local ou un relais auto-hébergé.
-</li><li>
-<strong>Ce que les membres peuvent utiliser</strong> : les membres ne peuvent pas pré-annoter directement avec Xuntong AI (cela consommerait votre quota) ; si « Les membres peuvent utiliser l'assistance IA » est activé, ils peuvent ouvrir les règles de reconnaissance et discuter avec l'IA (avec votre quota). Le droit de modifier les règles suit l'option « Les membres peuvent ajouter et modifier des classes ».
-</li></ul>
-<h3 id="s16-9">16.9 Questions fréquentes</h3>
-<ul><li>
-<strong>Le navigateur ne réagit pas après avoir cliqué sur Se connecter</strong> : cliquez sur <strong>Rouvrir</strong> dans la fenêtre, ou copiez l'adresse dans le navigateur. Faites de même si l'ordinateur de l'entreprise bloque l'ouverture automatique du navigateur.
-</li><li>
-<strong>Impossible de cliquer sur « Autoriser » dans la page web</strong> : le compte a atteint sa limite de clés ; désactivez une clé inutilisée dans la page « API Key » de la console Xuntong.
-</li><li>
-<strong>« Échec de la connexion » s'affiche</strong> :
-<ul><li>
-lisez la raison indiquée dans le message ;
-</li><li>
-pour une clé saisie à la main, vérifiez qu'elle est copiée en entier (elle commence par <code>sk-live-</code>), qu'elle est activée dans la console et qu'aucune liste blanche d'IP ne bloque (les clés attribuées à la connexion n'ont pas de liste blanche) ;
-</li><li>
-vous pouvez aussi vous déconnecter, puis vous reconnecter.
-</li></ul>
-</li><li>
-<strong>Message « quota insuffisant ou requêtes trop fréquentes »</strong> : consultez le quota restant dans la page Paramètres ; quand il est épuisé, renouvelez le forfait ou achetez une recharge sur Xuntong. La pré-annotation par lot régule déjà elle-même son rythme.
-</li><li>
-<strong>Un modèle dédié n'apparaît pas dans la liste des modèles</strong> : le compte n'y a pas accès ; souscrivez le forfait correspondant sur Xuntong AI.
-</li><li>
-<strong>Les noms de classe détectés ne sont pas ceux du projet</strong> : un modèle dédié utilise ses propres noms de classe, et ceux qui n'existent pas dans le projet sont créés automatiquement. Pour harmoniser les noms, utilisez « Reconnaître par classes du projet », ou renommez les classes après la reconnaissance.
-</li><li>
-<strong>Xuntong auto-hébergé</strong> : dans la partie « Avancé » des paramètres, saisissez l'adresse de votre propre plateforme et votre clé API.
-</li></ul>
 <h2 id="keys">Raccourcis clavier</h2>
 <p><strong>Généraux (page Annotation)</strong></p>
 <div class="tbl"><table><thead><tr>
