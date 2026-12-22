@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ and troubleshooting — Wulabel</title>
+<meta name="description" content="Problems reported by Wulabel users and how to fix them: environment check failed, DLL load failed, CUDA error, not enough memory, access denied, RTSP timeout, inference service settings and more.">
+<!--
+  开源仓库：GitHub github.com/xiaowu-iot/wulabel（主）、Gitee gitee.com/xiaowu-iot/wulabel（镜像，自动同步）。
+  下载按钮指向各自仓库的 Release 页；安装包发布在 Release，不经自己服务器。
+  软件内反馈服务见 server/feedback/。
+-->
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f5f7fa;
+    --bg-card:#ffffff;
+    --text:#1a2230;
+    --text-soft:#5a6678;
+    --text-faint:#8b96a6;
+    --border:#e6eaf0;
+    --brand:#1e8e7e;
+    --brand-2:#2563c9;
+    --brand-ink:#0f6b5f;
+    --accent:#0ea5a0;
+    --shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.06);
+    --radius:14px;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;
+      --bg-soft:#141922;
+      --bg-card:#161c26;
+      --text:#e7ecf3;
+      --text-soft:#a4b0c0;
+      --text-faint:#6f7d8f;
+      --border:#232c38;
+      --brand:#2fb3a0;
+      --brand-2:#4d8bf0;
+      --brand-ink:#5ad0bd;
+      --accent:#2fb3a0;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .15s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(30,142,126,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,142,126,.36)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{background:var(--bg-soft)}
+  .muted{color:var(--text-soft)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:15px}
+  .nav-links a.muted:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:84px 0 72px;background:
+    radial-gradient(900px 420px at 80% -10%,rgba(37,99,201,.12),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(30,142,126,.14),transparent 55%)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:5px 12px;border-radius:999px;font-weight:600}
+  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-1px;margin:22px 0 0;font-weight:800;max-width:14ch}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--text-soft);margin:20px 0 0;max-width:52ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-sub{margin-top:18px;font-size:14px;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:16px}
+  .hero-sub span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+  /* flow strip */
+  .flow{margin-top:56px}
+  .flow-track{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow)}
+  .flow-step{flex:1;min-width:150px;padding:18px 16px;position:relative;border-right:1px solid var(--border)}
+  .flow-step:last-child{border-right:none}
+  .flow-step .n{font-size:12px;color:var(--text-faint);font-weight:700}
+  .flow-step .t{font-weight:700;margin-top:4px}
+  .flow-step .d{font-size:13px;color:var(--text-soft);margin-top:3px}
+  @media(max-width:720px){.flow-step{flex-basis:50%;border-bottom:1px solid var(--border)}}
+
+  section{padding:76px 0}
+  .sec-head{max-width:640px}
+  .sec-head .kicker{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.3px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 0;letter-spacing:-.5px;font-weight:800}
+  .sec-head p{color:var(--text-soft);margin:14px 0 0;font-size:17px}
+
+  .grid{display:grid;gap:18px;margin-top:40px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);margin-bottom:16px}
+  .card h3{margin:0;font-size:19px;font-weight:700}
+  .card p{margin:9px 0 0;color:var(--text-soft);font-size:15px}
+  .card svg{width:22px;height:22px}
+
+  .feat{background:var(--bg-soft)}
+  .feat .grid-2 .card{display:flex;gap:16px;align-items:flex-start}
+  .feat .card .ic{flex:0 0 auto;margin:0}
+  .feat .card .bd h3{font-size:17px}
+  .feat .card .bd p{font-size:14px}
+  .new{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);padding:0 7px;border-radius:999px;white-space:nowrap}
+
+  /* download */
+  .dl{background:
+    radial-gradient(700px 300px at 50% 0%,rgba(30,142,126,.14),transparent 60%)}
+  .dl-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:42px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .dl-box .left{flex:1;min-width:260px}
+  .dl-box h2{font-size:30px;margin:0;letter-spacing:-.5px}
+  .dl-box p{color:var(--text-soft);margin:12px 0 0}
+  .dl-cta{display:flex;flex-direction:column;gap:12px;min-width:240px}
+  .dl-cta .btn{justify-content:center;font-size:16px;padding:15px 24px}
+  .req{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:13px;color:var(--text-faint)}
+  .req b{color:var(--text-soft);font-weight:600}
+  @media(max-width:520px){
+    .dl-box{padding:24px;gap:24px}
+    .dl-box .left,.dl-cta{min-width:0;width:100%}
+    .dl-cta .btn{white-space:normal}
+    .nav-cta .btn-ghost{display:none}
+  }
+  .pill{font-size:12px;font-weight:700;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 10px;border-radius:999px}
+  .sys{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  .sys th{text-align:left;font-weight:600;color:var(--text-faint);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .sys td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-soft)}
+  .sys td b{color:var(--text)}
+  .sys tr.no td{color:var(--text-faint)}
+  .dl-alt{text-align:center;font-size:13px;color:var(--brand);margin-top:-4px}
+  .history{margin-top:14px;font-size:14px;color:var(--text-soft)}
+  .history summary{cursor:pointer;color:var(--text-soft);font-weight:600}
+  .history ul{margin:8px 0 6px;padding-left:20px}
+  .history li{margin:4px 0}
+  .history a{color:var(--brand)}
+  .history p{margin:6px 0 0;font-size:13px}
+
+  /* faq */
+  .faq details{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);padding:4px 20px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--text-faint);font-size:22px;font-weight:400}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:0 0 18px;color:var(--text-soft);font-size:15px}
+
+  /* contact */
+  .contact{background:var(--bg-soft)}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.contact-grid{grid-template-columns:1fr}}
+  .contact .card{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .contact .qr{width:168px;height:168px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--border);margin-bottom:16px}
+  .contact .card p{font-size:14px}
+  .contact .card .btn{margin-top:16px}
+  .contact .star{width:168px;height:168px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:15px;font-weight:700}
+  .contact .star svg{width:54px;height:54px;display:block;margin:0 auto 8px}
+
+  footer{border-top:1px solid var(--border);padding:44px 0;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  .foot .muted{font-size:14px}
+  .foot-links{display:flex;gap:22px;font-size:14px}
+  .foot-links a:hover{color:var(--brand)}
+
+  /* faq page */
+  .faq-page{max-width:860px;padding-top:48px;padding-bottom:72px}
+  .faq-page h1{font-size:32px;margin:12px 0 10px}
+  .faq-page h2{font-size:21px;margin:40px 0 14px}
+  .faq-page .lead{color:var(--text-soft);margin:0 0 22px}
+  .faq-search{width:100%;height:46px;padding:0 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text);font-size:16px}
+  .faq-search:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .faq-page details{scroll-margin-top:84px}
+  .faq-page .a{color:var(--text-soft);font-size:15px;padding-bottom:12px;overflow-wrap:anywhere}
+  .faq-page .a p,.faq details .a p{margin:0 0 12px}
+  .faq-page .a ol,.faq-page .a ul{margin:0 0 14px;padding-left:22px}
+  .faq-page .a li{margin:4px 0}
+  .faq-page .a strong{color:var(--text)}
+  .faq-page pre{margin:0 0 14px;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft);overflow-x:auto;font-size:13.5px;line-height:1.6}
+  .faq-page code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em}
+  .faq-page :not(pre)>code{padding:1px 6px;border-radius:6px;background:var(--bg-soft)}
+  .faq-none{display:none;color:var(--text-soft);margin-top:24px}
+/*lang-css*/.lang-switch{height:36px;border:1px solid var(--line,#e3e8ef);border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#1a2230);padding:0 8px;font-size:14px;cursor:pointer;max-width:140px}@media(max-width:1080px){.nav-links{display:none}}/*/lang-css*/</style>
+<!--hreflang--><link rel="alternate" hreflang="zh-CN" href="https://wulabel.xiaowuiot.com/faq.html"><link rel="alternate" hreflang="en" href="https://wulabel.xiaowuiot.com/en/faq.html"><link rel="alternate" hreflang="x-default" href="https://wulabel.xiaowuiot.com/faq.html"><!--/hreflang--></head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="mark">W</span>Wulabel</a>
+    <nav class="nav-links">
+      <a class="muted" href="index.html#why">Why Wulabel</a>
+      <a class="muted" href="index.html#features">Features</a>
+      <a class="muted" href="guide.html">Tutorial</a>
+      <a class="muted" href="index.html#faq">FAQ</a>
+      <a class="muted" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-cta"><!--lang-switch--><select class="lang-switch" aria-label="Language" onchange="try{localStorage.setItem('wulabel-lang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="zh" data-href="../faq.html">简体中文</option><option value="zh-TW" data-href="../zh-TW/index.html">繁體中文</option><option value="en" data-href="faq.html" selected>English</option><option value="ja" data-href="../ja/index.html">日本語</option><option value="ko" data-href="../ko/index.html">한국어</option><option value="es" data-href="../es/index.html">Español</option><option value="pt" data-href="../pt/index.html">Português</option><option value="ru" data-href="../ru/index.html">Русский</option><option value="de" data-href="../de/index.html">Deutsch</option><option value="fr" data-href="../fr/index.html">Français</option><option value="vi" data-href="../vi/index.html">Tiếng Việt</option><option value="id" data-href="../id/index.html">Bahasa Indonesia</option></select><!--/lang-switch-->
+      <a class="btn btn-ghost" href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Source</a>
+      <a class="btn btn-primary" href="index.html#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap faq faq-page">
+<div class="kicker">Troubleshooting</div>
+<h1>FAQ and troubleshooting</h1>
+<p class="lead">Problems reported by real users, with the symptom, cause, fix and the version that contains it. Most are solved by the latest version.</p>
+<input class="faq-search" id="faq-q" type="search" placeholder="Search an error keyword, e.g. CUDA, DLL, access denied" aria-label="Search an error keyword, e.g. CUDA, DLL, access denied">
+<p class="faq-none" id="faq-none">Nothing found. Try another keyword, or see “How to report a problem” at the end.</p>
+<section class="faq-sec" id="s1" style="padding:0">
+<h2>Training environment</h2>
+<details id="vc-runtime"><summary>The environment check fails after installation, with an empty error or "DLL load failed"</summary><div class="a">
+<p><strong>Symptom</strong>: the training environment is installed, but Settings shows "Not ready" or says the check failed. The error is empty, or contains <code>DLL load failed while importing _C</code>.</p>
+<p><strong>Cause</strong>: the VC++ runtime on this Windows PC is missing or too old. PyTorch and onnxruntime need a recent one. With an old runtime the program crashes before it can print an error, which is why the message is empty.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Update to v0.6.20 or later.</li>
+<li>Open "Settings → Training environment" and run the install again. It adds a recent runtime to the environment without downloading PyTorch again.</li>
+<li>If that does not help, install the official <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener">VC++ runtime (x64)</a> from Microsoft, restart the PC and click "Check again".</li>
+</ol>
+<p><strong>Fixed in</strong>: v0.6.20. The environment now ships with a recent runtime, and a failed check names the component and tells you what to do.</p>
+</div></details>
+<details id="cpu-only"><summary>The CPU version is recommended although I have an NVIDIA GPU, and training is very slow</summary><div class="a">
+<p><strong>Symptom</strong>: the PC has an NVIDIA GPU, but Settings recommends the CPU build of PyTorch. The training log starts with a CPU device, and one epoch takes tens of minutes or more.</p>
+<p><strong>Cause</strong>: on some PCs, older versions could not read which CUDA version the driver supports and fell back to CPU.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Update to v0.6.17 or later.</li>
+<li>In "Settings → Training environment", "PyTorch version" now recommends the CUDA build for your GPU. Click "Reinstall". It is about 3 GB and only needed once.</li>
+<li>Start a new training run. If the log starts with <code>CUDA:0</code> and your GPU name, the GPU is in use.</li>
+<li>If the app says the driver is too old, update the NVIDIA driver first, then reinstall.</li>
+</ol>
+<p><strong>Fixed in</strong>: v0.6.17.</p>
+</div></details>
+<details id="access-denied"><summary>Reinstalling the training environment fails with "Access is denied" (os error 5)</summary><div class="a">
+<p><strong>Symptom</strong>: "Reinstall" fails, and the error contains "Access is denied" or <code>os error 5</code>.</p>
+<p><strong>Cause</strong>: evaluation, AI assist and live test run a Python process in the background. It keeps files of the environment open, so Windows refuses to replace them.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Update to v0.6.18 or later, which stops these processes before installing.</li>
+<li>If you cannot update yet, close and reopen Wulabel, do not open a project, and go straight to Settings → "Reinstall".</li>
+<li>If it still fails, end the python.exe that runs from Wulabel's environment folder in Task Manager → Details, or restart the PC and try again.</li>
+</ol>
+<p>The failed attempt does not damage the existing environment; you can keep using it.</p>
+<p><strong>Fixed in</strong>: v0.6.18.</p>
+</div></details>
+</section>
+<section class="faq-sec" id="s2" style="padding:0">
+<h2>Training</h2>
+<details id="cuda-assert"><summary>Training stops at once: CUDA error: device-side assert triggered</summary><div class="a">
+<p><strong>Symptom</strong>: training a built-in model such as YOLOX on the GPU fails in the first epoch with <code>CUDA error: device-side assert triggered</code>. The GPU is a GTX 16 series card, such as the GTX 1660 or 1650.</p>
+<p><strong>Cause</strong>: Wulabel trains in half precision (FP16) by default to save time and memory. GTX 16 series cards have known problems with half precision and produce invalid values, which stops training. Your data and settings are not the cause.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Update to v0.6.19 or later and train again with the same settings and batch size 0 (automatic).</li>
+<li>The start of the log says that full precision is used. This needs a little more GPU memory; if it runs out, the batch size is reduced automatically.</li>
+<li>If you cannot update yet, train YOLO11-S instead, which detects these cards by itself. YOLO11 is licensed under AGPL-3.0, so check the terms before selling a closed-source product that contains the model.</li>
+</ol>
+<p><strong>Fixed in</strong>: v0.6.19. Other GPUs also switch to full precision if half precision keeps producing invalid values.</p>
+</div></details>
+<details id="not-enough-memory"><summary>Resuming a stopped run fails with "not enough memory"</summary><div class="a">
+<p><strong>Symptom</strong>: the first run works, but "Resume training" fails with <code>not enough memory</code>.</p>
+<p><strong>Cause</strong>: resuming loads the previous model and training state, so it needs a bit more memory than the first run. This is more likely with CPU training, large images or a large batch size.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Update to v0.6.17 or later. When memory runs out, the batch size is reduced and training continues from where it stopped.</li>
+<li>If you have an NVIDIA GPU, make sure the GPU build is installed; see <a href="#cpu-only">the entry above</a>.</li>
+<li>If it is still not enough, create a new run, choose the previous run as "Starting point", and use a smaller batch size (for example 4) or a smaller input size. Close other programs that use a lot of memory.</li>
+</ol>
+<p>The model from before the interruption is already saved. Click "View evaluation" on that run to use it.</p>
+<p><strong>Fixed in</strong>: v0.6.17.</p>
+</div></details>
+<details id="loss-zero"><summary>The training loss is always 0</summary><div class="a">
+<p><strong>Symptom</strong>: with an Ultralytics model (YOLO26, YOLO11, YOLOv8 and others) the loss curve stays at 0.</p>
+<p><strong>Cause</strong>: a display problem only. Newer Ultralytics versions changed how the loss is recorded and older Wulabel versions did not read it. Training itself was fine.</p>
+<p><strong>Fix</strong>: update to v0.6.12 or later. Models trained earlier are not affected and do not need to be trained again.</p>
+<p><strong>Fixed in</strong>: v0.6.12.</p>
+</div></details>
+<details id="resume-data"><summary>I changed images or annotations after stopping. Does "Resume training" use the new data?</summary><div class="a">
+<p>No. Resuming uses the data as it was when that run started. Images you added, changed or deleted afterwards are not included.</p>
+<p><strong>Fix</strong>: create a new run and choose the previous run as "Starting point". Every new run builds its dataset from the current data and only uses the old model as a starting point. After large changes to classes or many corrected labels, training from the pretrained weights is cleaner.</p>
+</div></details>
+<details id="unstable-score"><summary>Scores jump up and down, or look great while the model performs badly in practice</summary><div class="a">
+<p><strong>Symptom</strong>: mAP changes a lot from epoch to epoch, or is close to 1 while the model fails on site.</p>
+<p><strong>Cause</strong>: usually too few images. With only a few images in the validation set, one mistake changes the score a lot, and the score says little about real use.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Label at least 50 to 100 images per class before training, with lighting, angles, distances and backgrounds like those on site.</li>
+<li>Click "View and adjust" next to "Trainable images" on the training page and move some images to the test set.</li>
+<li>Run "Health check" to find missed labels, wrong classes and duplicate images, correct them, and train again.</li>
+<li>Run the "False-positive test" on footage without any targets and add the false alarms to your training data.</li>
+</ol>
+</div></details>
+</section>
+<section class="faq-sec" id="s3" style="padding:0">
+<h2>Interface and features</h2>
+<details id="blank-page"><summary>The page goes blank after exporting a model, or says "This page ran into an error"</summary><div class="a">
+<p><strong>Symptom</strong>: after exporting a model on the deployment page, "This page ran into an error" appears. In older versions the whole window turned white and stopped responding.</p>
+<p><strong>Cause</strong>: the export progress display fails on recent versions of the Windows web component (WebView2). Only the display is affected; the export continues in the background.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Update to v0.6.13 or later.</li>
+<li>If it happens, click "Retry", or restart the app.</li>
+<li>Check the export folder you chose. The model has usually been created and can be used.</li>
+</ol>
+<p><strong>Fixed in</strong>: v0.6.13. Since v0.6.11 an error on one page no longer blanks the whole window.</p>
+</div></details>
+<details id="no-multilabel"><summary>"Multi-label classification" is missing when I create a project</summary><div class="a">
+<p><strong>Cause</strong>: the installed version is too old. Multi-label classification was added in v0.6.4.</p>
+<p><strong>Fix</strong>: update to the latest version. Labeled detection, segmentation and keypoint projects can be converted on the data page with "Convert to a multi-label classification project". This creates a new project and leaves the original unchanged.</p>
+</div></details>
+<details id="image-prompt"><summary>Can I box one example and have similar objects found automatically?</summary><div class="a">
+<p>Yes. Since v0.6.14, "AI assist" on the annotation page includes "Image prompt": box a few examples and similar objects are found in other images, with no text prompt needed. It was suggested in <a href="https://github.com/xiaowu-iot/wulabel/issues/2" target="_blank" rel="noopener">issue #2</a>.</p>
+</div></details>
+<details id="read-values"><summary>Can it read sizes or gauge values and decide whether they are within limits?</summary><div class="a">
+<p><strong>Symptom</strong>: the model should judge the dimensions of a pit, a gauge reading or a ruler mark directly.</p>
+<p><strong>Cause</strong>: the models you train recognize what is in the picture and where it is. They cannot read exact values and do not know the required value at each site. Perspective and distance also make measuring from a photo unreliable.</p>
+<p><strong>Fix</strong>: use Wulabel to train a model that finds the object, such as a gauge or a ruler. Let your own program read the value (OCR or manual entry) and compare it with the requirement. The inference service package has an HTTP API for this.</p>
+<p>If you only need "pass" or "fail" and the difference is visible in the picture, use image classification.</p>
+</div></details>
+</section>
+<section class="faq-sec" id="s4" style="padding:0">
+<h2>Video streams</h2>
+<details id="rtsp-timeout"><summary>Extracting frames from an RTSP stream times out</summary><div class="a">
+<p><strong>Symptom</strong>: Wulabel reports a timeout or cannot read the live stream from a camera.</p>
+<p><strong>Cause</strong>: in older versions the timeout setting had no effect, and only TCP was used, which some cameras do not accept.</p>
+<p><strong>Fix</strong>:</p>
+<ol>
+<li>Update to v0.4.2 or later. If TCP fails, UDP is tried automatically.</li>
+<li>Open the same address in VLC. If VLC cannot play it either, check the user name, password, IP address and port, and whether the PC and the camera are on the same network.</li>
+<li>Escape special characters in the password such as <code>@</code>, <code>#</code> and <code>/</code>. For example, write <code>@</code> as <code>%40</code>.</li>
+</ol>
+<p><strong>Fixed in</strong>: v0.4.2.</p>
+</div></details>
+</section>
+<section class="faq-sec" id="s5" style="padding:0">
+<h2>Deployment and the inference service package</h2>
+<details id="min-frames"><summary>How do I set the minimum number of matching frames in the inference service package?</summary><div class="a">
+<p><strong>Symptom</strong>: batch recognition lets you require a minimum number of matching frames, but the export form of the service package has no such option.</p>
+<p><strong>Fix</strong>: folder mode of the service package supports it. Add one line to the configuration.</p>
+<ol>
+<li>Open <code>config.json</code> in the package, find the <code>watch</code> section and add <code>min_frames</code>:</li>
+</ol>
+<pre><code>"watch": {
+  "dir": "D:/folder-to-watch",
+  "out": "watch_results",
+  "every": 1.0,
+  "interval": 10,
+  "settle": 5,
+  "min_frames": 2
+}</code></pre>
+<ol start="2">
+<li>Save the file, stop the service and run <code>run.bat</code> again.</li>
+</ol>
+<p>Notes:</p>
+<ul>
+<li>Frames are counted over the whole video and do not need to be consecutive.</li>
+<li>An image has only one frame. With a value of 2 or more, every image in the folder is reported as having no target.</li>
+<li>Videos that were already processed are not processed again. To redo them, stop the service, delete <code>.wulabel-watch.json</code> in <code>watch_results</code> and start it again.</li>
+<li>This applies to folder mode only. Live streams are judged frame by frame and currently have no such option.</li>
+</ul>
+<p><strong>Available since</strong>: v0.6.8.</p>
+</div></details>
+<details id="connection-failed"><summary>The service log keeps saying the connection failed and retries every 10 seconds</summary><div class="a">
+<p><strong>Cause</strong>: the address of that stream cannot be opened.</p>
+<p><strong>Fix</strong>:</p>
+<ul>
+<li>Local video: enter the path of the video file itself, including the extension such as <code>.mp4</code>. A folder path does not work. For a whole folder, use "Batch recognition" on the deployment page or folder mode of the service package.</li>
+<li>Camera: check the user name, password, IP address and port, and make sure the PC on site can reach the camera. Try the same address in VLC first.</li>
+</ul>
+</div></details>
+</section>
+<section id="s6" style="padding:0">
+<h2>How to report a problem</h2>
+<div class="a"><ol>
+<li>Click "Feedback" at the top right of the app and describe the problem. Keep the screenshot and log options ticked; they help us find the cause quickly.</li>
+<li>Leave your email address and we will tell you the result. Without contact details we cannot reply.</li>
+<li>Or open an <a href="https://github.com/xiaowu-iot/wulabel/issues" target="_blank" rel="noopener">issue</a> on GitHub with the app version, operating system, GPU model and the full error message.</li>
+</ol>
+<p>Feedback sends only your description, the screenshot and the logs, never your project images or annotations.</p></div>
+</section>
+</div>
+</main>
+<script>
+(function(){
+  var q=document.getElementById('faq-q'),none=document.getElementById('faq-none');
+  var secs=[].slice.call(document.querySelectorAll('.faq-sec'));
+  q.addEventListener('input',function(){
+    var w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=0;
+    secs.forEach(function(s){
+      var n=0;
+      [].forEach.call(s.querySelectorAll('details'),function(d){
+        var t=d.textContent.toLowerCase(),ok=w.every(function(x){return t.indexOf(x)>=0});
+        d.style.display=ok?'':'none'; if(ok)n++;
+      });
+      s.style.display=n?'':'none'; hit+=n;
+    });
+    none.style.display=hit?'none':'block';
+  });
+  function openHash(){var d=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+  window.addEventListener('hashchange',openHash); openHash();
+  [].forEach.call(document.querySelectorAll('.faq-sec details'),function(d){d.addEventListener('toggle',function(){if(d.open&&d.id&&history.replaceState)history.replaceState(null,'','#'+d.id)})});
+})();
+</script>
+
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:18px"><span class="mark" style="width:26px;height:26px;font-size:14px">W</span>Wulabel</div>
+      <div class="muted" style="margin-top:8px">Offline AI annotation and training software · Open source and free</div>
+    </div>
+    <div class="foot-links">
+      <a href="guide.html">Tutorial</a>
+      <a href="https://github.com/xiaowu-iot/wulabel" target="_blank" rel="noopener">Source</a>
+      <a href="index.html#download">Download</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px">
+    <div class="muted" style="font-size:13px;color:var(--text-faint)">© 2026 xiaowuiot.com · By 小物学长 · <a href="mailto:177183719@qq.com">177183719@qq.com</a> · Open source under the Apache-2.0 license</div>
+  </div>
+</footer>
+
+</body>
+</html>

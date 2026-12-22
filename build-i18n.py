@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,10 +23,15 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+import build_faq
+
 ROOT = Path(__file__).resolve().parent
-TOOL_REPO = ROOT.parent / "xlabel"
+# Wulabel 仓库的位置，默认和本仓库放在同一个上级目录；用环境变量 WULABEL_REPO 可以指定别处
+TOOL_REPO = Path(os.environ.get("WULABEL_REPO") or ROOT.parent / "xlabel")
 SITE = "https://wulabel.xiaowuiot.com"
 PAGES = ["index.html", "guide.html"]
+# 问题排查页只有中文、英文，由 build_faq.py 从 Wulabel 仓库的文档生成
+FAQ = "faq.html"
 LANGS = [
     ("zh", "zh-CN", "简体中文"),
     ("zh-TW", "zh-TW", "繁體中文"),
@@ -201,11 +207,18 @@ def fix_urls(html: str) -> str:
 
     def rep(m):
         attr, url = m.group(1), m.group(2)
-        if re.match(r"(https?:|#|/|mailto:|data:|javascript:|\.\./)", url) or re.match(r"(index|guide)\.html", url):
+        if re.match(r"(https?:|#|/|mailto:|data:|javascript:|\.\./)", url) or re.match(r"(index|guide|faq)\.html", url):
             return m.group(0)
         return f'{attr}="../{url}"'
 
     return re.sub(r'\b(href|src)="([^"]*)"', rep, html)
+
+
+def faq_links(html: str, lang: str) -> str:
+    """没有问题排查页的语言：繁体链到中文页，其他链到英文页"""
+    if lang in build_faq.SOURCES:
+        return html
+    return html.replace(f'href="{FAQ}', f'href="../{FAQ}' if lang == "zh-TW" else f'href="../en/{FAQ}')
 
 
 def has_page(lang: str, page: str) -> bool:
@@ -264,11 +277,12 @@ def decorate(html: str, lang: str, page: str) -> str:
     html = put(html, "hreflang", alts, "</head>")
     if lang == "zh":
         # 第一次打开中文页面：浏览器不是中文就跳到对应语言（用户在切换框里选过就按选的来）
-        avail = json.dumps([c for c in CODES if c != "zh" and has_page(c, "index.html")])
+        avail = json.dumps([c for c in CODES if c != "zh" and has_page(c, page)])
         script = (
             "<script>(function(){try{var a=%s,s=localStorage.getItem('wulabel-lang'),l=s;"
             "if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
-            "l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0];if(l!=='zh'&&a.indexOf(l)<0)l='en'}"
+            "l=n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-TW':'zh'):n.split('-')[0]}"
+            "if(l!=='zh'&&a.indexOf(l)<0)l=l==='zh-TW'?'zh':'en';"
             "if(l!=='zh'&&a.indexOf(l)>=0){var p=location.pathname.split('/').pop()||'index.html';"
             "location.replace(l+'/'+p+location.hash)}}catch(e){}})();</script>"
         ) % avail
@@ -353,12 +367,15 @@ def main() -> int:
         if lang not in ("zh-TW", "ja"):
             # 没翻译的地方夹在英文之间的中文顿号（如 .deb、.AppImage）换成逗号
             page = re.sub(r"(?<=[!-~])、(?=[!-~])", ", ", page)
-        (ROOT / lang / "index.html").write_text(page, encoding="utf-8")
+        (ROOT / lang / "index.html").write_text(faq_links(page, lang), encoding="utf-8")
         if build_guide(lang):
             g = (ROOT / lang / "guide.html").read_text(encoding="utf-8")
-            (ROOT / lang / "guide.html").write_text(fix_urls(translate(g, lang)), encoding="utf-8")
+            (ROOT / lang / "guide.html").write_text(faq_links(fix_urls(translate(g, lang)), lang), encoding="utf-8")
+    for lang in build_faq.SOURCES:
+        shell = undecorate(((ROOT if lang == "zh" else ROOT / lang) / "index.html").read_text(encoding="utf-8"))
+        ((ROOT if lang == "zh" else ROOT / lang) / FAQ).write_text(build_faq.build(lang, shell, TOOL_REPO / "docs"), encoding="utf-8")
     for lang in CODES:
-        for p in PAGES:
+        for p in PAGES + [FAQ]:
             f = (ROOT / p) if lang == "zh" else (ROOT / lang / p)
             if f.exists():
                 f.write_text(decorate(f.read_text(encoding="utf-8"), lang, p), encoding="utf-8")
